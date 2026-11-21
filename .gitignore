@@ -1,0 +1,18 @@
+# Somente as fontes distribuíveis e os materiais de manutenção pertencem a este repositório.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/plugins/
+!/tools/
+!/CATALOGO-*.md
+!/VALIDACAO-*.md
+!/VALIDACAO-*.docx
+
+# Relatórios de edições anteriores à primeira publicação neste repositório.
+/CATALOGO-1.0.[1-5].md
+/VALIDACAO-1.0.[1-5].*
+
+__pycache__/
+*.pyc
+/plugins/zaip-aios-free/assets/perfil_final.png
