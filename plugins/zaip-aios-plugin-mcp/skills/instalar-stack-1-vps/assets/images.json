@@ -1,0 +1,14 @@
+{
+  "traefik": "traefik:v3.8.1@sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a",
+  "grafana": "grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2",
+  "prometheus": "prom/prometheus:v3.13.6-distroless@sha256:87693aa00ec4c4460b9ee0d24ae687a456c6c05a3969a6ef094e5252789fd1e7",
+  "node_exporter": "prom/node-exporter:v1.13.1-distroless@sha256:eff07245bb583af003f21fb238cea72480a0df30856f0d75337d8ca7ded1f9af",
+  "kuma": "louislam/uptime-kuma:2.5.13-slim-rootless@sha256:fcd08ebd043fbd3ab05a5d58d908d64fe72d05afab67aa0616aa7e623c4bd227",
+  "postgres": "postgres:17-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0",
+  "redis": "redis:8.2-alpine@sha256:5e9ef054b1f251c142f0a53df4e3dba564aa7add60039bade65cf7e53cb8faa0",
+  "vault": "infisical/infisical:v0.167.23@sha256:5d6342838a2ffecc433d6c78c86ea7ca62ff0dab8d2fa26333bceee7ddaa5ad6",
+  "python": "python:3.13-alpine@sha256:758d04216452bb905dc25d2c34792b88c111eb4306b754a4cabb655293fca8a5",
+  "redis_exporter": "oliver006/redis_exporter:v1.99.0@sha256:2c0cdc2452096b5af460d870e72fa6ee2ebb971780f443a616885685d2c0ebad",
+  "cadvisor": "ghcr.io/google/cadvisor:v0.61.1@sha256:4929b70e82079d001d0028b85d6a4dd25ad4666b719455c9542b983489963916",
+  "cloudflared": "cloudflare/cloudflared:2026.12.0@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254"
+}

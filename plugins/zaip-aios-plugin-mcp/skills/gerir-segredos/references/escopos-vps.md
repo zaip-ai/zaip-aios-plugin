@@ -1,0 +1,5 @@
+# Conferir as identidades do cofre
+
+Cadastre uma identidade de leitura por serviço e ambiente no Infisical e conceda apenas o caminho que contém os segredos daquele serviço. No beta e em produção crie um marcador aleatório `STACK_SCOPE_CANARY` de valor distinto. Registre em um arquivo privado fora do Git dois objetos JSON com chaves `beta` e `prod`. Cada objeto informa `projectId`, `environment`, `secretPath`, `clientId`, `clientSecret` e o SHA-256 hexadecimal do marcador no campo `canario_sha256`. O cliente de release e o navegador recebem identidades próprias para suas funções.
+
+Na rede permitida do operador, execute `python scripts/conferir_escopos.py https://secrets.dominio.com arquivo-privado.json`. A ferramenta autentica cada identidade, verifica se a identidade correta lê o canário existente e exige recusa da identidade vizinha ao mesmo recurso. A saída de sucesso contém apenas quatro confirmações de acesso. Renove e revogue as credenciais de teste pelo ciclo habitual do projeto. [API de segredos e Universal Auth do Infisical](https://infisical.com/blog/n8n-secrets-management)

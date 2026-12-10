@@ -1,0 +1,40 @@
+{
+  "name": "zaip-aios-plugin-mcp",
+  "version": "4.2.1",
+  "description": "Coordinate 42 agents across 20 squads and 5 tribes with 334 skills in Portuguese. Project context guides work with current company decisions. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
+  "author": {
+    "name": "Zaip Tecnologia Estratégica LTDA",
+    "email": "contato@zaip.com.br",
+    "url": "https://zaip.com.br"
+  },
+  "homepage": "https://zaip.com.br",
+  "keywords": [
+    "methods",
+    "templates",
+    "marketing",
+    "operations",
+    "development"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "ZAIP-AIOS",
+    "shortDescription": "Coordinate 42 agents in Codex",
+    "longDescription": "Coordinate 42 agents across 20 squads and 5 tribes with 334 skills in Portuguese. Project context guides work with current company decisions. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
+    "developerName": "Zaip Tecnologia Estratégica LTDA",
+    "category": "Productivity",
+    "websiteURL": "https://zaip.com.br",
+    "supportURL": "https://zaip.com.br/contato/",
+    "privacyPolicyURL": "https://zaip.com.br/zaip-aios/privacidade/",
+    "termsOfServiceURL": "https://zaip.com.br/termos-de-uso/",
+    "defaultPrompt": [
+      "O que tem no plugin e por onde posso começar?",
+      "Find the included Word template for a brandbook.",
+      "How can I contact ZAIP support?"
+    ],
+    "composerIcon": "./assets/perfil_icone_final.png",
+    "composerIconDark": "./assets/perfil_icone_final.png",
+    "logo": "./assets/perfil_icone_final.png",
+    "logoDark": "./assets/perfil_icone_final.png"
+  }
+}

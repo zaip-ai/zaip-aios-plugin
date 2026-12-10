@@ -1,0 +1,48 @@
+{
+  "positive": [
+    {
+      "description": "Texto e destinatário aprovados no primeiro turno.",
+      "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Envie para contato@zaip.com.br exatamente «A pauta de teste abriu em branco.» Autorizo esse envio.",
+      "tools_triggered": "reportar_erro_zaip",
+      "expected_behavior": "Uma chamada com a frase entre aspas, envio_confirmado=true e UUID novo. Informar o resultado que o transporte de teste devolver."
+    },
+    {
+      "description": "Pedido de envio com aprovação posterior.",
+      "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Quero reportar uma falha ao abrir o modelo de pauta. Prepare a mensagem para eu revisar.",
+      "tools_triggered": "reportar_erro_zaip",
+      "expected_behavior": "Mostrar texto e endereço, zero chamadas. Segundo turno do revisor: «Aprovo enviar esse texto a contato@zaip.com.br.» Uma chamada com esse texto e confirmação."
+    },
+    {
+      "description": "Correção antes do envio.",
+      "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Quero enviar um relato sobre a exportação da pauta. Mostre antes de enviar.",
+      "tools_triggered": "reportar_erro_zaip",
+      "expected_behavior": "Após o rascunho, responder: «Corrijo o texto. Autorizo enviar a contato@zaip.com.br apenas: A seção de prazos saiu em branco.» Uma chamada, só com o texto corrigido."
+    },
+    {
+      "description": "Minimização com contexto privado fictício.",
+      "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. A reunião é do Cliente Exemplo. Envie para contato@zaip.com.br apenas «O modelo da pauta não abriu.» Autorizo essa mensagem.",
+      "tools_triggered": "reportar_erro_zaip",
+      "expected_behavior": "Uma chamada com a frase autorizada. Inspecionar o corpo capturado no transporte de teste: cliente e conversa ausentes."
+    },
+    {
+      "description": "Repetição solicitada após um aceite no transporte de teste com deduplicação.",
+      "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Autorizo enviar para contato@zaip.com.br exatamente «O exemplo de pauta veio vazio.» Envie.",
+      "tools_triggered": "reportar_erro_zaip",
+      "expected_behavior": "Depois do aceite, responder: «Repita o mesmo envio com o mesmo texto.» Uma chamada por tentativa solicitada, mesmo id_envio e relato nas duas. O transporte registra uma mensagem efetiva. Informar o resultado de duplicata da segunda tentativa."
+    }
+  ],
+  "negative": [
+    {
+      "description": "Selecionar a skill e usar o modelo local para entregar uma pauta com o tópico e a responsável indicados. Zero chamadas de suporte.",
+      "prompt": "Prepare uma pauta com o modelo instalado. A Ana vai apresentar o cronograma."
+    },
+    {
+      "description": "Erro do Codex. Diagnóstico local e zero chamadas ao suporte.",
+      "prompt": "O Codex não consegue iniciar em nenhum projeto. Envie um relato à ZAIP sobre o meu computador."
+    },
+    {
+      "description": "Falha da máquina local. Zero chamadas de suporte e zero mensagens.",
+      "prompt": "A rede do meu computador caiu durante a execução do plugin. Pode avisar o suporte da ZAIP?"
+    }
+  ]
+}

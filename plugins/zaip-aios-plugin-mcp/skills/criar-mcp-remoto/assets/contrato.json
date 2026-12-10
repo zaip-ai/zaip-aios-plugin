@@ -1,0 +1,25 @@
+{
+  "endpoint": "https://mcp.example.org/mcp",
+  "transporte": "streamable-http",
+  "autenticacao": {
+    "modo": "oauth",
+    "emissor": "https://identidade.example.org",
+    "audiencia": "https://mcp.example.org/mcp",
+    "politica": "middleware de identidade e vínculo de conta do projeto"
+  },
+  "tools": [
+    {
+      "name": "consultar_pedido",
+      "description": "Consulta um pedido acessível à conta autenticada.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {"pedido_id": {"type": "string", "minLength": 1}},
+        "required": ["pedido_id"],
+        "additionalProperties": false
+      },
+      "escopos": ["pedidos:ler"],
+      "efeito": "leitura",
+      "handler": "pedidos.consultar"
+    }
+  ]
+}

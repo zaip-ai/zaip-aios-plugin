@@ -1,0 +1,48 @@
+{
+  "profile": "dual",
+  "project": "produto",
+  "domain": "produto.example.org",
+  "active": "A",
+  "minimum": {
+    "vcpu": 2,
+    "memory_gib": 4,
+    "disk_gib": 20
+  },
+  "nodes": {
+    "A": {
+      "host": "a.example.org",
+      "ssh_user": "operacaoa",
+      "ssh_port": 22,
+      "private_ip": "10.82.0.1",
+      "external_interface": "eth0",
+      "tunnel_endpoint": "192.0.2.10",
+      "vcpu": 4,
+      "memory_gib": 8,
+      "disk_gib": 64
+    },
+    "B": {
+      "host": "b.example.org",
+      "ssh_user": "operacaob",
+      "ssh_port": 22,
+      "private_ip": "10.82.0.2",
+      "external_interface": "eth0",
+      "tunnel_endpoint": "192.0.2.11",
+      "vcpu": 4,
+      "memory_gib": 8,
+      "disk_gib": 64
+    }
+  },
+  "pair_security": {
+    "tcp_ports": []
+  },
+  "bull_board": {
+    "queues": {
+      "beta": [
+        "stack-demo"
+      ],
+      "prod": [
+        "stack-demo"
+      ]
+    }
+  }
+}

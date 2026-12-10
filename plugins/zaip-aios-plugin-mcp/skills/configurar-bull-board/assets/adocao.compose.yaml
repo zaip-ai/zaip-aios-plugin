@@ -1,0 +1,40 @@
+services:
+  board:
+    build: ./bull-board
+    image: ${BOARD_IMAGE:?Informe uma tag local exclusiva do painel}
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    environment:
+      STACK_ENV: ${STACK_ENV:?beta ou prod}
+      BOARD_QUEUES: ${BOARD_QUEUES:-stack-demo}
+      REDIS_HOST: ${BOARD_REDIS_HOST:?Nome do Redis privado deste ambiente}
+      REDIS_USERNAME: board
+      REDIS_PASSWORD_FILE: /run/secrets/board-redis
+      PANEL_TOKEN_FILE: /run/secrets/panel-token
+    volumes:
+      - type: bind
+        source: ${BOARD_REDIS_PASSWORD_FILE:?Arquivo da credencial de consulta Redis}
+        target: /run/secrets/board-redis
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${BOARD_PANEL_TOKEN_FILE:?Arquivo do token do operador}
+        target: /run/secrets/panel-token
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      fila: {}
+      painel:
+        aliases: ["bull-board-${STACK_ENV:?Informe o ambiente}"]
+networks:
+  fila:
+    external: true
+    name: ${BOARD_REDIS_NETWORK:?Rede interna de filas do ambiente}
+  painel:
+    external: true
+    name: ${BOARD_INGRESS_NETWORK:?Rede privada entre o painel e o proxy}

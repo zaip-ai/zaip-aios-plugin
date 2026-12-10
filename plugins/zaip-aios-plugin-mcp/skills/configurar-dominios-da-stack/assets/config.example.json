@@ -1,0 +1,14 @@
+{
+  "domain": "example.com",
+  "profile": "single",
+  "vps": {
+    "ip": "192.0.2.10"
+  },
+  "edge": {
+    "pages_prefix": "exemplo-demo",
+    "occupied_hosts": {
+      "webhook.example.com": "callbacks existentes"
+    },
+    "accepted_imports": {}
+  }
+}

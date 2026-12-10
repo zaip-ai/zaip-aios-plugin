@@ -1,0 +1,38 @@
+name: Frontend em Cloudflare Pages
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.release.prerelease && 'beta' || 'prod' }}
+    concurrency:
+      group: pages-${{ github.repository }}-${{ github.event.release.prerelease && 'beta' || 'prod' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Testar e compilar frontend
+        env:
+          VITE_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci
+          npm test
+          npm run build
+          test -s dist/index.html
+      - name: Publicar o diretório validado no projeto deste ambiente
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.PAGES_ACCOUNT_ID }}
+          PAGES_PROJECT: ${{ vars.PAGES_PROJECT }}
+          PAGES_BRANCH: ${{ vars.PAGES_PRODUCTION_BRANCH }}
+        run: |
+          set -euo pipefail
+          : "${PAGES_PROJECT:?}" "${PAGES_BRANCH:?}" "${CLOUDFLARE_ACCOUNT_ID:?}" "${CLOUDFLARE_API_TOKEN:?}"
+          ./node_modules/.bin/wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch "$PAGES_BRANCH" --commit-hash "$GITHUB_SHA"

@@ -1,30 +1,22 @@
-# ZAIP-AIOS Skills
+# ZAIP-AIOS para Codex
 
-A edição Free reúne 203 skills em português para trabalhar com a marca, o site, as campanhas, as vendas, os dados e o desenvolvimento de uma empresa. Você escolhe entre seis squads e pode começar com uma única equipe.
+O ZAIP-AIOS reúne 334 skills em português e 42 perfis de agentes para trabalhar com produto, marketing, vendas, operações e desenvolvimento.
 
-**[Baixar o plugin v1.0.6 em ZIP](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v1.0.6/zaip-aios-free-1.0.6.zip)** · [Ver o catálogo de tarefas](CATALOGO-1.0.6.md) · [Ler o relatório de validação](VALIDACAO-1.0.6.md)
+## Instalar pelo link
 
-## Primeiro uso
+Cole este pedido em um chat do Codex com acesso ao terminal.
 
-Com o plugin disponível e a pasta da empresa aberta no Codex, diga **“Prepare este projeto para minha empresa”**. Conte o que quer resolver e escolha as equipes. Por exemplo, “Quero organizar os pedidos de orçamento. Comece com Vendas e governança”.
+> Instale o plugin ZAIP-AIOS deste repositório no meu Codex e confirme a versão instalada. https://github.com/zaip-ai/zaip-aios-plugin
 
-Ao escolher os squads, o onboarding prepara os perfis dos especialistas na pasta do projeto. Cada perfil usa o nome completo do ZAIP, como **Gui quality assurance lead zaip agent**. Se duas equipes dividem um especialista, basta um perfil. Você pode conduzir a tarefa no mesmo chat e delegar quando fizer sentido.
-
-Os próximos chats com acesso à pasta podem consultar a ficha da empresa e os materiais vigentes por área. Para retomar, peça **“Continue de onde paramos”**. [Guia da primeira conversa](plugins/zaip-aios-free/skills/entender-projeto/assets/manual/COMECE-AQUI.md)
-
-## Conectar e publicar no GitHub
-
-Peça **“Conecte esta pasta ao meu repositório no GitHub”** e informe o repositório quando necessário. O setup aproveita a identidade SSH configurada para a pasta e adota `origin` e `main` como padrões.
-
-Depois, **“Faça deploy no GitHub”** revisa os arquivos da entrega, cria o commit quando há mudanças e faz o push. Por fim, o Codex verifica se o commit chegou à branch de destino. [Setup do GitHub](plugins/zaip-aios-free/skills/configurar-github/SKILL.md) · [Deploy para o GitHub](plugins/zaip-aios-free/skills/deploy-github/SKILL.md)
-
-## Reproduzir a entrega
-
-As fontes portáteis estão em [plugins/zaip-aios-free](plugins/zaip-aios-free/). O ZIP contém o manifesto na raiz e pode ser enviado na modalidade *Skills only*. Os utilitários de manutenção ficam em [tools](tools/). Para empacotar e testar esta versão, execute na raiz com Python 3.11 ou superior.
+O Codex CLI com suporte a plugins pode instalar a versão disponível na branch principal com estes comandos.
 
 ```sh
-python -B tools/manual.py
-python -B tools/empacotar.py
-python -B tools/testar_pares.py dist/zaip-aios-free-1.0.6.zip
-python -B tools/testar_retomada.py dist/zaip-aios-free-1.0.6.zip
+codex plugin marketplace add https://github.com/zaip-ai/zaip-aios-plugin --ref main
+codex plugin add zaip-aios-plugin-mcp@zaip-aios
 ```
+
+Abra um novo chat no projeto em que quer usar o plugin e pergunte “Quais skills do ZAIP-AIOS posso usar neste projeto?”.
+
+## Versão 4.2.1
+
+A [release v4.2.1](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v4.2.1) contém o ZIP oficial e o recibo de distribuição com o SHA-256. Os [arquivos instalados pelo Codex](plugins/zaip-aios-plugin-mcp/) incluem o conteúdo desse ZIP e um manifesto para o Codex CLI.

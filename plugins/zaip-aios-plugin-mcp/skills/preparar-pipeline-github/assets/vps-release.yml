@@ -1,0 +1,61 @@
+name: Release do serviço na VPS
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Testar e publicar o mesmo artefato
+        id: push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          tag="$image:$GITHUB_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "$tag" .
+          bash .github/scripts/qualificar-imagem "$tag"
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$tag"
+          ref=$(docker image inspect "$tag" --format '{{range .RepoDigests}}{{println .}}{{end}}' | awk -v name="$image@" 'index($0,name)==1 {print}')
+          [[ "$ref" =~ ^ghcr\.io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$ ]]
+          echo "image=$ref" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: build
+    runs-on: ${{ vars.VPS_DEPLOY_RUNNER || 'ubuntu-latest' }}
+    environment: ${{ github.event.release.prerelease && 'beta' || 'prod' }}
+    concurrency:
+      group: vps-${{ github.repository }}-${{ github.event.release.prerelease && 'beta' || 'prod' }}-${{ github.event.release.id }}
+      cancel-in-progress: false
+    steps:
+      - name: Solicitar release pela chave do ambiente
+        env:
+          IMAGE: ${{ needs.build.outputs.image }}
+          CHANNEL: ${{ github.event.release.prerelease && 'beta' || 'prod' }}
+          RELEASE_ID: ${{ github.event.release.id }}
+          RELEASE_PUBLISHED_AT: ${{ github.event.release.published_at }}
+          KEY: ${{ secrets.VPS_RELEASE_KEY }}
+          HOST_KEYS: ${{ vars.VPS_KNOWN_HOSTS }}
+          DEST: ${{ vars.VPS_SSH_DEST }}
+        run: |
+          set -euo pipefail
+          [[ "$DEST" =~ ^[a-z_][a-z0-9_-]*@[a-zA-Z0-9.:-]+$ ]]
+          umask 077
+          dir=$(mktemp -d)
+          trap 'rm -rf -- "$dir"' EXIT
+          printf '%s\n' "$KEY" > "$dir/key"
+          printf '%s\n' "$HOST_KEYS" > "$dir/hosts"
+          jq -nc --arg env "$CHANNEL" --arg ref "$IMAGE" --arg sha "$GITHUB_SHA" --argjson id "$RELEASE_ID" --arg at "$RELEASE_PUBLISHED_AT" \
+            '{environment:$env,image:$ref,revision:$sha,release:{id:$id,published_at:$at}}' |
+            ssh -F /dev/null -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes -o UserKnownHostsFile="$dir/hosts" -i "$dir/key" "$DEST"

@@ -1,0 +1,10 @@
+{
+  "name": "stack-availability",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "triggers": {"crons": ["*/5 * * * *"]},
+  "kv_namespaces": [{"binding": "STATUS", "id": "PREENCHA_O_ID_DO_KV_DA_SONDA"}],
+  "vars": {"DOMAIN": "example.com", "ENDPOINTS": "[{\"url\":\"https://app.example.com/\",\"status\":200},{\"url\":\"https://api.example.com/v1/me\",\"status\":401}]"}
+}

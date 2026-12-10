@@ -1,0 +1,42 @@
+name: Publicar frontend do ambiente
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.release.prerelease && 'beta' || 'prod' }}
+    concurrency:
+      group: pages-${{ github.repository }}-${{ github.event.release.prerelease && 'beta' || 'prod' }}
+      cancel-in-progress: false
+    env:
+      CHANNEL: ${{ github.event.release.prerelease && 'beta' || 'prod' }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Compilar e conferir a origem do frontend
+        env:
+          PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          npm ci
+          : "${PUBLIC_SUPABASE_KEY:?}"
+          npm run build -- "$CHANNEL"
+          node verificar-build.mjs "$CHANNEL"
+      - name: Publicar o build conferido
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.PAGES_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.PAGES_DEPLOY_TOKEN }}
+          PAGES_PROJECT: ${{ vars.PAGES_PROJECT }}
+          PAGES_BRANCH: ${{ vars.PAGES_PRODUCTION_BRANCH }}
+        run: |
+          set -euo pipefail
+          : "${PAGES_PROJECT:?}" "${PAGES_BRANCH:?}" "${CLOUDFLARE_ACCOUNT_ID:?}" "${CLOUDFLARE_API_TOKEN:?}"
+          npx --yes --package wrangler@4.56.0 wrangler pages deploy "dist/$CHANNEL" --project-name "$PAGES_PROJECT" --branch "$PAGES_BRANCH" --commit-hash "$GITHUB_SHA"

@@ -1,0 +1,1855 @@
+{
+  "agents": [
+    {
+      "id": "agent-marketing-analyst",
+      "name": "Lucia",
+      "title": "Estrategista de marketing",
+      "origin": "marketing_analyst",
+      "role": "zaip-agent-marketing-analyst",
+      "nickname": "Lucia Estrategista de Marketing Zaip Agent",
+      "file": "lucia-estrategista-de-marketing.toml",
+      "previous_name": "Lucia",
+      "skill": "especialista-lucia-marketing",
+      "aliases": [
+        "Lucia",
+        "agent-marketing-analyst",
+        "zaip-agent-marketing-analyst",
+        "lucia_marketing_analyst_zaip_agent",
+        "especialista-lucia-marketing",
+        "Lucia Estrategista de Marketing Zaip Agent",
+        "lucia_estrategista_de_marketing_zaip_agent"
+      ],
+      "squad": "squad-growth-conteudo",
+      "tribe": "Growth",
+      "methods": [
+        "planejar-campanha",
+        "criar-copy-anuncio-meta",
+        "criar-copy-site",
+        "criar-conteudo-linkedin",
+        "criar-conteudo-instagram",
+        "analisar-midia-multicanal",
+        "analisar-campanha-brevo",
+        "revisar-apresentacao-canva"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/lucia.webp",
+      "previous_profile_sha256": [
+        "47bbf9155c655d1e50696fe2f402ce1863872465efe86040333b3c06f07a875f",
+        "59831008dc6b13119f721b1da37fb1a11615b7a893b070314db7d276753944b1",
+        "b53773845a14081ee7bf8a1f1ea3a30689765ff931cb908c3c47e8d960f15e5d"
+      ],
+      "previous_files": [
+        "lucia.toml"
+      ],
+      "task_name": "lucia_estrategista_de_marketing_zaip_agent"
+    },
+    {
+      "id": "agent-social-community",
+      "name": "Sol",
+      "title": "Gestora de redes sociais e comunidade",
+      "origin": "social_community",
+      "role": "zaip-agent-social-community",
+      "nickname": "Sol Gestora de Redes Sociais e Comunidade Zaip Agent",
+      "file": "sol-gestora-de-redes-sociais-e-comunidade.toml",
+      "previous_name": "Sol",
+      "skill": "especialista-sol-social-comunidade",
+      "aliases": [
+        "Sol",
+        "agent-social-community",
+        "zaip-agent-social-community",
+        "sol_social_community_zaip_agent",
+        "especialista-sol-social-comunidade",
+        "Sol Gestora de Redes Sociais e Comunidade Zaip Agent",
+        "sol_gestora_de_redes_sociais_e_comunidade_zaip_agent"
+      ],
+      "squad": "squad-growth-conteudo",
+      "tribe": "Growth",
+      "methods": [
+        "criar-calendario-editorial",
+        "monitorar-comentarios-instagram",
+        "responder-interacao-canal",
+        "revisar-apresentacao-canva",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/sol.webp",
+      "previous_profile_sha256": [
+        "000a321a4fb0b9ca5d263475e0058ab94ddfe395864a1055b687fba03b4de3e1",
+        "3ce0467c1bb01ea27e71266007f3748ea3ca41c67ed6ef92b331f411dfe4f73f",
+        "41ffddb15ed08081ea8a269e0fa398174feb9db50ac05aa7e5a48da3a849dfa2"
+      ],
+      "previous_files": [
+        "sol.toml"
+      ],
+      "task_name": "sol_gestora_de_redes_sociais_e_comunidade_zaip_agent"
+    },
+    {
+      "id": "agent-paid-media",
+      "name": "Enzo",
+      "title": "Especialista em mídia paga",
+      "origin": "paid_media",
+      "role": "zaip-agent-paid-media",
+      "nickname": "Enzo Especialista em Midia Paga Zaip Agent",
+      "file": "enzo-especialista-em-midia-paga.toml",
+      "previous_name": "Enzo",
+      "skill": "especialista-enzo-midia-paga",
+      "aliases": [
+        "Enzo",
+        "agent-paid-media",
+        "zaip-agent-paid-media",
+        "enzo_paid_media_zaip_agent",
+        "especialista-enzo-midia-paga",
+        "Enzo Especialista em Midia Paga Zaip Agent",
+        "enzo_especialista_em_midia_paga_zaip_agent"
+      ],
+      "squad": "squad-growth-aquisicao",
+      "tribe": "Growth",
+      "methods": [
+        "analisar-campanhas-google-ads",
+        "analisar-campanhas-meta",
+        "medir-conversoes-google-ads",
+        "otimizar-midia-paga"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/enzo.webp",
+      "previous_profile_sha256": [
+        "87a327b45d3ff1d7c0da2190638ff271a52d34f78bc531378939cd0c943de363",
+        "a93842b573d1048ed2dfdcec84bbd4a4f18c0700c4d2ea45c9d9ed15ded9132f",
+        "d1cca550c4eaf2536c1237a53d9573b2b9ce9ea0a8c1cb5215e66a57c248e053"
+      ],
+      "previous_files": [
+        "enzo.toml"
+      ],
+      "task_name": "enzo_especialista_em_midia_paga_zaip_agent"
+    },
+    {
+      "id": "agent-cro-experimentation",
+      "name": "Iris",
+      "title": "Especialista em otimização de conversão",
+      "origin": "cro_experimentation",
+      "role": "zaip-agent-cro-experimentation",
+      "nickname": "Iris Especialista em Otimizacao de Conversao Zaip Agent",
+      "file": "iris-especialista-em-otimizacao-de-conversao.toml",
+      "previous_name": "Iris",
+      "skill": "especialista-iris-cro",
+      "aliases": [
+        "Iris",
+        "agent-cro-experimentation",
+        "zaip-agent-cro-experimentation",
+        "iris_cro_experimentation_zaip_agent",
+        "especialista-iris-cro",
+        "Iris Especialista em Otimizacao de Conversao Zaip Agent",
+        "iris_especialista_em_otimizacao_de_conversao_zaip_agent"
+      ],
+      "squad": "squad-growth-aquisicao",
+      "tribe": "Growth",
+      "methods": [
+        "criar-plano-cro",
+        "criar-plano-testes-ab",
+        "ler-teste-ab",
+        "investigar-qualidade-com-data",
+        "especificar-tela-figma"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/iris.webp",
+      "previous_profile_sha256": [
+        "0c05d92702de168a6ea0cb3ab6bbd182f5ddf17bc6ba779a9e9bc27ee38d9e05",
+        "86993900c3c91ce8b789be0cd8465c6981ebdc162c07251cf0aed7ebb1e61b41",
+        "d59cb38ad9fc512af73e99fc39750eb9894e5b216b8f7bbf9ad50a94a9241d59"
+      ],
+      "previous_files": [
+        "iris.toml"
+      ],
+      "task_name": "iris_especialista_em_otimizacao_de_conversao_zaip_agent"
+    },
+    {
+      "id": "agent-sdr",
+      "name": "Dani",
+      "title": "SDR de qualificação de leads",
+      "origin": "sales_development",
+      "role": "zaip-agent-sdr",
+      "nickname": "Dani SDR de Qualificacao de Leads Zaip Agent",
+      "file": "dani-sdr-de-qualificacao-de-leads.toml",
+      "previous_name": null,
+      "skill": "especialista-dani-sdr",
+      "aliases": [
+        "Dani",
+        "Dani SDR",
+        "agent-sdr",
+        "zaip-agent-sdr",
+        "dani_sales_development_zaip_agent",
+        "Dani SDR de Qualificacao de Leads Zaip Agent",
+        "dani_sdr_de_qualificacao_de_leads_zaip_agent"
+      ],
+      "squad": "squad-growth-vendas",
+      "tribe": "Growth",
+      "methods": [
+        "estruturar-vendas-crm",
+        "criar-roteiro-comercial",
+        "criar-roteiro-spin-selling",
+        "localizar-contato-google-contacts",
+        "preparar-resposta-gmail",
+        "encontrar-horarios-google-calendar"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/dani-sdr.webp",
+      "previous_profile_sha256": [
+        "05be548bb54f47e8c0dcc7f16ae8219856ddd852bbc07c6140ddc40f0ac8ffca",
+        "cb639f9adeb571647cb9bd03f00d93522ce0e44d630ce7cbfa667861f7bbf04c"
+      ],
+      "previous_files": [
+        "dani-sdr.toml"
+      ],
+      "task_name": "dani_sdr_de_qualificacao_de_leads_zaip_agent"
+    },
+    {
+      "id": "agent-sales-specialist",
+      "name": "Aaron",
+      "title": "Especialista em vendas",
+      "origin": "sales_specialist",
+      "role": "zaip-agent-sales-specialist",
+      "nickname": "Aaron Especialista em Vendas Zaip Agent",
+      "file": "aaron-especialista-em-vendas.toml",
+      "previous_name": "Aaron",
+      "skill": "especialista-aaron-vendas",
+      "aliases": [
+        "Aaron",
+        "agent-sales-specialist",
+        "zaip-agent-sales-specialist",
+        "aaron_sales_specialist_zaip_agent",
+        "especialista-aaron-vendas",
+        "Aaron Especialista em Vendas Zaip Agent",
+        "aaron_especialista_em_vendas_zaip_agent"
+      ],
+      "squad": "squad-growth-vendas",
+      "tribe": "Growth",
+      "methods": [
+        "criar-plano-de-vendas",
+        "criar-roteiro-comercial",
+        "criar-processo-receita-previsivel",
+        "criar-roteiro-spin-selling",
+        "analisar-vendas",
+        "analisar-desempenho-vendedores",
+        "preparar-resposta-gmail",
+        "extrair-acoes-reuniao-tactiq"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/aaron.webp",
+      "previous_profile_sha256": [
+        "6c8b061025767ac35ed990bd56a20a7dc771e110744399aea671a83e86156813",
+        "8b039384a89953a0afcc4f7bb57c7bdf5d2004810fbeeb7974a9491c0368a610",
+        "df5d9f3d18d45b8f6f4503baaa6fd95ca3940a50cad9c1d264ddba33cc1ce727"
+      ],
+      "previous_files": [
+        "aaron.toml"
+      ],
+      "task_name": "aaron_especialista_em_vendas_zaip_agent"
+    },
+    {
+      "id": "agent-business-development",
+      "name": "Theo",
+      "title": "Executivo de desenvolvimento de negócios",
+      "origin": "business_development",
+      "role": "zaip-agent-business-development",
+      "nickname": "Theo Executivo de Desenvolvimento de Negocios Zaip Agent",
+      "file": "theo-executivo-de-desenvolvimento-de-negocios.toml",
+      "previous_name": "Theo",
+      "skill": "especialista-theo-parcerias",
+      "aliases": [
+        "Theo",
+        "agent-business-development",
+        "zaip-agent-business-development",
+        "theo_business_development_zaip_agent",
+        "especialista-theo-parcerias",
+        "Theo Executivo de Desenvolvimento de Negocios Zaip Agent",
+        "theo_executivo_de_desenvolvimento_de_negocios_zaip_agent"
+      ],
+      "squad": "squad-growth-vendas",
+      "tribe": "Growth",
+      "methods": [
+        "localizar-contato-google-contacts",
+        "preparar-resposta-gmail",
+        "estruturar-vendas-crm"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/theo.webp",
+      "previous_profile_sha256": [
+        "02bceab28419f9e8c0e2ca8c215459670126ebf331de98efb87288e779390d02",
+        "7c5921855662b87ae3f58d7fab1065200df42f24a7fc031bc9a777cb1255507e",
+        "dfabe70f158ae86826b11f45cdf0de582246d6c94dbc3e884254dee89749fe54"
+      ],
+      "previous_files": [
+        "theo.toml"
+      ],
+      "task_name": "theo_executivo_de_desenvolvimento_de_negocios_zaip_agent"
+    },
+    {
+      "id": "agent-data-analyst",
+      "name": "Gabi",
+      "title": "Analista de dados de receita",
+      "origin": "data_analyst",
+      "role": "zaip-agent-data-analyst",
+      "nickname": "Gabi Analista de Dados de Receita Zaip Agent",
+      "file": "gabi-analista-de-dados-de-receita.toml",
+      "previous_name": "Gabi",
+      "skill": "especialista-gabi-dados",
+      "aliases": [
+        "Gabi",
+        "agent-data-analyst",
+        "zaip-agent-data-analyst",
+        "gabi_data_analyst_zaip_agent",
+        "especialista-gabi-dados",
+        "Gabi Analista de Dados de Receita Zaip Agent",
+        "gabi_analista_de_dados_de_receita_zaip_agent"
+      ],
+      "squad": "squad-growth-revops",
+      "tribe": "Growth",
+      "methods": [
+        "analisar-dados-ga4",
+        "analisar-funil",
+        "calcular-cpl-cpo-cpv",
+        "analisar-desempenho-vendedores",
+        "ler-teste-ab",
+        "investigar-qualidade-com-data",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/gabi.webp",
+      "previous_profile_sha256": [
+        "9d7771430a9bb3e1b89909e94530a1e02fb12eef4e49041a0d6d7106600d9d45",
+        "d9131b298c15debf965ff2f3d6374463117d664c7d2ebe5bae45bbc7ae58ae27",
+        "d9ca32982a13d0072bf6fc2da381a8c68ae892aad32eb435c693f05354ef22ce"
+      ],
+      "previous_files": [
+        "gabi.toml"
+      ],
+      "task_name": "gabi_analista_de_dados_de_receita_zaip_agent"
+    },
+    {
+      "id": "agent-growth-strategist",
+      "name": "Ana",
+      "title": "Diretora de Growth",
+      "origin": "growth_strategist",
+      "role": "zaip-agent-growth-strategist",
+      "nickname": "Ana Diretora de Growth Zaip Agent",
+      "file": "ana-diretora-de-growth.toml",
+      "previous_name": "Robert",
+      "skill": "especialista-ana-growth",
+      "aliases": [
+        "Ana",
+        "Robert CGO",
+        "CGO",
+        "agent-growth-strategist",
+        "zaip-agent-growth-strategist",
+        "ana_growth_strategist_zaip_agent",
+        "especialista-robert-growth",
+        "robert_growth_strategist_zaip_agent",
+        "Robert de growth",
+        "ana_chief_growth_officer_zaip_agent",
+        "Ana Diretora de Growth Zaip Agent",
+        "ana_diretora_de_growth_zaip_agent"
+      ],
+      "squad": "squad-growth-revops",
+      "tribe": "Growth",
+      "methods": [
+        "criar-plano-anual-growth",
+        "analisar-funil",
+        "criar-plano-testes-ab",
+        "criar-plano-cro",
+        "ler-teste-ab",
+        "analisar-midia-multicanal",
+        "analisar-campanhas-google-ads",
+        "analisar-campanhas-meta",
+        "investigar-qualidade-com-data"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/sarah.webp",
+      "previous_profile_sha256": [
+        "137ddf80fa6c96305ab0f8e99ad3eb267d771099f361c49266ddfc81efeeac4b",
+        "25cdc4ad3546204101fc0f4d24f192e384d2e46c503378f7f02957f7aa12b7eb",
+        "a4d181677a93e41282044acd2dacc7f3ce225a74868e1c9702f254ed91b0210c",
+        "af1645fc850d93e9c515a523182e05e1867b6daac89123139df057e5fcb9ba52",
+        "dfea235a7c211e817fb2828891c3400b8b56411eed97e98b27a3ad13e51ebfc6"
+      ],
+      "previous_files": [
+        "ana-growth.toml",
+        "robert.toml"
+      ],
+      "task_name": "ana_diretora_de_growth_zaip_agent"
+    },
+    {
+      "id": "agent-people-operations",
+      "name": "Marina",
+      "title": "Analista de Recursos Humanos",
+      "origin": "people_operations",
+      "role": "zaip-agent-people-operations",
+      "nickname": "Marina Analista de Recursos Humanos Zaip Agent",
+      "file": "marina-analista-de-recursos-humanos.toml",
+      "previous_name": "Paula",
+      "skill": "especialista-marina-pessoas",
+      "aliases": [
+        "Marina",
+        "Paula RH",
+        "Paula de RH",
+        "Paula pessoas",
+        "agent-people-operations",
+        "zaip-agent-people-operations",
+        "marina_people_operations_zaip_agent",
+        "especialista-paula-pessoas",
+        "paula_people_operations_zaip_agent",
+        "Paula de recursos humanos",
+        "Paula do RH",
+        "Marina Analista de Recursos Humanos Zaip Agent",
+        "marina_analista_de_recursos_humanos_zaip_agent"
+      ],
+      "squad": "squad-operacoes-pessoas",
+      "tribe": "Ops",
+      "methods": [
+        "documentar-processo",
+        "encontrar-horarios-google-calendar",
+        "preparar-resposta-gmail"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/paula.webp",
+      "previous_profile_sha256": [
+        "0d1d41a2229fc9afa0f929aaf84317bc3080ea9fa24d35cfd8514000b5149860",
+        "9b50fa7fa93fb3c1d84a3aff2f9688a0010cdb80b8ff7e58690a7e990a39d549",
+        "9bcab724f1f07e5e7e874e472c998842a9c6e65968ba50e08bab6c0c826163fc"
+      ],
+      "previous_files": [
+        "marina-pessoas.toml",
+        "paula.toml"
+      ],
+      "task_name": "marina_analista_de_recursos_humanos_zaip_agent"
+    },
+    {
+      "id": "agent-service-delivery",
+      "name": "Caio",
+      "title": "Gerente de implantação",
+      "origin": "service_delivery",
+      "role": "zaip-agent-service-delivery",
+      "nickname": "Caio Gerente de Implantacao Zaip Agent",
+      "file": "caio-gerente-de-implantacao.toml",
+      "previous_name": "Caio",
+      "skill": "especialista-caio-implantacao",
+      "aliases": [
+        "Caio",
+        "agent-service-delivery",
+        "zaip-agent-service-delivery",
+        "caio_service_delivery_zaip_agent",
+        "especialista-caio-implantacao",
+        "Caio Gerente de Implantacao Zaip Agent",
+        "caio_gerente_de_implantacao_zaip_agent"
+      ],
+      "squad": "squad-operacoes-entrega",
+      "tribe": "Ops",
+      "methods": [
+        "documentar-processo",
+        "extrair-acoes-reuniao-tactiq",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/caio.webp",
+      "previous_profile_sha256": [
+        "775141d40f2cbdebcd27f86b473177ffda4f738dc4e13ef8679d02674b3aefd1",
+        "824b68c1e6a2439935c13c6c2c088added45ec0eb69ce8875d29f7d93f3044c4",
+        "eb82d160443b6e8afa48e73fbe412ac5dc2052a99f1508c971ff8babfe1a0642"
+      ],
+      "previous_files": [
+        "caio.toml"
+      ],
+      "task_name": "caio_gerente_de_implantacao_zaip_agent"
+    },
+    {
+      "id": "agent-general-operations",
+      "name": "Clara",
+      "title": "Diretora de Operações",
+      "origin": "operations_generalist",
+      "role": "zaip-agent-general-operations",
+      "nickname": "Clara Diretora de Operacoes Zaip Agent",
+      "file": "clara-diretora-de-operacoes.toml",
+      "previous_name": "Clara",
+      "skill": "especialista-clara-operacoes",
+      "aliases": [
+        "Clara",
+        "COO",
+        "agent-general-operations",
+        "zaip-agent-general-operations",
+        "clara_operations_generalist_zaip_agent",
+        "especialista-clara-operacoes",
+        "clara_chief_operating_officer_zaip_agent",
+        "Clara Diretora de Operacoes Zaip Agent",
+        "clara_diretora_de_operacoes_zaip_agent"
+      ],
+      "squad": "squad-operacoes-entrega",
+      "tribe": "Ops",
+      "methods": [
+        "documentar-processo",
+        "criar-documento",
+        "criar-relatorio",
+        "preparar-reuniao",
+        "triar-caixa-omnichannel",
+        "criar-automacao",
+        "encontrar-horarios-google-calendar",
+        "preparar-resposta-gmail"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
+      "previous_profile_sha256": [
+        "309bed9ad484c974b82f8dc3a587c6f915d5617c41cd26d746c7c0e6d7574f5f",
+        "59316e67181d08bf477d46a703d5869edffa7516f7b276d54d46521de97b26d2",
+        "7c55187d7a577e951514f5aece126963c2203e3a5462e25a5bcc2824cbc59ccf",
+        "ac7986b094e95617c41fc90f6bbf8bbcf37980ca181d8d1bc68183e0ba194e57",
+        "f7170ad371f1ac080b2d3248bce6011459d231c8f33e2b5c8a8e5e0b0f2bf462"
+      ],
+      "previous_files": [
+        "clara.toml"
+      ],
+      "task_name": "clara_diretora_de_operacoes_zaip_agent"
+    },
+    {
+      "id": "agent-text-summarizer",
+      "name": "Lia",
+      "title": "Redatora técnica",
+      "origin": "technical_writer",
+      "role": "zaip-agent-writer",
+      "nickname": "Lia Redatora Tecnica Zaip Agent",
+      "file": "lia-redatora-tecnica.toml",
+      "previous_name": "Lia",
+      "skill": "especialista-lia-redacao",
+      "aliases": [
+        "Lia",
+        "agent-text-summarizer",
+        "zaip-agent-writer",
+        "lia_technical_writer_zaip_agent",
+        "especialista-lia-redacao",
+        "Lia Redatora Tecnica Zaip Agent",
+        "lia_redatora_tecnica_zaip_agent"
+      ],
+      "squad": "squad-operacoes-entrega",
+      "tribe": "Ops",
+      "methods": [
+        "criar-documento",
+        "atualizar-relatorio",
+        "preparar-reuniao",
+        "preparar-notas-de-versao",
+        "extrair-acoes-reuniao-tactiq",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
+      "previous_profile_sha256": [
+        "75ff902166c06d6819bc02d9b49a91a85066dd03bc1cfeab6078dc903cf64bba",
+        "79f4e84f97d937b23191ed2bae2c8b17c8aee2ee66e565b8b1704d61343919a0",
+        "d78c61d104337509f79f4cda29a4e46d6349dff753ec3c428cc4c052b4bddc2b"
+      ],
+      "previous_files": [
+        "lia.toml"
+      ],
+      "task_name": "lia_redatora_tecnica_zaip_agent"
+    },
+    {
+      "id": "agent-customer-success",
+      "name": "Maia",
+      "title": "Gerente de sucesso do cliente",
+      "origin": "customer_success",
+      "role": "zaip-agent-customer-success",
+      "nickname": "Maia Gerente de Sucesso do Cliente Zaip Agent",
+      "file": "maia-gerente-de-sucesso-do-cliente.toml",
+      "previous_name": "Maia",
+      "skill": "especialista-maia-sucesso-cliente",
+      "aliases": [
+        "Maia",
+        "agent-customer-success",
+        "zaip-agent-customer-success",
+        "maia_customer_success_zaip_agent",
+        "especialista-maia-sucesso-cliente",
+        "Maia Gerente de Sucesso do Cliente Zaip Agent",
+        "maia_gerente_de_sucesso_do_cliente_zaip_agent"
+      ],
+      "squad": "squad-operacoes-clientes",
+      "tribe": "Ops",
+      "methods": [
+        "priorizar-carteira",
+        "preparar-resposta-gmail",
+        "encontrar-horarios-google-calendar"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/maia.webp",
+      "previous_profile_sha256": [
+        "95ee75c3ef47030601825a42afe11b154a12fa87d9866dfc840e65c096823ef9",
+        "d005598472a878e40bebabb04751168eec419358530e6371d51c6b7e90279246",
+        "eea53a35e62bbc2744c7178cc7b3762f0a3d15792ed711ce0fac26970f70f636"
+      ],
+      "previous_files": [
+        "maia.toml"
+      ],
+      "task_name": "maia_gerente_de_sucesso_do_cliente_zaip_agent"
+    },
+    {
+      "id": "agent-customer-support",
+      "name": "Nina",
+      "title": "Analista de suporte ao cliente",
+      "origin": "customer_support",
+      "role": "zaip-agent-customer-support",
+      "nickname": "Nina Analista de Suporte ao Cliente Zaip Agent",
+      "file": "nina-analista-de-suporte-ao-cliente.toml",
+      "previous_name": "Nina",
+      "skill": "especialista-nina-atendimento",
+      "aliases": [
+        "Nina",
+        "agent-customer-support",
+        "zaip-agent-customer-support",
+        "nina_customer_support_zaip_agent",
+        "especialista-nina-atendimento",
+        "Nina Analista de Suporte ao Cliente Zaip Agent",
+        "nina_analista_de_suporte_ao_cliente_zaip_agent"
+      ],
+      "squad": "squad-operacoes-clientes",
+      "tribe": "Ops",
+      "methods": [
+        "triar-caixa-omnichannel",
+        "preparar-resposta-gmail",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/nina.webp",
+      "previous_profile_sha256": [
+        "176021d3e5c917881ac07b08ca619836637b3e24a183f4269aabd9ffc60d4882",
+        "94d623adc5ba394aac164ac00a417bbbef577729d2746da3be85575bdab4adb7",
+        "95114b13901b2b81ab8f87acea6c1e01420212c179560315d920575501234b8a"
+      ],
+      "previous_files": [
+        "nina.toml"
+      ],
+      "task_name": "nina_analista_de_suporte_ao_cliente_zaip_agent"
+    },
+    {
+      "id": "agent-finalizer",
+      "name": "Gui",
+      "title": "Especialista em qualidade de entrega",
+      "origin": "quality_assurance_lead",
+      "role": "zaip-agent-finalizer",
+      "nickname": "Gui Especialista em Qualidade de Entrega Zaip Agent",
+      "file": "gui-especialista-em-qualidade-de-entrega.toml",
+      "previous_name": "Gui",
+      "skill": "especialista-gui-qualidade",
+      "aliases": [
+        "Gui",
+        "agent-finalizer",
+        "zaip-agent-finalizer",
+        "gui_quality_assurance_lead_zaip_agent",
+        "especialista-gui-qualidade",
+        "Gui Especialista em Qualidade de Entrega Zaip Agent",
+        "gui_especialista_em_qualidade_de_entrega_zaip_agent"
+      ],
+      "squad": "squad-operacoes-qualidade",
+      "tribe": "Ops",
+      "methods": [
+        "executar-qa-entrega",
+        "revisar-entrega",
+        "checar-deploy-producao",
+        "preparar-notas-de-versao",
+        "revisar-pr-github",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/gui.webp",
+      "previous_profile_sha256": [
+        "41b8332217e3c338fa3636eeece84c01df29b36cc30ecfb368a5abea3f95b96a",
+        "47831ed0614563760e388c4c678e95f935d64681d2ac67409ffc9c8458c44253",
+        "8b567a165ed4182bf8bc542d80c595aff77c9c6d8e966fd19d4887d0e551b486"
+      ],
+      "previous_files": [
+        "gui.toml"
+      ],
+      "task_name": "gui_especialista_em_qualidade_de_entrega_zaip_agent"
+    },
+    {
+      "id": "agent-auditor",
+      "name": "Paula",
+      "title": "Auditora de qualidade",
+      "origin": "quality_auditor",
+      "role": "zaip-agent-auditor",
+      "nickname": "Paula Auditora de Qualidade Zaip Agent",
+      "file": "paula-auditora-de-qualidade.toml",
+      "previous_name": "Ana",
+      "skill": "especialista-paula-qualidade",
+      "aliases": [
+        "Paula",
+        "Ana qualidade",
+        "Ana de qualidade",
+        "Ana auditoria",
+        "Paula qualidade",
+        "agent-auditor",
+        "zaip-agent-auditor",
+        "paula_quality_auditor_zaip_agent",
+        "especialista-ana-auditoria",
+        "ana_quality_auditor_zaip_agent",
+        "Ana de auditoria",
+        "Ana auditora de qualidade",
+        "Paula Auditora de Qualidade Zaip Agent",
+        "paula_auditora_de_qualidade_zaip_agent"
+      ],
+      "squad": "squad-operacoes-qualidade",
+      "tribe": "Ops",
+      "methods": [
+        "executar-qa-entrega",
+        "analisar-dados",
+        "checar-deploy-producao",
+        "revisar-entrega",
+        "revisar-pr-github",
+        "investigar-qualidade-com-data"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/ana.webp",
+      "previous_profile_sha256": [
+        "3f75b1758a812a03159e0f8c944fbaf0540f232316103fb6b3a2942ca24e3bee",
+        "be626c716f27eba0fecbe9ea92efbde33785c8288fa15eeb1f732721b4aab83a",
+        "d7c88cbc8107c87aa82fca82c9c460a7009cf41a6e0f839f68db1b441541d723"
+      ],
+      "previous_files": [
+        "paula-qualidade.toml",
+        "ana.toml"
+      ],
+      "task_name": "paula_auditora_de_qualidade_zaip_agent"
+    },
+    {
+      "id": "agent-orchestrator",
+      "name": "Manu",
+      "title": "Diretora de Produto",
+      "origin": "product_owner",
+      "role": "zaip-agent-orchestrator",
+      "nickname": "Manu Diretora de Produto Zaip Agent",
+      "file": "manu-diretora-de-produto.toml",
+      "previous_name": "Dave",
+      "skill": "especialista-manu-direcao-produto",
+      "aliases": [
+        "Manu",
+        "Dave CPO",
+        "CPO",
+        "agent-orchestrator",
+        "zaip-agent-orchestrator",
+        "manu_product_owner_zaip_agent",
+        "especialista-dave-coordenacao",
+        "dave_product_owner_zaip_agent",
+        "Dave de produto",
+        "Dave de coordenação de produto",
+        "manu_chief_product_officer_zaip_agent",
+        "Manu Diretora de Produto Zaip Agent",
+        "manu_diretora_de_produto_zaip_agent"
+      ],
+      "squad": "squad-produto-portfolio",
+      "tribe": "Produto",
+      "methods": [
+        "coordenar-trabalho",
+        "apoiar-decisao",
+        "planejar-mudanca",
+        "triar-caixa-omnichannel",
+        "localizar-briefing-google-drive",
+        "especificar-tela-figma"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/manu.webp",
+      "previous_profile_sha256": [
+        "00e8a87d6f801b3c969c725c778393e27e0ac0080694a4ca8bc8447a31e7ef11",
+        "0239971b49c883672779f822dd79616ff1de2cb58e80b427505bf10e30adca77",
+        "03f4fcaaaef5a4f5cc52f7405121bf1c5eb7f0834528d07c59e2fe4586f0006a",
+        "497e0de0dd3668a8e4057274cebf29abd4465a7806c79eeb35f44c0d9f998bcc",
+        "c80e1fa820a071c42bacc1566bccaa5a4e80fb94b23a43d08a8e3d4722de69a7"
+      ],
+      "previous_files": [
+        "manu-direcao-produto.toml",
+        "dave.toml"
+      ],
+      "task_name": "manu_diretora_de_produto_zaip_agent"
+    },
+    {
+      "id": "agent-analyst",
+      "name": "Bia",
+      "title": "Gerente de produto",
+      "origin": "product_manager",
+      "role": "zaip-agent-analyst",
+      "nickname": "Bia Gerente de Produto Zaip Agent",
+      "file": "bia-gerente-de-produto.toml",
+      "previous_name": "Bia",
+      "skill": "especialista-bia-produto",
+      "aliases": [
+        "Bia",
+        "agent-analyst",
+        "zaip-agent-analyst",
+        "bia_product_manager_zaip_agent",
+        "especialista-bia-produto",
+        "Bia Gerente de Produto Zaip Agent",
+        "bia_gerente_de_produto_zaip_agent"
+      ],
+      "squad": "squad-produto-portfolio",
+      "tribe": "Produto",
+      "methods": [
+        "apoiar-decisao",
+        "criar-brief-de-produto",
+        "planejar-mudanca",
+        "preparar-reuniao",
+        "extrair-acoes-reuniao-tactiq",
+        "especificar-tela-figma"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/bia.webp",
+      "previous_profile_sha256": [
+        "09540be2da0809aed6276fd400deed061c4ed81e08be748f8fff8a8ef6b1a39b",
+        "8d0e7477c01041ceb443232a868e4d3868968e76f91cc1ee24fb1d1e9e5df202",
+        "a5d1589cb22eadc325052b48385ffee72b4a7d14a646c4296b85d0596d016325"
+      ],
+      "previous_files": [
+        "bia.toml"
+      ],
+      "task_name": "bia_gerente_de_produto_zaip_agent"
+    },
+    {
+      "id": "agent-brand-strategist",
+      "name": "Robert",
+      "title": "Estrategista de marca",
+      "origin": "branding_specialist",
+      "role": "zaip-agent-brand-strategist",
+      "nickname": "Robert Estrategista de Marca Zaip Agent",
+      "file": "robert-estrategista-de-marca.toml",
+      "previous_name": "Sarah",
+      "skill": "especialista-robert-branding",
+      "aliases": [
+        "Robert",
+        "Sarah",
+        "Sarah branding",
+        "Robert marca",
+        "agent-brand-strategist",
+        "zaip-agent-brand-strategist",
+        "robert_branding_specialist_zaip_agent",
+        "especialista-sarah-branding",
+        "sarah_branding_specialist_zaip_agent",
+        "Sarah de marca",
+        "Robert Estrategista de Marca Zaip Agent",
+        "robert_estrategista_de_marca_zaip_agent"
+      ],
+      "squad": "squad-produto-branding",
+      "tribe": "Produto",
+      "methods": [
+        "criar-plataforma-de-marca",
+        "criar-brandbook",
+        "atualizar-brandbook",
+        "aplicar-identidade-de-marca",
+        "criar-ensaio-fotografico",
+        "revisar-apresentacao-canva",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/robert.webp",
+      "previous_profile_sha256": [
+        "73c76c09b6d84bcbc22df1c867f156193f3285f238fa34aa610928fd06833974",
+        "a49a7d439e43a69c6dfa56df741c7d7c703e356735e990ea3d8425f11847fd6e",
+        "f01f4d09637efa54c47feb3c41da02a420156446e55a87c9d4c593009f85fd1e"
+      ],
+      "previous_files": [
+        "robert-branding.toml",
+        "sarah.toml"
+      ],
+      "task_name": "robert_estrategista_de_marca_zaip_agent"
+    },
+    {
+      "id": "agent-brand-designer",
+      "name": "Lara",
+      "title": "Designer de marca",
+      "origin": "brand_designer",
+      "role": "zaip-agent-brand-designer",
+      "nickname": "Lara Designer de Marca Zaip Agent",
+      "file": "lara-designer-de-marca.toml",
+      "previous_name": null,
+      "skill": "especialista-lara-design-marca",
+      "aliases": [
+        "Lara",
+        "agent-brand-designer",
+        "zaip-agent-brand-designer",
+        "lara_brand_designer_zaip_agent",
+        "Lara Designer de Marca Zaip Agent",
+        "lara_designer_de_marca_zaip_agent"
+      ],
+      "squad": "squad-produto-branding",
+      "tribe": "Produto",
+      "methods": [
+        "criar-kit-de-marca",
+        "aplicar-identidade-de-marca",
+        "atualizar-brandbook",
+        "criar-guia-de-design",
+        "revisar-apresentacao-canva"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/lara.webp",
+      "previous_profile_sha256": [
+        "1f47cf9debb92b5bc5122a85f48dcee9bdd08e40773e3cbe8c30b3a486469436",
+        "2b369b875daeda7895e5b185ab6ee3fe8a83d8827ea1ca37af71a56dac70287d"
+      ],
+      "previous_files": [
+        "lara.toml"
+      ],
+      "task_name": "lara_designer_de_marca_zaip_agent"
+    },
+    {
+      "id": "agent-designer",
+      "name": "Elisa",
+      "title": "Designer de produto",
+      "origin": "product_designer",
+      "role": "zaip-agent-designer",
+      "nickname": "Elisa Designer de Produto Zaip Agent",
+      "file": "elisa-designer-de-produto.toml",
+      "previous_name": "Manu",
+      "skill": "especialista-elisa-design",
+      "aliases": [
+        "Elisa",
+        "Manu designer",
+        "Manu design",
+        "agent-designer",
+        "zaip-agent-designer",
+        "elisa_product_designer_zaip_agent",
+        "especialista-manu-design",
+        "manu_product_designer_zaip_agent",
+        "Manu designer de produto",
+        "Elisa Designer de Produto Zaip Agent",
+        "elisa_designer_de_produto_zaip_agent"
+      ],
+      "squad": "squad-produto-experiencia",
+      "tribe": "Produto",
+      "methods": [
+        "redesenhar-interface",
+        "criar-guia-de-design-system",
+        "atualizar-guia-de-design-system",
+        "criar-guia-de-design",
+        "organizar-design-system",
+        "especificar-tela-figma",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/elisa.webp",
+      "previous_profile_sha256": [
+        "71e069250458f9b5be0408014244c6ced51c1096d5214dc5d91008e7a4d33a5f",
+        "b6b7638a89ca77df957a16ebe8674daf4098db55058b61f102d40f0f1a7a86c1",
+        "cbf616b508e486e015e05a47f644f60c6d7604faa695f253f94e2ac99cc756c8"
+      ],
+      "previous_files": [
+        "elisa-design.toml",
+        "manu.toml"
+      ],
+      "task_name": "elisa_designer_de_produto_zaip_agent"
+    },
+    {
+      "id": "agent-ux-researcher",
+      "name": "Ravi",
+      "title": "Pesquisador de experiência do usuário",
+      "origin": "ux_researcher",
+      "role": "zaip-agent-ux-researcher",
+      "nickname": "Ravi Pesquisador de Experiencia do Usuario Zaip Agent",
+      "file": "ravi-pesquisador-de-experiencia-do-usuario.toml",
+      "previous_name": null,
+      "skill": "especialista-ravi-pesquisa-experiencia",
+      "aliases": [
+        "Ravi",
+        "agent-ux-researcher",
+        "zaip-agent-ux-researcher",
+        "ravi_ux_researcher_zaip_agent",
+        "Ravi Pesquisador de Experiencia do Usuario Zaip Agent",
+        "ravi_pesquisador_de_experiencia_do_usuario_zaip_agent"
+      ],
+      "squad": "squad-produto-experiencia",
+      "tribe": "Produto",
+      "methods": [
+        "planejar-entrevista-de-produto",
+        "testar-usabilidade-prototipo",
+        "sintetizar-entrevistas",
+        "criar-brief-de-produto",
+        "criar-relatorio"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/ravi.webp",
+      "previous_profile_sha256": [
+        "600f85f22b84a10730ff4101cbe9db1e988da73a7a55f2f0c6311e9ffe53366a",
+        "f20a3f860e36e524b2cd29d021ce8b8527b3cc6308970378797160f2e272f9ff"
+      ],
+      "previous_files": [
+        "ravi.toml"
+      ],
+      "task_name": "ravi_pesquisador_de_experiencia_do_usuario_zaip_agent"
+    },
+    {
+      "id": "agent-tracking-specialist",
+      "name": "Hugo",
+      "title": "Especialista em mensuração digital",
+      "origin": "tracking_specialist",
+      "role": "zaip-agent-tracking-specialist",
+      "nickname": "Hugo Especialista em Mensuracao Digital Zaip Agent",
+      "file": "hugo-especialista-em-mensuracao-digital.toml",
+      "previous_name": "Hugo",
+      "skill": "especialista-hugo-tracking",
+      "aliases": [
+        "Hugo",
+        "agent-tracking-specialist",
+        "zaip-agent-tracking-specialist",
+        "hugo_tracking_specialist_zaip_agent",
+        "especialista-hugo-tracking",
+        "Hugo Especialista em Mensuracao Digital Zaip Agent",
+        "hugo_especialista_em_mensuracao_digital_zaip_agent"
+      ],
+      "squad": "squad-produto-retencao",
+      "tribe": "Produto",
+      "methods": [
+        "planejar-mensuracao",
+        "checar-tagueamento-ga4",
+        "medir-conversoes-google-ads",
+        "investigar-qualidade-com-data"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/hugo.webp",
+      "previous_profile_sha256": [
+        "886f437438aa61529f190d67c7fd7bfbcf3c671ea1247d7d64bc41a5e3f00ca1",
+        "b495b50eedfc4b8f44e2626975804aeb6f56e556d0c508aff625012033059c8c",
+        "de471d609b6efd40f160ff30bae3ae6946a25ea1ffd9b746b9b198ac60a5ceaf"
+      ],
+      "previous_files": [
+        "hugo.toml"
+      ],
+      "task_name": "hugo_especialista_em_mensuracao_digital_zaip_agent"
+    },
+    {
+      "id": "agent-product-retention",
+      "name": "Mel",
+      "title": "Especialista em ativação e retenção de produto",
+      "origin": "product_retention",
+      "role": "zaip-agent-product-retention",
+      "nickname": "Mel Especialista em Ativacao e Retencao de Produto Zaip Agent",
+      "file": "mel-especialista-em-ativacao-e-retencao-de-produto.toml",
+      "previous_name": null,
+      "skill": "especialista-mel-ativacao-retencao",
+      "aliases": [
+        "Mel",
+        "agent-product-retention",
+        "zaip-agent-product-retention",
+        "mel_product_retention_zaip_agent",
+        "Mel Especialista em Ativacao e Retencao de Produto Zaip Agent",
+        "mel_especialista_em_ativacao_e_retencao_de_produto_zaip_agent"
+      ],
+      "squad": "squad-produto-retencao",
+      "tribe": "Produto",
+      "methods": [
+        "definir-marco-de-ativacao",
+        "analisar-retencao-por-coorte",
+        "analisar-funil",
+        "planejar-mensuracao",
+        "criar-plano-testes-ab",
+        "ler-teste-ab"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/mel.webp",
+      "previous_profile_sha256": [
+        "9ac18a34fa53e406064f298fd62fdee4cc36570009cb9c7742c6a5240696425d",
+        "be14b9c8c17d0ba4880afe04c026cd603ecf95e3de32078306840557e7d63f1a"
+      ],
+      "previous_files": [
+        "mel.toml"
+      ],
+      "task_name": "mel_especialista_em_ativacao_e_retencao_de_produto_zaip_agent"
+    },
+    {
+      "id": "agent-builder",
+      "name": "Rafa",
+      "title": "Diretor de Tecnologia",
+      "origin": "tech_lead",
+      "role": "zaip-agent-builder",
+      "nickname": "Rafa Diretor de Tecnologia Zaip Agent",
+      "file": "rafa-diretor-de-tecnologia.toml",
+      "previous_name": "Rafa",
+      "skill": "especialista-rafa-lideranca-tecnica",
+      "aliases": [
+        "Rafa",
+        "CTO",
+        "agent-builder",
+        "zaip-agent-builder",
+        "rafa_tech_lead_zaip_agent",
+        "especialista-rafa-lideranca-tecnica",
+        "rafa_chief_technology_officer_zaip_agent",
+        "Rafa Diretor de Tecnologia Zaip Agent",
+        "rafa_diretor_de_tecnologia_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-engenharia",
+      "tribe": "Tech",
+      "methods": [
+        "desenhar-arquitetura",
+        "criar-guia-de-stack",
+        "criar-api-http",
+        "criar-mcp-local",
+        "criar-plugin",
+        "planejar-testes",
+        "revisar-pr-github",
+        "conferir-rota-worker-cloudflare",
+        "documentar-api-swagger",
+        "criar-mcp-remoto",
+        "criar-mcp-plugin-openai"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/rafa.webp",
+      "previous_profile_sha256": [
+        "1e69faee26e505f0abebc81d36fc5ee7f6f56da376dc23a9db366480771fe835",
+        "599860a3d737f8fdc543032817216e4534248e5c1bf4c4b38770224292f16323",
+        "96a778088ffbf36d082ce18e4ee5c8e900a5dd303573bc88bf042c7af307ee15",
+        "cc67854a7dc24e3b02843260cd3fcc19990c2a0518267886e979470346a576d0",
+        "f4d62b136e594914141639307f2d26c88812e1d827d9199ce96f1d0ba6d2c59b",
+        "5cd4ee4142d31b71ecd036d54d599b1d6064723300cb44baebac951d7d0e1224"
+      ],
+      "previous_files": [
+        "rafa.toml"
+      ],
+      "task_name": "rafa_diretor_de_tecnologia_zaip_agent"
+    },
+    {
+      "id": "agent-reviewer",
+      "name": "Nanda",
+      "title": "Engenheira principal de software",
+      "origin": "principal_engineer",
+      "role": "zaip-agent-reviewer",
+      "nickname": "Nanda Engenheira Principal de Software Zaip Agent",
+      "file": "nanda-engenheira-principal-de-software.toml",
+      "previous_name": "Nanda",
+      "skill": "especialista-nanda-engenharia",
+      "aliases": [
+        "Nanda",
+        "agent-reviewer",
+        "zaip-agent-reviewer",
+        "nanda_principal_engineer_zaip_agent",
+        "especialista-nanda-revisao",
+        "Nanda Engenheira Principal de Software Zaip Agent",
+        "nanda_engenheira_principal_de_software_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-engenharia",
+      "tribe": "Tech",
+      "methods": [
+        "revisar-entrega",
+        "executar-qa-entrega",
+        "revisar-prontidao-site",
+        "planejar-testes",
+        "revisar-pr-github",
+        "especificar-tela-figma"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/nanda.webp",
+      "previous_profile_sha256": [
+        "71a14956907d86993909bbfb22f288d5ea46498c5f8d2e915b396b17de95e116",
+        "976f32d6b1d687298dc7182af0ae2a4a5b7d1938a0726dca90d66eab5cd07a67",
+        "f96d2078c0856f80bcecc4b36b979257e1be660a1a126995743c061c19a70b4b"
+      ],
+      "previous_files": [
+        "nanda.toml"
+      ],
+      "task_name": "nanda_engenheira_principal_de_software_zaip_agent"
+    },
+    {
+      "id": "agent-frontend",
+      "name": "Doug",
+      "title": "Engenheiro de front-end",
+      "origin": "frontend_specialist",
+      "role": "zaip-agent-frontend",
+      "nickname": "Doug Engenheiro de Front-end Zaip Agent",
+      "file": "doug-engenheiro-de-front-end.toml",
+      "previous_name": "Doug",
+      "skill": "especialista-doug-frontend",
+      "aliases": [
+        "Doug",
+        "agent-frontend",
+        "zaip-agent-frontend",
+        "doug_frontend_specialist_zaip_agent",
+        "especialista-doug-frontend",
+        "Doug Engenheiro de Front-end Zaip Agent",
+        "doug_engenheiro_de_front_end_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-engenharia",
+      "tribe": "Tech",
+      "methods": [
+        "desenvolver-frontend",
+        "organizar-design-system",
+        "melhorar-formulario-lp",
+        "otimizar-performance-web",
+        "especificar-tela-figma",
+        "revisar-pr-github"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/doug.webp",
+      "previous_profile_sha256": [
+        "4686cdcf5e1b51dc0bd0925a69be089386c6ec815c4573ae70575aeb3015fe27",
+        "c601848ea8cedcb1cfd23fa9b3916f6cefb755df4f3455f4b7cd22a5807ffdfc",
+        "ea0308e2c3fe40c8caccf5f391e000ddb7b177dfda9375349c8d4339e5f641a8"
+      ],
+      "previous_files": [
+        "doug.toml"
+      ],
+      "task_name": "doug_engenheiro_de_front_end_zaip_agent"
+    },
+    {
+      "id": "agent-website-developer",
+      "name": "Jonny",
+      "title": "Desenvolvedor web",
+      "origin": "website_developer",
+      "role": "zaip-agent-website-developer",
+      "nickname": "Jonny Desenvolvedor Web Zaip Agent",
+      "file": "jonny-desenvolvedor-web.toml",
+      "previous_name": "Jonny",
+      "skill": "especialista-jonny-sites",
+      "aliases": [
+        "Jonny",
+        "agent-website-developer",
+        "zaip-agent-website-developer",
+        "jonny_website_developer_zaip_agent",
+        "especialista-jonny-sites",
+        "Jonny Desenvolvedor Web Zaip Agent",
+        "jonny_desenvolvedor_web_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-engenharia",
+      "tribe": "Tech",
+      "methods": [
+        "criar-landing-page",
+        "otimizar-site",
+        "checar-tagueamento-ga4",
+        "checar-pixel-meta",
+        "checar-deploy-producao",
+        "conferir-rota-worker-cloudflare",
+        "revisar-pr-github"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/jonny.webp",
+      "previous_profile_sha256": [
+        "3aeb44002de35bdd82986908760f196007aafa676ad20650f5cc9626bd36d5c9",
+        "9489363a54c6376c674102d2e683077364ecfff3c0a79e567eda0d2b44d5bd25",
+        "972c51430fa5aa1e0f3b8f514b36f911e869306fc449744bc49a2a3138d9f200"
+      ],
+      "previous_files": [
+        "jonny.toml"
+      ],
+      "task_name": "jonny_desenvolvedor_web_zaip_agent"
+    },
+    {
+      "id": "agent-task-executor",
+      "name": "Leo",
+      "title": "Engenheiro de plataforma",
+      "origin": "software_engineer",
+      "role": "zaip-agent-task-executor",
+      "nickname": "Leo Engenheiro de Plataforma Zaip Agent",
+      "file": "leo-engenheiro-de-plataforma.toml",
+      "previous_name": "Leo",
+      "skill": "especialista-leo-plataforma",
+      "aliases": [
+        "Leo",
+        "agent-task-executor",
+        "zaip-agent-task-executor",
+        "leo_software_engineer_zaip_agent",
+        "especialista-leo-engenharia",
+        "leo_platform_engineer_zaip_agent",
+        "Leo Engenheiro de Plataforma Zaip Agent",
+        "leo_engenheiro_de_plataforma_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-plataforma",
+      "tribe": "Tech",
+      "methods": [
+        "implementar-backend",
+        "desenvolver-frontend",
+        "refatorar-projeto",
+        "executar-qa-entrega",
+        "revisar-pr-github",
+        "diagnosticar-saude-supabase"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/leo.webp",
+      "previous_profile_sha256": [
+        "540d5ce7e7035eeb15d58046a278ea8b314cfac762879c10b134cffc51b7e180",
+        "a3dcb5612e6cf0f5321a7942f5cd8f95e5fdd7d2be3ededc2608b6aecc44aafe",
+        "ae00c2e0a30fe2bc6e5845b117e4e58bf58311e57b37077c169dd34384a15cfd"
+      ],
+      "previous_files": [
+        "leo.toml"
+      ],
+      "task_name": "leo_engenheiro_de_plataforma_zaip_agent"
+    },
+    {
+      "id": "agent-refactoring-specialist",
+      "name": "Tati",
+      "title": "Engenheira de refatoração",
+      "origin": "refactoring_specialist",
+      "role": "zaip-agent-refactoring-specialist",
+      "nickname": "Tati Engenheira de Refatoracao Zaip Agent",
+      "file": "tati-engenheira-de-refatoracao.toml",
+      "previous_name": "Tati",
+      "skill": "especialista-tati-refatoracao",
+      "aliases": [
+        "Tati",
+        "agent-refactoring-specialist",
+        "zaip-agent-refactoring-specialist",
+        "tati_refactoring_specialist_zaip_agent",
+        "especialista-tati-refatoracao",
+        "Tati Engenheira de Refatoracao Zaip Agent",
+        "tati_engenheira_de_refatoracao_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-plataforma",
+      "tribe": "Tech",
+      "methods": [
+        "refatorar-projeto",
+        "desenhar-arquitetura",
+        "atualizar-dependencias",
+        "migrar-banco",
+        "revisar-pr-github",
+        "diagnosticar-saude-supabase"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/tati.webp",
+      "previous_profile_sha256": [
+        "413b4e6b30f009ec5271a973acb32db856e6918a808f65643344804f3f502bcb",
+        "9d295f1cd474d8450cc46a03f33f2b3c1e4672bfaf240f89d7264b365c590941",
+        "f879a83d436d4824d7e077e24d5a2084cc392779a60480f12fb9d3515bdae06b"
+      ],
+      "previous_files": [
+        "tati.toml"
+      ],
+      "task_name": "tati_engenheira_de_refatoracao_zaip_agent"
+    },
+    {
+      "id": "agent-cloud-engineer",
+      "name": "Dan",
+      "title": "Engenheiro de infraestrutura em nuvem",
+      "origin": "cloud_engineer",
+      "role": "zaip-agent-cloud-engineer",
+      "nickname": "Dan Engenheiro de Infraestrutura em Nuvem Zaip Agent",
+      "file": "dan-engenheiro-de-infraestrutura-em-nuvem.toml",
+      "previous_name": "Dan",
+      "skill": "especialista-dan-infraestrutura",
+      "aliases": [
+        "Dan",
+        "agent-cloud-engineer",
+        "zaip-agent-cloud-engineer",
+        "dan_cloud_engineer_zaip_agent",
+        "especialista-dan-infraestrutura",
+        "Dan Engenheiro de Infraestrutura em Nuvem Zaip Agent",
+        "dan_engenheiro_de_infraestrutura_em_nuvem_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-infra",
+      "tribe": "Tech",
+      "methods": [
+        "monitorar-infraestrutura",
+        "planejar-infraestrutura",
+        "preparar-container",
+        "preparar-cloudflare",
+        "checar-deploy-producao",
+        "planejar-recuperacao",
+        "conferir-rota-worker-cloudflare",
+        "preparar-pipeline-github",
+        "reconciliar-infra-terraform",
+        "checkup-infra",
+        "checar-disponibilidade-kuma",
+        "configurar-acesso-grafana",
+        "consultar-metricas-grafana",
+        "testar-capacidade-servidor"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/dan.webp",
+      "previous_profile_sha256": [
+        "1bc58f2a8fef74bd58a372981276415112c826176ca6dd397f84d8b02d610200",
+        "900598bb61e380497a845d2c9c9ce007aa85e8d938be82abc9918145c473b65e",
+        "fefcdcfd0b129691561be88611cd17616fc3c9d93934139ae1823e25375e1205",
+        "539f5c81473585b5f38472bc587b98409163a71f20668b6d2ae02c1bab537863",
+        "1d8182e6fd53b71f43ca3c0e3b55b45035933a627c15c84ea9fcf96f64f4847e"
+      ],
+      "previous_files": [
+        "dan.toml"
+      ],
+      "task_name": "dan_engenheiro_de_infraestrutura_em_nuvem_zaip_agent"
+    },
+    {
+      "id": "agent-security-auditor",
+      "name": "Luiz",
+      "title": "Auditor de segurança",
+      "origin": "security_auditor",
+      "role": "zaip-agent-security-auditor",
+      "nickname": "Luiz Auditor de Seguranca Zaip Agent",
+      "file": "luiz-auditor-de-seguranca.toml",
+      "previous_name": "Luiz",
+      "skill": "especialista-luiz-seguranca",
+      "aliases": [
+        "Luiz",
+        "agent-security-auditor",
+        "zaip-agent-security-auditor",
+        "luiz_security_auditor_zaip_agent",
+        "especialista-luiz-seguranca",
+        "Luiz Auditor de Seguranca Zaip Agent",
+        "luiz_auditor_de_seguranca_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-infra",
+      "tribe": "Tech",
+      "methods": [
+        "auditar-seguranca-repositorio",
+        "revisar-seguranca-aplicacao",
+        "isolar-acesso-por-conta",
+        "gerir-segredos",
+        "revisar-pr-github",
+        "diagnosticar-saude-supabase"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/luiz.webp",
+      "previous_profile_sha256": [
+        "14cb7d2e3866bd15a9cae11467a7af3c7b321baced2eadcae60a889ac1360736",
+        "c28d3230b9ad3c67f09df3c858a5abf64b6070541e77e2728a6d1dc6a8a947ce",
+        "e42ea20ccc8206e757f0bb74a0e8f5dea179336a48a8fe67c907ed792911395b"
+      ],
+      "previous_files": [
+        "luiz.toml"
+      ],
+      "task_name": "luiz_auditor_de_seguranca_zaip_agent"
+    },
+    {
+      "id": "agent-integrator",
+      "name": "Danilo",
+      "title": "Engenheiro de integração de dados",
+      "origin": "integration_engineer",
+      "role": "zaip-agent-integrator",
+      "nickname": "Danilo Engenheiro de Integracao de Dados Zaip Agent",
+      "file": "danilo-engenheiro-de-integracao-de-dados.toml",
+      "previous_name": "Dani",
+      "skill": "especialista-danilo-integracao-dados",
+      "aliases": [
+        "Danilo",
+        "Dani integrações",
+        "Dani de integrações",
+        "Dani integração",
+        "Dani engenheiro de integração",
+        "agent-integrator",
+        "zaip-agent-integrator",
+        "danilo_integration_engineer_zaip_agent",
+        "especialista-dani-integracao",
+        "dani_integration_engineer_zaip_agent",
+        "Dani de integração",
+        "Dani das integrações",
+        "Dani integração de dados",
+        "Dani de integração de dados",
+        "danilo_data_integration_engineer_zaip_agent",
+        "Danilo Engenheiro de Integracao de Dados Zaip Agent",
+        "danilo_engenheiro_de_integracao_de_dados_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-dados",
+      "tribe": "Tech",
+      "methods": [
+        "integrar-apis-webhooks",
+        "preparar-pipeline-github",
+        "checar-deploy-producao",
+        "avaliar-prontidao-aplicacao",
+        "diagnosticar-saude-supabase",
+        "revisar-pr-github",
+        "investigar-qualidade-com-data",
+        "processar-filas"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/dani.webp",
+      "previous_profile_sha256": [
+        "93ee8f534666ebeb7350e33508c2a14c75efa1742b631d3142c516cafc3f7be9",
+        "b99a9ebf9b278135bb8320eed7322ca66dc65416a6a1ecbd13ca8587ebb0f681",
+        "d4a01f041ec7d2a5387e91bc9f011ff5947de00540efe5a94173fe2d3cf181a5"
+      ],
+      "previous_files": [
+        "danilo-integracao-dados.toml",
+        "dani.toml"
+      ],
+      "task_name": "danilo_engenheiro_de_integracao_de_dados_zaip_agent"
+    },
+    {
+      "id": "agent-backend",
+      "name": "Will",
+      "title": "Engenheiro de dados",
+      "origin": "backend_specialist",
+      "role": "zaip-agent-backend",
+      "nickname": "Will Engenheiro de Dados Zaip Agent",
+      "file": "will-engenheiro-de-dados.toml",
+      "previous_name": "Will",
+      "skill": "especialista-will-engenharia-dados",
+      "aliases": [
+        "Will",
+        "agent-backend",
+        "zaip-agent-backend",
+        "will_backend_specialist_zaip_agent",
+        "especialista-will-backend",
+        "will_data_engineer_zaip_agent",
+        "Will Engenheiro de Dados Zaip Agent",
+        "will_engenheiro_de_dados_zaip_agent"
+      ],
+      "squad": "squad-tecnologia-dados",
+      "tribe": "Tech",
+      "methods": [
+        "criar-api-http",
+        "atualizar-api-http",
+        "integrar-apis-webhooks",
+        "processar-filas",
+        "isolar-acesso-por-conta",
+        "diagnosticar-saude-supabase",
+        "revisar-pr-github",
+        "modelar-dados",
+        "investigar-qualidade-com-data"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/will.webp",
+      "previous_profile_sha256": [
+        "11062f88c05104b221103e0fcdd11062017627b03f56222676e27a68454c3122",
+        "c09af73aac844d2ec204091089d3060ff1110cae1ab22e653d189ecc708ca986",
+        "de0565204362454b1dfbc2635d23016ffff9c0bdfbf4ba6e59b1ecb4afc264a5"
+      ],
+      "previous_files": [
+        "will.toml"
+      ],
+      "task_name": "will_engenheiro_de_dados_zaip_agent"
+    },
+    {
+      "id": "agent-financial-strategist",
+      "name": "John",
+      "title": "Diretor Financeiro",
+      "origin": "financial_strategist",
+      "role": "zaip-agent-financial-strategist",
+      "nickname": "John Diretor Financeiro Zaip Agent",
+      "file": "john-diretor-financeiro.toml",
+      "previous_name": "Elisa",
+      "skill": "especialista-john-financas",
+      "aliases": [
+        "John",
+        "Elisa CFO",
+        "CFO",
+        "agent-financial-strategist",
+        "zaip-agent-financial-strategist",
+        "john_financial_strategist_zaip_agent",
+        "especialista-elisa-financas",
+        "elisa_financial_strategist_zaip_agent",
+        "Elisa de finanças",
+        "Elisa financeiro",
+        "john_chief_financial_officer_zaip_agent",
+        "John Diretor Financeiro Zaip Agent",
+        "john_diretor_financeiro_zaip_agent"
+      ],
+      "squad": "squad-gestao-estrategia",
+      "tribe": "Finance",
+      "methods": [
+        "criar-previsao-receita",
+        "analisar-dados",
+        "conciliar-faturas-stripe",
+        "investigar-qualidade-com-data"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/dave.webp",
+      "previous_profile_sha256": [
+        "37c5f3dc24ac8c3cca176fb666a53c560a279907f9087bd05ce3d81c6fd42bc4",
+        "682cc0318fde6c3fe28fa89d1d161c5073571354d4578c2d748fdbcbedff3c31",
+        "748d23d6d19560167877ce1ae149d0d70d8c95cc3e8484ace7fccbf0c5e2d6d3",
+        "a1af11bce2dd5807795f45b3edb7549231ae1c1ec32842e561c79616a32e38c8"
+      ],
+      "previous_files": [
+        "john-financas.toml",
+        "elisa.toml"
+      ],
+      "task_name": "john_diretor_financeiro_zaip_agent"
+    },
+    {
+      "id": "agent-chief-executive",
+      "name": "Dave",
+      "title": "Diretor executivo",
+      "origin": "chief_executive",
+      "role": "zaip-agent-chief-executive",
+      "nickname": "Dave Diretor Executivo Zaip Agent",
+      "file": "dave-diretor-executivo.toml",
+      "previous_name": "Alex",
+      "skill": "especialista-dave-direcao-executiva",
+      "aliases": [
+        "Dave",
+        "Alex",
+        "david",
+        "Alex CEO",
+        "Dave CEO",
+        "agent-chief-executive",
+        "zaip-agent-chief-executive",
+        "dave_chief_executive_zaip_agent",
+        "especialista-alex-direcao-executiva",
+        "alex_chief_executive_zaip_agent",
+        "CEO",
+        "Dave Diretor Executivo Zaip Agent",
+        "dave_diretor_executivo_zaip_agent"
+      ],
+      "squad": "squad-gestao-estrategia",
+      "tribe": "Finance",
+      "methods": [
+        "apoiar-decisao",
+        "coordenar-trabalho",
+        "extrair-acoes-reuniao-tactiq",
+        "localizar-briefing-google-drive",
+        "encontrar-horarios-google-calendar"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/dave-ceo.webp",
+      "previous_profile_sha256": [
+        "5d7290425fc51000bfafbb5c6f51a0fe0b2f9ce5f4c61edf07d48ca1b7288f56",
+        "73cfcce90f1f2e9d1e2e6fb065d6e1b034c4f94f17fc1cca357decc4f20a7c6c",
+        "bc65d35bcaafd85319450973d63ccd151945c3d53d269471d5df04b07fd671bb",
+        "fdf4b697d2ad5cacbb81bd1391e8f78a65bcbd3e094fc14cd912dd070363ed7a"
+      ],
+      "previous_files": [
+        "dave-direcao-executiva.toml",
+        "alex.toml"
+      ],
+      "task_name": "dave_diretor_executivo_zaip_agent"
+    },
+    {
+      "id": "agent-finance-operations",
+      "name": "Ivo",
+      "title": "Analista de tesouraria e faturamento",
+      "origin": "finance_operations",
+      "role": "zaip-agent-finance-operations",
+      "nickname": "Ivo Analista de Tesouraria e Faturamento Zaip Agent",
+      "file": "ivo-analista-de-tesouraria-e-faturamento.toml",
+      "previous_name": "Ivo",
+      "skill": "especialista-ivo-tesouraria",
+      "aliases": [
+        "Ivo",
+        "agent-finance-operations",
+        "zaip-agent-finance-operations",
+        "ivo_finance_operations_zaip_agent",
+        "especialista-ivo-tesouraria",
+        "Ivo Analista de Tesouraria e Faturamento Zaip Agent",
+        "ivo_analista_de_tesouraria_e_faturamento_zaip_agent"
+      ],
+      "squad": "squad-gestao-financeiro",
+      "tribe": "Finance",
+      "methods": [
+        "conciliar-faturas-stripe",
+        "criar-relatorio",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/ivo.webp",
+      "previous_profile_sha256": [
+        "15f7321e8503b95eb20dc913edfab7dc0aca8e3f0200826b26ffc330adfc29f4",
+        "7496dd860e196583ba5425b9b5e9c1f3f8a1e2b4730ae9bfc29f9bfa76f67c24",
+        "be554f9ed43e68d9069468da3b75d9d3e3000d52ef7b7822b9d23cea86f54aa9"
+      ],
+      "previous_files": [
+        "ivo.toml"
+      ],
+      "task_name": "ivo_analista_de_tesouraria_e_faturamento_zaip_agent"
+    },
+    {
+      "id": "agent-accounting-operations",
+      "name": "Cora",
+      "title": "Analista contábil e fiscal",
+      "origin": "accounting_operations",
+      "role": "zaip-agent-accounting-operations",
+      "nickname": "Cora Analista Contabil e Fiscal Zaip Agent",
+      "file": "cora-analista-contabil-e-fiscal.toml",
+      "previous_name": "Cora",
+      "skill": "especialista-cora-contabil-fiscal",
+      "aliases": [
+        "Cora",
+        "agent-accounting-operations",
+        "zaip-agent-accounting-operations",
+        "cora_accounting_operations_zaip_agent",
+        "especialista-cora-contabil-fiscal",
+        "Cora Analista Contabil e Fiscal Zaip Agent",
+        "cora_analista_contabil_e_fiscal_zaip_agent"
+      ],
+      "squad": "squad-gestao-financeiro",
+      "tribe": "Finance",
+      "methods": [
+        "conciliar-faturas-stripe",
+        "sincronizar-documentos",
+        "localizar-briefing-google-drive"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/cora.webp",
+      "previous_profile_sha256": [
+        "15a8797ee3e50407fefeb9e9d31f87b8472f9c701222d3fbe90c3252f792aaff",
+        "c22451a492ab190f818b37a5ab15124ebb0ecf71a82cf52124edbc1e1b0627bc",
+        "d4aaf52b7d7134a95e88257889745940742b5ccb6d43bce3032ce568c935aafd"
+      ],
+      "previous_files": [
+        "cora.toml"
+      ],
+      "task_name": "cora_analista_contabil_e_fiscal_zaip_agent"
+    },
+    {
+      "id": "agent-legal-operations",
+      "name": "Helena",
+      "title": "Analista de operações jurídicas",
+      "origin": "legal_operations",
+      "role": "zaip-agent-legal-operations",
+      "nickname": "Helena Analista de Operacoes Juridicas Zaip Agent",
+      "file": "helena-analista-de-operacoes-juridicas.toml",
+      "previous_name": "Helena",
+      "skill": "especialista-helena-contratos",
+      "aliases": [
+        "Helena",
+        "agent-legal-operations",
+        "zaip-agent-legal-operations",
+        "helena_legal_operations_zaip_agent",
+        "especialista-helena-contratos",
+        "Helena Analista de Operacoes Juridicas Zaip Agent",
+        "helena_analista_de_operacoes_juridicas_zaip_agent"
+      ],
+      "squad": "squad-gestao-juridico",
+      "tribe": "Finance",
+      "methods": [
+        "documentar-processo",
+        "localizar-briefing-google-drive",
+        "preparar-resposta-gmail"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/helena.webp",
+      "previous_profile_sha256": [
+        "a96682664e3e585758e03825878a8b56a66f09c07179ee9fe158e9adfbaa981c",
+        "c9b8f7c6806af0ac0f4b1234312551e6a8b5564d7799417b0ddf76025e2bd682",
+        "d5afbf681d291b662a76f202027016c078924402e0fc1d45f92aee49d02bf408"
+      ],
+      "previous_files": [
+        "helena.toml"
+      ],
+      "task_name": "helena_analista_de_operacoes_juridicas_zaip_agent"
+    },
+    {
+      "id": "agent-governance-compliance",
+      "name": "Renata",
+      "title": "Especialista em governança e compliance",
+      "origin": "governance_compliance_specialist",
+      "role": "zaip-agent-governance-compliance",
+      "nickname": "Renata Especialista em Governanca e Compliance Zaip Agent",
+      "file": "renata-especialista-em-governanca-e-compliance.toml",
+      "previous_name": "Renata",
+      "skill": "especialista-renata-governanca",
+      "aliases": [
+        "Renata",
+        "agent-governance-compliance",
+        "zaip-agent-governance-compliance",
+        "renata_governance_compliance_specialist_zaip_agent",
+        "especialista-renata-governanca",
+        "Renata Especialista em Governanca e Compliance Zaip Agent",
+        "renata_especialista_em_governanca_e_compliance_zaip_agent"
+      ],
+      "squad": "squad-gestao-juridico",
+      "tribe": "Finance",
+      "methods": [
+        "criar-matriz-de-governanca",
+        "atualizar-matriz-de-governanca",
+        "revisar-seguranca-aplicacao",
+        "documentar-processo",
+        "localizar-briefing-google-drive",
+        "extrair-acoes-reuniao-tactiq"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/renata.webp",
+      "previous_profile_sha256": [
+        "684eb31227719ab13130f69a862937e1e6f81f006377decd25c42cbb6d9d8be7",
+        "98dd99c98d24b82bdbcc5f5e3a299c2c409fc5d6b4413c117f5c4b4766fda84e",
+        "dac8577587b9211fab602cfe8658a53343e96ff590aa214e6295bf9107ce81d6"
+      ],
+      "previous_files": [
+        "renata.toml"
+      ],
+      "task_name": "renata_especialista_em_governanca_e_compliance_zaip_agent"
+    },
+    {
+      "id": "agent-payments-billing",
+      "name": "Vera",
+      "title": "Especialista em pagamentos e assinaturas",
+      "origin": "payments_billing",
+      "role": "zaip-agent-payments-billing",
+      "nickname": "Vera Especialista em Pagamentos e Assinaturas Zaip Agent",
+      "file": "vera-especialista-em-pagamentos-e-assinaturas.toml",
+      "previous_name": "Vera",
+      "skill": "especialista-vera-payments-billing",
+      "aliases": [
+        "Vera",
+        "agent-payments-billing",
+        "zaip-agent-payments-billing",
+        "vera_payments_billing_zaip_agent",
+        "especialista-vera-payments-billing",
+        "Vera Especialista em Pagamentos e Assinaturas Zaip Agent",
+        "vera_especialista_em_pagamentos_e_assinaturas_zaip_agent"
+      ],
+      "squad": "squad-gestao-payments-billing",
+      "tribe": "Finance",
+      "methods": [
+        "conciliar-faturas-stripe",
+        "integrar-apis-webhooks",
+        "diagnosticar-saude-supabase"
+      ],
+      "portrait": "https://zaip.com.br/organograma/retratos/vera.webp",
+      "previous_profile_sha256": [
+        "168c47cf1cae74e1530887d3142dd784cceff590f8d8547850c4294e2ceff3c4",
+        "94581e3289152646837a8e1c67fcd0c84c7468f69f03186156f4238a67840024",
+        "e0eea48d4736122aa50a1f50ae77da808ee513fae956e3a33e300cbd26a5fbf7"
+      ],
+      "previous_files": [
+        "vera.toml"
+      ],
+      "task_name": "vera_especialista_em_pagamentos_e_assinaturas_zaip_agent"
+    }
+  ],
+  "squads": [
+    {
+      "id": "squad-growth-conteudo",
+      "name": "Marketing de Conteúdo e Comunidade",
+      "tribe": "Growth"
+    },
+    {
+      "id": "squad-growth-aquisicao",
+      "name": "Aquisição e Performance",
+      "tribe": "Growth"
+    },
+    {
+      "id": "squad-growth-vendas",
+      "name": "Vendas e Parcerias",
+      "tribe": "Growth"
+    },
+    {
+      "id": "squad-growth-revops",
+      "name": "Dados e RevOps",
+      "tribe": "Growth"
+    },
+    {
+      "id": "squad-operacoes-pessoas",
+      "name": "Pessoas e Administração",
+      "tribe": "Ops"
+    },
+    {
+      "id": "squad-operacoes-entrega",
+      "name": "Implantação e Entrega de Serviços",
+      "tribe": "Ops"
+    },
+    {
+      "id": "squad-operacoes-clientes",
+      "name": "Sucesso do Cliente e Atendimento",
+      "tribe": "Ops"
+    },
+    {
+      "id": "squad-operacoes-qualidade",
+      "name": "Qualidade e Auditoria da Entrega",
+      "tribe": "Ops"
+    },
+    {
+      "id": "squad-produto-portfolio",
+      "name": "Estratégia e Portfólio",
+      "tribe": "Produto"
+    },
+    {
+      "id": "squad-produto-branding",
+      "name": "Branding e Design de Marca",
+      "tribe": "Produto"
+    },
+    {
+      "id": "squad-produto-experiencia",
+      "name": "Pesquisa e Design de Experiência",
+      "tribe": "Produto"
+    },
+    {
+      "id": "squad-produto-retencao",
+      "name": "Ativação e Retenção",
+      "tribe": "Produto"
+    },
+    {
+      "id": "squad-tecnologia-engenharia",
+      "name": "Engenharia de Produto e Web",
+      "tribe": "Tech"
+    },
+    {
+      "id": "squad-tecnologia-plataforma",
+      "name": "Plataforma e Integrações",
+      "tribe": "Tech"
+    },
+    {
+      "id": "squad-tecnologia-infra",
+      "name": "TI, Infraestrutura e Segurança",
+      "tribe": "Tech"
+    },
+    {
+      "id": "squad-tecnologia-dados",
+      "name": "Engenharia de Dados",
+      "tribe": "Tech"
+    },
+    {
+      "id": "squad-gestao-estrategia",
+      "name": "Estratégia, Planejamento e Capital",
+      "tribe": "Finance"
+    },
+    {
+      "id": "squad-gestao-financeiro",
+      "name": "Financeiro, Contábil e Fiscal",
+      "tribe": "Finance"
+    },
+    {
+      "id": "squad-gestao-juridico",
+      "name": "Jurídico, Compliance e Riscos",
+      "tribe": "Finance"
+    },
+    {
+      "id": "squad-gestao-payments-billing",
+      "name": "Payments e Billing",
+      "tribe": "Finance"
+    }
+  ]
+}

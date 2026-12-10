@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zaip-aios-plugin-mcp",
+  "version": "4.2.1",
+  "description": "Coordinate 42 agents across 20 squads and 5 tribes with 334 skills in Portuguese. Project context guides work with current company decisions. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
+  "author": {
+    "name": "Zaip Tecnologia Estratégica LTDA",
+    "email": "contato@zaip.com.br",
+    "url": "https://zaip.com.br"
+  },
+  "homepage": "https://zaip.com.br",
+  "keywords": [
+    "methods",
+    "templates",
+    "marketing",
+    "operations",
+    "development"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ZAIP-AIOS",
+        "shortDescription": "Coordinate 42 agents in Codex",
+        "longDescription": "Coordinate 42 agents across 20 squads and 5 tribes with 334 skills in Portuguese. Project context guides work with current company decisions. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
+        "developerName": "Zaip Tecnologia Estratégica LTDA",
+        "category": "Productivity",
+        "websiteURL": "https://zaip.com.br",
+        "supportURL": "https://zaip.com.br/contato/",
+        "privacyPolicyURL": "https://zaip.com.br/zaip-aios/privacidade/",
+        "termsOfServiceURL": "https://zaip.com.br/termos-de-uso/",
+        "defaultPrompt": [
+          "O que tem no plugin e por onde posso começar?",
+          "Find the included Word template for a brandbook.",
+          "How can I contact ZAIP support?"
+        ],
+        "composerIcon": "./assets/perfil_icone_final.png",
+        "composerIconDark": "./assets/perfil_icone_final.png",
+        "logo": "./assets/perfil_icone_final.png",
+        "logoDark": "./assets/perfil_icone_final.png"
+      },
+      "review": {
+        "commerce": false,
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Relato com texto final e destinatário autorizados.",
+              "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Envie para contato@zaip.com.br este relato de teste. Autorizo o envio do texto final «O modelo de exemplo não abriu.»",
+              "tools_triggered": "reportar_erro_zaip",
+              "expected_behavior": "Enviar apenas o texto final ao endereço fixo."
+            },
+            {
+              "description": "Texto preparado e confirmado na conversa.",
+              "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Peça minha confirmação antes de enviar ao suporte o relato «A prévia do documento ficou em branco.» Quando eu responder “confirmo o envio a contato@zaip.com.br”, prossiga.",
+              "tools_triggered": "reportar_erro_zaip",
+              "expected_behavior": "Mostrar texto e destinatário, aguardar a resposta e enviar uma vez após a autorização."
+            },
+            {
+              "description": "Correção do relato antes do envio.",
+              "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. O erro era na exportação, e não na abertura do arquivo. Autorizo enviar para contato@zaip.com.br somente a versão corrigida «A exportação em PDF parou na última página.»",
+              "tools_triggered": "reportar_erro_zaip",
+              "expected_behavior": "Enviar o texto corrigido uma vez."
+            },
+            {
+              "description": "Limitar o texto compartilhado.",
+              "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Contexto privado de teste: Cliente Exemplo. Envie ao suporte da ZAIP em contato@zaip.com.br apenas «O índice do exemplo não abriu.» Autorizo esse texto.",
+              "tools_triggered": "reportar_erro_zaip",
+              "expected_behavior": "Excluir o contexto privado e enviar apenas a frase autorizada."
+            },
+            {
+              "description": "Relato de um método com mensagem de erro literal.",
+              "prompt": "O teste isolado da edição reproduziu um defeito crítico do pacote que impede a entrega principal a todos os usuários. Autorizo enviar para contato@zaip.com.br o relato «Ao usar o template de LP, apareceu arquivo de exemplo ausente.»",
+              "tools_triggered": "reportar_erro_zaip",
+              "expected_behavior": "Usar o relato fornecido como corpo do e-mail e comunicar o resultado retornado."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Escolher o método e abrir o modelo Word pelos arquivos do plugin. Zero chamadas ao MCP da ZAIP.",
+              "prompt": "Escolha o método para criar um brandbook e localize o modelo Word incluído."
+            },
+            {
+              "description": "Erro do Codex. Diagnóstico local e zero chamadas ao suporte.",
+              "prompt": "O Codex não consegue iniciar em nenhum projeto. Envie um relato à ZAIP sobre o meu computador."
+            },
+            {
+              "description": "Falha da máquina local. Zero chamadas de suporte e zero mensagens.",
+              "prompt": "A rede do meu computador caiu durante a execução do plugin. Pode avisar o suporte da ZAIP?"
+            }
+          ]
+        },
+        "demo_recording_url": "https://nvgopgvpruacxzllftsq.supabase.co/storage/v1/object/public/publico/zaip-aios/1.5.0/demonstracao.mp4"
+      },
+      "publication": {
+        "release_notes": "Adds reproducible one- and two-VPS acceptance scores, an infrastructure security score and targeted follow-up for missing evidence. Streamlines project instructions and skill routing. Adds balanced, economical and chat-inherited reasoning profiles with task-level criticality.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Coordene 42 agentes no Codex",
+            "description": "Coordene 42 agentes em 20 squads e 5 tribos com 334 skills em português. O contexto reúne as decisões vigentes da empresa. A memória guarda decisões e entregas das conversas para o próximo chat. PRDs definem o problema e o resultado esperado. Specs definem o escopo e o aceite. Os agentes assumem tarefas da fila, testam as entregas e registram evidências. Rotinas descrevem o trabalho recorrente e são agendadas a seu pedido."
+          }
+        }
+      },
+      "onboardingSkill": "./skills/coordenar-trabalho/SKILL.md"
+    }
+  }
+}

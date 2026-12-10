@@ -1,0 +1,22 @@
+{
+  "profile": "single",
+  "domain": "produto.example.com",
+  "project": "produto",
+  "features": {
+    "monitoring": true,
+    "vault": true,
+    "example": true,
+    "queues": true,
+    "cadvisor": false
+  },
+  "bull_board": {
+    "queues": {
+      "beta": [
+        "stack-demo"
+      ],
+      "prod": [
+        "stack-demo"
+      ]
+    }
+  }
+}

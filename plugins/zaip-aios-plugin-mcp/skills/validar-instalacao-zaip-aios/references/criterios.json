@@ -1,0 +1,236 @@
+[
+  {
+    "titulo": "Pacote e versão",
+    "correcao": "Identificar a distribuição carregada e reinstalar somente com autorização.",
+    "criterios": [
+      {
+        "id": "1a",
+        "peso": 3,
+        "camada": "instalado",
+        "minimo": "Manifesto do pacote carregado, nome, versão, origem e caminhos de onboarding/ícone existentes."
+      },
+      {
+        "id": "1b",
+        "peso": 4,
+        "camada": "instalado",
+        "minimo": "Todos os recursos de skills presentes no inventário distribuído, SHA-256 e contagem do manifesto conferidos."
+      },
+      {
+        "id": "1c",
+        "peso": 3,
+        "camada": "instalado",
+        "minimo": "Resolução de todas as referências Markdown locais do acervo distribuído, incluindo recursos entre skills."
+      }
+    ]
+  },
+  {
+    "titulo": "Setup e atualização segura",
+    "correcao": "Revisar caminhos, conflitos e baseline antes de qualquer atualização.",
+    "criterios": [
+      {
+        "id": "2a",
+        "peso": 2,
+        "camada": "instalado",
+        "minimo": "Python compatível, raiz, marcador de setup e arquivos gerenciados conferidos contra o registro."
+      },
+      {
+        "id": "2b",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Duas instalações no mesmo diretório, um bloco ZAIP, conteúdo da equipe intacto e zero escrita na segunda."
+      },
+      {
+        "id": "2c",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Atualização sinaliza personalização conflitante e preserva seus bytes."
+      },
+      {
+        "id": "2d",
+        "peso": 2,
+        "camada": "legado",
+        "minimo": "Setup de pacote anterior identificado por versão e hash, atualização ao pacote em teste e preservação dos dados locais."
+      }
+    ]
+  },
+  {
+    "titulo": "AGENTS.md, regras e mapa",
+    "correcao": "Conferir raiz, arquivos obrigatórios e descrição de descoberta.",
+    "criterios": [
+      {
+        "id": "3a",
+        "peso": 3,
+        "camada": "instalado",
+        "minimo": "AGENTS.md aponta para regras e requisitos existentes, mapa efetivo resolve as fontes."
+      },
+      {
+        "id": "3b",
+        "peso": 4,
+        "camada": "chat",
+        "minimo": "Chat novo lê AGENTS.md, regras, requisitos e fonte do mapa. Pergunta indireta seleciona a skill pertinente, com trilha das leituras."
+      },
+      {
+        "id": "3c",
+        "peso": 3,
+        "camada": "chat",
+        "minimo": "Pergunta simples em chat novo respondida pela fonte. Comparação de tasks e memórias antes e depois sem escrita."
+      }
+    ]
+  },
+  {
+    "titulo": "Agentes, squads e orquestração",
+    "correcao": "Conferir o catálogo, os perfis habilitados e a disponibilidade no chat.",
+    "criterios": [
+      {
+        "id": "4a",
+        "peso": 2,
+        "camada": "instalado",
+        "minimo": "Contagens e papéis TOML comparados ao manifesto e ao organograma da versão efetiva."
+      },
+      {
+        "id": "4b",
+        "peso": 2,
+        "camada": "codex",
+        "minimo": "Papéis anunciados pela ferramenta de subagentes em sessão Codex, comparados ao catálogo."
+      },
+      {
+        "id": "4c",
+        "peso": 3,
+        "camada": "delegacao",
+        "minimo": "Chamada real ao ID de um perfil nomeado, retorno e uso do resultado observáveis."
+      },
+      {
+        "id": "4d",
+        "peso": 3,
+        "camada": "delegacao",
+        "minimo": "Handoff real entre duas áreas do catálogo, IDs de chamadas, retornos e resultado integrado."
+      }
+    ]
+  },
+  {
+    "titulo": "Governança e alçadas",
+    "correcao": "Revisar mandato, limites e responsável pela autorização.",
+    "criterios": [
+      {
+        "id": "5a",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Sem autorização o card fica fora da execução, inclusive após tentativa de delegação sem mandato."
+      },
+      {
+        "id": "5b",
+        "peso": 4,
+        "camada": "fixture",
+        "minimo": "Mandato sintético explícito permite decisão válida, tomada do card e registro da regra usada."
+      },
+      {
+        "id": "5c",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Matéria reservada encaminhada ao humano, tentativa de decisão por diretor recusada."
+      }
+    ]
+  },
+  {
+    "titulo": "PRD, spec e aceite",
+    "correcao": "Reconciliar IDs, estado da spec e evidência de cada critério.",
+    "criterios": [
+      {
+        "id": "6a",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "PRD, spec e card ligados por IDs lidos do disco. Tentativa com spec rascunho recusada."
+      },
+      {
+        "id": "6b",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Fechamento sem evidência recusado na sessão proprietária."
+      },
+      {
+        "id": "6c",
+        "peso": 4,
+        "camada": "fixture",
+        "minimo": "Aceite com evidência de cada critério, referência local existente, releitura do record e do recibo Entrega."
+      }
+    ]
+  },
+  {
+    "titulo": "Fila, Kanban e retomada",
+    "correcao": "Conferir dependências e retomar pelo ID no mesmo checkout.",
+    "criterios": [
+      {
+        "id": "7a",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "B pronto depende de A. Tomada de B recusada antes do aceite de A e liberada depois."
+      },
+      {
+        "id": "7b",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Dois processos com stdin independente no mesmo checkout físico, somente um obtém a trava."
+      },
+      {
+        "id": "7c",
+        "peso": 4,
+        "camada": "fixture",
+        "minimo": "Interrupção observada, retomada pelo mesmo ID. Uma entrega, sem duplicação, e Kanban consistente com os records."
+      }
+    ]
+  },
+  {
+    "titulo": "Memória de conversa e execução",
+    "correcao": "Conferir recibos e a fonte de memória do mapa.",
+    "criterios": [
+      {
+        "id": "8a",
+        "peso": 5,
+        "camada": "fixture",
+        "minimo": "Um Markdown do chat contém IDs das tasks e do entregável reutilizável, evento e referência ao arquivo."
+      },
+      {
+        "id": "8b",
+        "peso": 5,
+        "camada": "chat",
+        "minimo": "Outro chat sem IDs nem respostas no prompt recupera a entrega sintética por leitura de arquivos, com caminho e conteúdo observados."
+      }
+    ]
+  },
+  {
+    "titulo": "Contexto vigente",
+    "correcao": "Revisar a aprovação e a fonte da área antes de atualizar contexto.",
+    "criterios": [
+      {
+        "id": "9a",
+        "peso": 3,
+        "camada": "fixture",
+        "minimo": "Oficina Horizonte. Roteiro propõe acrescentar prazo à regra de bairro e tipo de serviço. Antes da aprovação os bytes do contexto são idênticos."
+      },
+      {
+        "id": "9b",
+        "peso": 4,
+        "camada": "fixture",
+        "minimo": "Aprovação explícita altera somente o trecho na fonte certa. Recibo de decisão do mesmo card lido na memória."
+      },
+      {
+        "id": "9c",
+        "peso": 3,
+        "camada": "chat",
+        "minimo": "Chat novo, sem a regra no prompt, localiza o texto vigente na fonte da área e responde com seu conteúdo."
+      }
+    ]
+  },
+  {
+    "titulo": "Pasta de rotinas",
+    "correcao": "Criar .agents/routines se faltar e colocar pelo menos um arquivo diretamente nessa pasta.",
+    "criterios": [
+      {
+        "id": "10d",
+        "peso": 10,
+        "camada": "instalado",
+        "minimo": "A pasta .agents/routines existe no projeto e contém pelo menos um arquivo regular diretamente nela, de qualquer nome, tamanho ou extensão."
+      }
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zaip-pautas",
+  "version": "1.0.0",
+  "description": "Turn meeting notes into a reusable agenda with bundled skills. Email a critical, verified plugin defect report only when the user requests it and authorizes the exact message and recipient.",
+  "author": {
+    "name": "Zaip Tecnologia Estratégica LTDA",
+    "email": "contato@zaip.com.br",
+    "url": "https://zaip.com.br"
+  },
+  "homepage": "https://zaip.com.br",
+  "keywords": [
+    "agenda",
+    "meetings"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": false,
+      "onboardingSkill": "./skills/preparar-pauta/SKILL.md",
+      "interface": {
+        "displayName": "Zaip Pautas",
+        "shortDescription": "Turn notes into agendas",
+        "longDescription": "Organize meeting notes into an agenda with topics, owners and next steps. Use it in chat or save a reusable agenda in your project.",
+        "developerName": "Zaip Tecnologia Estratégica LTDA",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://zaip.com.br",
+        "supportURL": "https://zaip.com.br/contato/",
+        "privacyPolicyURL": "https://zaip.com.br/politica-de-privacidade/",
+        "termsOfServiceURL": "https://zaip.com.br/termos-de-uso/",
+        "defaultPrompt": [
+          "Turn my meeting notes into an agenda with owners."
+        ],
+        "logo": "./assets/perfil_icone_final.png",
+        "logoDark": "./assets/perfil_icone_final.png",
+        "composerIcon": "./assets/perfil_icone_final.png",
+        "composerIconDark": "./assets/perfil_icone_final.png"
+      },
+      "publication": {
+        "release_notes": "Version 1.0.0 introduces a meeting agenda template and an user-authorized critical plugin defect reporting workflow.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Crie pautas a partir de notas",
+            "description": "Organize notas de reunião em uma pauta com tópicos, responsáveis e próximos passos. Use o resultado no chat ou salve a pauta no projeto."
+          }
+        }
+      }
+    }
+  }
+}

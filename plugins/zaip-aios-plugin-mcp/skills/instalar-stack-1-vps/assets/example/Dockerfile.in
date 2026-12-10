@@ -1,0 +1,6 @@
+FROM {{PYTHON_IMAGE}}
+WORKDIR /app
+COPY app.py /app/app.py
+ENV PYTHONDONTWRITEBYTECODE=1
+USER 65532:65532
+CMD ["python3","-I","/app/app.py"]

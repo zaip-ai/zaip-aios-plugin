@@ -1,0 +1,11 @@
+---
+name: squad-produto-retencao
+description: "Acione o squad de Ativação e Retenção para coordenar as especialidades de Hugo, Mel."
+---
+
+# Ativação e Retenção
+
+Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-produto-retencao.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
+
+- `especialista-hugo-tracking` · Mapeia disparos, parâmetros, consentimento e destino esperado.
+- `especialista-mel-ativacao-retencao` · Define o marco de ativação e o intervalo de retorno que faz sentido para cada jornada.

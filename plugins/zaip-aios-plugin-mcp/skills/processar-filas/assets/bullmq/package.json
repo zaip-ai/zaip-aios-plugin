@@ -1,0 +1,9 @@
+{
+  "name": "stack-bullmq-worker",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "bullmq": "6.7.13",
+    "ioredis": "5.11.1"
+  }
+}

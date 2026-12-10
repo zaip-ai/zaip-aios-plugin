@@ -1,0 +1,393 @@
+# Catálogo de tarefas da edição 4.2.1
+
+São 334 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+
+## Primeiro uso e coordenação · 6
+
+- Atualizar memória da empresa — `atualizar-memoria-empresa`
+- Atualizar plugins usados — `atualizar-plugins-usados`
+- Coordenar um pedido com as perspectivas do ZAIP — `coordenar-trabalho`
+- Criar memória da empresa — `criar-memoria-empresa`
+- Entender ou preparar o projeto e configurar o ZAIP-AIOS como padrão — `entender-projeto`
+- Sincronizar Markdown e Word — `sincronizar-documentos`
+
+## Arquitetura de software · 29
+
+- Instalar a stack em uma VPS — `instalar-stack-1-vps`
+- Proteger uma VPS e os seus painéis — `proteger-stack-1-vps`
+- Instalar a stack em duas VPS — `instalar-stack-2-vps`
+- Proteger a comunicação entre duas VPS — `proteger-stack-2-vps`
+- Configurar domínios e rotas da stack — `configurar-dominios-da-stack`
+- Configurar Supabase por ambiente — `configurar-supabase-por-ambiente`
+- Ensaiar a restauração da stack — `ensaiar-restauracao-da-stack`
+- Promover uma VPS de contingência — `promover-vps-de-contingencia`
+- Reconciliar infraestrutura com Terraform — `reconciliar-infra-terraform`
+- Check-up da instalação de infraestrutura — `checkup-infra`
+- Configurar o painel de filas Bull Board — `configurar-bull-board`
+- Checar disponibilidade com Uptime Kuma — `checar-disponibilidade-kuma`
+- Configurar acesso do agente ao Grafana — `configurar-acesso-grafana`
+- Resumir consumo do servidor — `resumir-consumo-servidor`
+- Auditar a cobertura do backend no Grafana — `auditar-cobertura-grafana`
+- Consultar métricas do servidor pelo Grafana — `consultar-metricas-grafana`
+- Testar capacidade e estresse controlado do servidor — `testar-capacidade-servidor`
+- Atualizar guia de arquitetura — `atualizar-guia-de-arquitetura`
+- Avaliar prontidão operacional — `avaliar-prontidao-aplicacao`
+- Criar guia de arquitetura — `criar-guia-de-arquitetura`
+- Definir uma estratégia de cache — `definir-cache`
+- Desenhar a arquitetura de uma mudança — `desenhar-arquitetura`
+- Instrumentar uma aplicação — `instrumentar-aplicacao`
+- Monitorar infraestrutura com Grafana — `monitorar-infraestrutura`
+- Planejar infraestrutura e hospedagem — `planejar-infraestrutura`
+- Preparar configuração Cloudflare — `preparar-cloudflare`
+- Projetar filas e tarefas assíncronas — `processar-filas`
+- Refatorar ou migrar código existente — `refatorar-projeto`
+- Separar comandos e consultas com CQRS — `separar-comandos-consultas`
+
+## Stack e convenções de desenvolvimento · 32
+
+- Auditar sobreposição de skills — `auditar-sobreposicao-skills`
+- Documentar uma API com Swagger UI — `documentar-api-swagger`
+- Criar um MCP remoto com tools configuráveis — `criar-mcp-remoto`
+- Criar o MCP de suporte de um plugin ZAIP para OpenAI — `criar-mcp-plugin-openai`
+- Configurar o GitHub do projeto — `configurar-github`
+- Publicar a entrega no GitHub — `deploy-github`
+
+- Atualizar API HTTP — `atualizar-api-http`
+- Atualizar dependências de um projeto — `atualizar-dependencias`
+- Atualizar guia de stack — `atualizar-guia-de-stack`
+- Atualizar MCP local — `atualizar-mcp-local`
+- Atualizar plugin portátil — `atualizar-plugin`
+- Corrigir codificação de texto — `corrigir-codificacao-texto`
+- Criar uma API HTTP — `criar-api-http`
+- Criar guia de stack — `criar-guia-de-stack`
+- Criar um MCP local — `criar-mcp-local`
+- Criar plugin portátil — `criar-plugin`
+- Implementar interfaces e fluxos de frontend — `desenvolver-frontend`
+- Diagnosticar desempenho de serviços — `diagnosticar-performance-aplicacao`
+- Implementar lógica de backend — `implementar-backend`
+- Implementar uploads e acesso a arquivos — `implementar-uploads`
+- Integrar APIs e webhooks — `integrar-apis-webhooks`
+- Investigar um problema — `investigar-problema`
+- Implementar autorização e isolamento por conta — `isolar-acesso-por-conta`
+- Preparar uma migração de banco de dados — `migrar-banco`
+- Modelar entidades e relações — `modelar-dados`
+- Otimizar imagens para entrega web — `otimizar-imagens`
+- Otimizar desempenho da web — `otimizar-performance-web`
+- Planejar testes e dados de teste — `planejar-testes`
+- Preparar ambiente de desenvolvimento — `preparar-ambiente-dev`
+- Preparar a execução em contêiner — `preparar-container`
+- Preparar entrega com GitHub Actions — `preparar-pipeline-github`
+- Revisar uma entrega — `revisar-entrega`
+
+## Brandbook e processo de marca · 7
+
+- Aplicar identidade de marca — `aplicar-identidade-de-marca`
+- Atualizar brandbook — `atualizar-brandbook`
+- Atualizar conteúdo fotográfico para uma marca — `atualizar-ensaio-fotografico`
+- Atualizar plataforma de marca — `atualizar-plataforma-de-marca`
+- Criar brandbook — `criar-brandbook`
+- Criar conteúdo fotográfico para uma marca — `criar-ensaio-fotografico`
+- Criar plataforma de marca — `criar-plataforma-de-marca`
+
+## Design de produto e experiência · 10
+
+- Atualizar guia de design de produto — `atualizar-guia-de-design`
+- Atualizar imagem ou foto — `atualizar-imagem`
+- Atualizar landing page — `atualizar-landing-page`
+- Criar guia de design de produto — `criar-guia-de-design`
+- Criar imagem ou foto — `criar-imagem`
+- Criar uma landing page — `criar-landing-page`
+- Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
+- Melhorar formulários de landing page — `melhorar-formulario-lp`
+- Otimizar um site de ponta a ponta — `otimizar-site`
+- Reproduzir ou redesenhar uma interface — `redesenhar-interface`
+- Revisar prontidão de um site — `revisar-prontidao-site`
+
+## Design system · 4
+
+- Atualizar guia de design system — `atualizar-guia-de-design-system`
+- Criar guia de design system — `criar-guia-de-design-system`
+- Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
+- Organizar e aplicar um design system — `organizar-design-system`
+
+## Estratégia e processo de marketing · 34
+
+- Adaptar uma fonte aprovada para vários canais — `adaptar-conteudo-multicanal`
+- Analisar concorrentes para uma decisão de oferta — `analisar-concorrencia`
+- Analisar campanhas de Google Ads — `analisar-campanhas-google-ads`
+- Analisar campanhas de Meta Ads — `analisar-campanhas-meta`
+- Comparar campanhas de mídia paga — `analisar-midia-multicanal`
+- Atualizar calendário editorial multicanal — `atualizar-calendario-editorial`
+- Atualizar conteúdo orgânico para Instagram — `atualizar-conteudo-instagram`
+- Atualizar conteúdo para LinkedIn — `atualizar-conteudo-linkedin`
+- Atualizar copy de anúncio para Meta Ads — `atualizar-copy-anuncio-meta`
+- Atualizar copy de conteúdo em texto — `atualizar-copy-conteudo`
+- Atualizar copy para site ou landing page — `atualizar-copy-site`
+- Atualizar criativo visual de anúncio para Instagram — `atualizar-criativo-anuncio-instagram`
+- Atualizar plano de marketing — `atualizar-plano-de-marketing`
+- Auditar SEO e visibilidade de busca — `auditar-seo`
+- Checar Pixel do Facebook e Conversions API — `checar-pixel-meta`
+- Instrumentar eventos no GA4 — `configurar-ga4`
+- Revisar e preparar um contêiner GTM — `configurar-gtm`
+- Criar calendário editorial multicanal — `criar-calendario-editorial`
+- Criar conteúdo orgânico para Instagram — `criar-conteudo-instagram`
+- Criar conteúdo para LinkedIn — `criar-conteudo-linkedin`
+- Criar copy de anúncio para Meta Ads — `criar-copy-anuncio-meta`
+- Criar, avaliar e reescrever uma oferta pela equação de valor de Hormozi — `criar-oferta-irresistivel`
+- Escrever ou adaptar copy comercial entre canais — `escrever-copy`
+- Criar copy de conteúdo em texto — `criar-copy-conteudo`
+- Criar copy para site ou landing page — `criar-copy-site`
+- Criar criativo visual de anúncio para Instagram — `criar-criativo-anuncio-instagram`
+- Criar plano de marketing — `criar-plano-de-marketing`
+- Planejar e revisar Google Ads — `google-ads`
+- Medir conversões do Google Ads — `medir-conversoes-google-ads`
+- Conferir Pixel e Conversions API — `medir-conversoes-meta`
+- Planejar e revisar Meta Ads — `meta-ads`
+- Otimizar investimento em mídia — `otimizar-midia-paga`
+- Planejar uma campanha — `planejar-campanha`
+- Redigir e conferir um e-mail — `preparar-email`
+
+## Playbook de vendas · 17
+
+- Priorizar contas para prospecção — `priorizar-contas-prospeccao`
+- Analisar desempenho de vendedores — `analisar-desempenho-vendedores`
+- Analisar vendas e receita — `analisar-vendas`
+- Atualizar plano de vendas — `atualizar-plano-de-vendas`
+- Atualizar playbook de vendas — `atualizar-playbook-de-vendas`
+- Atualizar previsão de receita comercial — `atualizar-previsao-receita`
+- Atualizar processo comercial de receita previsível — `atualizar-processo-receita-previsivel`
+- Atualizar roteiro de conversa comercial — `atualizar-roteiro-comercial`
+- Atualizar roteiro de descoberta SPIN Selling — `atualizar-roteiro-spin-selling`
+- Criar plano de vendas — `criar-plano-de-vendas`
+- Criar playbook de vendas — `criar-playbook-de-vendas`
+- Criar previsão de receita comercial — `criar-previsao-receita`
+- Criar processo comercial de receita previsível — `criar-processo-receita-previsivel`
+- Criar roteiro de conversa comercial — `criar-roteiro-comercial`
+- Criar roteiro de descoberta SPIN Selling — `criar-roteiro-spin-selling`
+- Estruturar qualificação e passagem para vendas — `estruturar-vendas-crm`
+- Priorizar carteira e próximos contatos — `priorizar-carteira`
+
+## Estratégia de growth e RevOps · 11
+
+- Analisar conversões e gargalos de funil — `analisar-funil`
+- Atualizar estratégia de growth — `atualizar-estrategia-de-growth`
+- Atualizar plano anual de growth — `atualizar-plano-anual-growth`
+- Atualizar plano de otimização de conversão — `atualizar-plano-cro`
+- Atualizar plano de testes A/B — `atualizar-plano-testes-ab`
+- Criar estratégia de growth — `criar-estrategia-de-growth`
+- Criar plano anual de growth — `criar-plano-anual-growth`
+- Criar plano de otimização de conversão — `criar-plano-cro`
+- Criar plano de testes A/B — `criar-plano-testes-ab`
+- Otimizar conversão de uma página — `otimizar-conversao-lp`
+- Desenhar experimentos de crescimento e RevOps — `planejar-growth-revops`
+
+## Operações e passagem de trabalho · 18
+
+- Auditar automações em operação — `auditar-automacoes`
+- Atualizar apresentação executiva (PowerPoint por exemplo ou design system) — `atualizar-apresentacao-executiva`
+- Atualizar automação de um processo — `atualizar-automacao`
+- Atualizar documento — `atualizar-documento`
+- Atualizar manual de operações — `atualizar-manual-de-operacoes`
+- Atualizar skill portátil — `atualizar-skill`
+- Conferir um deploy em produção — `checar-deploy-producao`
+- Consultar documentação técnica — `consultar-documentacao-tecnica`
+- Criar apresentação executiva (PowerPoint por exemplo ou design system) — `criar-apresentacao-executiva`
+- Criar automação de um processo — `criar-automacao`
+- Criar documento — `criar-documento`
+- Criar manual de operações — `criar-manual-de-operacoes`
+- Criar uma skill portátil — `criar-skill`
+- Documentar um processo ou padronizar um POP em Word — `documentar-processo`
+- Preparar conexão com ferramentas — `planejar-integracao-ferramentas`
+- Planejar backup e recuperação — `planejar-recuperacao`
+- Preparar notas de versão — `preparar-notas-de-versao`
+- Preparar reunião e registrar decisões — `preparar-reuniao`
+
+## Análise de dados e indicadores · 11
+
+- Analisar dados fornecidos — `analisar-dados`
+- Analisar dados do Google Analytics 4 — `analisar-dados-ga4`
+- Atualizar plano de análise de dados — `atualizar-plano-de-analise`
+- Atualizar relatório — `atualizar-relatorio`
+- Calcular CPL, CPO e CPV — `calcular-cpl-cpo-cpv`
+- Checar o tagueamento do Google Analytics — `checar-tagueamento-ga4`
+- Criar plano de análise de dados — `criar-plano-de-analise`
+- Criar relatório — `criar-relatorio`
+- Analisar o resultado de um teste A/B — `ler-teste-ab`
+- Planejar métricas e conversões — `planejar-mensuracao`
+- Produzir um relatório de indicadores — `relatar-indicadores`
+
+## Governança de processos · 6
+
+- Atualizar matriz de governança — `atualizar-matriz-de-governanca`
+- Analisar a segurança de um repositório — `auditar-seguranca-repositorio`
+- Criar matriz de governança — `criar-matriz-de-governanca`
+- Organizar segredos e configuração de ambiente — `gerir-segredos`
+- Revisar uma integração da plataforma Meta — `revisar-integracao-meta`
+- Revisar controles da aplicação — `revisar-seguranca-aplicacao`
+
+## Definição de produto · 6
+
+- Apoiar uma decisão — `apoiar-decisao`
+- Atualizar brief de produto — `atualizar-brief-de-produto`
+- Criar brief de produto — `criar-brief-de-produto`
+- Check-up de Instalação do ZAIP-AIOS — `validar-instalacao-zaip-aios`
+- Executar testes de qualidade da entrega — `executar-qa-entrega`
+- Planejar uma mudança — `planejar-mudanca`
+
+## Central de canais e operações omnichannel · 24
+
+- Conectar CRM ao projeto — `conectar-crm`
+- Criar um plugin privado do Kommo CRM para o ChatGPT — `criar-plugin-kommo-crm`
+- Configurar o Kommo passo a passo com Computer Use — `configurar-kommo-pelo-navegador`
+- Conectar uma caixa de e-mail — `conectar-email`
+- Conectar Messenger de uma Página — `conectar-facebook-messenger`
+- Conectar uma propriedade GA4 — `conectar-ga4`
+- Conectar Google Ads por MCP ou API — `conectar-google-ads`
+- Configurar leitura e edição de campanhas do Google Ads no ChatGPT — `configurar-google-ads-mcp-no-chatgpt`
+- Conectar Instagram profissional — `conectar-instagram`
+- Conectar Meta Ads por MCP ou API — `conectar-meta-ads`
+- Cadastrar o Meta Ads MCP – Gestão ZAIP-AIOS no ChatGPT pelo navegador — `configurar-meta-ads-mcp-no-chatgpt`
+- Conectar um serviço por API, MCP ou plugin — `conectar-servico-api-mcp`
+- Conectar um canal do YouTube — `conectar-youtube`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Monitorar comentários do Instagram — `monitorar-comentarios-instagram`
+- Monitorar comentários em vídeos do YouTube — `monitorar-comentarios-youtube`
+- Monitorar directs do Instagram — `monitorar-directs-instagram`
+- Monitorar mensagens do Facebook Messenger — `monitorar-messenger-facebook`
+- Executar uma tarefa pelo Dot ou Codex — `operar-com-dot`
+- Resumir tarefas por status e período — `resumir-tarefas`
+- Organizar o dia de trabalho no Dot ou Codex — `organizar-dia-de-trabalho`
+- Publicar uma peça no Instagram — `publicar-instagram`
+- Responder a uma interação pelo canal correto — `responder-interacao-canal`
+- Registrar uma interação no CRM — `sincronizar-lead-crm`
+- Triar atendimento omnichannel — `triar-caixa-omnichannel`
+
+## Especialistas por função · 42
+
+- Lucia · Estrategista de marketing — `especialista-lucia-marketing`
+- Sol · Gestora de redes sociais e comunidade — `especialista-sol-social-comunidade`
+- Enzo · Especialista em mídia paga — `especialista-enzo-midia-paga`
+- Iris · Especialista em otimização de conversão — `especialista-iris-cro`
+- Dani · SDR de qualificação de leads — `especialista-dani-sdr`
+- Aaron · Especialista em vendas — `especialista-aaron-vendas`
+- Theo · Executivo de desenvolvimento de negócios — `especialista-theo-parcerias`
+- Gabi · Analista de dados de receita — `especialista-gabi-dados`
+- Ana · Diretora de Growth — `especialista-ana-growth`
+- Marina · Analista de Recursos Humanos — `especialista-marina-pessoas`
+- Caio · Gerente de implantação — `especialista-caio-implantacao`
+- Clara · Diretora de Operações — `especialista-clara-operacoes`
+- Lia · Redatora técnica — `especialista-lia-redacao`
+- Maia · Gerente de sucesso do cliente — `especialista-maia-sucesso-cliente`
+- Nina · Analista de suporte ao cliente — `especialista-nina-atendimento`
+- Gui · Especialista em qualidade de entrega — `especialista-gui-qualidade`
+- Paula · Auditora de qualidade — `especialista-paula-qualidade`
+- Manu · Diretora de Produto — `especialista-manu-direcao-produto`
+- Bia · Gerente de produto — `especialista-bia-produto`
+- Robert · Estrategista de marca — `especialista-robert-branding`
+- Lara · Designer de marca — `especialista-lara-design-marca`
+- Elisa · Designer de produto — `especialista-elisa-design`
+- Ravi · Pesquisador de experiência do usuário — `especialista-ravi-pesquisa-experiencia`
+- Hugo · Especialista em mensuração digital — `especialista-hugo-tracking`
+- Mel · Especialista em ativação e retenção de produto — `especialista-mel-ativacao-retencao`
+- Rafa · Diretor de Tecnologia — `especialista-rafa-lideranca-tecnica`
+- Nanda · Engenheira principal de software — `especialista-nanda-engenharia`
+- Doug · Engenheiro de front-end — `especialista-doug-frontend`
+- Jonny · Desenvolvedor web — `especialista-jonny-sites`
+- Leo · Engenheiro de plataforma — `especialista-leo-plataforma`
+- Tati · Engenheira de refatoração — `especialista-tati-refatoracao`
+- Dan · Engenheiro de infraestrutura em nuvem — `especialista-dan-infraestrutura`
+- Luiz · Auditor de segurança — `especialista-luiz-seguranca`
+- Danilo · Engenheiro de integração de dados — `especialista-danilo-integracao-dados`
+- Will · Engenheiro de dados — `especialista-will-engenharia-dados`
+- John · Diretor Financeiro — `especialista-john-financas`
+- Dave · Diretor executivo — `especialista-dave-direcao-executiva`
+- Ivo · Analista de tesouraria e faturamento — `especialista-ivo-tesouraria`
+- Cora · Analista contábil e fiscal — `especialista-cora-contabil-fiscal`
+- Helena · Analista de operações jurídicas — `especialista-helena-contratos`
+- Renata · Especialista em governança e compliance — `especialista-renata-governanca`
+- Vera · Especialista em pagamentos e assinaturas — `especialista-vera-payments-billing`
+
+## Squads · 20
+
+- Marketing de Conteúdo e Comunidade — `squad-growth-conteudo`
+- Aquisição e Performance — `squad-growth-aquisicao`
+- Vendas e Parcerias — `squad-growth-vendas`
+- Dados e RevOps — `squad-growth-revops`
+- Pessoas e Administração — `squad-operacoes-pessoas`
+- Implantação e Entrega de Serviços — `squad-operacoes-entrega`
+- Sucesso do Cliente e Atendimento — `squad-operacoes-clientes`
+- Qualidade e Auditoria da Entrega — `squad-operacoes-qualidade`
+- Estratégia e Portfólio — `squad-produto-portfolio`
+- Branding e Design de Marca — `squad-produto-branding`
+- Pesquisa e Design de Experiência — `squad-produto-experiencia`
+- Ativação e Retenção — `squad-produto-retencao`
+- Engenharia de Produto e Web — `squad-tecnologia-engenharia`
+- Plataforma e Integrações — `squad-tecnologia-plataforma`
+- TI, Infraestrutura e Segurança — `squad-tecnologia-infra`
+- Engenharia de Dados — `squad-tecnologia-dados`
+- Estratégia, Planejamento e Capital — `squad-gestao-estrategia`
+- Financeiro, Contábil e Fiscal — `squad-gestao-financeiro`
+- Jurídico, Compliance e Riscos — `squad-gestao-juridico`
+- Payments e Billing — `squad-gestao-payments-billing`
+
+## Métodos de negócio · 33
+
+- Montar e acompanhar o plano de desenvolvimento individual de cada líder — `montar-pdi-de-lideranca`
+- Pesquisar perfis DISC e MBTI e acordos entre líderes — `pesquisar-perfis-disc-mbti`
+- Montar um ciclo de avaliação de desempenho e potencial com Nine Box — `montar-avaliacao-nine-box`
+- Preparar, revisar ou ensaiar uma conversa de feedback QOICA — `preparar-feedback-qoica`
+- Investigar causas e subcausas com o Diagrama de Ishikawa — `montar-diagrama-de-ishikawa`
+- Sintetizar entrevistas no Mapa da Empatia — `montar-mapa-da-empatia`
+- Testar uma hipótese e registrar o aprendizado no Canvas da Validação — `montar-canvas-da-validacao`
+- Preencher e revisar a matriz SWOT (FOFA) para orientar uma decisão — `analisar-swot`
+- Criar um negócio a partir dos meios disponíveis com Effectuation — `aplicar-effectuation`
+- Avaliar saúde de uma conta e risco de renovação — `avaliar-saude-da-conta`
+- Conciliar movimentações financeiras — `conciliar-movimentacoes-financeiras`
+- Conduzir um chamado até a resolução — `conduzir-chamado-ate-resolucao`
+- Conduzir implantação e aceite de serviços — `conduzir-implantacao-de-servico`
+- Coordenar admissão, mudança de função ou desligamento — `coordenar-movimentacao-de-pessoas`
+- Investigar pagamento confirmado e acesso bloqueado — `diagnosticar-cobranca-e-acesso`
+- Preparar faturamento por marco aceito — `preparar-faturamento-de-servicos`
+- Estruturar e testar um negócio com o Alpa Canvas até o pitch deck — `montar-alpa-canvas`
+- Desenhar como a operação cria, entrega e captura valor — `montar-business-model-canvas`
+- Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
+- Priorizar as hipóteses de uma startup e o primeiro teste — `montar-lean-canvas`
+- Recortar um piloto com jornada, métricas, custo e prazo — `montar-mvp-canvas`
+- Montar ou retomar o Project Model Canvas em cinco etapas — `montar-pm-canvas`
+- Preparar fechamento contábil — `preparar-fechamento-contabil`
+- Projetar caixa por período — `projetar-caixa-e-cenarios`
+- Qualificar uma parceria comercial — `qualificar-parceria-comercial`
+- Revisar contrato contra a proposta aprovada — `revisar-contrato-comercial`
+- Validar tracking do evento de origem ao destino — `validar-tracking-ponta-a-ponta`
+
+- Criar kit de marca — `criar-kit-de-marca`
+- Planejar entrevista de produto — `planejar-entrevista-de-produto`
+- Sintetizar entrevistas — `sintetizar-entrevistas`
+- Testar usabilidade de protótipo — `testar-usabilidade-prototipo`
+- Definir marco de ativação — `definir-marco-de-ativacao`
+- Analisar retenção por coorte — `analisar-retencao-por-coorte`
+
+## Aplicativos conectados, criação de plugins ZAIP e suporte · 22
+
+- Medir o resultado de um disparo no Brevo — `analisar-campanha-brevo`
+- Comparar campanhas no ChatGPT Ads Manager — `comparar-campanhas-chatgpt-ads`
+- Compor uma música de campanha no Suno — `compor-musica-suno`
+- Apurar faturas em aberto no Stripe — `conciliar-faturas-stripe`
+- Identificar o Worker que atende uma URL — `conferir-rota-worker-cloudflare`
+- Criar uma imagem de produto no Higgsfield — `criar-imagem-produto-higgsfield`
+- Criar um plugin da ZAIP — `criar-plugin-zaip`
+- Diagnosticar a saúde de um projeto Supabase — `diagnosticar-saude-supabase`
+- Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
+- Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
+- Gerar um vídeo com apresentador no HeyGen — `gerar-video-avatar-heygen`
+- Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
+- Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
+- Produzir locução com o ElevenCreative — `produzir-locucao-elevencreative`
+- Enviar um relato de erro à ZAIP — `reportar-erro-zaip`
+- Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
+- Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
+- Revisar testes de um agente de voz no ElevenLabs — `revisar-testes-agente-elevenlabs`
+- Priorizar achados existentes do Daybreak — `triar-achados-daybreak`

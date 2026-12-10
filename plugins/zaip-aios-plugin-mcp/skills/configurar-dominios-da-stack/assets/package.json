@@ -1,0 +1,11 @@
+{
+  "name": "api-docs-example",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build-docs.mjs"
+  },
+  "dependencies": {
+    "swagger-ui-dist": "5.36.0"
+  }
+}

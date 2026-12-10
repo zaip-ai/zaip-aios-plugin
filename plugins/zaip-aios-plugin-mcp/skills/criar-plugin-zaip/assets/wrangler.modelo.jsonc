@@ -1,0 +1,14 @@
+{
+  "name": "zaip-pautas-mcp",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": { "ENDPOINT": "https://plugin.zaip.com.br/mcp-pautas" },
+  "routes": [
+    { "pattern": "https://plugin.zaip.com.br/mcp-pautas", "zone_name": "zaip.com.br" }
+  ],
+  "services": [
+    { "binding": "SUPORTE", "service": "zaip-plugin-mcp" }
+  ]
+}

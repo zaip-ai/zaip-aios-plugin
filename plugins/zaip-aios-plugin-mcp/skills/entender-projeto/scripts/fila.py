@@ -1,0 +1,785 @@
+"""Fila local ZAIP. Execute com Python 3.10+ na raiz preparada."""
+import argparse
+from contextlib import contextmanager, nullcontext
+from datetime import date, datetime, timezone
+from graphlib import CycleError, TopologicalSorter
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
+from tempfile import NamedTemporaryFile
+from uuid import uuid4
+
+sys.dont_write_bytecode = True
+from alcadas import DOMINIOS, SITUACOES, assinatura, conferir, destino
+
+
+AREAS = "business branding design marketing sales growth product architecture operations development data governance channels".split()
+OPTIONAL_AREAS = ("finance", "legal", "people", "compliance", "customer-success", "administration")
+AREAS.extend(OPTIONAL_AREAS)
+LOCK = ".agents/tools/fila.lock"
+BACKLOG = ".agents/tools/backlog.lock"
+DRAFT, READY, ACTIVE, DONE, BLOCKED = "Rascunho", "Pronto", "Em execução", "Concluído", "Bloqueado"
+
+
+def local(path, directory=False):
+    """Recuse links, junções, arquivos especiais e hard links antes de acessar."""
+    for part in (*reversed(path.parents), path):
+        try:
+            info = part.lstat()
+        except FileNotFoundError:
+            continue
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError(f"Caminho indireto: {part}")
+        if directory or part != path:
+            valid = stat.S_ISDIR(info.st_mode)
+        else:
+            valid = stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+        if not valid:
+            raise ValueError(f"Destino incompatível: {part}")
+    return path
+
+
+def paths(root):
+    def select(*candidates):
+        present = [p for p in candidates if local(p, True).exists()]
+        if len(present) > 1:
+            raise ValueError("Fontes conflitantes: " + ", ".join(map(str, present)))
+        return present[0] if present else candidates[0]
+
+    agents = root / ".agents"
+    context = agents / "context"
+    areas = {area: select(context / area, agents / area) for area in AREAS if area != "architecture"}
+    areas["architecture"] = select(areas["development"] / "architecture", context / "architecture", agents / "architecture")
+    memory = select(agents / "memories", agents / "records")
+    return {**areas, **{kind: local(memory / kind, True) for kind in ("tasks", "specs", "prds", "conversations", "decisoes", "entregas", "analises")}}
+
+
+def identifier(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", value) or Path(value).is_reserved():
+        raise ValueError(f"ID inválido: {value}")
+    return value
+
+
+def dated_path(folder, timestamp, key):
+    day = date.fromisoformat(timestamp[:10])
+    parts = [str(day.year), str(day.month), str(day.day)]
+    return local(folder.joinpath(*parts, "_".join(parts) + "_" + key + ".md"))
+
+
+def markdown_path(folder, key, timestamp):
+    if identifier(key).casefold() == "readme":
+        raise ValueError("ID reservado para o guia.")
+    flat = local(folder / (key + ".md"))
+    today = dated_path(folder, timestamp, key)
+    matches = [flat] if flat.exists() else []
+    for candidate in folder.glob(f"[0-9]*/*/*/*_{key}.md"):
+        parts = candidate.relative_to(folder).parts[:3]
+        if all(part.isdecimal() for part in parts) and candidate.name == "_".join(parts) + "_" + key + ".md":
+            matches.append(local(candidate))
+    if len(matches) > 1:
+        raise ValueError(f"Mais de um registro para o ID {key}.")
+    return matches[0] if matches else today
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def emit(value):
+    print(json.dumps(value, ensure_ascii=True), flush=True)
+
+
+def atomic(path, data, create=False):
+    local(path)
+    with NamedTemporaryFile(dir=path.parent, prefix=".zaip-write-", suffix=".tmp", delete=False) as tmp:
+        stage = Path(tmp.name)
+    try:
+        stage.write_bytes(data)
+        if create:
+            if os.name == "nt":
+                os.rename(stage, path)
+            else:
+                os.link(stage, path)
+        else:
+            stage.chmod(stat.S_IMODE(path.stat().st_mode))
+            os.replace(stage, path)
+    finally:
+        stage.unlink(missing_ok=True)
+
+
+@contextmanager
+def exclusive(root, filename=LOCK):
+    # Um inode estável por checkout. O SO solta a trava ao encerrar o processo.
+    with local(root / filename).open("r+b", buffering=0) as file:
+        if os.name == "nt":
+            import msvcrt
+            try:
+                mode = msvcrt.LK_LOCK if filename == BACKLOG else msvcrt.LK_NBLCK
+                msvcrt.locking(file.fileno(), mode, 1)
+            except OSError as exc:
+                raise ValueError("Fila ocupada ou trava indisponível.") from exc
+        else:
+            import fcntl
+            try:
+                mode = fcntl.LOCK_EX if filename == BACKLOG else fcntl.LOCK_EX | fcntl.LOCK_NB
+                fcntl.flock(file, mode)
+            except BlockingIOError as exc:
+                raise ValueError("Fila ocupada.") from exc
+        yield
+
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def strings(values):
+    return isinstance(values, list) and all(nonempty(v) for v in values)
+
+
+def check_files(root, references):
+    for ref in references:
+        if re.fullmatch(r"https?://[^\s/]+(?:/\S*)?|id:\S+", ref):
+            continue
+        if re.fullmatch(r"[\w-]+", ref):
+            continue  # IDs legados. Arquivos sem extensão usam arquivo:nome.
+        name = ref.removeprefix("arquivo:")
+        path = Path(name)
+        if not name or path.anchor or ".." in path.parts or ":" in name or not local(root / path).is_file():
+            raise ValueError(f"Referência de arquivo local inválida ou ausente: {ref}")
+
+
+def receipt_for(layout, card, kind):
+    from conversa import load_state, milestone_file
+
+    receipt = card.get("registro_memoria", {})
+    if "pendencia_memoria" in card or (kind == "Entrega" and card["estado"] != DONE):
+        raise ValueError(f"Card sem {kind} confirmada: {card['id']}")
+    key = identifier(receipt.get("conversa"))
+    path = markdown_path(layout["conversations"], key, now())
+    if receipt.get("arquivo") != path.relative_to(Path.cwd()).as_posix():
+        raise ValueError("Arquivo do recibo divergente da conversa.")
+    data = path.read_bytes()
+    state, _ = load_state(path, data)
+    event = state["fila"].get(receipt.get("evento"), {})
+    if (event.get("task") != card["id"] or event.get("tipo") != kind
+            or (kind == "Entrega" and event.get("entregavel") != "fila/" + card["id"])):
+        raise ValueError("O evento do recibo diverge do card ou do tipo registrado na conversa.")
+    category = "entregas" if kind == "Entrega" else "decisoes"
+    entry = state.get("marcos", {}).get(category, {}).get(receipt["evento"])
+    if entry is not None:
+        file, expected = milestone_file(path, category, receipt["evento"], entry)
+        if file.read_bytes().replace(b"\r\n", b"\n") != expected:
+            raise ValueError("O recibo datado do marco diverge da conversa.")
+    return {**receipt, "task": card["id"], "tipo": kind}
+
+
+def read_cards(layout):
+    folder = layout["tasks"]
+    cards = {}
+    for path in sorted(folder.iterdir()):
+        if path.name.lower() in ("readme.md", ".gitkeep") or path.match(".zaip-write-*.tmp"):
+            continue
+        if path.suffix != ".json":
+            raise ValueError(f"Record sem leitor compatível: {path}")
+        card = json.loads(local(path).read_bytes())
+        if not isinstance(card, dict) or card.get("format") != "zaip-task-1":
+            raise ValueError(f"Record sem leitor compatível: {path}")
+        key = identifier(card.get("id"))
+        if (path.name != key + ".json" or card.get("format") != "zaip-task-1"
+                or card["estado"] not in (DRAFT, READY, ACTIVE, DONE, BLOCKED, "Cancelado", "Falhado")
+                or card["area"] not in AREAS or not nonempty(card["escopo"])
+                or not strings(card["criterios"]) or not card["criterios"]
+                or not strings(card["depende"]) or not isinstance(card["tentativas"], list)):
+            raise ValueError(f"Record incompatível: {path}")
+        if card["estado"] == DONE:
+            last = card["tentativas"][-1] if card["tentativas"] else {}
+            proof = last.get("evidencias", {})
+            if (last.get("estado") != DONE or not nonempty(last.get("resultado"))
+                    or set(proof) != set(card["criterios"]) or not all(map(nonempty, proof.values()))):
+                raise ValueError(f"Aceite sem evidência: {path}")
+            if "escopo_sha256" in last and scope_hash(card) != last["escopo_sha256"]:
+                raise ValueError(f"Escopo alterado após o aceite: {path}")
+        cards[key] = card
+    return cards
+
+
+def graph(cards):
+    dependencies = {key: card["depende"] for key, card in cards.items()}
+    for deps in dependencies.values():
+        for dep in deps:
+            if dep not in cards:
+                raise ValueError(f"Dependência ausente: {dep}")
+    try:
+        TopologicalSorter(dependencies).prepare()
+    except CycleError as exc:
+        raise ValueError("Ciclo: " + " -> ".join(exc.args[1])) from exc
+
+
+def spec_revision(layout, card):
+    if not card["spec"]:
+        return None
+    path = markdown_path(layout["specs"], card["spec"], now())
+    body = path.read_bytes()
+    states = [line.strip() for line in body.decode("utf-8-sig").splitlines() if line.strip().startswith("Estado:")]
+    if states != ["Estado: Aprovada"]:
+        raise ValueError(f"Spec aguarda aprovação: {path}")
+    return sha256(body).hexdigest()
+
+
+def scope_hash(card):
+    fields = ("id", "area", "escopo", "criterios", "spec", "depende")
+    scope = {key: card[key] for key in fields}
+    if "mudanca_regra" in card:
+        scope["mudanca_regra"] = card["mudanca_regra"]
+    return sha256(json.dumps(scope, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+
+
+def approval(layout, card, reapprove=False):
+    revision = spec_revision(layout, card)
+    fingerprint = scope_hash(card)
+    decision = card.get("decisao")
+    if decision and decision["por"] != "humano":
+        check = conferir(local(layout["governance"] / "mandato-ceo.md"), decision, card, revision)
+        if decision.get("regra_sha256") != check:
+            raise ValueError("Regra de alçada alterada. Reconfirme a decisão.")
+    if not reapprove and (revision != card.get("spec_aprovada") or fingerprint != card.get("escopo_aprovado")):
+        raise ValueError("Escopo ou spec sem aprovação vigente. Reconfirme a autorização deste card.")
+    return revision, fingerprint
+
+
+def save(layout, card, create=False, previous=None):
+    path = local(layout["tasks"] / (identifier(card["id"]) + ".json"))
+    old = path.read_bytes() if path.exists() else None
+    if previous is not None and old != previous:
+        raise ValueError(f"Record editado fora da sessão: {path}. Interrompa e reconcilie pelo ID.")
+    prior = json.loads(old) if old else None
+    def stage(value):
+        if value and value["estado"] == ACTIVE and value["tentativas"][-1].get("fase") == "Verificação":
+            return "Verificação"
+        return value["estado"] if value else None
+    if stage(prior) != stage(card):
+        instant = now()
+        card.setdefault("movimentos", []).append({"estado":stage(card), "em":instant})
+        if create:
+            card["criada_em"] = instant
+    data = (json.dumps(card, ensure_ascii=False, indent=2) + "\n").encode()
+    atomic(path, data, create)
+    return data
+
+
+def context_change(layout, card, change, applied_hash=None, reviewed_revision=None):
+    if not isinstance(change, dict) or set(change) != {"arquivo", "revisao", "anterior", "vigente"}:
+        raise ValueError("A mudança exige arquivo, revisao SHA-256, anterior e vigente.")
+    if not all(nonempty(v) for v in change.values()) or change["anterior"] == change["vigente"]:
+        raise ValueError("Informe o trecho anterior distinto do texto vigente.")
+    relative = Path(change["arquivo"])
+    if (relative.anchor or ".." in relative.parts or ":" in str(relative) or relative.suffix.lower() != ".md"
+            or any(p.is_reserved() for p in relative.parents) or relative.is_reserved()):
+        raise ValueError("Informe um Markdown relativo à área da task.")
+    path = local(layout[card["area"]] / relative)
+    if not path.resolve(strict=True).is_relative_to(layout[card["area"]].resolve(strict=True)):
+        raise ValueError("O documento de contexto deve pertencer à área da task.")
+    if path == layout["governance"] / "mandato-ceo.md":
+        raise ValueError("Atualize o mandato pelo procedimento de governança.")
+    if any(folder != layout[card["area"]] and folder in path.parents and layout[card["area"]] in folder.parents
+           for folder in (layout[a] for a in AREAS)):
+        raise ValueError("O documento pertence a outra área do mapa.")
+    original = path.read_bytes()
+    digest = sha256(original).hexdigest()
+    if applied_hash and digest == applied_hash:
+        return path, original
+    if digest != (reviewed_revision or change["revisao"]):
+        raise ValueError("O contexto mudou. Releia a fonte e reconcilie a revisão e o trecho aprovado.")
+    original.decode("utf-8-sig")
+    newline = "\r\n" if b"\r\n" in original else "\n"
+    before, after = (change[k].replace("\r\n", "\n").replace("\n", newline).encode() for k in ("anterior", "vigente"))
+    if reviewed_revision and original.count(after) == 1 and before not in original.replace(after, b"", 1):
+        return path, original
+    if original.count(before) != 1:
+        raise ValueError("O trecho anterior deve existir uma única vez na fonte da área.")
+    return path, original.replace(before, after, 1)
+
+
+def rule_signature(card):
+    proposal = [card["area"], card["mudanca_regra"]]
+    return sha256(json.dumps(proposal, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def finish_registration(layout, pending_card, previous, memory_plan=None):
+    from conversa import prepare_queue_event, write_queue_event
+
+    pending = pending_card["pendencia_memoria"]
+    final = pending["card"]
+    if final["id"] != pending_card["id"]:
+        raise ValueError("Identidade divergente no registro pendente.")
+    if final["estado"] == DONE:
+        check_files(Path.cwd(), final["tentativas"][-1].get("referencias", []))
+    if final["estado"] in (READY, ACTIVE, DONE):
+        approval(layout, final)
+    if memory_plan is None:
+        memory_plan = prepare_queue_event(layout["conversations"], pending["conversa"], pending["id"],
+                                          pending["evento"], pending.get("primeiro_pedido"))
+    change = pending.get("contexto_sha256")
+    if change:
+        reviewed = pending.get("revisao_reconciliada")
+        path, data = context_change(layout, final, final["mudanca_regra"], change, reviewed)
+        if sha256(data).hexdigest() != change:
+            raise ValueError("Mudança de contexto divergente da aprovação.")
+        current = local(path).read_bytes()
+        if current != data:
+            if sha256(current).hexdigest() != (reviewed or final["mudanca_regra"]["revisao"]):
+                raise ValueError("A fonte foi editada durante o registro. Reconcilie a revisão.")
+            atomic(path, data)
+        if local(path).read_bytes() != data:
+            raise ValueError("A fonte da área diverge da alteração aprovada.")
+        final["regra_aplicada"] = {"proposta": rule_signature(final), "revisao": change}
+    write_queue_event(*memory_plan)
+    path = memory_plan[0]
+    final["registro_memoria"] = {"conversa": pending["conversa"], "evento": pending["id"],
+                                "arquivo": path.relative_to(Path.cwd()).as_posix()}
+    final["registro_memoria"] = receipt_for(layout, final, "Entrega" if final["estado"] == DONE else "Decisão")
+    return final, save(layout, final, previous=previous)
+
+
+def register(layout, card, args, event, previous=None, change=False):
+    """Persista a intenção antes das projeções. O estado público só muda na última gravação."""
+    from conversa import prepare_queue_event
+
+    path = local(layout["tasks"] / (identifier(card["id"]) + ".json"))
+    old = path.read_bytes()
+    if previous is not None and old != previous:
+        raise ValueError(f"Record editado fora da sessão: {path}")
+    prior = json.loads(old)
+    if not args.conversa:
+        raise ValueError("Informe o ID real do chat em --conversa ou CODEX_THREAD_ID para registrar o marco.")
+    conversation = identifier(args.conversa)
+    pending = {"card": card, "id": str(uuid4()), "evento": {**event, "task": card["id"],
+               "area": card["area"], "assunto": card["escopo"], "data": now()}, "conversa": conversation,
+               "primeiro_pedido": args.primeiro_pedido}
+    memory_plan = prepare_queue_event(layout["conversations"], conversation, pending["id"],
+                                      pending["evento"], args.primeiro_pedido)
+    if change:
+        applied = card.get("regra_aplicada", {})
+        prior_hash = applied.get("revisao") if applied.get("proposta") == rule_signature(card) else None
+        _, data = context_change(layout, card, card["mudanca_regra"], prior_hash)
+        pending["contexto_sha256"] = sha256(data).hexdigest()
+    prior["pendencia_memoria"] = pending
+    checkpoint = save(layout, prior, previous=old)
+    try:
+        return finish_registration(layout, prior, checkpoint, memory_plan)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"Registro pendente. Corrija a causa e use reconciliar {card['id']}. {exc}") from exc
+
+
+def decision_event(card, decision):
+    result = decision.get("resultado", "aprovar")
+    text = f"{card['escopo']}\n\nDecisão: {result}. Responsável: {decision['por']}. Fonte: {decision['fundamento']}"
+    if result == "aprovar" and card.get("mudanca_regra"):
+        change = card["mudanca_regra"]
+        text += f"\n\nRegra aprovada em {change['arquivo']}: {change['vigente']}"
+    return {"tipo": "Decisão", "texto": text}
+
+
+def claim(layout, card, args):
+    if not nonempty(args.executor):
+        raise ValueError("Identifique o executor.")
+    attempt = {"executor": args.executor, "inicio": now()}
+    candidate = card
+    if args.acao == "retomar":
+        if card["estado"] not in (ACTIVE, BLOCKED) or not nonempty(args.inspecao):
+            raise ValueError("Retomada exige tentativa anterior e inspeção do trabalho.")
+        attempt["inspecao"] = args.inspecao
+        if args.autorizacao_humana:
+            if not (args.escopo_reaprovado or args.spec_reaprovada) or not nonempty(args.autorizacao_humana):
+                raise ValueError("Informe a referência humana e a reaprovação do escopo.")
+            # Uma tentativa recusada deve manter a autorização que já estava no card.
+            candidate = {**card, "decisoes_anteriores": list(card.get("decisoes_anteriores", []))}
+            registrar_decisao(candidate, {"por": "humano", "fundamento": args.autorizacao_humana})
+    try:
+        reapprove = args.acao == "retomar" and (args.escopo_reaprovado or
+                     (args.spec_reaprovada and scope_hash(card) == card.get("escopo_aprovado")))
+        if reapprove and candidate.get("decisao", {}).get("por", "humano") == "humano" and not args.autorizacao_humana:
+            raise ValueError("Informe em --autorizacao-humana a origem da reaprovação.")
+        revision, fingerprint = approval(layout, candidate, reapprove)
+        card = candidate
+        card.update(spec_aprovada=revision, escopo_aprovado=fingerprint)
+    except (OSError, ValueError) as exc:
+        if args.acao != "retomar":
+            raise
+        # Uma spec removida durante a interrupção não pode congelar a fila inteira.
+        attempt.update(estado=BLOCKED, resultado=str(exc), proximo="Reconciliar o escopo e a aprovação.", fim=now())
+        card["estado"] = BLOCKED
+        card["tentativas"].append(attempt)
+        save(layout, card)
+        return card
+    attempt["escopo_sha256"] = fingerprint
+    if card.get("decisao"):
+        attempt["decisao"] = card["decisao"].copy()
+    if revision:
+        attempt["spec_sha256"] = revision
+    card["tentativas"].append(attempt)
+    card["estado"] = ACTIVE
+    if reapprove:
+        decision = card["decisao"]
+        event = decision_event(card, decision)
+        event["texto"] = "Reaprovação na retomada. " + event["texto"]
+        card, saved = register(layout, card, args, event, change=bool(card.get("mudanca_regra")))
+    else:
+        saved = save(layout, card)
+    return card, saved, revision
+
+
+def execute(root, layout, args, card, previous, revision):
+    attempt = card["tentativas"][-1]
+    emit(card)
+    # O processo continua dono da trava até o fechamento desta entrada.
+    for line in sys.stdin:
+        try:
+            report = json.loads(line)
+            state = report["estado"]
+            if state in ("Verificação", ACTIVE):
+                if not nonempty(report.get("resultado")):
+                    raise ValueError("Identifique a atividade desta fase.")
+                attempt.update(fase=state, atividade=report["resultado"])
+                with exclusive(root, BACKLOG):
+                    previous = save(layout, card, previous=previous)
+                emit({"registrado": card["id"], "fase": state})
+                continue
+            if state == "Parcial":
+                if not nonempty(report.get("resultado")) or not strings(report.get("referencias", [])):
+                    raise ValueError("Descreva a mudança observada e suas referências.")
+                attempt.setdefault("mudancas", []).append({"resultado": report["resultado"], "referencias": report.get("referencias", [])})
+                with exclusive(root, BACKLOG):
+                    previous = save(layout, card, previous=previous)
+                emit({"registrado": card["id"]})
+                continue
+            if not all(nonempty(report.get(k)) for k in ("resultado", "proximo")):
+                raise ValueError("Informe resultado observado e próximo passo.")
+            if state == DONE:
+                evidence = report.get("evidencias")
+                if not isinstance(evidence, dict) or set(evidence) != set(card["criterios"]) or not all(map(nonempty, evidence.values())):
+                    raise ValueError("Informe a evidência observada de cada critério.")
+                if any(value.strip().casefold().strip(".!") in {"ok", "feito", "concluído", "aprovado", "passou"}
+                       for value in evidence.values()):
+                    raise ValueError("Descreva a observação que comprova o critério.")
+                if spec_revision(layout, card) != revision:
+                    raise ValueError("A spec mudou durante a tentativa. Bloqueie e reconcilie.")
+                approval(layout, card)
+            elif state not in (BLOCKED, "Cancelado", "Falhado"):
+                raise ValueError("Estado final inválido.")
+            references = report.get("referencias", [])
+            if not strings(references):
+                raise ValueError("Referências devem ser uma lista de caminhos ou IDs.")
+            if state == DONE:
+                check_files(root, references)
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            emit({"erro": str(exc)})
+            continue
+        attempt.update({k: report[k] for k in ("resultado", "proximo", "referencias", "evidencias") if k in report})
+        attempt.update(fim=now(), estado=state)
+        card["estado"] = state
+        with exclusive(root, BACKLOG):
+            if state == DONE:
+                text = report["resultado"]
+                if references:
+                    text += "\n\nReferências:\n" + "\n".join("- " + ref for ref in references)
+                event = {"tipo": "Entrega", "texto": text, "entregavel": "fila/" + card["id"]}
+                card, _ = register(layout, card, args, event, previous)
+            else:
+                save(layout, card, previous=previous)
+        emit(card)
+        return
+    # EOF/quebra: a tentativa continua aberta no record. Retomada explícita.
+
+
+def run(args):
+    root = Path.cwd()
+    tool = Path(__file__).resolve()
+    if tool.parent.parts[-2:] == (".agents", "tools") and tool.parents[2] != root:
+        raise ValueError(f"Execute a fila na raiz do projeto responsável: {tool.parents[2]}")
+    layout = paths(root)
+    if args.acao == "recibo":
+        with exclusive(root, BACKLOG):
+            return receipt_for(layout, read_cards(layout)[identifier(args.id)], args.tipo)
+    if args.acao == "caminho":
+        file = markdown_path(layout[args.tipo], args.id, now())
+        return {"arquivo": file.relative_to(root).as_posix()}
+    if args.acao == "mapa":
+        return {k: p.relative_to(root).as_posix() for k, p in layout.items()}
+    if args.acao == "resumo":
+        from kanban import summary
+        with exclusive(root, BACKLOG):
+            return summary(read_cards(layout), args)
+    if args.acao == "kanban":
+        if args.colunas or args.tipo or args.markdown:
+            from kanban import board, markdown
+            with exclusive(root, BACKLOG):
+                columns = board(root, layout, args.tipo or "todos")
+            if args.markdown:
+                print(markdown(columns))
+                return None
+            return columns
+        rows = []
+        for card in read_cards(layout).values():
+            row = {k: card[k] for k in ("id", "area", "estado", "depende", "spec")}
+            if "pendencia_memoria" in card:
+                row["pendencia_memoria"] = True
+            referral = card.get("encaminhamento", {})
+            if referral.get("pendente"):
+                row["aguarda_decisao_de"] = referral["destino"]
+            elif card.get("decisao"):
+                row["ultima_decisao"] = card["decisao"].get("resultado", "aprovar")
+            rows.append(row)
+        return rows
+    planning = args.acao in ("criar", "alcada", "encaminhar", "decidir", "pronto")
+    with nullcontext() if planning else exclusive(root):
+        with exclusive(root, BACKLOG):
+            if args.acao in ("rodada", "assumir", "retomar"):
+                from config_projeto import consultar
+                if not consultar(root)["ativo"]:
+                    if args.acao == "rodada":
+                        return {"ativo": False, "aviso": "ZAIP-AIOS desativado neste projeto."}
+                    raise ValueError("ZAIP-AIOS desativado neste projeto.")
+            result = prepare(layout, args)
+        if isinstance(result, tuple):
+            return execute(root, layout, args, *result)
+        return result
+
+
+def registrar_decisao(card, decisao):
+    anterior = card.get("decisao")
+    if anterior and anterior != decisao:
+        card.setdefault("decisoes_anteriores", []).append(anterior)
+    card["decisao"] = decisao
+
+
+def prepare(layout, args):
+    cards = read_cards(layout)
+    if args.acao == "criar":
+        key = identifier(args.id)
+        if any(k.casefold() == key.casefold() for k in cards):
+            raise ValueError(f"ID existente: {key}")
+        if not nonempty(args.escopo) or not strings(args.criterio) or len(set(args.criterio)) != len(args.criterio):
+            raise ValueError("Informe escopo e critérios distintos.")
+        if args.spec:
+            markdown_path(layout["specs"], args.spec, now()).read_bytes()
+        card = dict(format="zaip-task-1", id=key, area=args.area, escopo=args.escopo,
+                    criterios=args.criterio, spec=args.spec, depende=args.depende, estado=DRAFT, tentativas=[])
+        if args.mudanca_regra:
+            card["mudanca_regra"] = json.loads(local(args.mudanca_regra).read_bytes())
+            context_change(layout, card, card["mudanca_regra"])
+        cards[key] = card
+        graph(cards)
+        save(layout, card, create=True)
+        return card
+    graph(cards)
+    if args.acao == "rodada":
+        if any(c["estado"] == ACTIVE for c in cards.values()):
+            return {"aviso": "Tentativa aberta. Inspecione e retome pelo mesmo ID."}
+        pending = {}
+        for card in cards.values():
+            if "pendencia_memoria" in card:
+                pending[card["id"]] = "Registro pendente. Use reconciliar pelo ID."
+                continue
+            if card["estado"] == READY and all(cards[d]["estado"] == DONE for d in card["depende"]):
+                try:
+                    approval(layout, card)
+                except (OSError, ValueError) as exc:
+                    pending[card["id"]] = str(exc)
+                    continue
+                return claim(layout, card, args)
+        return {"aviso": "Nenhum card elegível.", "pendencias": pending}
+    card = cards[identifier(args.id)]
+    if args.acao == "reconciliar":
+        if "pendencia_memoria" not in card:
+            return card
+        previous = local(layout["tasks"] / (card["id"] + ".json")).read_bytes()
+        if args.revisao_contexto:
+            pending = card["pendencia_memoria"]
+            if not pending.get("contexto_sha256"):
+                raise ValueError("O registro pendente não altera contexto.")
+            final = pending["card"]
+            _, data = context_change(layout, final, final["mudanca_regra"], reviewed_revision=args.revisao_contexto)
+            pending.update(revisao_reconciliada=args.revisao_contexto, contexto_sha256=sha256(data).hexdigest())
+            previous = save(layout, card, previous=previous)
+        return finish_registration(layout, card, previous)[0]
+    if "pendencia_memoria" in card:
+        raise ValueError(f"Registro pendente. Use reconciliar {card['id']}.")
+    if args.acao == "cancelar":
+        if card["estado"] == "Cancelado":
+            return card
+        if card["estado"] not in (DRAFT, READY, BLOCKED) or not nonempty(args.motivo):
+            raise ValueError("Cancelamento exige motivo e card em rascunho, pronto ou bloqueado.")
+        card.update(estado="Cancelado", cancelamento={"motivo":args.motivo,"data":now()})
+        save(layout, card)
+        return card
+    if args.acao == "alcada":
+        route = {"id": card["id"], "situacao": args.situacao, "por": destino(card["area"], args.situacao)}
+        try:
+            route["modelo_sha256"] = assinatura(card, spec_revision(layout, card))
+        except (ValueError, OSError) as exc:
+            route["pendencia"] = str(exc)
+        return route
+    if args.acao == "encaminhar":
+        if card["estado"] not in (DRAFT, READY) or not nonempty(args.parecer):
+            raise ValueError("Encaminhe um rascunho ou card pronto com o parecer.")
+        target = destino(card["area"], args.situacao)
+        last = card.get("encaminhamento", {})
+        if last.get("destino") == "humano" and target != "humano":
+            raise ValueError("A matéria reservada aguarda decisão humana.")
+        if last.get("destino") == "CEO" and target not in ("CEO", "humano"):
+            raise ValueError("O encaminhamento aguarda decisão executiva.")
+        card["encaminhamento"] = {"pendente": True, "situacao": args.situacao, "destino": target, "parecer": args.parecer}
+        card["estado"] = DRAFT
+        save(layout, card)
+        return card
+    if args.acao in ("pronto", "decidir"):
+        prior = card.copy()
+        if args.mudanca_regra:
+            card["mudanca_regra"] = json.loads(local(args.mudanca_regra).read_bytes())
+            if not isinstance(card["mudanca_regra"], dict) or not card["mudanca_regra"]:
+                raise ValueError("A mudança de regra deve identificar a fonte e os textos da alteração.")
+        if card.get("mudanca_regra") and not args.por:
+            raise ValueError("Identifique o responsável e o fundamento da decisão sobre a regra.")
+        if args.acao == "decidir" and args.resultado == "aprovar":
+            if bool(card.get("mudanca_regra")) == args.somente_task:
+                raise ValueError("Declare o alcance da decisão: --somente-task ou uma --mudanca-regra.")
+        if card["estado"] not in (DRAFT, READY):
+            raise ValueError("A entrada na fila requer um rascunho ou a reconfirmação de um card pronto.")
+        last = card.get("encaminhamento", {})
+        if last and args.por != "humano" and (
+                args.por != last["destino"] or args.situacao != last["situacao"]):
+            raise ValueError(f"Decisão pendente de {last['destino']}.")
+        if args.acao == "pronto" and not (args.por or args.regra or args.situacao):
+            args.por = "humano"
+        if args.por:
+            if not nonempty(args.fundamento):
+                raise ValueError("Identifique a evidência e o fundamento da decisão.")
+            decision = {"por": args.por, "fundamento": args.fundamento, "resultado": args.resultado}
+            if last:
+                decision["parecer"] = last["parecer"]
+            if args.por != "humano":
+                if not args.situacao or not nonempty(args.regra):
+                    raise ValueError("Informe situação e regra aprovada pela empresa.")
+                decision.update(regra=args.regra, situacao=args.situacao)
+                decision["regra_sha256"] = conferir(local(layout["governance"] / "mandato-ceo.md"),
+                                                    decision, card, spec_revision(layout, card))
+            elif args.regra or args.situacao:
+                raise ValueError("Na autorização humana informe apenas a referência em --fundamento.")
+            registrar_decisao(card, decision)
+        elif card.get("decisao") or args.regra or args.situacao or args.fundamento:
+            raise ValueError("Identifique quem reconfirma a decisão em --por.")
+        if args.resultado == "aprovar":
+            card["spec_aprovada"], card["escopo_aprovado"] = approval(layout, card, reapprove=True)
+            card["estado"] = READY
+        else:
+            card.pop("spec_aprovada", None)
+            card.pop("escopo_aprovado", None)
+            card["estado"] = DRAFT
+        if last.get("pendente"):
+            last["pendente"] = False
+        if card == prior and card.get("registro_memoria"):
+            receipt_for(layout, card, "Decisão")
+            if card.get("mudanca_regra") and args.resultado == "aprovar":
+                expected = card["regra_aplicada"]["revisao"]
+                source, _ = context_change(layout, card, card["mudanca_regra"], expected)
+                if sha256(source.read_bytes()).hexdigest() != expected:
+                    raise ValueError("A fonte já não corresponde à revisão confirmada pela decisão.")
+            return card
+        decision = card["decisao"]
+        return register(layout, card, args, decision_event(card, decision),
+                        change=bool(card.get("mudanca_regra") and args.resultado == "aprovar"))[0]
+    if any(c["estado"] == ACTIVE and c["id"] != args.id for c in cards.values()):
+        raise ValueError("Outra tentativa aguarda retomada.")
+    if not all(cards[d]["estado"] == DONE for d in card["depende"]):
+        raise ValueError("Dependência ainda sem aceite.")
+    if args.acao == "assumir" and card["estado"] != READY:
+        raise ValueError("Somente um card Pronto pode ser assumido pelo ID.")
+    return claim(layout, card, args)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    sub = cli.add_subparsers(dest="acao", required=True)
+    lookup = sub.add_parser("caminho", help="Resolver o destino novo ou existente de um PRD ou spec por ID.")
+    lookup.add_argument("tipo", choices=("prds", "specs"))
+    lookup.add_argument("id")
+    for name in ("mapa", "kanban"):
+        sub.add_parser(name)
+    receipt = sub.add_parser("recibo")
+    receipt.add_argument("id")
+    receipt.add_argument("--tipo", choices=("Entrega", "Decisão"), default="Entrega")
+    add = sub.add_parser("criar")
+    add.add_argument("id")
+    add.add_argument("--area", choices=AREAS, required=True)
+    add.add_argument("--escopo", required=True)
+    add.add_argument("--criterio", action="append", required=True)
+    add.add_argument("--depende", action="append", default=[])
+    add.add_argument("--spec")
+    add.add_argument("--mudanca-regra", type=Path, help="JSON com arquivo relativo à área, revisao, anterior e vigente.")
+    cancel = sub.add_parser("cancelar")
+    cancel.add_argument("id")
+    cancel.add_argument("--motivo", required=True)
+    reconcile = sub.add_parser("reconciliar")
+    reconcile.add_argument("id")
+    reconcile.add_argument("--revisao-contexto", help="SHA-256 da fonte relida para preservar uma edição concorrente.")
+    route = sub.add_parser("alcada")
+    route.add_argument("id")
+    route.add_argument("--situacao", required=True, choices=SITUACOES)
+    forward = sub.add_parser("encaminhar")
+    forward.add_argument("id")
+    forward.add_argument("--situacao", required=True, choices=SITUACOES)
+    forward.add_argument("--parecer", required=True, help="Alternativas, evidência, recomendação e decisão necessária.")
+    for action in ("pronto", "decidir"):
+        decision = sub.add_parser(action)
+        decision.add_argument("id")
+        decision.add_argument("--por", required=action == "decidir", choices=[*DOMINIOS, "CEO", "humano"])
+        decision.add_argument("--situacao", choices=SITUACOES)
+        decision.add_argument("--regra")
+        decision.add_argument("--fundamento")
+        decision.add_argument("--mudanca-regra", type=Path, help="JSON da alteração na fonte da área.")
+        if action == "decidir":
+            decision.add_argument("--somente-task", action="store_true", help="Decisão restrita ao card.")
+            decision.add_argument("--resultado", required=True, choices=("aprovar", "adiar", "recusar"))
+        else:
+            decision.set_defaults(resultado="aprovar")
+    for action in ("rodada", "assumir", "retomar"):
+        cmd = sub.add_parser(action)
+        cmd.add_argument("--executor", required=True)
+        if action != "rodada":
+            cmd.add_argument("id")
+        if action == "retomar":
+            cmd.add_argument("--autorizacao-humana", help="Referência à autorização humana específica após uma revisão.")
+            cmd.add_argument("--inspecao", required=True)
+            cmd.add_argument("--escopo-reaprovado", action="store_true", help="Reaprovar todo o escopo e a revisão da spec.")
+            cmd.add_argument("--spec-reaprovada", action="store_true", help="Reaprovar somente a revisão da mesma spec.")
+    summary = sub.add_parser("resumo", help="Contar tarefas por estado atual e por data do evento.")
+    summary.add_argument("--status", action="append", choices=(DRAFT,READY,ACTIVE,"Verificação",BLOCKED,DONE,"Cancelado","Falhado"))
+    summary.add_argument("--evento", choices=("criacao","inicio","conclusao","atividade"))
+    summary.add_argument("--inicio", type=date.fromisoformat)
+    summary.add_argument("--fim", type=date.fromisoformat)
+    summary.add_argument("--periodo", choices=("hoje","ontem","semana","mes","ultimos-7-dias","ultimos-30-dias"))
+    summary.add_argument("--utc", action="store_true")
+    kanban = sub.choices["kanban"]
+    kanban.add_argument("--colunas", action="store_true", help="Agrupar PRDs, specs e tasks por etapa.")
+    kanban.add_argument("--tipo", choices=("todos","prd","spec","task","avulsa"))
+    kanban.add_argument("--markdown", action="store_true", help="Mostrar o quadro em Markdown.")
+    for action in ("decidir", "pronto", "retomar", "rodada", "assumir"):
+        command = sub.choices[action]
+        command.add_argument("--conversa", default=os.environ.get("CODEX_THREAD_ID"), help="ID do chat desta operação.")
+        command.add_argument("--primeiro-pedido", help="Primeiro pedido substantivo, quando disponível.")
+    try:
+        result = run(cli.parse_args())
+        if result is not None:
+            emit(result)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        cli.exit(1, f"Fila: {exc}\n")
+
+
+if __name__ == "__main__":
+    main()
+

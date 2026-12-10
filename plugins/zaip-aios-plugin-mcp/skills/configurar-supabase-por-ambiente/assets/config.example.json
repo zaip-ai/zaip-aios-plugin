@@ -1,0 +1,16 @@
+{
+  "domain": "example.com",
+  "profile": "single",
+  "supabase": {
+    "beta": {
+      "project_ref": "examplebeta000000001",
+      "publishable_key_ref": "EXAMPLE_BETA_PUBLIC",
+      "server_key_ref": "EXAMPLE_BETA_SERVER"
+    },
+    "prod": {
+      "project_ref": "exampleprod000000001",
+      "publishable_key_ref": "EXAMPLE_PROD_PUBLIC",
+      "server_key_ref": "EXAMPLE_PROD_SERVER"
+    }
+  }
+}
