@@ -14,3 +14,5 @@ Aplique o método desta edição em [Playbook de vendas](./references/zaip/venda
 Confirme se a fonte mede pedidos, vendas ganhas, faturamento ou recebimento. Reconcilie cancelamentos, devoluções, descontos e moeda. Decomponha a mudança entre volume, ticket e composição. Separe recorrência, novos clientes e negócios extraordinários quando os dados permitirem.
 
 Entregue contribuição por segmento, explicação provável e próximos controles. Uma contagem de pedidos pode crescer com queda de margem. Marque ausência de custo ou margem em vez de inferir rentabilidade.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

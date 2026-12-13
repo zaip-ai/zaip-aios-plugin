@@ -16,3 +16,5 @@ Use o plugin **Stripe** conectado nesta sessão. Consulte a assinatura das açõ
 3. Converta as menores unidades monetárias conforme cada moeda e totalize separadamente. Entregue IDs ou links das faturas relevantes, vencimento, saldo, subtotal por moeda e data da consulta. Não reconstitua saldo histórico a partir somente do status atual. Cobranças, reembolsos e mensagens ficam fora de uma consulta.
 
 **Se faltar acesso** — Use um CSV de faturas com moeda, valor remanescente, status e vencimento. Registre a data da exportação.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

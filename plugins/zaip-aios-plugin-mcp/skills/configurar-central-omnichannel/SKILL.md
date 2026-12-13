@@ -16,3 +16,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Comece pelo que a empresa quer fazer, como ler um comentário, enviar um e-mail ou publicar uma peça. Inventarie os plugins, MCPs, APIs e superfícies realmente oferecidos pela sessão. Mostre quais já atendem à operação, quais precisam de login e quais dependem de configuração adicional. Para serviços imprevistos, acrescente linhas à mesma matriz.
 
 Use o modelo de canais e salve ou atualize o registro no projeto quando solicitado. Para cada vínculo autorizado, confira a identidade do ativo e execute uma leitura mínima. Diferencie autenticação bem-sucedida, recurso visível e capacidade específica de escrita. Proponha uma primeira ação verificável, como listar o post mais recente da conta selecionada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

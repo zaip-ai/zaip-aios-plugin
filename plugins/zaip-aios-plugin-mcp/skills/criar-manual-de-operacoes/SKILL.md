@@ -26,3 +26,5 @@ Ao encontrar material existente para o mesmo objeto, aplique `atualizar-manual-d
 Organize os insumos necessários. Considere gatilho, insumos, responsáveis conhecidos, exceções e evidência de conclusão. Escreva um primeiro documento utilizável com as decisões conhecidas e suas fontes. Separe o método pré-configurado das escolhas da empresa. Inclua um exemplo aplicado ao pedido quando os fatos permitirem.
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

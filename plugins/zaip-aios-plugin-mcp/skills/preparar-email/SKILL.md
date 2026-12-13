@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Determine quem escreve, quem recebe, contexto prévio e ação esperada. Produza assunto, corpo e, se fizer sentido para a campanha, prévia curta e alternativa de texto simples. Preserve promessas e condições da oferta. Links, anexos e personalizações precisam ter função clara e destino conhecido.
 
 Teste o texto com um nome ausente, uma prévia em tela pequena e um destinatário sem contexto prévio. Para comunicação recorrente, confira a preferência de recebimento e o mecanismo de saída informado pela equipe. Entregue o rascunho. Trate envio e mudança de lista como decisões separadas com destinatários e conteúdo autorizados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

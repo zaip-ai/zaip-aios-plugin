@@ -20,6 +20,7 @@ Traduz o posicionamento definido com Robert em um sistema visual que as equipes 
 - Atualizar brandbook — `atualizar-brandbook`
 - Criar guia de design de produto — `criar-guia-de-design`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
+- Revisar acabamento de vídeo publicitário — `revisar-video-publicitario`
 
 ## Plugins da especialidade
 

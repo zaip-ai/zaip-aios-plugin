@@ -14,3 +14,5 @@ Aplique o método desta edição em [Operações e passagem de trabalho](./refer
 Formule a pergunta em termos de operação, versão do SDK, runtime e resultado esperado. Localize primeiro o manifesto, as definições instaladas e o trecho do manual fornecido. Se precisar de informação atual e houver acesso, consulte a documentação primária do produto, transmitindo apenas termos públicos da pesquisa.
 
 Compare a assinatura e o comportamento do exemplo com o código do projeto. Quando houver divergência, identifique as versões de cada lado e a menor verificação local que as distingue. Entregue o trecho aplicável, a referência e quais afirmações foram verificadas na prática. Evite atribuir à conta uma capacidade que só aparece no manual.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

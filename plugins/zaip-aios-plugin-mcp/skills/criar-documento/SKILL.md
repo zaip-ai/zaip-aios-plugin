@@ -28,3 +28,5 @@ Organize os insumos necessários. Considere público, finalidade, formato, fonte
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Escolha o formato pela finalidade e pelo pedido. Um Markdown não exige Word; produza Word para um entregável quando fizer sentido ou for solicitado. Se houver par vigente, reconcilie-o e indique os caminhos. Respeite um pedido de formato único.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

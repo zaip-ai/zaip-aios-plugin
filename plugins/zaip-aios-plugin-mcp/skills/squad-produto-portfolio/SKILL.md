@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-manu-direcao-produto` · Compara oportunidades, dependências e custo de adiar uma decisão.
 - `especialista-bia-produto` · Escreve briefs com público, problema, escopo e critérios de aceite.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

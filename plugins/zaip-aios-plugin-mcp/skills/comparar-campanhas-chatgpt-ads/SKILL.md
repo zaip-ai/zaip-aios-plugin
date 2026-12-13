@@ -14,3 +14,5 @@ Use o plugin **ChatGPT Ads Manager** conectado nesta sessão. Consulte a assinat
 3. Entregue uma tabela ordenada pelo critério pedido, com volume junto a cada taxa. Destaque a campanha que merece investigação e qual comparação sustentou a escolha. Informe que o gasto pode ser finalizado depois das demais métricas e, se aplicável, que conversões recentes ainda podem mudar. Alterações de orçamento pertencem a um pedido de execução.
 
 **Se faltar acesso** — Peça o relatório exportado do ChatGPT Ads Manager com as datas da conta. Preserve a plataforma e a moeda identificadas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -19,6 +19,7 @@ Decide prioridades quando as necessidades de duas ou mais tribos entram em confl
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
+- Analisar pitch gravado — `analisar-pitch-gravado`
 
 ## Plugins da especialidade
 

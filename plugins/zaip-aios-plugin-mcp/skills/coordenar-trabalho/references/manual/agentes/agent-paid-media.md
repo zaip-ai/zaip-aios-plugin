@@ -18,6 +18,7 @@ Avalia quais campanhas trazem oportunidades qualificadas e quanto custa cada res
 - Analisar campanhas de Meta Ads — `analisar-campanhas-meta`
 - Medir conversões do Google Ads — `medir-conversoes-google-ads`
 - Otimizar investimento em mídia — `otimizar-midia-paga`
+- Analisar criativo de anúncio em vídeo — `analisar-criativo-video`
 
 ## Plugins da especialidade
 

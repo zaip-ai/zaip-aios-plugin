@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Identifique o cliente que anuncia e, quando aplicável, a conta gerenciadora. No MCP oficial verifique o modo e as operações efetivamente oferecidas pela versão. No uso por API, confira requisitos da integração e armazene credenciais somente no mecanismo seguro do host.
 
 Comece com uma consulta limitada de conta e uma métrica em período conhecido. Anote fuso e moeda. A existência de operações de leitura ou alterações pontuais de ativos não demonstra capacidade de criar campanhas ou aumentar verba. Uma alteração pedida depende da ferramenta, destino e autorização correspondentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -26,3 +26,5 @@ Delimite perfil de cliente ideal, critérios de lista, origens autorizadas, pap�
 Entregue o mapa do processo, critérios de aceite do handoff, modelo de primeira abordagem, campos mínimos do CRM e métricas por coorte. Percorra uma resposta positiva, uma devolução pelo vendedor e um opt-out. Ao revisar, preserve oportunidades e acordos vigentes.
 
 Para o processo ZAIP, aplique as três etapas e os critérios do guia de vendas, incluindo as rotas de nutrição, não qualificado e sem decisão. Use os cinco blocos de Receita Previsível como lentes adaptáveis.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -25,3 +25,5 @@ Use os cinco princípios como critérios de decisão. **Pássaro na mão** orien
 **Exemplo fictício.** Uma confeiteira tem quatro horas livres e conhece uma gerente de escritório. Pode oferecer uma degustação para uma reunião. Se a gerente disser “apresento você à pessoa de compras na sexta”, registre uma indicação prometida. Se compras responder “encomendo 20 unidades por R$ 100 no total, para quinta”, registre a encomenda com essas condições. Antes de preparar outra leva, confira se ingredientes e horas cabem no limite escolhido.
 
 [Folha de Effectuation de David Alpa](https://davidalpa.com/materiais/effectuation.pdf) · [Cinco princípios da Effectuation](https://effectuation.org/the-five-principles-of-effectuation)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-finance-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Use `preparar-faturamento-de-servicos` para calcular o saldo de um marco aceito. Para um repasse que diverge do valor esperado, use `conciliar-movimentacoes-financeiras` e identifique taxas, pagamentos parciais e diferenças por documento.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

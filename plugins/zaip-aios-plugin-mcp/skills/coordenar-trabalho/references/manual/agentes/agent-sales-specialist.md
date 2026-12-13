@@ -22,6 +22,8 @@ Estrutura o processo usado pela equipe para qualificar oportunidades e conduzir 
 - Analisar desempenho de vendedores — `analisar-desempenho-vendedores`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
+- Analisar ligação comercial gravada — `analisar-ligacao-comercial`
+- Avaliar apresentação comercial gravada — `avaliar-apresentacao-comercial`
 
 ## Plugins da especialidade
 

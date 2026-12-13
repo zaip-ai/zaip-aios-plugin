@@ -14,3 +14,5 @@ Use o plugin **Google Drive** conectado nesta sessão. Consulte a assinatura das
 3. Entregue o link canônico retornado, o motivo da escolha, objetivo, entregáveis, prazos e pendências com seção ou página quando disponível. Em caso de conflito entre fontes, apresente a diferença. A leitura mantém as permissões de compartilhamento vigentes.
 
 **Se faltar acesso** — Peça o arquivo, link com acesso ou trecho aprovado. Identifique se o resumo cobre uma cópia fornecida e se a vigência pôde ser confirmada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

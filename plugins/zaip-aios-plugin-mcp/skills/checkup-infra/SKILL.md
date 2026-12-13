@@ -18,3 +18,5 @@ Execute `python scripts/avaliar.py PASTA --ambiente producao --revisao COMMIT --
 Inclua no recibo `arquivo_prova` (nome de arquivo diretamente em `provas/`) e `sha256_prova` (SHA-256 hexadecimal dos bytes originais). Use exportações minimizadas do comando, CI, sonda ou ensaio de restauração; confira que cada uma demonstra os sinais alegados. A integridade por hash permite reencontrar a mesma prova; o agente verifica quem a produziu. Código de saída 0 indica 100 pontos, 2 indica recibos incompletos ou entrada inválida.
 
 Para relatar a nota original da instalação, os achados de segurança e os tempos de continuidade por perfil, use o [relatório complementar](./references/aceite-vps.md).
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

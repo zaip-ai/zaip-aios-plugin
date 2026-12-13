@@ -28,3 +28,5 @@ Compare a fonte vigente com o pedido. Verifique o critério de passagem e seus e
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Percorra as três etapas e as saídas alternativas do guia. Aplique perguntas SPIN adaptativas e BANT com fonte e lacunas. Para cada etapa entregue dono, entrada e saída, evidência, CRM, prazo de passagem e próximo compromisso. Consolide somente decisões sustentadas em `.agents/sales/playbook.md`.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

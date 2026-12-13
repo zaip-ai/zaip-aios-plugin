@@ -24,3 +24,5 @@ Se confirmar que o material ainda não existe, aplique `criar-copy-site` no mesm
 Identifique página, tráfego de origem, público, proposta e prova disponível. Escreva título, subtítulo, seções e chamadas na ordem das dúvidas reais. Dê a cada seção uma função. Use o termo que o visitante reconhece. Perguntas frequentes só entram se houver dúvidas concretas.
 
 Entregue texto pronto por seção com destino de cada CTA. Na revisão, preserve URLs, oferta e promessas em vigor e ajuste os trechos que afastam o texto do briefing. Confira legibilidade, factualidade e coerência com o próximo passo.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

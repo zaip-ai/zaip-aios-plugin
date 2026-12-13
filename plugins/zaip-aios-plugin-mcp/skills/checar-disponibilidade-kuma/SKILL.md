@@ -14,3 +14,5 @@ Informe alvo, região da sonda, horário da observação, disponibilidade, latê
 Para ler o monitor identificado pelo agente, use o [cliente Grafana](../consultar-metricas-grafana/scripts/consultar.py) com `--metrica kuma --monitor "API pedidos" --minutos 15`. Para latência, use `--metrica latencia-kuma` com o mesmo monitor e janela. Se houver nomes repetidos, confira o identificador e a instância nos rótulos antes de atribuir o resultado ao ambiente.
 
 No [ensaio de recuperação](../ensaiar-restauracao-da-stack/SKILL.md), valide o painel, o desafio MFA e a seleção de monitores contra o backup. Durante a restauração, isole saídas para evitar alertas e callbacks duplicados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

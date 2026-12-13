@@ -2,7 +2,7 @@
 
 ## Onde ler e onde escrever
 
-No projeto preparado, consulte `python .agents/tools/fila.py mapa` para resolver cada caminho de área abreviado abaixo. O resolvedor seleciona a fonte vigente no checkout. Consulte somente a área relacionada à tarefa. Não crie uma memória geral, índice genérico, ficha por área ou catálogo de entregas por padrão. Arquivos antigos, inclusive `docs/zaip/empresa.md` e `docs/zaip/memoria.md`, podem conter informações úteis: leia-os quando pertinentes e preserve-os, sem migração ou exclusão automática.
+No projeto preparado, consulte `python .agents/tools/task_queue.py mapa` para resolver cada caminho de área abreviado abaixo. O resolvedor seleciona a fonte vigente no checkout. Consulte somente a área relacionada à tarefa. Não crie uma memória geral, índice genérico, ficha por área ou catálogo de entregas por padrão. Arquivos antigos, inclusive `docs/zaip/empresa.md` e `docs/zaip/memoria.md`, podem conter informações úteis: leia-os quando pertinentes e preserve-os, sem migração ou exclusão automática.
 
 | Assunto | Pasta da área | Exemplos de fonte existente |
 | --- | --- | --- |

@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Para uma ocorrência real de negócio, defina onde nasce o identificador. Se a mesma ocorrência for enviada por Pixel e Conversions API, alinhe o nome do evento e o identificador do navegador (eventID) ao do servidor (event_id), no destino previsto. Preserve a chave em retries e gere outra para uma nova ocorrência. Guarde credenciais no lado do servidor.
 
 Monte dois pares fictícios. O primeiro representa uma única conversão por dois canais. O segundo representa outra conversão legítima. Confira os payloads e o consentimento aplicável sem enviar identificadores pessoais. Um teste local demonstra o pareamento. Um recibo de API, a deduplicação na plataforma e o crédito a uma campanha exigem evidências próprias. Entregue os resultados por etapa.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

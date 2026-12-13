@@ -26,3 +26,5 @@ Para administrar o ambiente existente por código, siga [reconciliar infraestrut
 Ao dimensionar por topologia, o perfil de uma VPS mantém a homologação desligada entre janelas. Com beta ativo, reserve até 1 vCPU e 2 GiB para todo o grupo e confira a folga de produção. No [perfil de duas VPS](../instalar-stack-2-vps/SKILL.md), dimensione cada nó para beta e produção simultaneamente, inclusive após a promoção da reserva.
 
 Para uma instalação nova ou adoção de uma máquina existente, comece pelo [template de uma VPS](../instalar-stack-1-vps/SKILL.md). Identifique dono do DNS, dono do estado Terraform, redes e consumidores ativos antes do primeiro plano. Meça separadamente o tempo até o primeiro login, a primeira release e a restauração comprovada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

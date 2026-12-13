@@ -9,7 +9,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
-from fila import dated_path, markdown_path, AREAS, BACKLOG, atomic, emit, exclusive, identifier, local, nonempty, now, paths, strings
+from task_queue import dated_path, markdown_path, AREAS, BACKLOG, atomic, emit, exclusive, identifier, local, nonempty, now, paths, strings
 
 FORMAT = "zaip-conversation-2"
 OPEN = "zaip-chat-aberto-1"
@@ -72,6 +72,7 @@ def conversation_identity(path):
     return folder, chat_id(path.stem[len(prefix):])
 
 
+FOLDERS = {"decisoes": "decisions", "entregas": "deliveries", "analises": "analyses"}
 KINDS = {"decisoes": "Decisão", "entregas": "Entrega", "analises": "Análise"}
 
 
@@ -93,7 +94,7 @@ def milestone_file(chat, kind, key, entry):
     if "task" in entry:
         ids.append(identifier(entry["task"]))
     ids.append(identifier(key))
-    path = dated_path(folder.parent / kind, entry["dia"], ".".join(ids))
+    path = dated_path(folder.parent / FOLDERS[kind], entry["dia"], ".".join(ids))
     body = f"# {KINDS[kind]}\n\nChat: {owner}\nMarco: {key}\n\n{entry['texto']}\n"
     return path, body.encode()
 
@@ -120,7 +121,7 @@ def opening(key, timestamp):
 
 
 def start_conversation(root, key):
-    from config_projeto import consultar
+    from project_config import consultar
     with exclusive(root, BACKLOG):
         if not consultar(root)["ativo"]:
             return {"ativo": False}
@@ -208,6 +209,12 @@ def markdown(state, slot, index_hash):
     meta = {k: state[k] for k in ("id", "registrada_em", "area", "assunto")}
     meta.update(formato=FORMAT, indice=slot, sha256=index_hash)
     body = [state["sintese"] or "## Resumo\n\n" + (state["assunto"] or "Conversa de trabalho.")]
+    if state.get("diretos"):
+        body.append("## Marcos recentes\n\n" + "\n".join(state["diretos"]))
+    if state.get("retomada"):
+        body.append("## Retomada atual\n\n" + state["retomada"])
+    if state.get("contexto_pendente"):
+        body.append("Contexto pendente · " + state["contexto_pendente"]["marco"])
     if state["tasks"]:
         body.append("Tasks recentes: " + ", ".join(state["tasks"][-3:]))
     if state["recentes"]:
@@ -215,6 +222,9 @@ def markdown(state, slot, index_hash):
     if "legado" in state:
         body.append(f"Original preservado em `.indices/{state['id']}/original.utf8`.")
     data = b"---\n" + encoded(meta) + b"\n---\n" + ("\n\n".join(body) + "\n").encode()
+    if len(data) > LIMIT and state.get("diretos"):
+        # Os textos dos marcos continuam disponíveis no índice e nos recibos.
+        return markdown({**state, "diretos": state["diretos"][1:]}, slot, index_hash)
     if len(data) > LIMIT:
         raise ValueError(f"Resumo acima de {LIMIT} bytes UTF-8. Condense o texto e referencie a fonte.")
     return data
@@ -356,12 +366,17 @@ def summarize(root, state, record):
         raise ValueError(f"Condense a síntese em até {DIRECT_LIMIT} bytes. Agrupe resultados e referencie a fonte.")
     state["tasks"] = list(dict.fromkeys([*state["tasks"], *map(identifier, tasks)]))
     state["entregaveis"] = list(dict.fromkeys([*state["entregaveis"], *ids]))
+    state.pop("diretos", None)
+    state.pop("retomada", None)
     state.update(area=area, assunto=topic, sintese=summary)
     return items
 
 
 def record_conversation(root, key, revision, record=None):
+    from project_config import consultar
     with exclusive(root, BACKLOG):
+        if record is not None and local(root / ".agents/zaip-aios/setup.json").exists() and not consultar(root)["ativo"]:
+            return {"ativo": False}
         timestamp = now()
         path = markdown_path(paths(root)["conversations"], key, timestamp)
         old = path.read_bytes() if path.exists() else None
@@ -374,6 +389,8 @@ def record_conversation(root, key, revision, record=None):
         if opened and record is None:
             return {"id": key, "arquivo": path.relative_to(root).as_posix(), "revisao": digest(old), "bytes": len(old)}
         if record is not None:
+            if state.get("contexto_pendente"):
+                raise ValueError("Reconcilie a decisão de contexto pendente antes de consolidar.")
             if old is not None and not opened and {"tasks", "decisoes", "insights", "entregaveis"} - record.keys():
                 raise ValueError("Envie a síntese consolidada com tasks, decisoes, insights e entregaveis.")
             remember_request(state, record.get("primeiro_pedido"))
@@ -390,7 +407,7 @@ def record_conversation(root, key, revision, record=None):
 def count_files(root, day):
     layout = paths(root)
     totals = {}
-    for kind in ("conversations", *KINDS, "prds", "specs", "tasks"):
+    for kind in ("conversations", *FOLDERS.values(), "prds", "specs", "tasks"):
         folder = layout[kind]
         ext = "json" if kind == "tasks" else "md"
         flat = sum(p.is_file() and p.name.casefold() != "readme.md" for p in folder.glob(f"*.{ext}"))
@@ -419,6 +436,8 @@ def audit(root):
             try:
                 data = path.read_bytes()
                 state, slot = load_state(path, data)
+                if state.get("contexto_pendente"):
+                    raise ValueError("Decisão de contexto pendente.")
                 for item in all_milestones(state):
                     file, expected = milestone_file(path, *item)
                     if file.read_bytes().replace(b"\r\n", b"\n") != expected:
@@ -441,8 +460,186 @@ def audit(root):
     return report
 
 
+def situation(root, key):
+    """Consulta pontual sem criar arquivos, inclusive travas."""
+    path = markdown_path(paths(root)["conversations"], key, now())
+    if not path.exists():
+        return {"id": key, "estado": "ausente"}
+    data = path.read_bytes()
+    state, slot = load_state(path, data)
+    items = all_milestones(state)
+    sync_milestones(path, items)
+    missing = [k for kind, k, entry in items if not milestone_file(path, kind, k, entry)[0].exists()]
+    if local(path).read_bytes() != data:
+        raise ValueError("Conversa em atualização. Repita a consulta.")
+    result = {"id": key, "estado": "registrada" if slot is not None else
+              ("aberta" if header(data)[0]["formato"] == OPEN else "legada"),
+              "arquivo": path.relative_to(root).as_posix(), "revisao": digest(data),
+              "marcos": len(items), "area": state["area"], "assunto": state["assunto"],
+              "retomada": state.get("retomada", ""), "tasks": state["tasks"][-3:]}
+    if missing or state.get("contexto_pendente"):
+        result.update(estado="pendente", recibos_ausentes=missing,
+                      contexto_pendente=state.get("contexto_pendente"))
+    return result
+
+
+def increment(root, args):
+    from project_config import consultar
+    from task_queue import context_change
+    if not consultar(root)["ativo"]:
+        return {"ativo": False}
+    if args.tipo != "decisao" and (args.aprovado_por or args.contexto):
+        raise ValueError("Apenas decisões confirmadas podem atualizar o contexto.")
+    if args.arquivo and args.fonte:
+        raise ValueError("Indique --arquivo ou --fonte, não ambos.")
+    if args.tipo != "entrega" and args.arquivo:
+        raise ValueError("--arquivo exige uma entrega.")
+    if args.tipo != "retomada" and not args.area:
+        raise ValueError("Informe --area conforme o mapa.")
+    if args.contexto:
+        if not all((args.anterior, args.vigencia, args.revisao_contexto, args.fonte)):
+            raise ValueError("Informe --anterior, --vigencia, --revisao-contexto e --fonte.")
+    elif any((args.anterior, args.vigencia, args.revisao_contexto)):
+        raise ValueError("Indique a fonte da área em --contexto.")
+    summary = checked(args.resumo, 320, "resumo")
+    source = checked(args.fonte, 200, "fonte") if args.fonte else ""
+    if args.tipo == "analise" and not source:
+        raise ValueError("Análise exige --fonte.")
+    if args.tipo == "decisao":
+        approver = checked(args.aprovado_por, 100, "aprovado-por")
+    if args.arquivo:
+        relative = Path(args.arquivo)
+        if relative.anchor or ".." in relative.parts or ":" in str(relative) or not local(root / relative).is_file():
+            raise ValueError("Informe um arquivo existente do projeto.")
+        source = checked(relative.as_posix(), 200, "arquivo")
+    payload = {k: v for k, v in vars(args).items() if k not in ("id", "marco", "revisao", "comando", "revisao_contexto")}
+    fingerprint = digest(encoded(payload))
+    event = identifier(args.marco or "M-" + fingerprint[:24])
+    with exclusive(root, BACKLOG):
+        if not consultar(root)["ativo"]:
+            return {"ativo": False}
+        layout = paths(root)
+        stamp = now()
+        path = markdown_path(layout["conversations"], args.id, stamp)
+        old = path.read_bytes() if path.exists() else None
+        state, slot = load_state(path, old)
+        if args.revisao and (old is None or digest(old) != args.revisao):
+            raise ValueError("Revisão divergente. Releia o resumo.")
+        events = state.setdefault("incrementos", {})
+        previous = events.get(event)
+        if previous and previous != fingerprint:
+            raise ValueError("ID já registrado com outro conteúdo. Use um novo marco.")
+        pending = state.get("contexto_pendente")
+        if pending and pending["marco"] != event:
+            raise ValueError("Reconcilie primeiro a decisão " + pending["marco"])
+        area = args.area or state["area"]
+        if not area:
+            raise ValueError("Informe --area no primeiro registro.")
+        if not previous:
+            if any(k.casefold() == event.casefold() for k in events) or any(
+                    k.casefold() == event.casefold() for _, k, _ in all_milestones(state)):
+                raise ValueError("ID em uso. Escolha outro --marco.")
+            if old is None:
+                state["registrada_em"] = stamp
+            state.update(area=area, assunto=brief(summary, 150))
+            events[event] = fingerprint
+            if args.tipo == "retomada":
+                state["retomada"] = summary
+            else:
+                kind = {"decisao": "decisoes", "analise": "analises", "entrega": "entregas"}[args.tipo]
+                text = summary
+                if args.tipo == "decisao":
+                    text += " · aprovação de " + approver
+                if source:
+                    text += " · " + source
+                if args.contexto:
+                    text += " · vigência " + checked(args.vigencia, 60, "vigencia")
+                if len(text.encode()) > 600:
+                    raise ValueError("Condense o marco para até 600 bytes, incluindo a fonte.")
+                milestone(state, kind, event, stamp, text)
+                if args.tipo == "entrega":
+                    if event in state["entregaveis"]:
+                        raise ValueError("Entrega já existente. Confira o ID.")
+                    state["entregaveis"].append(event)
+                    if args.arquivo:
+                        state["fontes"][event] = source
+                line = KINDS[kind] + " · " + brief(text, 240)
+                state["diretos"] = (state.get("diretos", []) + [line])[-3:]
+            if args.encerrar_retomada:
+                state.pop("retomada", None)
+        if args.contexto and (not previous or pending):
+            change = {"arquivo": args.contexto, "revisao": args.revisao_contexto,
+                      "anterior": args.anterior, "vigente": f"{summary} (Fonte: {source}. Vigência: {args.vigencia}.)"}
+            target, new = context_change(layout, {"area": area}, change, pending and pending["sha256"])
+            state["contexto_pendente"] = {"marco": event, "arquivo": args.contexto, "sha256": digest(new)}
+        path.parent.mkdir(parents=True, exist_ok=True)
+        plan = prepare(path, old, state, slot)
+        items = [item for item in all_milestones(state) if item[1] == event]
+        write_queue_event(*plan, items)
+        if state.get("contexto_pendente"):
+            if local(target).read_bytes() != new:
+                if digest(target.read_bytes()) != args.revisao_contexto:
+                    raise ValueError("Contexto alterado. Reconcilie a decisão pendente.")
+                atomic(target, new)
+            if local(target).read_bytes() != new:
+                raise ValueError("Não foi possível confirmar o contexto.")
+            state, slot = load_state(path, plan[2])
+            del state["contexto_pendente"]
+            write_queue_event(*prepare(path, plan[2], state, slot))
+        raw = local(path).read_bytes()
+        saved, _ = load_state(path, raw)
+        if saved["incrementos"].get(event) != fingerprint:
+            raise ValueError("Marco não confirmado.")
+        result = {"id": args.id, "marco": event, "novo": not previous,
+                  "arquivo": path.relative_to(root).as_posix(), "revisao": digest(raw)}
+        if items:
+            receipt, expected = milestone_file(path, *items[0])
+            if receipt.read_bytes().replace(b"\r\n", b"\n") != expected:
+                raise ValueError("Recibo não confirmado.")
+            result["recibo"] = receipt.relative_to(root).as_posix()
+        return result
+
+
+def incremental_cli():
+    from project_config import consultar
+    cli = argparse.ArgumentParser(description="Registrar um marco ou conferir uma conversa sem alterar o projeto.")
+    cli.add_argument("comando", choices=["status", "registrar"])
+    cli.add_argument("--id", default=os.environ.get("CODEX_THREAD_ID"))
+    if sys.argv[1] == "registrar":
+        cli.add_argument("--tipo", choices=["decisao", "analise", "entrega", "retomada"], required=True)
+        cli.add_argument("--area", choices=AREAS)
+        cli.add_argument("--resumo", required=True)
+        cli.add_argument("--marco", help="ID estável opcional. Sem ele, deriva dos dados enviados.")
+        cli.add_argument("--fonte", help="Obrigatória em análises e mudanças de contexto.")
+        cli.add_argument("--aprovado-por", help="Responsável que confirmou a decisão.")
+        cli.add_argument("--arquivo", help="Caminho da entrega relativo ao projeto.")
+        cli.add_argument("--revisao", help="SHA-256 esperado da conversa.")
+        cli.add_argument("--encerrar-retomada", action="store_true")
+        cli.add_argument("--contexto", help="Markdown da decisão, relativo à área. Só para mudança aprovada.")
+        cli.add_argument("--anterior", help="Trecho único a substituir pela decisão.")
+        cli.add_argument("--vigencia")
+        cli.add_argument("--revisao-contexto", help="SHA-256 da fonte lida.")
+    args = cli.parse_args()
+    try:
+        root = Path.cwd()
+        if not consultar(root)["ativo"]:
+            emit({"ativo": False})
+            return
+        chat_id(args.id)
+        if args.comando == "status":
+            emit(situation(root, args.id))
+        else:
+            if args.tipo == "retomada" and args.encerrar_retomada:
+                cli.error("Encerre a pendência junto com o próximo resultado.")
+            emit(increment(root, args))
+    except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
+        cli.exit(1, f"Conversa: {exc}\n")
+
+
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] in (["status"], ["registrar"]):
+        return incremental_cli()
+    cli = argparse.ArgumentParser(description=__doc__, epilog="Use registrar --help para gravar um marco ou status para conferir o chat.")
     cli.add_argument("--id", default=os.environ.get("CODEX_THREAD_ID"))
     cli.add_argument("--revisao", type=str.lower)
     mode = cli.add_mutually_exclusive_group()

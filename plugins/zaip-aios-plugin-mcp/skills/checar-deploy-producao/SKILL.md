@@ -20,3 +20,5 @@ Faça verificação de leitura no alvo autorizado usando um sinal observável da
 Para uma VPS compartilhada, compare a versão exposta pela API com o digest implantado e confira os serviços do projeto Compose correto. Se houver worker, acompanhe pelo identificador um job de teste autorizado pelo fluxo de deploy ou um job já processado na nova versão. Verifique seu resultado final e a continuidade do projeto vizinho. Registre quais dessas verificações tiveram evidência no destino.
 
 Confronte o SHA da release e o digest reportado pelo [receptor da VPS](../preparar-pipeline-github/references/release-vps.md) com a jornada pelo domínio. Em pré-release prove ainda que o mesmo deploy deixou o digest de produção intacto.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

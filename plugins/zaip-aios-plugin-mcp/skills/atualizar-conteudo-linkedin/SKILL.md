@@ -24,3 +24,5 @@ Se confirmar que o material ainda não existe, aplique `criar-conteudo-linkedin`
 Defina quem assina, público, objetivo, tese e vivência ou evidência que sustenta o argumento. Abra com algo concreto e desenvolva uma ideia por bloco. Quando solicitado um carrossel, escreva título, progressão e fechamento por página. Preserve a voz da pessoa ou da marca e evite inventar relatos próprios.
 
 Entregue o texto pronto, formato escolhido e CTA coerente. Inclua a fonte de dados citados quando houver. Ao atualizar uma publicação já veiculada, entregue a revisão em rascunho e identifique o trecho alterado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

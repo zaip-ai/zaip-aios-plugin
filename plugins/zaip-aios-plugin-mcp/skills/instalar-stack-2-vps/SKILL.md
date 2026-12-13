@@ -16,3 +16,5 @@ Leia [o procedimento dos nós](assets/PAIR.md). Use **proteger-stack-2-vps** nos
 No perfil com filas, o [Bull Board](../configurar-bull-board/SKILL.md) acompanha o nó que detém a concessão ativa. Confira pelo mesmo `filas.<domínio>` o ambiente, o estado das filas recuperadas e o bloqueio do nó antigo após a troca.
 
 Para conferir uma instalação existente, peça **checkup VPS2**. Use a [rubrica do perfil](../checkup-infra/references/aceite-vps.md) e apresente a nota e as provas pendentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -17,6 +17,7 @@ Organiza os processos de entrada, movimentação e saída de pessoas. Coordena o
 - Documentar um processo — `documentar-processo`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
+- Analisar treinamento gravado — `analisar-treinamento-gravado`
 
 ## Plugins da especialidade
 

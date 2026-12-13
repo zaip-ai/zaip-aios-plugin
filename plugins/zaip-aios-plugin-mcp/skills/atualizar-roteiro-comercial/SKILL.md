@@ -26,3 +26,5 @@ Defina a etapa, quem fala, o que já se sabe, a permissão para conversar e a de
 Entregue o roteiro com linguagem falada e dois exemplos de conversa plausíveis, encerrando com a ação combinada. Na atualização, compare com objeções observadas e troque apenas falas que perderam aderência.
 
 Aplique o roteiro configurável do guia de Vendas conforme a etapa e a evidência do nível de consciência. Percorra as saídas alternativas e o handoff com responsável, CRM e SLA.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

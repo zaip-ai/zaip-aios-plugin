@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Identifique conta profissional, conversas acessíveis, estado de leitura e janela. Use IDs de caixa, conversa e mensagem. Distinga mensagem recebida, reação, retorno da equipe e evento repetido. Evite copiar conteúdo sensível para o relatório e confira se anexos são realmente acessíveis.
 
 Monte fila com prioridade, dúvida, próximo passo e oportunidade de CRM já existente quando o vínculo for comprovado. Um pedido de leitura não autoriza responder. Em pedido de resposta use a conversa correta e as condições de resposta vigentes do canal.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

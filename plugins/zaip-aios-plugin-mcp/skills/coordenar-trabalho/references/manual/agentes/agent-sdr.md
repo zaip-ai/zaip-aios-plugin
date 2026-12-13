@@ -21,6 +21,7 @@ Faz o primeiro contato com os leads e identifica quem está pronto para conversa
 - Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
+- Identificar objeções comerciais recorrentes — `identificar-objecoes-comerciais`
 
 ## Plugins da especialidade
 

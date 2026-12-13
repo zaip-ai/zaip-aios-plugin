@@ -14,3 +14,5 @@ Aplique o método desta edição em [Arquitetura de software](./references/zaip/
 Identifique a fonte de verdade, os consumidores e a idade máxima aceitável. Defina chave com todos os elementos que mudam a resposta, incluindo conta, versão e filtros pertinentes. Escolha expiração e invalidação associadas a uma operação concreta de escrita. Evite guardar conteúdo privado em cache compartilhado sem isolamento.
 
 Exercite leitura fria, leitura repetida, atualização e cache indisponível. Verifique o custo de reconstruir um item concorrido quando expira. Compare taxa de acerto, latência e frescor com a linha de base. Entregue a política e as condições em que retornar dado antigo é aceitável.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

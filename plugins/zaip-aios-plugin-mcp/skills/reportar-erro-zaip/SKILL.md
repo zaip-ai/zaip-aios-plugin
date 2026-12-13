@@ -15,3 +15,5 @@ Faça a triagem antes de preparar um envio. Somente uma falha crítica atribuíd
 4. Confirme o aceite do e-mail somente quando a ferramenta informar sucesso. A ação envia um e-mail e o serviço de atendimento pode respondê-lo pelos meios informados no próprio relato. Para acompanhar por outro canal, apresente a [página oficial de contato](https://zaip.com.br/contato/).
 
 Para pedidos apenas de contato, informe o endereço acima. Para dúvidas, diagnóstico e consulta de métodos, use as skills e os arquivos distribuídos no plugin.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

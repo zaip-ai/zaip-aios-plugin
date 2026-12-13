@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-business-development` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Qualifique a hipótese e as contrapartidas com `qualificar-parceria-comercial`. Ao preparar a passagem, consulte o playbook vigente. Use `estruturar-vendas-crm` para desenhar o processo no CRM, ou `criar-playbook-de-vendas` quando faltar o playbook e houver pedido de criação.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

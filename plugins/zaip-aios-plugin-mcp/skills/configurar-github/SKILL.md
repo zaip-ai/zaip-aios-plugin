@@ -22,3 +22,5 @@ Para um pedido como “conecte esta pasta ao repositório da empresa”, use o p
 Confira o acesso de leitura com `git ls-remote --symref origin HEAD` e `git ls-remote origin`. Use o nome real do remoto se houver uma convenção diferente. Preserve as configurações pessoais, chaves e regras globais. Quando a identidade estiver ausente ou ambígua, identifique o dado necessário para completar esse projeto.
 
 Entregue a raiz conferida, o destino, o transporte e a branch prevista. Para um pedido que também inclui publicação, siga diretamente para o commit e o push da entrega com a skill `deploy-github`.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

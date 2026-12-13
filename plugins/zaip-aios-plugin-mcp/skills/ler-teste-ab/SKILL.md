@@ -14,3 +14,5 @@ Aplique o método desta edição em [Análise de dados e indicadores](./referenc
 Recupere plano e critérios definidos antes do início. Verifique unidade alocada, exposição, aderência ao split, perdas, maturação e métricas contaminadas. Calcule proporções, mudança em pontos percentuais e variação relativa. Use intervalo compatível com o desenho e amostra.
 
 Entregue decisão de ampliar, reverter ou considerar inconclusivo e a razão. Leituras de segmentos posteriores ao teste são exploratórias. Uma mudança simultânea de preço ou campanha pode impedir uma interpretação causal.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

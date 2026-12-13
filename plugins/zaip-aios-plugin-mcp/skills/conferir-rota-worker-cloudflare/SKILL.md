@@ -16,3 +16,5 @@ Use o plugin **Cloudflare** conectado nesta sessão. Consulte a assinatura das a
 **Se faltar acesso** — Peça a exportação das rotas ou a captura de Workers & Pages com o host e os padrões. Identifique como hipótese qualquer proprietário que a configuração não confirme.
 
 Na receita de [domínios da stack](../configurar-dominios-da-stack/SKILL.md), compare a resposta de `/docs/`, de um asset do Swagger, de `/openapi.json` e de uma operação `/v1/`. Use um marcador de origem sem informação de cliente para evidenciar o destino de cada caminho.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

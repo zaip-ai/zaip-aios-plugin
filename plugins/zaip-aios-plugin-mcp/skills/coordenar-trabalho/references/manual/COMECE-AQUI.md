@@ -6,13 +6,17 @@ Para instalar o projeto, peça **“Instale o ZAIP-AIOS neste projeto”**. O se
 
 ## A primeira conversa
 
-Se quiser usar as skills do ZAIP por padrão, selecione **ZAIP-AIOS Plugin** no Codex e diga **“Configure o ZAIP-AIOS como padrão”**. Escolha todos os projetos deste perfil ou apenas o projeto aberto. Você também pode dizer **“Remova a preferência do ZAIP-AIOS deste projeto”**. O preparo das equipes é opcional para esses pedidos.
+Se quiser usar as skills do ZAIP por padrão, selecione **ZAIP-AIOS v4** no Codex e diga **“Configure o ZAIP-AIOS como padrão”**. Escolha todos os projetos deste perfil ou apenas o projeto aberto. Você também pode dizer **“Remova a preferência do ZAIP-AIOS deste projeto”**. O preparo das equipes é opcional para esses pedidos.
 
 **1. Apresente a empresa, se quiser.** Depois de instalar, o agente pergunta como a empresa se chama e em que área atua. Você pode contar em uma frase o que oferece e para quem. Se quiser, informe também o número aproximado de colaboradores e uma faixa de faturamento anual com moeda e período. Responda no seu ritmo, pule um campo ou diga “agora não” para ir direto ao trabalho. Para retomar mais tarde, diga “Continue a configuração da empresa”.
 
 **2. Escolha a equipe pelo resultado.** Use o [menu por tribo](../../../entender-projeto/assets/manual/TRIBOS.md). A pessoa pode pedir uma tribo, squads específicos ou todos. Se disser “quero vender mais”, identifique se precisa de aquisição, qualificação ou conversão. Para um problema após a venda, ofereça Implantação ou Sucesso do Cliente conforme o resultado em aberto.
 
 **3. Comece pela primeira entrega.** Confirme o foco somente se ele estiver em aberto. Use a seção de passagem na ficha da equipe para identificar quem recebe o trabalho e qual evidência encerra a etapa. Guarde a ordem escolhida e os focos já definidos. Em uma seleção múltipla, entregue o primeiro resultado antes de perguntar sobre a equipe seguinte.
+
+## Preparar as ferramentas da equipe
+
+Peça **“Instale os plugins salvos deste projeto”** para conferir o que falta. A conexão de cada conta é individual. Para incluir uma recomendação, diga **“Registre o Canva como plugin recomendado para a equipe”**. Você pode usar qualquer plugin autorizado e disponível, mesmo fora da lista.
 
 ## Voltar ao projeto
 

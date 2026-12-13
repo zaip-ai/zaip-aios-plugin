@@ -14,3 +14,5 @@ Aplique o método desta edição em [Análise de dados e indicadores](./referenc
 Confirme o significado de cada sigla antes de usar o rótulo. CPO pode designar oportunidade ou pedido; CPV pode designar venda ou visualização. Use nomes completos e separe custo de mídia de custo total de aquisição. Alinhe campanha, moeda, janela e deduplicação de cada denominador.
 
 Calcule gasto elegível dividido pela contagem elegível. Exemplo fictício: R$ 1.200, 60 leads, 12 oportunidades e três vendas resultam em R$ 20 por lead, R$ 100 por oportunidade e R$ 400 por venda. Custo por visualização requer outra base. Para denominador zero, registre indefinido. Agregue por somas, não pela média das taxas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

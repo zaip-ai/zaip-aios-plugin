@@ -1,8 +1,15 @@
-# Plugins usados neste projeto
+# Plugins do projeto
+
+Esta lista orienta a instalação pela equipe. Todo plugin disponível e autorizado pode ser usado, mesmo fora desta lista.
 
 ## Uso confirmado
 
 | Plugin | Para que foi usado | Evidência |
+| --- | --- | --- |
+
+## Recomendações do projeto
+
+| Plugin | Finalidade | Prioridade |
 | --- | --- | --- |
 
 ## Recomendações básicas do ZAIP-AIOS

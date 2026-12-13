@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Para cada resultado, registre origem, ação de conversão, significado do valor, moeda, momento do registro e como o negócio conta repetições. Confira quais ações entram na otimização. Se o mesmo lead chega por tag direta e por importação, verifique a finalidade de cada ação antes de somá-las.
 
 Siga uma tentativa sintética do aceite no produto até o payload local. Valide que o identificador fica estável nos reenvios quando o destino suporta deduplicação e que duas ações de negócio distintas não compartilham a chave. Não inclua dados pessoais em exemplos. Descreva o último recibo disponível e se a atribuição de campanha chegou a ser observada. Entregue a correção local ou a configuração proposta e seus casos de teste.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

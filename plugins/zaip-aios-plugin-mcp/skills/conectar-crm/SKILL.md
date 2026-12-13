@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Confirme a organização, o funil, os campos e a chave de identidade. Descubra se o cliente expõe busca, criação, atualização, notas ou movimentação de estágio. Faça a primeira leitura sobre um recurso conhecido autorizado ou de teste e evite trazer a carteira inteira.
 
 Registre as capacidades por objeto e a política da equipe para duplicatas e oportunidades abertas. Quando uma integração for limitada à exportação, conclua a parte analítica e identifique as operações remotas pendentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

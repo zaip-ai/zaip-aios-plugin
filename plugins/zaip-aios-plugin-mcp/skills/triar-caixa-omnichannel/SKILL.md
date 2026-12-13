@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Comece pelas fontes verificadas no registro de canais. Defina janela, fuso e prioridade. Para cada item, conserve canal, conta, conversa, mensagem ou comentário, horário, responsável e estado. Use o identificador do evento para deduplicar; nomes iguais não bastam para unificar pessoas. Considere a última resposta da equipe.
 
 Agrupe assuntos comerciais, suporte, reclamações e ruído. Aponte destino, próximo passo e prazo conhecido. Informe canais indisponíveis e trechos incompletos. Não apresente uma caixa parcialmente lida como zerada. Para uma atuação autorizada, faça cada ação no canal original e reconcilie seu recibo.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

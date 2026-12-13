@@ -1,25 +1,17 @@
-# Guia do projeto ZAIP-AIOS
+# Guias do projeto
 
-Com o projeto aberto no Codex, descreva a entrega e indique a fonte que a equipe pode usar. Por exemplo, peça “Use esta exportação do CRM para identificar clientes que renovam neste mês e ainda têm um chamado aberto”.
+**Primeiro acesso?** Abra a pasta no Codex e peça “Faça um check-up da instalação do ZAIP-AIOS”. Para personalizar as respostas, diga “Continue a configuração da empresa”.
 
-## Escolha o guia pelo pedido
+Abra apenas o guia da sua dúvida.
 
-| Quero… | Onde começar |
+| Quero… | Consultar |
 | --- | --- |
-| Decidir se preciso de conversa, tarefa, spec ou PRD | [Workflow](workflow.md) |
-| Conferir o esforço de cada agente e quando ele varia com a tarefa | [Esforço dos 42 agentes no perfil equilibrado](esforco-dos-agentes.md) |
-| Guardar o parecer ou os textos produzidos em um chat | `conversas.md` |
-| Assumir uma tarefa, registrar um teste ou retomar uma tentativa | `fila.md` |
-| Saber quem pode aprovar um gasto ou uma exceção | [Alçadas e decisões](decisoes.md) |
-| Conferir dependências e versões de um projeto de software | [Stack do projeto](stack.md) |
-| Cadastrar, ativar ou atualizar o horário de uma rotina | `rotinas.md` |
+| Saber quando basta uma resposta e quando criar uma tarefa | [Fluxo de trabalho](workflow.md) |
+| Escolher entre Balanced, Economic e Uniform | [Perfis dos agentes](agent-effort.md) |
+| Conferir o que ficou salvo ou recuperar uma conversa | [Memória](../../references/conversations.md) |
+| Ver o Kanban, retomar uma tarefa ou validar a entrega | [Fila](../../../coordenar-trabalho/references/queue.md) |
+| Descobrir quem pode aprovar uma mudança | [Decisões](decisions.md) |
+| Instalar, agendar ou atualizar uma rotina | [Rotinas](../../../criar-automacao/references/routines.md) |
+| Conferir o que é necessário para trabalhar nesta pasta | [Requisitos técnicos](stack.md) |
 
-Para escolher um especialista ou squad, consulte o organograma no README instalado um nível acima, em `.agents/zaip-aios/README.md`.
-
-## Conferir o projeto após o setup
-
-1. Abra um novo chat na mesma pasta e confira se o Codex carregou os perfis do projeto. Se o cliente pedir confiança na pasta, essa decisão cabe à pessoa responsável.
-2. Na raiz, execute `python .agents/tools/fila.py mapa` para localizar as fontes vigentes. Em um projeto novo, `.agents/context/operations/fontes-do-projeto.md` indica onde começar e `.agents/memories/instalacao.md` registra a instalação. Em projetos legados, siga os caminhos do mapa.
-3. Para completar o contexto, peça **“Continue a configuração da empresa”**. Nome, atividade, público, porte e faixa de faturamento são opcionais. Quando uma área usar dados sensíveis, combine quem pode ler o repositório e o que deve continuar no sistema de origem.
-
-O exemplo `.agents/routines/consumir-fila.md` começa inativo. Se a equipe quiser executá-lo periodicamente, defina escopo, horário e fuso e peça o agendamento no Codex.
+Para preparar as ferramentas da equipe, peça “Instale os plugins salvos deste projeto”. A lista é opcional. O organograma e os exemplos de pedidos ficam em `.agents/zaip-aios/README.md`.

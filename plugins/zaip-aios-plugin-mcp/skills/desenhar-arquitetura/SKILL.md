@@ -14,3 +14,5 @@ Aplique o método desta edição em [Arquitetura de software](./references/zaip/
 Mapeie uma jornada de ponta a ponta e o código que hoje detém cada responsabilidade. Identifique a força que motiva a mudança, como necessidade de isolamento, latência ou autonomia de evolução. Desenhe a opção mínima viável e uma alternativa relevante. Para cada uma, registre custo de migração, dependência nova e modo de falha.
 
 Entregue o desenho com limites, direção das chamadas, propriedade dos dados e primeiro incremento verificável. Registre decisões importantes com contexto, opção escolhida e condição que justificaria revê-la. Use restrições fornecidas pela equipe e marque volumes, custos e requisitos ainda desconhecidos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

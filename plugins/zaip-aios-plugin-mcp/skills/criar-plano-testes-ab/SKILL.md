@@ -24,3 +24,5 @@ Se localizar o mesmo material, aplique `atualizar-plano-testes-ab` no mesmo chat
 Fixe controle e variação, elegibilidade, unidade de randomização, evento de exposição, métrica principal e métricas de proteção. Defina janela, efeito de interesse e condição de término antes de observar o resultado. Se houver cálculo amostral, documente taxa de base, poder e premissas. Trate contaminação e desbalanceamento da divisão.
 
 Entregue a ficha do experimento com instrumentação, qualidade dos dados, método de comparação e ação para vitória, dano ou inconclusão. Em revisão pós-início, preserve plano original e marque qualquer leitura exploratória em separado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-enzo-midia-paga` · Confere público, investimento, conversão e janela de atribuição antes de comparar campanhas.
 - `especialista-iris-cro` · Especifica hipótese, público elegível, métrica principal e regra de encerramento.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

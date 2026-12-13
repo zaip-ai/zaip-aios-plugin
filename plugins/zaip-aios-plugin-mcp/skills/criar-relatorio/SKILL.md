@@ -28,3 +28,5 @@ Organize os insumos necessários. Considere pergunta do leitor, período, evidê
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 No relatório, identifique o objeto, período, estado editorial e local da edição vigente. Não crie ficha ou catálogo apenas para indexá-lo. Para relatório, indique o formato entregue e, se houver par vigente, os dois caminhos conferidos. Para planilha ou apresentação, indique o arquivo nativo e a aba ou página relevante. Uma correção do mesmo período atualiza a entrada existente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

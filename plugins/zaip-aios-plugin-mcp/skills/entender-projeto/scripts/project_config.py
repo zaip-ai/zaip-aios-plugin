@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 
 ARQUIVO = ".agents/zaip-aios/setup.json"
-MODOS = ("equilibrado", "economico", "uniforme")
+MODOS = ("Balanced", "Economic", "Uniform")
 
 
-def inicial(perfil="equilibrado", preferencias=None):
+def inicial(perfil="Balanced", preferencias=None):
     return {"versao": 1, "ativo": True, "delegar": True, "perfil": perfil,
             "preferencias": {} if preferencias is None else preferencias}
 
@@ -21,19 +21,31 @@ def sem_duplicatas(pares):
     return objeto
 
 
-def carregar(raw):
+FIELDS = dict(versao="version", ativo="enabled", delegar="delegate", perfil="profile", preferencias="preferences")
+OLD_PROFILES = {"equilibrado": "Balanced", "economico": "Economic", "uniforme": "Uniform"}
+
+
+def external(data):
+    return {FIELDS[k]: v for k, v in data.items()}
+
+
+def carregar(raw, migrate=False):
     dados = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=sem_duplicatas)
-    if not isinstance(dados, dict) or dados.keys() != inicial().keys():
-        raise ValueError(f"Confira as chaves de {ARQUIVO}: {', '.join(inicial())}.")
+    if isinstance(dados, dict) and dados.keys() == set(FIELDS.values()):
+        dados = {k: dados[v] for k, v in FIELDS.items()}
+    elif migrate and isinstance(dados, dict) and dados.keys() == FIELDS.keys():
+        dados["perfil"] = OLD_PROFILES.get(dados["perfil"], dados["perfil"])
+    else:
+        raise ValueError(f"Confira as chaves de {ARQUIVO}: {', '.join(FIELDS.values())}.")
     if type(dados["versao"]) is not int or dados["versao"] != 1:
         raise ValueError(f"Versão incompatível em {ARQUIVO}.")
     if any(type(dados[campo]) is not bool for campo in ("ativo", "delegar")):
-        raise ValueError(f"ativo e delegar exigem true ou false em {ARQUIVO}.")
+        raise ValueError(f"enabled e delegate exigem true ou false em {ARQUIVO}.")
     if dados["perfil"] not in MODOS:
         raise ValueError(f"Perfil inválido em {ARQUIVO}. Opções: {', '.join(MODOS)}.")
     prefs = dados["preferencias"]
     if not isinstance(prefs, dict):
-        raise ValueError(f"preferencias exige um objeto em {ARQUIVO}.")
+        raise ValueError(f"preferences exige um objeto em {ARQUIVO}.")
     for papel, campos in prefs.items():
         if (not papel.startswith("zaip-agent-") or not isinstance(campos, dict)
                 or campos.keys() - {"model", "model_reasoning_effort"}
@@ -43,11 +55,11 @@ def carregar(raw):
 
 
 def codificar(dados):
-    return (json.dumps(dados, ensure_ascii=False, indent=2) + "\n").encode("utf8")
+    return (json.dumps(external(dados), ensure_ascii=False, indent=2) + "\n").encode("utf8")
 
 
 def consultar(raiz):
-    from fila import local
+    from task_queue import local
     arquivo = local(raiz / ARQUIVO)
     if not arquivo.is_file():
         raise ValueError(f"Configuração ausente em {arquivo}. Reaplique o setup do projeto.")
@@ -55,7 +67,7 @@ def consultar(raiz):
 
 
 def configurar(raiz, acao):
-    from fila import BACKLOG, atomic, exclusive, local
+    from task_queue import BACKLOG, atomic, exclusive, local
     if acao == "status":
         return consultar(raiz)
     with exclusive(raiz, BACKLOG):
@@ -77,6 +89,6 @@ if __name__ == "__main__":
     parser.add_argument("--projeto", type=Path, default=Path.cwd())
     args = parser.parse_args()
     try:
-        print(json.dumps(configurar(args.projeto.resolve(), args.acao), ensure_ascii=True))
+        print(json.dumps(external(configurar(args.projeto.resolve(), args.acao)), ensure_ascii=True))
     except (OSError, ValueError) as erro:
         parser.exit(1, f"Configuração do projeto: {erro}\n")

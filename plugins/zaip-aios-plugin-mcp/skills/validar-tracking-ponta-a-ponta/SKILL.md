@@ -10,3 +10,5 @@ Defina o evento de negócio, ID de correlação, ambiente, janela, consentimento
 Confira, na ordem, a ação de origem, o disparo, o recebimento e a contagem final. Registre o ID e horário em cada etapa. Diferencie reenvio técnico do mesmo evento de duas conversões contadas. Considere atraso de processamento, deduplicação, fuso e disparos bloqueados pelo consentimento.
 
 Entregue matriz por etapa, primeira divergência demonstrada, janela ainda em aberto e recomendação para Gabi e Iris. Inclua um controle negativo. Se o destino ou o período comparável estiver indisponível, registre medição inconclusiva antes de atribuir a queda à experiência. Respeite o consentimento e retire identificadores pessoais das evidências.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

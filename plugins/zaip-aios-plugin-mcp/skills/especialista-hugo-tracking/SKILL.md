@@ -22,3 +22,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-tracking-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Use `planejar-mensuracao` na definição e `configurar-gtm` na implementação autorizada. Para conferir plataformas isoladas, use `checar-tagueamento-ga4` ou `checar-pixel-meta`. Use `validar-tracking-ponta-a-ponta` quando o resultado depender do caminho entre origem e destino.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

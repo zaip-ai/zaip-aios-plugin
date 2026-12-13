@@ -29,7 +29,8 @@
         "criar-conteudo-instagram",
         "analisar-midia-multicanal",
         "analisar-campanha-brevo",
-        "revisar-apresentacao-canva"
+        "revisar-apresentacao-canva",
+        "analisar-video-concorrente"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lucia.webp",
       "previous_profile_sha256": [
@@ -68,7 +69,8 @@
         "monitorar-comentarios-instagram",
         "responder-interacao-canal",
         "revisar-apresentacao-canva",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "extrair-cortes-video"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/sol.webp",
       "previous_profile_sha256": [
@@ -106,7 +108,8 @@
         "analisar-campanhas-google-ads",
         "analisar-campanhas-meta",
         "medir-conversoes-google-ads",
-        "otimizar-midia-paga"
+        "otimizar-midia-paga",
+        "analisar-criativo-video"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/enzo.webp",
       "previous_profile_sha256": [
@@ -185,7 +188,8 @@
         "criar-roteiro-spin-selling",
         "localizar-contato-google-contacts",
         "preparar-resposta-gmail",
-        "encontrar-horarios-google-calendar"
+        "encontrar-horarios-google-calendar",
+        "identificar-objecoes-comerciais"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dani-sdr.webp",
       "previous_profile_sha256": [
@@ -226,7 +230,9 @@
         "analisar-vendas",
         "analisar-desempenho-vendedores",
         "preparar-resposta-gmail",
-        "extrair-acoes-reuniao-tactiq"
+        "extrair-acoes-reuniao-tactiq",
+        "analisar-ligacao-comercial",
+        "avaliar-apresentacao-comercial"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/aaron.webp",
       "previous_profile_sha256": [
@@ -398,7 +404,8 @@
       "methods": [
         "documentar-processo",
         "encontrar-horarios-google-calendar",
-        "preparar-resposta-gmail"
+        "preparar-resposta-gmail",
+        "analisar-treinamento-gravado"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/paula.webp",
       "previous_profile_sha256": [
@@ -480,7 +487,8 @@
         "triar-caixa-omnichannel",
         "criar-automacao",
         "encontrar-horarios-google-calendar",
-        "preparar-resposta-gmail"
+        "preparar-resposta-gmail",
+        "documentar-processo-por-video"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -596,7 +604,8 @@
       "methods": [
         "triar-caixa-omnichannel",
         "preparar-resposta-gmail",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "analisar-atendimento-gravado"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/nina.webp",
       "previous_profile_sha256": [
@@ -683,7 +692,9 @@
         "checar-deploy-producao",
         "revisar-entrega",
         "revisar-pr-github",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "investigar-bug-por-video",
+        "auditar-processo-gravado"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/ana.webp",
       "previous_profile_sha256": [
@@ -773,7 +784,8 @@
         "planejar-mudanca",
         "preparar-reuniao",
         "extrair-acoes-reuniao-tactiq",
-        "especificar-tela-figma"
+        "especificar-tela-figma",
+        "analisar-demonstracao-produto"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/bia.webp",
       "previous_profile_sha256": [
@@ -858,7 +870,8 @@
         "aplicar-identidade-de-marca",
         "atualizar-brandbook",
         "criar-guia-de-design",
-        "revisar-apresentacao-canva"
+        "revisar-apresentacao-canva",
+        "revisar-video-publicitario"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lara.webp",
       "previous_profile_sha256": [
@@ -941,7 +954,8 @@
         "testar-usabilidade-prototipo",
         "sintetizar-entrevistas",
         "criar-brief-de-produto",
-        "criar-relatorio"
+        "criar-relatorio",
+        "analisar-jornada-gravada"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/ravi.webp",
       "previous_profile_sha256": [
@@ -1546,7 +1560,8 @@
         "coordenar-trabalho",
         "extrair-acoes-reuniao-tactiq",
         "localizar-briefing-google-drive",
-        "encontrar-horarios-google-calendar"
+        "encontrar-horarios-google-calendar",
+        "analisar-pitch-gravado"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dave-ceo.webp",
       "previous_profile_sha256": [

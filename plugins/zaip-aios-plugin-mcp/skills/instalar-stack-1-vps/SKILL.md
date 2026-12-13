@@ -18,3 +18,5 @@ Registre separadamente geração local, execução Docker, login nos painéis, r
 Com filas habilitadas, o template inclui o [Bull Board](../configurar-bull-board/SKILL.md). Selecione as filas de cada ambiente, confira o acesso de operador em `filas.<domínio>/beta/` e `/prod/` e valide a leitura de um job sintético.
 
 Para conferir uma instalação existente, peça **checkup VPS1**. Use a [rubrica do perfil](../checkup-infra/references/aceite-vps.md) e apresente a nota e as provas pendentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

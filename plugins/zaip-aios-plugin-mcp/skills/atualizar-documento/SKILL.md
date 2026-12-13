@@ -28,3 +28,5 @@ Compare a fonte vigente com o pedido. Verifique a seção, redação ou formata�
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Preserve as mudanças humanas e informe a seção alterada. Se houver par vigente, identifique a origem da revisão no recibo e compare os dois formatos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

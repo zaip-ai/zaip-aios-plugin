@@ -13,3 +13,5 @@ Quando a pessoa pedir ao ZAIP-AIOS que configure o Meta Ads MCP no ChatGPT Work 
 4. **Abra o menu e pare em Conectar.** Se o conector web ainda oferecer **Instalar**, selecione essa opção. Abra os detalhes ou as configurações do conector instalado. Assim que **Conectar** estiver visível, deixe a aba nessa tela e diga “O conector está pronto neste workspace. Clique em Conectar quando quiser vincular seu Facebook.” Não clique em **Conectar** nem em **Conectar outra conta**. Se a interface já mostrar uma conta conectada, preserve o vínculo e encerre informando o estado observado. Se o ChatGPT abrir o OAuth automaticamente durante a criação ou a instalação, pare na primeira tela de autorização e entregue o controle à pessoa. Se o botão não aparecer, relate o que está visível, sem declarar o cadastro pronto.
 
 A pessoa faz o login, escolhe os ativos e concede acesso na tela oficial da Meta quando quiser. Durante a instalação, não peça credenciais no chat, não liste contas de anúncios e não execute ações de gestão.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

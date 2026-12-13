@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Confira a URL de interesse, resposta, título, intenção, canonical, diretivas de indexação e links internos. Leia o HTML que um rastreador recebe quando disponível. Uma página bloqueada para rastreamento pode impedir a leitura de sua diretiva de indexação. Verifique se redirecionamentos e sitemap apontam para o destino consistente.
 
 Para exportações, confirme propriedade, período e dimensões. Compare consultas e páginas com volume suficiente e calcule CTR pelos totais de cliques e impressões. Relate o que o código permite, o que a ferramenta informou e o que depende de uma nova coleta. A correção local não comprova indexação nem posição futura.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -26,3 +26,5 @@ Defina aplicação, produto, público, estilo, luz, enquadramento, proporções 
 Se o pedido incluir geração, produza com a ferramenta disponível, examine consistência e indique o que foi gerado. Para captação real, entregue roteiro de fotografia e critérios de seleção. Na edição, preserve elementos identificadores e registre quais tomadas mudaram.
 
 Ao salvar a foto ou sua variante, use o acervo que a equipe adotou. Na falta de convenção, guarde a foto de campanha na pasta de marketing e o ativo oficial na de branding. Aponte para o arquivo nativo, com produto, finalidade e variante. Confirme na fonte o canal e o uso permitido. Uma foto aprovada visualmente pode ter uso restrito. Preserve o original e atualize a entrada correspondente a cada versão substituída.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

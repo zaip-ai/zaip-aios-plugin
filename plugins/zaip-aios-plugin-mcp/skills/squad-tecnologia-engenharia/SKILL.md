@@ -11,3 +11,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 - `especialista-nanda-engenharia` · Examina alterações e identifica riscos de regressão e incompatibilidade.
 - `especialista-doug-frontend` · Implementa componentes responsivos a partir dos padrões de design.
 - `especialista-jonny-sites` · Implementa páginas responsivas e melhora tempo de carregamento e descoberta na busca.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -24,3 +24,5 @@ Se confirmar que o material ainda não existe, aplique `criar-calendario-editori
 Defina período, temas, públicos, canais e frequência sustentável. Distribua peças a partir do objetivo e dos ativos disponíveis. Indique reutilização real, responsável conhecido, formato, briefing e necessidade de aprovação. Preserve datas institucionais confirmadas e identifique datas sugeridas.
 
 Entregue uma grade por data, canal, mensagem, ativo e status. Confira sobreposição, sequência e capacidade de produção. Ao atualizar, preserve publicações efetivamente realizadas e registre remanejamentos futuros.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

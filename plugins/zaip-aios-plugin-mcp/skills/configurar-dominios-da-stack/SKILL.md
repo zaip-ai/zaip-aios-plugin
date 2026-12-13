@@ -14,3 +14,5 @@ O mapa preserva os nomes ocupados. Para adotar DNS, registre o ID com aprovaçã
 O hostname de homologação e a rota de filas `/beta/` permanecem cadastrados entre janelas. Em uma VPS, a origem de backend beta só responde quando a janela está aberta; um frontend estático no Pages pode continuar a carregar. Preserve o destino próprio do beta durante a pausa. Em duas VPS, direcione as duas origens ao nó ativo pelos procedimentos de promoção.
 
 O papel `bull_board` usa `filas.<domínio>` e protege o host inteiro com Cloudflare Access. Os operadores entram no painel do ambiente por `/beta/` ou `/prod/`. Para adotar outro nome, guardar um registro existente ou desabilitar a publicação, siga o exemplo de Bull Board no [roteiro operacional](assets/OPERACAO.md#painel-de-filas).
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

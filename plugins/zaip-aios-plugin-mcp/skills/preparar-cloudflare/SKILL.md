@@ -16,3 +16,5 @@ Localize a entrada da aplicação, comando de build, ambiente, bindings e domín
 Com os arquivos locais, produza a alteração mínima ou um mapa de configuração por ambiente. Para integração com GitHub, confira origem do artefato e diferenças entre preview e produção. Indique que prova confirmaria resolução de DNS, roteamento correto e acesso no destino. Um plano ou build local não estabelece que o domínio já serve a nova versão.
 
 Para publicar site na raiz, mapear app e beta em Pages e servir Swagger em caminhos do hostname da API, use o [mapa de domínios](../configurar-dominios-da-stack/SKILL.md). Confira também a política de previews e o acesso direto à origem.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

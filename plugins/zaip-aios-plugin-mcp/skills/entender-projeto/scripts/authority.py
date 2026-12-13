@@ -27,6 +27,10 @@ def destino(area, situacao):
 
 def assinatura(card, revisao):
     modelo = {k: card[k] for k in ("area", "escopo", "criterios", "depende", "spec")}
+    if "partitions" in card:
+        modelo["partitions"] = card["partitions"]
+    if "checks" in card:
+        modelo["checks"] = card["checks"]
     if "mudanca_regra" in card:
         modelo["mudanca_regra"] = card["mudanca_regra"]
     modelo["revisao_spec"] = revisao

@@ -28,3 +28,5 @@ Compare a fonte vigente com o pedido. Verifique a mudança visual solicitada, a 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Ao salvar a foto ou sua variante, use o acervo que a equipe adotou. Na falta de convenção, guarde a foto de campanha na pasta de marketing e o ativo oficial na de branding. Aponte para o arquivo nativo, com produto, finalidade e variante. Confirme na fonte o canal e o uso permitido. Uma foto aprovada visualmente pode ter uso restrito. Preserve o original e atualize a entrada correspondente a cada versão substituída.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

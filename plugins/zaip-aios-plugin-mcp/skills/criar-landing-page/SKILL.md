@@ -18,3 +18,5 @@ Aplique o método desta edição em [Design de produto e experiência](./referen
 Parta da mensagem do anúncio, do público e da única ação principal. Desenhe a sequência que permite decidir, com promessa específica, prova disponível, objeção relevante e chamada. Use material real para preços, prazos, depoimentos e garantia. Para um briefing sem código, entregue a copy e a estrutura por seção.
 
 Se o pedido é implementação, use a rota, componentes e convenções do projeto. Confira primeiro em tela pequena. Teste CTA, navegação por teclado, campos obrigatórios, erro de envio e destino após sucesso. Preserve os parâmetros de campanha permitidos. Se o endpoint ainda não existir, deixe o estado de integração explícito e evite exibir confirmação de recebimento.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

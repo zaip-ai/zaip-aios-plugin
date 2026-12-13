@@ -26,3 +26,5 @@ Identifique período, oferta, canais, ticket, taxa de ganho, duração do ciclo 
 Entregue metas por período e segmento, ações por equipe, cadência de inspeção e riscos. Confira que as parcelas reconciliam com a meta total e que uma oportunidade não ocupa duas carteiras. Ao rever, conserve os resultados já realizados.
 
 Use o [modelo de trabalho](./assets/meta-e-carteira.md) para organizar os dados disponíveis. Se a equipe já adota um formato, preserve-o e aproveite apenas os campos pertinentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

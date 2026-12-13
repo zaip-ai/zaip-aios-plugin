@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-accounting-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Use `preparar-fechamento-contabil` para reunir conciliações e documentos por competência. Entregue ao responsável contábil o dossiê com diferenças, responsáveis e prazos de revisão.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

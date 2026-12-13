@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Defina origem, chave permitida e regra de negócio para reabertura. Consulte correspondências antes de criar e diferencie contato, oportunidade e nota. Se a associação depender apenas de nome semelhante, sinalize a dúvida. Preserve dono, origem e negócios ativos.
 
 Quando houver autorização para escrita, registre a nota ou atualização delimitada e confirme o ID no CRM. Use chave de ocorrência para repetição. Se a resposta se perder, concilie antes de reenviar. Em modo de análise, entregue a proposta de alteração e o alvo esperado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

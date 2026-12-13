@@ -20,6 +20,7 @@ Investiga problemas recorrentes dos clientes e os transforma em requisitos claro
 - Preparar reunião e registrar decisões — `preparar-reuniao`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Analisar demonstração de produto — `analisar-demonstracao-produto`
 
 ## Plugins da especialidade
 

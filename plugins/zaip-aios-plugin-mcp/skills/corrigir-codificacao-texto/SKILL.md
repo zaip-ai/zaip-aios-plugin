@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Identifique em qual fronteira o texto se altera, comparando bytes de origem, leitura e exibição. Use uma palavra conhecida da própria fonte para diferenciar conteúdo corrompido de erro de renderização. Confira codificação, BOM e quebras de linha esperadas pelo consumidor. Se a origem for ambígua, preserve os bytes e registre alternativas.
 
 Ao aplicar a correção, restrinja-a aos arquivos demonstrados. Reabra com o leitor real e confira acentos, quebras e caracteres que não faziam parte do sintoma. Em processamento em lote, teste amostra representativa e idempotência. Entregue o diagnóstico e os arquivos alterados, sem normalizar material alheio ao pedido.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

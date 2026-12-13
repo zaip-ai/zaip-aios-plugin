@@ -16,3 +16,5 @@ Identifique quem enfrenta o problema, o que tenta fazer e o que acontece hoje. S
 Delimite o que entra e o que fica de fora com base no pedido. Para cada comportamento importante, indique a condição inicial, a ação e o resultado que alguém consegue verificar. Inclua o caminho normal e uma falha representativa. Por exemplo, ao salvar uma preferência, o aceite pode exigir que o valor reapareça após reabrir a tela. Se a gravação falhar, a mensagem deixa a falha visível e o valor anterior continua disponível.
 
 Use o [modelo de SPEC curta](./assets/spec-curta.md) no idioma e nível de detalhe solicitados. Só nomeie componentes depois de inspecioná-los e registre o caminho que sustenta a relação com a mudança. Com apenas um relato, descreva o comportamento e omita a seção técnica. Entregue a SPEC na conversa. Grave um arquivo somente se a pessoa pedir e respeite o destino ou a convenção documental do projeto.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

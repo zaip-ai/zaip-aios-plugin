@@ -3,7 +3,7 @@ from collections import defaultdict
 import re
 from datetime import datetime, timedelta, timezone
 
-from fila import ACTIVE, BLOCKED, DONE, DRAFT, READY, approval, identifier, local, read_cards
+from task_queue import ACTIVE, BLOCKED, DONE, DRAFT, READY, approval, identifier, local, read_cards
 
 DEFINITION, PLANNING, READY_COLUMN, EXECUTION = "Definição", "Planejamento", "Pronto para Executar", "Execução"
 VERIFY, CANCELLED, FAILED = "Verificação", "Cancelado", "Falhado"

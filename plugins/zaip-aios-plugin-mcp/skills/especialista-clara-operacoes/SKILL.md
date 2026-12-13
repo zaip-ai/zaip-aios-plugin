@@ -22,7 +22,10 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Criar automação de um processo — `criar-automacao`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
+- Documentar processo a partir de vídeo — `documentar-processo-por-video`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-general-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Consulte o [roteiro da função](./references/atuacao.md) para critérios, exemplos e passagem do trabalho.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

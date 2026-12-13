@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-payments-billing` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Para uma posição de faturas em aberto no Stripe, use `conciliar-faturas-stripe`. Se a pessoa diz “paguei e continuo sem acesso”, use `diagnosticar-cobranca-e-acesso`. Relacione o pagamento à assinatura e ao cadastro de acesso antes de recomendar nova cobrança ou correção.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

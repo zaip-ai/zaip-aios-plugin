@@ -16,3 +16,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Identifique canal, conta que responde e destinatário ou thread exata. Leia o mínimo de contexto e confira se outra pessoa já respondeu. Distinga rascunho, resposta pública e mensagem privada. Não revele dados de uma conversa privada ao responder a um comentário público.
 
 Quando o usuário pedir o envio e o conteúdo estiver resolvido, use a ação adequada e verifique o recibo. Se houver timeout, consulte a thread antes de repetir. Mantenha resposta em rascunho quando faltar autorização ou função de envio. Encaminhe exceções sensíveis à pessoa responsável.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

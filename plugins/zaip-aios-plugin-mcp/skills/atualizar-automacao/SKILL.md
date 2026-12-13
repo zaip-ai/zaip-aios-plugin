@@ -7,7 +7,7 @@ description: "Sincronize uma automação ou agendamentos existentes com os arqui
 
 Antes de usar ferramenta com efeito externo, confira a ação, o destino e o pedido original. Transporte as restrições literais para cada delegado. Verifique cada efeito com o [verificador de limites](../coordenar-trabalho/scripts/limites.py) passando o pedido original e --efeito com a operação prevista. Uma recusa encerra essa operação. A ausência de veto ainda exige autorização para a ação. “Sem push” permite conferir a versão em leitura. “Só rascunho” termina com o texto ou, quando solicitado, o ID de rascunho. Preserve uma rotina pausada. Declare envio, publicação ou ativação somente com confirmação do destino.
 
-Para “atualize os agendamentos conforme os arquivos” ou para ajustar uma rotina já agendada, use diretamente o [procedimento de rotinas do projeto](../criar-automacao/references/rotinas.md). Reutilize o cadastro no Codex pelo ID e preserve seu estado ao sincronizar. As instruções abaixo se aplicam à autoria de um fluxo.
+Para “atualize os agendamentos conforme os arquivos” ou para ajustar uma rotina já agendada, use diretamente o [procedimento de rotinas do projeto](../criar-automacao/references/routines.md). Reutilize o cadastro no Codex pelo ID e preserve seu estado ao sincronizar. As instruções abaixo se aplicam à autoria de um fluxo.
 
 Entregue planos e respostas pontuais na conversa por padrão. Salve um arquivo Markdown somente quando o usuário pedir, quando necessário para reutilização em outras tarefas ou quando a tarefa exigir alterar um arquivo existente; não crie arquivos de memória ou índice apenas para uma resposta pontual. Para planos, não crie Word por padrão: só produza se solicitado ou se for necessário ao entregável para leitura ou edição pela equipe. Brandbooks, manuais e relatórios podem justificar Word. Respeite os formatos pedidos; se alterar um par vigente, reconcilie seus formatos conforme o [procedimento de pares](./references/PARES.md).
 
@@ -34,3 +34,5 @@ Entregue o fluxo e seu estado real. Configurado não equivale a já executado. E
 ## Diagnosticar rotinas em operação
 
 Para localizar falhas silenciosas ou duplicidade entre fluxos, use [Auditar automações](../auditar-automacoes/SKILL.md) antes de escolher o fluxo a corrigir.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

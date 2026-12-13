@@ -14,3 +14,5 @@ Use o plugin **Canva** conectado nesta sessão. Consulte a assinatura das açõe
 3. Entregue uma lista curta com número da página, trecho ou elemento, efeito no entendimento e ajuste proposto. Inclua uma redação pronta para a chamada final. Em uma revisão, deixe as sugestões no chat. Se a pessoa também pedir edição, use `edit_design` no design escolhido e confira as páginas afetadas.
 
 **Se faltar acesso** — Trabalhe com o PDF exportado ou capturas das páginas e identifique a edição revisada. Notas e elementos editáveis requerem acesso ao design.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

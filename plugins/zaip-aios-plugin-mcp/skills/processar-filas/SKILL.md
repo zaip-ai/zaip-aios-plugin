@@ -18,3 +18,5 @@ Exercite entrega repetida, falha depois do efeito e reinício antes da confirma�
 Ao adotar o [template VPS](../instalar-stack-1-vps/SKILL.md) em paralelo ao Supabase, use produtores sintéticos. Antes de migrar cada evento real, escolha um único dono, valide chave de idempotência, retry e falha terminal, e ensaie a retomada com o estado persistido.
 
 Para inspecionar a lista de jobs e os estados de cada fila pelo navegador, use [configurar Bull Board](../configurar-bull-board/SKILL.md). Os workers continuam responsáveis pelo processamento e o painel abre com identidade de consulta própria em cada ambiente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

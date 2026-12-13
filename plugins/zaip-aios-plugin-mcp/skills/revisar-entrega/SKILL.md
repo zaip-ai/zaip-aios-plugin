@@ -18,3 +18,5 @@ Siga o caminho de uso afetado, incluindo uma entrada válida, uma falha prováve
 Informe separadamente os testes **lidos**, os **executados** com seu resultado e os cenários **sem cobertura observada**. Se o escopo permitir executar uma verificação local, registre o cenário e o que de fato ocorreu. A presença de uma asserção ou o relato de outra pessoa não comprova a execução nesta revisão.
 
 Apresente primeiro os achados que precisam de decisão. Se a revisão não revelar problema concreto, informe o alcance da inspeção e a lacuna relevante que restar. Use o idioma e o formato solicitados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

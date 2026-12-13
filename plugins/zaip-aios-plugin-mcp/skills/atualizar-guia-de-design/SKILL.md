@@ -26,3 +26,5 @@ Com ausência confirmada, aplique `criar-guia-de-design` para criar o material c
 Compare a fonte vigente com o pedido. Verifique a jornada ou o estado que mudou e sua relação com as telas vizinhas. Identifique as seções que dependem da decisão e atualize somente essas seções. Registre a origem da nova escolha e confira se exemplos, referências e critérios ainda concordam.
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

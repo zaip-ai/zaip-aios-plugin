@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-service-delivery` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Use `conduzir-implantacao-de-servico` para organizar os marcos. Acione `executar-qa-entrega` para conferir os critérios técnicos. Transfira a CS os aceites e as pendências e informe ao financeiro quais marcos cumpriram sua condição contratual.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-helena-contratos` · Compara a minuta com o escopo e a versão aprovada.
 - `especialista-renata-governanca` · Mapeia quem aprova cada decisão e quais registros precisam ser mantidos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

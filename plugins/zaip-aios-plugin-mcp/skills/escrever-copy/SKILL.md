@@ -19,3 +19,5 @@ Identifique quem vai ler, em qual situação, o que essa pessoa já sabe e qual 
 | Proposta ou roteiro | Na proposta, ligue a dor ao escopo e ao próximo passo comercial. No roteiro, escreva para ser falado e marque a transição para a ação. |
 
 Entregue o texto completo no formato pedido, sem emojis ou ícones. Mantenha hipóteses e observações editoriais fora da peça. Quando o problema estiver no que se vende e o usuário quiser redesenhar ou pontuar a oferta, use `criar-oferta-irresistivel`. Um pedido de publicação ou envio é uma ação separada da redação.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

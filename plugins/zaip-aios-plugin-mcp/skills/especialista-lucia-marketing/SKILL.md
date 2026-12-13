@@ -22,7 +22,10 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Comparar campanhas de mídia paga — `analisar-midia-multicanal`
 - Medir o resultado de um disparo no Brevo — `analisar-campanha-brevo`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
+- Analisar vídeo de concorrente — `analisar-video-concorrente`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-marketing-analyst` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Consulte o [roteiro da função](./references/atuacao.md) para critérios, exemplos e passagem do trabalho.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

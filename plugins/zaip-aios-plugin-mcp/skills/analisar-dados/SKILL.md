@@ -18,3 +18,5 @@ Conte nulos nos campos usados e explique como afetam a população elegível. Mo
 Para cada taxa, informe o numerador, o denominador e a fórmula, com unidades. Por exemplo, conversão por pessoa equivale a `100 × pessoas elegíveis que converteram / pessoas elegíveis`. Se o denominador for zero, o resultado é indefinido. Para comparar taxas já expressas em porcentagem, a diferença em pontos percentuais é `taxa final − taxa inicial`. A variação relativa é `100 × (taxa final − taxa inicial) / taxa inicial` e depende de uma base diferente de zero.
 
 Responda no idioma e formato pedidos com o resultado, o cálculo e qualquer limitação que mude a interpretação. Use o mínimo de colunas necessário, apresente agregados quando bastarem e evite expor identificadores pessoais. Trabalhe com o material fornecido. Se ele não permitir calcular a métrica, identifique o dado ausente sem preencher lacunas com valores inventados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

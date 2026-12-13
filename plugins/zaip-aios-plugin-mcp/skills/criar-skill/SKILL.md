@@ -20,3 +20,5 @@ Aplique o método desta edição em [Operações e passagem de trabalho](./refer
 Identifique uma tarefa recorrente, um pedido que deve selecionar a skill e um pedido vizinho que deve selecionar outra. Escolha nome curto, pasta correspondente e descrição que diga qual resultado será entregue. Coloque o método em SKILL.md com frontmatter name e description. Inclua modelos ou exemplos somente quando usados em uma etapa concreta.
 
 Resolva todos os caminhos a partir da skill e declare qualquer condição do ambiente antes de prometer um efeito. Use um caso de teste novo com material mínimo para verificar se a instrução produz o resultado desejado. Confira nome da pasta, YAML e referências locais. Entregue os arquivos e distinga validação estrutural de descoberta no cliente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

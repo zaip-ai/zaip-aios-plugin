@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Separe Pesquisa de campanhas com composição de inventário distinta. Em Pesquisa, confronte termos reais, correspondência, negativos, anúncio e página. Confirme quais ações entram em conversões e a maturação. Compare parcelas e custo somente entre recortes compatíveis.
 
 Entregue diagnóstico por campanha, evidência do desperdício ou oportunidade e teste priorizado. Não promova um termo a palavra-chave só por um clique ou declare retorno financeiro sem valor de negócio conciliado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

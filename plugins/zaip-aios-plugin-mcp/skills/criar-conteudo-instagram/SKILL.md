@@ -26,3 +26,5 @@ Se localizar o mesmo material, aplique `atualizar-conteudo-instagram` no mesmo c
 Escolha o formato pela mensagem e pelo que o público poderá fazer. Para carrossel, entregue a sequência por card. Para stories, proponha telas e interação quando fizer sentido. Para reel, produza gancho, sequência de cenas, texto falado ou na tela e fechamento. Use linguagem própria da marca e material autorizado.
 
 Entregue legenda final, roteiro visual, texto alternativo quando aplicável e CTA. Gere a peça visual se solicitada e houver ferramenta adequada. Ao revisar material, preserve créditos e fatos confirmados. Publicação é ação separada do preparo.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

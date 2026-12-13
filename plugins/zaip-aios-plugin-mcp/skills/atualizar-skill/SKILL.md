@@ -30,3 +30,5 @@ Entregue o artefato, os efeitos da mudança e a verificação que de fato realiz
 ## Conferir pedidos vizinhos
 
 Quando a mudança afetar descoberta, use [Auditar sobreposição de skills](../auditar-sobreposicao-skills/SKILL.md) e repita os casos exclusivos e o caso ambíguo.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -14,3 +14,5 @@ Use o plugin **HeyGen Video, Voice & Avatar** conectado nesta sessão. Consulte 
 3. Acompanhe `get_video` no intervalo indicado pelo conector. Em falha, apresente o motivo retornado. Concluído o render, apresente o vídeo ou URL de reprodução e confira legenda quando solicitada. Publicação em rede social é uma ação separada.
 
 **Se faltar acesso** — Se o avatar estiver indisponível, mantenha a identidade escolhida e entregue roteiro e orientações de cena até a conexão ou o avatar ficarem prontos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -10,3 +10,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 - `especialista-vera-payments-billing` · Concilia os identificadores da cobrança e da assinatura com os registros internos.
 
 Para “paguei e continuo sem acesso”, Vera conduz o diagnóstico com `diagnosticar-cobranca-e-acesso`. Consulte Ivo sobre a liquidação, Danilo sobre a integração de direitos e Maia sobre o impacto na conta. Nina acompanha o chamado até o reteste. Mantenha o mesmo ID durante a passagem.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

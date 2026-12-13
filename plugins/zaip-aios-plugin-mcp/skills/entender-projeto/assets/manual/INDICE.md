@@ -1,10 +1,14 @@
 # Manual de trabalho ZAIP-AIOS
 
+Para consultar uma conversa, acompanhar tarefas ou agendar rotinas, escolha um dos [guias do projeto](../guide/README.md).
+
 Localize a fonte vigente da área pelo [mapa por assunto](./MEMORIA.md).
 
 Para configurar a empresa, escolher o primeiro squad e receber uma primeira entrega, abra [Comece aqui](./COMECE-AQUI.md). A configuração pode continuar em outro chat com acesso à mesma pasta.
 
-O [catálogo por tarefa](./CATALOGO.md) reúne as 334 entradas do catálogo distribuído, incluindo as skills dos especialistas.
+Para escolher entre **Balanced**, **Economic** e **Uniform**, consulte [os três perfis de esforço](../guide/agent-effort.md). A escolha vale para a pasta do projeto.
+
+O [catálogo por tarefa](./CATALOGO.md) reúne as 350 entradas do catálogo distribuído, incluindo as skills dos especialistas.
 
 Use a entrega pedida para escolher uma área. Leia o respectivo guia e as decisões locais relevantes antes de começar. Para uma tarefa de uma só especialidade, basta esse percurso. Se a entrega cruza áreas, consulte o squad correspondente e combine insumo, decisão e próximo responsável. Um mesmo chat pode aplicar várias perspectivas. Atribua execução, revisão e aprovação somente a quem de fato participou.
 

@@ -24,3 +24,5 @@ Exemplo fictício: uma oficina quer saber se seus clientes escolhem horários de
 Em modo guiado, proponha o recorte e peça confirmação antes de detalhar funcionalidades. Ao revisar um canvas, procure um percurso completo com o qual a pessoa consiga experimentar valor. Retire o que não altera a experiência nem a interpretação do teste. Confira se custo, janela e volume permitem observar o desfecho. Se a amostra for insuficiente, informe o que ainda poderá ser aprendido. Entregue o quadro, o escopo adiado e a decisão para cada cenário de resultado. A oficina prepara o teste. Execução, gasto ou contato seguem o escopo autorizado pelo usuário.
 
 [Folha de David Alpa](https://davidalpa.com/materiais/mvp-canvas.pdf) · [Canvas MVP de Paulo Caroli](https://caroli.org/mvp-produto-minimo-viavel/)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -22,7 +22,11 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Analisar desempenho de vendedores — `analisar-desempenho-vendedores`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
+- Analisar ligação comercial gravada — `analisar-ligacao-comercial`
+- Avaliar apresentação comercial gravada — `avaliar-apresentacao-comercial`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-sales-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Consulte o [roteiro da função](./references/atuacao.md) para critérios, exemplos e passagem do trabalho.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

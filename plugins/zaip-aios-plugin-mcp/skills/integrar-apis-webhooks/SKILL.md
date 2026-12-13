@@ -20,3 +20,5 @@ Use exemplos fictícios para exercitar sucesso, repetição, resposta atrasada e
 No [mapa de domínios](../configurar-dominios-da-stack/SKILL.md), adote o receiver por caminho. Registre o produtor e o destino anteriores, verifique assinatura e deduplicação com fixture e preserve os callbacks que ainda usam a origem antiga.
 
 O [produtor de exemplo para beta](assets/callback-beta.mjs) aceita uma fila BullMQ injetada e o corpo original em bytes. Ele verifica o HMAC e a janela de cinco minutos antes de gravar um canário, reconhece o evento após a confirmação do Redis e reutiliza o ID nas reentregas. A retenção do exemplo é de 24 horas. Na integração com o provedor real, use o algoritmo e a janela de reentrega dele e proteja cada efeito de negócio com idempotência persistente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

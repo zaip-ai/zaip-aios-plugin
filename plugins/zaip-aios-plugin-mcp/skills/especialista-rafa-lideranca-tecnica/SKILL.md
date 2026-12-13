@@ -30,3 +30,5 @@ Consulte o [roteiro da função](./references/atuacao.md) para critérios, exemp
 - Documentar uma API com Swagger UI — `documentar-api-swagger`
 - Criar um MCP remoto com tools configuráveis — `criar-mcp-remoto`
 - Criar o MCP de suporte de um plugin ZAIP para OpenAI — `criar-mcp-plugin-openai`
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

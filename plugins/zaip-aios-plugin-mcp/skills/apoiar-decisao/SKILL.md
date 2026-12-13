@@ -14,3 +14,5 @@ Aplique o método desta edição em [produto](./references/zaip/produto.md), [da
 Defina quem decide, qual escolha está em aberto, o prazo e o custo de adiar. Compare alternativas viáveis pelos mesmos critérios. Registre a situação atual entre as opções quando ela for realista. Mostre fonte, evidência ausente e consequência reversível ou de difícil reversão. Se usar pesos, declare a origem e teste o que mudaria a ordem das opções.
 
 Entregue uma recomendação com motivo e condição que faria reconsiderá-la. Exemplo: ampliar uma campanha pode depender de a equipe comercial absorver o volume sem piorar o tempo até o primeiro contato. Com evidência insuficiente para escolher, formule a menor observação capaz de mudar a decisão. Registre na memória da empresa somente uma decisão confirmada que a pessoa queira preservar.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

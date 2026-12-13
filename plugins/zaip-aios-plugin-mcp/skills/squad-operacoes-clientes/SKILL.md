@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-maia-sucesso-cliente` · Prepara um plano de acompanhamento com objetivo, responsável e próxima conversa.
 - `especialista-nina-atendimento` · Classifica impacto, urgência e prazo do chamado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

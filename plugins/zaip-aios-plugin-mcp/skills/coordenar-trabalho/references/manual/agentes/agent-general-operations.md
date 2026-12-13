@@ -22,6 +22,7 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Criar automação de um processo — `criar-automacao`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
+- Documentar processo a partir de vídeo — `documentar-processo-por-video`
 
 ## Plugins da especialidade
 

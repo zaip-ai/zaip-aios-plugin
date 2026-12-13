@@ -14,3 +14,5 @@ Aplique o plano salvo no mesmo commit, destino, estado e identidade. Em falha pa
 Quando o projeto exige gestão integral via Terraform, modele também os recursos dos serviços pelos providers disponíveis. Declare versões, dependências, importação, atualização e remoção. O GitHub Actions executa Terraform; qualquer controlador externo recebe pelo código a revisão exata que deve reconciliar. Se um recurso não tiver suporte declarativo, apresente a lacuna e a configuração versionada necessária antes de considerar o ambiente convergente.
 
 No [mapa de domínios da stack](../configurar-dominios-da-stack/SKILL.md), confira nomes e rotas ocupados, importe recursos sob sua gestão e reaplique o plano em ambiente de teste. Registre o segundo plano sem alterações e preserve a origem dos callbacks já usados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

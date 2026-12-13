@@ -20,3 +20,5 @@ Para o backend na Hostinger, classifique o diff entre infraestrutura e aplicaç�
 No job de aplicação, valide o Compose e entregue o digest testado ao projeto e ambiente identificados. Serialize deploys do mesmo projeto. Para mudanças apenas na aplicação, esse job deve executar mesmo quando o job de Terraform for dispensado. Para pedidos de deploy já autorizados, use a conexão de execução disponível, acompanhe o run e a [checagem no destino](../checar-deploy-producao/SKILL.md). Em falha, preserve o diagnóstico e confira a compatibilidade de dados antes de restaurar o digest e a configuração anteriores. Registre run, commit, digest, destino e resultado observado.
 
 Para GHCR, uma VPS e frontends em Pages, use o [workflow, receptor e roteiro de rollback](./references/release-vps.md). Os dois ambientes de GitHub têm chaves e configurações de destino independentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

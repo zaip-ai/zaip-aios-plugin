@@ -19,7 +19,10 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Responder a uma interação pelo canal correto — `responder-interacao-canal`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Extrair cortes de vídeo para redes sociais — `extrair-cortes-video`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-social-community` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Para pauta orgânica, use `criar-calendario-editorial`. Para moderar, combine `monitorar-comentarios-instagram` com `responder-interacao-canal`. Encaminhe incidentes de cliente a Nina. Use `publicar-instagram` quando a publicação naquele canal estiver autorizada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

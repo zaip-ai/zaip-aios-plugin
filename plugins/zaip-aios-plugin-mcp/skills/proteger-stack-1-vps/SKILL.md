@@ -58,3 +58,5 @@ Com contas sintéticas, valide MFA ou controle equivalente em cada painel; valid
 
 
 Para consultar a nota geral de segurança em leitura, use o [checkup de segurança](../checkup-infra/references/aceite-vps.md).
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

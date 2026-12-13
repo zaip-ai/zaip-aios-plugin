@@ -14,3 +14,5 @@ Aplique o método desta edição em [Brandbook e processo de marca](./references
 Identifique o canal, a peça e o público. Extraia do material recebido grafia, vocabulário, assinatura visual, combinações de cor e usos permitidos da marca. Cite a página ou o ativo local de onde veio cada regra relevante. Na ausência de guia, trabalhe com as referências dadas e rotule escolhas novas como propostas.
 
 Aplique as regras à peça e confira legibilidade no tamanho final, contraste do conteúdo e área de proteção do logo quando definida. Devolva a versão pedida com a lista curta de desvios corrigidos. Preserve o arquivo oficial do logo e use provas ou depoimentos somente quando fornecidos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

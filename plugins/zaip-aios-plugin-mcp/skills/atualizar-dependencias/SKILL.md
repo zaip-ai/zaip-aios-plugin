@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Confirme a versão usada em execução e a declarada. Identifique quem chama a API alterada e quais mudanças de comportamento atingem o projeto. Diferencie dependência direta e transitiva. Use o gerenciador e o arquivo de lock já adotados na aplicação. Com acesso somente aos arquivos, produza o plano e explicite versões que ainda precisam ser verificadas.
 
 Isole a atualização das mudanças de funcionalidade. Execute compilação e um caso no caminho afetado quando disponíveis, além de conferir mudanças transitivas. Entregue versões anterior e final, incompatibilidades resolvidas, testes e passos para recuperar a combinação anterior sem perder alterações da pessoa.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

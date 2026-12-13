@@ -26,3 +26,5 @@ Com ausência confirmada, aplique `criar-plano-de-analise` para criar o material
 Compare a fonte vigente com o pedido. Verifique a definição do indicador, a janela e como comparar com os resultados anteriores. Identifique as seções que dependem da decisão e atualize somente essas seções. Registre a origem da nova escolha e confira se exemplos, referências e critérios ainda concordam.
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -30,3 +30,5 @@ Exemplo fictício de encadeamento para manutenção de equipamentos. A rede de l
 Leia o quadro como uma venda de ponta a ponta. Cada receita precisa de um pagador, uma proposta e uma forma de entrega. Confira se os recursos e custos comportam o relacionamento prometido. Quando houver valores comparáveis, mostre a conta por unidade, explicite custos faltantes e distinga contribuição de lucro. Se a pessoa mudar de segmento, revise também os blocos afetados. Conclua com a inconsistência mais importante e a evidência ou o teste que poderia resolvê-la.
 
 [Modelo de David Alpa](https://davidalpa.com/materiais/modelo-de-negocios.pdf) · [Referência da Strategyzer](https://www.strategyzer.com/library/the-business-model-canvas)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

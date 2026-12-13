@@ -26,3 +26,5 @@ Exemplo fictício: autônomos que cobram por mensagem podem já perder horas con
 Pergunte qual hipótese, se falsa, derrubaria o modelo e qual tem menos evidência. Justifique a prioridade com essas duas respostas. Desenhe um experimento com segmento, ação observável, métrica, período e critério proposto antes do resultado. Explicite o que levaria a manter, ajustar ou abandonar a hipótese. Elogios, cadastro, uso recorrente e pagamento sustentam conclusões diferentes. Se já houver resultados, faça a leitura com o critério definido na época e explicite quando a conclusão for exploratória. Feche com o quadro e um único próximo teste.
 
 [Folha de David Alpa](https://davidalpa.com/materiais/lean-canvas.pdf) · [Lean Canvas de Ash Maurya](https://leanspark.ai/leancanvas)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

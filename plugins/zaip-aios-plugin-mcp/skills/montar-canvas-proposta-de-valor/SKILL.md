@@ -27,3 +27,5 @@ Use uma linha por prioridade, ligando tarefa → dor ou ganho → componente e m
 Entregue o quadro preenchido, as conexões mais importantes e um teste que possa contrariar a hipótese de encaixe. Se houver só depoimentos favoráveis, descreva o que eles sustentam e o comportamento que falta observar. Uma lacuna permanece identificada mesmo que o usuário aprove a redação.
 
 [Folha de David Alpa](https://davidalpa.com/materiais/proposta-de-valor.pdf) · [Método da Strategyzer](https://www.strategyzer.com/library/value-proposition-design-book-summary)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

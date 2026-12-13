@@ -14,3 +14,5 @@ Aplique o método desta edição em [Arquitetura de software](./references/zaip/
 Inventarie os pontos de entrada e consumidores, arquivos estáticos, rotas, formulários, parâmetros de campanha e eventos relevantes. Capture um comportamento observável antes de alterar. Marque o que será preservado, adaptado ou retirado com base no pedido. No caso de uma LP, anote também redirecionamentos, metadados e destino após o envio.
 
 Migre por fatias que possam ser exercitadas pelo caminho normal. Reavalie a jornada nas duas versões, inclusive em erro, e compare o resultado com a linha de base. Evite apagar a origem enquanto ela ainda tiver consumidores. Entregue a diferença encontrada e uma forma de reverter a migração se a evidência de equivalência for insuficiente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

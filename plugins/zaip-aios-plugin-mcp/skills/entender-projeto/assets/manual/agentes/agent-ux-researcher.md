@@ -20,6 +20,7 @@ Investiga como as pessoas tentam concluir tarefas no produto e onde a interface 
 - Agrupar relatos de entrevistas por dificuldade observada — `sintetizar-entrevistas`
 - Criar brief de produto — `criar-brief-de-produto`
 - Criar relatório — `criar-relatorio`
+- Analisar jornada de usuário gravada — `analisar-jornada-gravada`
 
 ## Plugins da especialidade
 

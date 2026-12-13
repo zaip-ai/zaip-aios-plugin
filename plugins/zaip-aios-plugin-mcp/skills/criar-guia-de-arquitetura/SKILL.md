@@ -28,3 +28,5 @@ Organize os insumos necessários. Considere jornada crítica, limites de módulo
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Registre Clean Architecture, CQRS, direção apps → modules → packages, propriedade de armazenamento e raiz de composição. Aplique os critérios de verificação ao escopo e preserve as decisões locais.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

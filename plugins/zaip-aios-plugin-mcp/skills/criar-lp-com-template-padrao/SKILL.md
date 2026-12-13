@@ -28,3 +28,5 @@ Quando alguém pedir “crie uma LP com o template padrão”, use os arquivos d
 - Inspecione HTML e JS emitidos e as requisições no navegador após o carregamento e após interação. A LP neutra deve ter zero imagens de conteúdo, zero chamadas externas, zero tags de mensuração e nenhum runtime React hidratado. Confira fontes, links locais, console, ausência de 404 e `noindex`. Em servidor compartilhado, confira também o HTML servido pelo host.
 - Para avaliar desempenho, faça três medições móveis do build de produção sob o mesmo perfil e guarde a mediana de LCP, CLS e peso transferido. A primeira execução medida vira a referência daquela LP. Diferencie medidas de laboratório e dados reais de visitantes.
 - Informe rota, comandos, arquivos de personalização, verificações executadas e qualquer dependência do projeto de destino. O escopo padrão termina na prévia local.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

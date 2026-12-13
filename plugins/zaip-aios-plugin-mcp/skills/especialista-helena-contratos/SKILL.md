@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-legal-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Use `revisar-contrato-comercial` para comparar as cláusulas da minuta com a proposta vigente. Se a alçada estiver indefinida, consulte a governança e use `criar-matriz-de-governanca` quando pedirem uma nova matriz. Identifique quem revisa e quem assina.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

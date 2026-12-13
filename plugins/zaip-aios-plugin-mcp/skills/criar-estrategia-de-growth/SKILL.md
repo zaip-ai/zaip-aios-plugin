@@ -28,3 +28,5 @@ Organize os insumos necessários. Considere gargalo, coorte, hipótese, compara�
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Use diagnóstico do funil e passagens, prioridades por impacto e reversibilidade, experimento e estratégia consolidada. Conclua com decisão, evidência, incerteza, opções, efeito, próximo teste e dono. Registre a escolha em `.agents/growth/strategy.md`.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

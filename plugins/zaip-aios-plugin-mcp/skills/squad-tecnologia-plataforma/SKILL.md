@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-leo-plataforma` · Versiona os contratos de integração e testa mudanças com os sistemas consumidores.
 - `especialista-tati-refatoracao` · Mapeia dependências e identifica os contratos que precisam ser preservados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

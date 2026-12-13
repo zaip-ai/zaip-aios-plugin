@@ -28,3 +28,5 @@ Entregue uma tabela anual com quatro linhas de trimestre e outra com doze meses,
 Use o [modelo de trabalho](./assets/ano-trimestres-meses.md) para organizar os dados disponíveis. Se a equipe já adota um formato, preserve-o e aproveite apenas os campos pertinentes.
 
 Antes de distribuir a execução pelos doze meses, ligue cada prioridade ao diagnóstico e às passagens entre equipes. Para decisão financeira, apresente cenários base, conservador e agressivo, premissas, fórmula e sensibilidade.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

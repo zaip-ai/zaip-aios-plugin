@@ -24,3 +24,5 @@ Se confirmar que o material ainda não existe, aplique `criar-previsao-receita` 
 Separe vendas fechadas do pipeline em aberto e identifique período esperado, valor, moeda, probabilidade e fonte por etapa. Use histórico comparável para estimar probabilidades. Se faltarem dados, formule cenários explícitos. Trate atraso, cancelamentos e concentração em poucas contas.
 
 Entregue cenários base, conservador e favorável, principais sensibilidades e diferenças contra a meta. Uma previsão ponderada não assegura a venda. Na revisão, congele os valores realizados e explique a ponte entre previsões.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

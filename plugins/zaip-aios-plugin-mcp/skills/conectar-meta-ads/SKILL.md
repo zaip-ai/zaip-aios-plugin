@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Verifique a oferta oficial no ambiente do usuário e a origem publicada pela Meta antes de configurar um endpoint. Distinga portfólio empresarial, conta de anúncios, Página e Instagram profissional. Use OAuth ou autorização suportada e confira um ativo para o qual haja permissão.
 
 Execute leitura delimitada de conta/campanha com moeda e fuso. Liste as ferramentas que o conector realmente oferece e registre os limites. Acesso a relatórios de anúncios não implica permissão para publicar no Instagram, responder mensagens ou alterar orçamento.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

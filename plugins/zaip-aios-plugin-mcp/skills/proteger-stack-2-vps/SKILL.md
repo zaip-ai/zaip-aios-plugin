@@ -50,3 +50,5 @@ Se uma chave do túnel estiver comprometida, execute `revoke` no nó que confiav
 Em um ambiente descartável, valide também uma chave pública de teste diferente da chave real do vizinho. A verificação deve falhar nas duas direções. Restaure o recibo conferido, repita a verificação e ensaie uma aplicação real permitida e outra porta fechada. Use serviços sintéticos com resposta conhecida. Centralize recibos contendo apenas resultados e impressões digitais públicas.
 
 Para consultar a nota geral de segurança em leitura, use o [checkup de segurança](../checkup-infra/references/aceite-vps.md).
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

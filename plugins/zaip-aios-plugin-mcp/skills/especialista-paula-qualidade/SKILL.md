@@ -20,7 +20,11 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Revisar uma entrega — `revisar-entrega`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Investigar bug por vídeo de tela — `investigar-bug-por-video`
+- Auditar processo gravado contra procedimento — `auditar-processo-gravado`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-auditor` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Consulte o [roteiro da função](./references/atuacao.md) para critérios, exemplos e passagem do trabalho.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

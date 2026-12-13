@@ -14,3 +14,5 @@ Aplique o método desta edição em [Design de produto e experiência](./referen
 Para cada campo, identifique a decisão que depende dele. Deixe opcionais claros e prefira uma etapa única quando o fluxo for curto. Em etapas múltiplas, preserve valores ao voltar e indique progresso. Associe rótulos e erros aos campos e leve o foco ao erro que impede o avanço.
 
 Siga um envio válido e uma resposta de erro pelo caminho real. Verifique duplo clique, retry após timeout e preservação dos campos. O mesmo pedido repetido deve ter efeito coerente no destino. Mostre confirmação apenas no ponto de aceite definido. Se o backend só enfileira o lead, descreva o aceite na fila. Valide com dados fictícios e indique separadamente qualquer recebimento posterior no CRM.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

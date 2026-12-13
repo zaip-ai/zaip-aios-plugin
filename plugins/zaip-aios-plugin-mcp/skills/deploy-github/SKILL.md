@@ -29,3 +29,5 @@ Se o pedido autoriza somente o commit local, pare após conferir o SHA local. Um
 Confira `git ls-remote origin refs/heads/main` depois do envio e compare com o SHA publicado. Se a ponta avançou logo em seguida, busque a branch e verifique se o commit está contido no novo histórico com `git merge-base --is-ancestor SHA_DA_ENTREGA FETCH_HEAD` após `git fetch origin refs/heads/main`. Informe repositório, branch, commit e resultado. Quando o pedido ou o processo documentado incluir uma GitHub Release, confira também tag, versão e arquivos anexados. A disponibilidade em hospedagem ou produção exige uma verificação própria do destino.
 
 Para preparar um backend com pré-release em beta e release estável em produção, use o [fluxo da VPS](../preparar-pipeline-github/references/release-vps.md). A publicação do commit, a criação de release e a entrada em serviço de seu digest têm evidências distintas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -36,3 +36,5 @@ Priorize uma a três ações pelo impacto na decisão, urgência e qualidade da 
 Em modo guiado, devolva uma primeira redação com o que a pessoa forneceu e faça a pergunta com maior chance de mudar a conclusão. Se pedirem a matriz completa, entregue os quatro quadrantes de uma vez e marque o que precisa ser investigado. Ao revisar uma SWOT existente, preserve as informações sustentadas, explique reclassificações e atualize os cruzamentos afetados. Se o pedido for só de diagnóstico, encerre no quadro e na principal incerteza.
 
 [Folha da Matriz SWOT de David Alpa](https://davidalpa.com/materiais/matriz-swot.pdf)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

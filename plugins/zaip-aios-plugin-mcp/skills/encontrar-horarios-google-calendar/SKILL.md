@@ -14,3 +14,5 @@ Use o plugin **Google Calendar** conectado nesta sessão. Consulte a assinatura 
 3. Apresente data, início, fim e fuso de cada opção. Mostre quais agendas foram verificadas e se alguma retornou erro. Se não houver coincidência, indique a menor ampliação de janela que valha consultar. Uma busca por opções termina com as sugestões; para um pedido de agendamento, confira a disponibilidade novamente antes de `create_event`.
 
 **Se faltar acesso** — Aceite janelas informadas pelos participantes e identifique horários como propostos. Uma agenda inacessível tem disponibilidade desconhecida.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

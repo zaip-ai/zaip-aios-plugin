@@ -23,3 +23,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-cro-experimentation` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Organize a hipótese em `criar-plano-cro`, a métrica e a regra de decisão em `criar-plano-testes-ab` e o resultado em `ler-teste-ab`. Se a medição for incerta, peça a verificação a Hugo antes de interpretar a experiência.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -17,6 +17,7 @@ Recebe chamados e investiga o que impede o cliente de usar o produto. Organiza o
 - Triar atendimento omnichannel — `triar-caixa-omnichannel`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Analisar atendimento gravado — `analisar-atendimento-gravado`
 
 ## Plugins da especialidade
 

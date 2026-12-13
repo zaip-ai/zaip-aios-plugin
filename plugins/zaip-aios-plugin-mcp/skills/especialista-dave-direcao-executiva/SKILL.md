@@ -19,7 +19,10 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
+- Analisar pitch gravado — `analisar-pitch-gravado`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-chief-executive` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Quando duas tribos disputarem capacidade, compare as alternativas com `apoiar-decisao`. Use `coordenar-trabalho` para identificar quem executa e quando revisar. Confira o mandato antes de decidir e encaminhe ao humano as matérias reservadas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

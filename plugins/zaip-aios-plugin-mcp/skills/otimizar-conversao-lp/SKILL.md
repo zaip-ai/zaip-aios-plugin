@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia de growth e RevOps](./reference
 Relacione o canal de entrada à promessa exibida e trace o caminho até a conversão confirmada. Confira o denominador do funil e a integridade do evento. Se chegadas e envios usam unidades diferentes, corrija a definição antes de inferir abandono. Segmente por aparelho e origem quando o volume permitir.
 
 Entregue hipóteses por etapa com evidência, alteração, métrica principal e proteção para a qualidade do lead. Exemplo de teste: encurtar o primeiro passo pode aumentar envios e reduzir qualificação. Planeje medir ambos. Com pouco tráfego, proponha observação de uso ou testes de tarefa. Uma inspeção da página sustenta hipóteses, e o ganho depende de medição posterior.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

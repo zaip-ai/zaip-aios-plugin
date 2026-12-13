@@ -24,3 +24,5 @@ Se o pedido for criar a API, implemente rota, validação e operação real no p
 Para uma API nova no perfil ZAIP, reutilize o middleware de autenticação da aplicação, valide conta e permissão antes do acesso aos dados e inclua testes de isolamento. Entregue a documentação interativa com [documentar API com Swagger UI](../documentar-api-swagger/SKILL.md) quando solicitada.
 
 No perfil VPS, inclua o contrato no [Swagger da API](../documentar-api-swagger/SKILL.md). Use credenciais de teste de contas diferentes para provar o escopo do endpoint de beta antes da promoção.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

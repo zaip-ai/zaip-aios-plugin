@@ -14,3 +14,5 @@ Aplique o método desta edição em [Design system](./references/zaip/sistema.md
 Identifique telas de referência e elementos recorrentes. Separe uma escolha de marca de uma variação acidental. Defina tokens por finalidade, como texto principal, superfície e ação, e associe cada combinação aos componentes que realmente a usam. Preserve variantes de tema e densidade observadas.
 
 Entregue o inventário e, quando pedido, aplique-o a um componente representativo. Confira estados normal, foco, desabilitado e erro com conteúdo curto e longo. Ao trabalhar com uma referência visual ou Figma, use o material disponibilizado e registre incertezas de medida. Valide a aplicação no tamanho de uso antes de propor uma migração ampla.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

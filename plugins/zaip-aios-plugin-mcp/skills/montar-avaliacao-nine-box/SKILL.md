@@ -40,3 +40,5 @@ Cruze os dois níveis diretamente, sem média. Leia cada célula como uma hipót
 Entregue a configuração proposta, a matriz com as âncoras, a ficha reutilizável, o roteiro de calibração e as decisões que a empresa ainda precisa tomar. Se o pedido for rever um sistema existente, preserve o que já foi acordado e indique quais mudanças precisam ser comunicadas antes do próximo ciclo.
 
 [Referência de matriz de desempenho e potencial · NHS](https://www.england.nhs.uk/wp-content/uploads/2021/06/01-NHS104-Phase-2-Toolkit-060717-FINAL.pdf#page=118)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

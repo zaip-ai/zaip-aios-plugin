@@ -14,3 +14,5 @@ Aplique o método desta edição em [Operações e passagem de trabalho](./refer
 Determine qual operação a pessoa precisa realizar e qual arquivo, organização ou recurso ela alcança. Verifique no material disponível o cliente usado, formato da configuração e escopo do projeto. Diferencie ferramenta listada, credencial disponível, acesso ao recurso específico e operação realmente concluída. Trabalhe com nomes de credencial e identificadores fictícios no exemplo.
 
 Entregue uma configuração de exemplo ou um diagnóstico e o menor teste de leitura que confirma o acesso necessário. Para Figma, diferencie consultar um arquivo, alterar conteúdo e exportar ativos. Só relate acesso comprovado onde houver evidência do recurso correto. Forneça uma alternativa útil com exportação local quando a conexão não estiver disponível.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

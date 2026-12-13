@@ -12,3 +12,5 @@ Nina abre a investigação com o ID do chamado, a conta e o produto esperado. Ve
 3. Se dois avisos se referem ao mesmo ID de pagamento, compare os lançamentos liquidados antes de sugerir duplicidade financeira. Se uma etapa só tem dados antigos, se falta a fonte de acesso ou se há IDs contraditórios, registre a última etapa comprovada e peça a consulta específica que falta.
 4. Entregue a sequência com IDs, horários e fontes, a primeira divergência, impacto e responsável pela próxima ação. Para corrigir provisionamento, encaminhe a Danilo com o ID da assinatura. Qualquer escrita, nova cobrança, liberação ou estorno depende de autorização aplicável e verificação do estado atual.
 5. Nina mantém o chamado aberto até verificar o acesso ao produto correto após a correção. Se a conta continuar em risco, Maia recebe a referência do chamado e a data de revisão. Use o mesmo registro durante a passagem.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

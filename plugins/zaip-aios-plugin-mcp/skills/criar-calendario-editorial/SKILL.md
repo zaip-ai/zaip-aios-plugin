@@ -28,3 +28,5 @@ Entregue uma grade por data, canal, mensagem, ativo e status. Confira sobreposi�
 ## Desdobrar uma fonte em peças
 
 Quando o pedido incluir as peças derivadas de uma entrevista ou case, use [Adaptar conteúdo multicanal](../adaptar-conteudo-multicanal/SKILL.md) com a fonte e os canais definidos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

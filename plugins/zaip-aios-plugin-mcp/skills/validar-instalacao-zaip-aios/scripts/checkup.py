@@ -17,7 +17,7 @@ SKILL = Path(__file__).resolve().parents[1]
 RUBRIC = json.loads((SKILL / "references/criterios.json").read_bytes())
 CRITERIA = {c["id"]: c for topic in RUBRIC for c in topic["criterios"]}
 PASS, FAIL, UNKNOWN = "PASSOU", "FALHOU", "NÃO COMPROVADO"
-PERGUNTA_CORRECAO = "Quer que eu corrija o que falhou, verifique o que falta e refaça o check-up para tentar chegar a 100/100?"
+PERGUNTA_CORRECAO = "Quer que eu corrija o que falhou, verifique o que falta e repita a verificação?"
 
 
 def digest(data):
@@ -125,14 +125,15 @@ def inspect(project, package):
         require(context["versao_setup"] == context["versao_pacote"], "Versões do pacote e do setup divergentes.")
         marker_data = json.loads(text.split("```json",1)[1].split("```")[0])
         require(marker_data["estado"] == "verificado" and marker_data["alvo"] == context["versao_setup"], "Setup pendente.")
-        config_cli = resource("skills/entender-projeto/scripts/config_projeto.py")
+        config_cli = resource("skills/entender-projeto/scripts/project_config.py")
         proc = subprocess.run([sys.executable, "-B", str(config_cli), "status", "--projeto", str(root)],
                               capture_output=True, timeout=20)
         require(proc.returncode == 0, proc.stderr.decode("utf8", "replace"))
         config = json.loads(proc.stdout)
-        require(config["perfil"] == marker_data.get("perfil_esforco") and
-                config["preferencias"] == marker_data["preferencias"], "Reaplique as escolhas do setup nos perfis.")
-        context["ativo"], context["delegar"] = config["ativo"], config["delegar"]
+        require(config["profile"] == marker_data.get("perfil_esforco") and
+                config["preferences"] == marker_data["preferencias"], "Reaplique as escolhas do setup nos perfis.")
+        context["ativo"], context["delegar"] = config["enabled"], config["delegate"]
+        require(config["enabled"], "O ZAIP-AIOS está desativado neste projeto.")
         for name, expected in marker_data["arquivos"].items():
             if name.startswith(".agents/routines/") and ".." not in Path(name).parts:
                 continue  # O tópico 10 verifica apenas a presença de arquivo nessa pasta.
@@ -150,16 +151,16 @@ def inspect(project, package):
 
     def mapping():
         guide = (root / "AGENTS.md").read_text("utf-8-sig")
-        for name in (".agents/rules/fluxo-zaip.md", ".agents/requirements/fila-zaip.md"):
+        for name in (".agents/rules/zaip-workflow.md", ".agents/requirements/zaip-queue.md"):
             require(name in guide and (root/name).read_text("utf8").strip(), f"Fonte obrigatória ausente: {name}")
         # O mapa é somente leitura. Execute apenas a cópia conhecida das dependências instaladas.
-        for file in ("fila.py","alcadas.py"):
+        for file in ("task_queue.py","authority.py"):
             source = resource("skills/entender-projeto/scripts/" + file)
             raw = source.read_bytes()
             inventory = read(pkg/"assets/inventory.json")
             require(digest(raw) == inventory[source.relative_to(pkg).as_posix()] and
                     raw == (root/".agents/tools"/file).read_bytes(), f"Ferramenta local divergente: {file}")
-        proc = subprocess.run([sys.executable,"-B","-X","utf8",str(resource("skills/entender-projeto/scripts/fila.py")),"mapa"],
+        proc = subprocess.run([sys.executable,"-B","-X","utf8",str(resource("skills/entender-projeto/scripts/task_queue.py")),"mapa"],
                               cwd=root, capture_output=True, timeout=20)
         require(proc.returncode == 0, proc.stderr.decode("utf8","replace"))
         paths = json.loads(proc.stdout)
@@ -238,14 +239,14 @@ def load_run(lab):
     return state["ambiente"], records
 
 
-def report(context, results, run=None):
+def report(context, results, run=None, *, concise=False):
     if run is None:
         run = "leitura-" + digest(json.dumps([context,results],sort_keys=True).encode())[:12]
     lines = [f"Check-up de Instalação do ZAIP-AIOS — {run}",
              f"Pacote {context['versao_pacote']} em {context['pacote']}. Setup {context['versao_setup']} em {context['projeto']}.",
              f"{context['sistema']}, Python {context['python']}.","",
-             "| Tópico | Nota | Status | Evidência por critério | Correção sugerida |",
-             "|---|---:|---|---|---|"]
+             "| Tópico | Status | Evidência por critério | Correção sugerida |",
+             "|---|---|---|---|"]
     total = 0
     missing = {}
     pending = []
@@ -266,13 +267,27 @@ def report(context, results, run=None):
             statuses.add(status)
             evidence.append(f"{c['id']} {status} — "+cell(r.get("observado","sem evidência na camada "+c["camada"])))
         status = FAIL if FAIL in statuses else UNKNOWN if UNKNOWN in statuses else PASS
-        lines.append(f"| {i}. {topic['titulo']} | {score}/10 | {status} | {' · '.join(evidence)} | {topic['correcao'] if score<10 else '—'} |")
+        lines.append(f"| {i}. {topic['titulo']} | {status} | {' · '.join(evidence)} | {topic['correcao'] if score<10 else '—'} |")
         total += score
+    if concise:
+        if not pending:
+            return "ZAIP-AIOS instalado e testado neste projeto — 100/100."
+        layers = set(missing)
+        if "instalado" in layers:
+            failed = next(c for c, _, _ in pending if c["camada"] == "instalado")
+            action = results.get(failed["id"], {}).get("observado") or failed["minimo"]
+        elif "fixture" in layers:
+            action = "Confira o teste local interrompido no relatório e retome a checagem."
+        elif "legado" in layers:
+            action = "Falta verificar a atualização a partir da versão anterior e concluir os testes pendentes no cliente."
+        else:
+            action = "Falta testar no aplicativo as funções indicadas no relatório."
+        return f"Verificação pendente — {total}/100. {action}"
     lines += ["",f"**Total {total}/100**","",
               "Cobertura automatizada do catálogo: inventário, hashes, links locais e identidades declaradas.",
               "Cobertura funcional representativa: apenas os critérios com evidência na camada exigida.",
               "Impedimentos ou camadas pendentes: "+("; ".join(f"{k} ({', '.join(ids)})" for k,ids in missing.items()) or "nenhum")+".",
-              "100/100 significa que todos os critérios passaram neste ambiente. A nota não representa execução de todas as skills nem auditoria de segurança."]
+              "A pontuação integral exige que todos os critérios passem neste ambiente. A nota não representa execução de todas as skills nem auditoria de segurança."]
     if pending:
         lines += ["", f"Plano para comprovar os {100-total} pontos pendentes"]
         for criterion, status, correction in pending:
@@ -296,13 +311,15 @@ def report(context, results, run=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="acao",required=True)
-    for name in ("diagnostico","iniciar"):
+    for name in ("diagnostico","iniciar","automatico"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--projeto",required=True,type=Path)
         cmd.add_argument("--pacote",type=Path,default=SKILL.parents[1])
+        if name=="automatico":
+            cmd.add_argument("--pacote-legado", type=Path)
         if name=="iniciar":
             cmd.add_argument("--autorizar-fixture",action="store_true",required=True)
-    for name in ("ensaiar","registrar","relatorio"):
+    for name in ("ensaiar","registrar","relatorio","resumo"):
         cmd = sub.add_parser(name)
         cmd.add_argument("fixture",type=Path)
         if name=="ensaiar":
@@ -316,6 +333,14 @@ def main():
     args=parser.parse_args()
     if args.acao=="diagnostico":
         print(report(*inspect(args.projeto,args.pacote)))
+    elif args.acao=="automatico":
+        from ensaio import exercise
+        lab = start(args.projeto, args.pacote)
+        state = session(lab)
+        if all(state["estatico"][key]["status"] == PASS for key in ("1a", "1b")):
+            exercise(lab, state, args.pacote_legado)
+        print(report(*load_run(lab), concise=True))
+        print(f"Ensaio: {lab}")
     elif args.acao=="iniciar":
         print(start(args.projeto,args.pacote))
     else:
@@ -328,7 +353,11 @@ def main():
             proof=args.prova.resolve(strict=True)
             require(proof.is_relative_to(lab) and proof.is_file(), "Use evidência sintética salva na fixture.")
             save(lab,record(args.criterio,args.camada,args.status,args.observado),proof.read_bytes())
-        print(report(*load_run(lab),run=lab.name))
+        context, records = load_run(lab)
+        if args.acao == "resumo":
+            context, current = inspect(Path(context["projeto"]), Path(context["pacote"]))
+            records.update(current)
+        print(report(context, records, run=lab.name, concise=args.acao=="resumo"))
 
 
 if __name__ == "__main__":

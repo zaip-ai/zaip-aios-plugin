@@ -14,3 +14,5 @@ Aplique o método desta edição em [Operações e passagem de trabalho](./refer
 Confirme a versão solicitada, a versão de comparação e os artefatos disponíveis. Agrupe as mudanças por efeito percebido pelo público. Use o diff e exemplos verificados para identificar acréscimos, correções, quebras e providências necessárias. Evite transformar um item do plano em funcionalidade já entregue.
 
 Escreva as notas no idioma e formato pedidos. Se a entrega for um pacote, confira a correspondência entre nome, versão declarada, inventário e digest quando disponível. Identifique separadamente os estados preparado, testado e publicado com a evidência de cada um. Entregue texto ou arquivo no projeto segundo o pedido.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

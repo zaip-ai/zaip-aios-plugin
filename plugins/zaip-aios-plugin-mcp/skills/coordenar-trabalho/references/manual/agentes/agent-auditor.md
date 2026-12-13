@@ -20,6 +20,8 @@ Verifica de forma independente se os resultados de uma entrega sustentam o aceit
 - Revisar uma entrega — `revisar-entrega`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Investigar bug por vídeo de tela — `investigar-bug-por-video`
+- Auditar processo gravado contra procedimento — `auditar-processo-gravado`
 
 ## Plugins da especialidade
 

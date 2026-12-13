@@ -18,3 +18,5 @@ Para Infisical ou outro cofre, defina identidade, caminho, permissões de leitur
 Use o [contrato de ambientes do Supabase](../configurar-supabase-por-ambiente/SKILL.md) para inventariar referências por projeto e ambiente. Teste tanto a leitura autorizada quanto a recusa pela identidade vizinha. As chaves necessárias para restaurar o próprio cofre exigem custódia recuperável fora do host.
 
 Execute o [ensaio de escopos do Infisical](references/escopos-vps.md) com os dois marcadores e identidades restritas do serviço.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

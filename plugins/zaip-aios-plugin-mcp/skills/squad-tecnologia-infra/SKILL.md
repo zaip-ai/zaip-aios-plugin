@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-dan-infraestrutura` · Administra ambientes, monitora disponibilidade e atende incidentes de infraestrutura.
 - `especialista-luiz-seguranca` · Revisa concessão e revogação de acessos, credenciais de serviço e isolamento entre contas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

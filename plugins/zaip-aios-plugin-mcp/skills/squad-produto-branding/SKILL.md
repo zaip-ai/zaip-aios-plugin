@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-robert-branding` · Consolida tom de voz, identidade visual e exemplos de aplicação no brandbook.
 - `especialista-lara-design-marca` · Define aplicações de cor, tipografia e fotografia e exemplifica seu uso em formatos reais.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

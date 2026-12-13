@@ -16,3 +16,5 @@ Identifique o ator autenticado, a associação dele à conta e a ação permitid
 Monte uma matriz de papéis, recursos e operações com usuários sintéticos. Verifique em testes de autorização do próprio projeto a permissão esperada, uma permissão ausente e o acesso após mudança de papel. Entregue os pontos de aplicação, os resultados e os limites da revisão. Mantenha segredos fora dos registros.
 
 Use o [setup de ambientes Supabase](../configurar-supabase-por-ambiente/SKILL.md) e exercite duas organizações com usuários distintos; uma credencial privilegiada de backend não deve participar do teste RLS em nome de usuário.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

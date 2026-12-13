@@ -14,3 +14,5 @@ Aplique o método desta edição em [Design de produto e experiência](./referen
 Determine se a pessoa quer fidelidade à referência ou mudanças específicas. Identifique viewport, hierarquia, grades, espaçamentos, fontes e estados visíveis. Separe elementos observados de comportamentos que a captura não revela. Use os ativos autorizados e os componentes reais do projeto.
 
 Crie a tela na stack existente quando a implementação for pedida. Compare a mesma largura da referência e uma largura estreita, incluindo textos longos e foco. Para redesign, associe cada mudança ao problema observado, confira contratos de navegação e formulários. Entregue as diferenças verificadas e os estados ainda não representados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

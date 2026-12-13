@@ -15,3 +15,5 @@ O ensaio termina ao destruir a VM descartável. Promoção de tráfego, ativaç�
 
 
 Nos templates com rateio, confira `stack.json.beta_mode` e o estado do nó. Em uma VPS, o ensaio restaura os volumes do beta sob demanda e compara o SHA-256 dos arquivos em repouso. Em duas VPS, só a cópia do titular confirmado exercita os serviços dos dois ambientes no laboratório. A cópia da reserva preserva os dados e permanece fria. O recibo identifica separadamente a recuperação dos dados e a execução de uma prova funcional.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

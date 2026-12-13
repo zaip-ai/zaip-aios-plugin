@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Confirme o canal e o vídeo pretendidos por identificador. Distinga leitura pública disponível e operações que exigem autorização do canal. Identifique paginação, quota e permissões do conector. Uma thread pode conter apenas parte das respostas na primeira consulta.
 
 Use amostra limitada para conferir ID do vídeo, comentário raiz e respostas relevantes. Para respostas completas, use a listagem de comentários pelo identificador pai quando necessário. Registre se comentários estão desativados ou inacessíveis em vez de tratar o caso como zero.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

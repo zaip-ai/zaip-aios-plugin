@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Alinhe objetivo, período, moeda, evento de resultado e janela de atribuição. Separe mídia entregue de venda qualificada. Compare distribuição, frequência, CTR de link, visita, conversão e qualidade. Verifique queda por período e diferenças de criativo com público e posicionamento comparáveis.
 
 Entregue os cortes que efetivamente mudam a decisão, a evidência e uma mudança proposta por hipótese. Calcule taxas pelos totais. Quando alcance deduplicado não estiver disponível para a combinação, deixe a frequência agregada em aberto.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

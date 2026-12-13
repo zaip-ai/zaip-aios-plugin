@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Defina conta, posts ou janela, fuso, ID do comentário e última posição observada. Leia páginas e respostas necessárias pelo conector real. Diferencie comentário novo, resposta relacionada e comentário já tratado. No retorno parcial, preserve a última posição concluída.
 
 Entregue fila com dúvida, interesse comercial, reclamação e item sensível, além de próxima ação. Não publique resposta, oculte ou apague em um pedido somente de monitoramento. Para monitoramento contínuo use agendamento autorizado e confirmado pelo host ou apresente o resultado desta consulta.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

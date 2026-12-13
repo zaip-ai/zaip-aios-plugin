@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Inspecione o arquivo original, dimensões realmente exibidas, transparência, nitidez de texto e papel da imagem no layout. Preserve o original. Gere variantes adequadas à largura e densidade necessárias e indique como a página escolherá o tamanho correto. Reserve espaço com a proporção correta.
 
 Compare bytes e aparência no tamanho final em tela pequena e grande. Respeite ativos da marca que precisam permanecer idênticos. A imagem principal visível desde a abertura pode exigir prioridade de descoberta. Avalie carregamento adiado para imagens abaixo da dobra. Informe o tamanho da transferência efetivamente conferido e qualquer impacto no carregamento que ainda dependa de medição.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -14,3 +14,5 @@ Aplique o método desta edição em [Análise de dados e indicadores](./referenc
 Comece pela pergunta de negócio. Defina entidade e período de cada métrica, numerador, denominador, unidade, elegibilidade e fonte de verdade. Diferencie tentativas, envios aceitos, leads únicos, qualificados e vendas. Uma nova tentativa da mesma pessoa pode ser uma segunda submissão legítima.
 
 Para cada evento, registre o instante exato do disparo, origem, identificador, parâmetros mínimos, destino e como verificar o recebimento. Separe emissão, transporte, recebimento, processamento, deduplicação e atribuição. Mostre até qual etapa há evidência. Entregue o dicionário de métricas e um caso sintético com resultado esperado. Evite dados pessoais em URLs, nomes de evento ou parâmetros de análise.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -24,3 +24,5 @@ Se localizar o mesmo material, aplique `atualizar-plano-cro` no mesmo chat. Ao g
 Mapeie chegada, engajamento útil, início e aceite da conversão. Verifique se os eventos usam a mesma unidade. Cruze dados de dispositivo e canal com observações de uso. Para cada hipótese, declare fricção, evidência, mudança, segmento e risco para a qualidade da conversão.
 
 Entregue backlog priorizado por impacto plausível, evidência e esforço, com primeira intervenção e critério de decisão. Separe ajustes corretivos de experimentos. Atualize as prioridades ao incorporar resultados, preservando histórico e motivação das hipóteses.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

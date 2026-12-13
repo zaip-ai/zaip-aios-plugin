@@ -24,3 +24,5 @@ Confira a rota, a oferta, a campanha e o destino do formulário. Se a ausência 
 Restrinja a mudança à mensagem, layout ou comportamento pedidos. Preserve URLs, parâmetros e ativos aprovados. Em mudança visual, confira a área alterada. Em mudança no envio, confira falha, repetição e o que a confirmação significa.
 
 Entregue o artefato, os efeitos da mudança e a verificação que de fato realizou.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

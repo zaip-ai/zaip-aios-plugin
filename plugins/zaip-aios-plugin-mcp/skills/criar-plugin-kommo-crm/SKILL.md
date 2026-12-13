@@ -24,3 +24,5 @@ O token de longa duração é apropriado para uma integração privada de conta 
 - **Kommo 401 ou 403:** verifique validade do token, escopos e conta da integração. **404:** confira o ID no mesmo cliente. **429:** aguarde antes de repetir a consulta. [Limites da API](https://developers.kommo.com/docs/limitations)
 
 O modelo consulta metadados da conta e um lead específico. Para uma solicitação futura de escrita, identifique a operação, o registro, os valores anteriores e os propostos antes de acrescentar uma ferramenta própria. O teste de instalação dispensa criar contatos, mover oportunidades ou enviar mensagens.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

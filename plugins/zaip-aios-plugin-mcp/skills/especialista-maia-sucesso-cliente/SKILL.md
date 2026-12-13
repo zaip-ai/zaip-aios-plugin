@@ -21,3 +21,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-customer-success` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Use `avaliar-saude-da-conta` para comparar objetivo, adoção e renovação. Se for preciso investigar a série de uso, recorra a `analisar-dados`. Defina ação, responsável e próxima revisão. Quando faltar base, indique qual sinal está ausente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

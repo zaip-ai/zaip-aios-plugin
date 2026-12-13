@@ -22,3 +22,5 @@ Se confirmar que o material ainda não existe, aplique `criar-plataforma-de-marc
 ## Plataforma progressiva
 
 Use as perguntas do guia de Branding para as lacunas materiais. Extraia referências com fonte, localizador e classificação. Desenvolva cultura, propósito, posicionamento, proposta de valor, promessa, diferenciais, atributos, personalidade, arquitetura de marca e pontos de contato. Registre em `.agents/branding/brand-platform.md` apenas fatos, hipóteses ou decisões identificados. Preserve o Brandbook aprovado durante a descoberta. A plataforma tem a extensão que a evidência sustentar. A plataforma pode permanecer somente em Markdown; produza Word se for apropriado à entrega ou solicitado e sincronize um par existente. Só consolide o par oficial brandbook.md e brandbook.docx quando o pedido for de Brandbook completo e houver base suficiente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

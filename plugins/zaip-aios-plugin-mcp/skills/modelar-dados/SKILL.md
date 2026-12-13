@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Declare o que cada linha representa, quem é dono do registro e por quanto tempo sua identidade precisa persistir. Diferencie estado atual de evento histórico. Derive cardinalidade, obrigatoriedade e unicidade a partir de exemplos reais do domínio. Verifique o significado de ausência, exclusão e reativação.
 
 Entregue o modelo com chaves e índices justificados pelas consultas. Percorra um exemplo de criação, alteração, duplicidade e consulta entre contas. Quando já existe esquema, indique o impacto sobre dados antigos e consumidores. Uma entidade proposta deve responder a uma regra ou consulta necessária.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

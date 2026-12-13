@@ -14,3 +14,5 @@ Use o plugin **Google Contacts** conectado nesta sessão. Consulte a assinatura 
 3. Entregue nome, empresa e o canal solicitado tal como aparece no cadastro. Indique quando o tipo profissional for inferido apenas do domínio. A tarefa de localização se encerra com a identificação do contato.
 
 **Se faltar acesso** — Peça nome, domínio ou registro exportado suficiente para desambiguar. Evite montar e-mails por padrão presumido da empresa.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

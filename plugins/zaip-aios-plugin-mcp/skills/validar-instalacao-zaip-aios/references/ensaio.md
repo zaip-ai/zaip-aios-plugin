@@ -4,6 +4,7 @@ Use as raízes absolutas identificadas no diagnóstico. Em todos os comandos, SC
 
 ## Preparar e executar
 
+- O fluxo normal usa `python -B SCRIPT automatico --projeto RAIZ --pacote PACOTE` e entrega o caminho LAB. Ele já inicia a pasta de testes e executa os casos locais. Para retomar após os testes do cliente, use `python -B SCRIPT resumo LAB`. Os comandos abaixo também permitem executar cada etapa separadamente.
 - Para leitura imediata execute `python -B SCRIPT diagnostico --projeto RAIZ --pacote PACOTE`.
 - Com autorização para uma pasta temporária local, execute `python -B SCRIPT iniciar --projeto RAIZ --pacote PACOTE --autorizar-fixture`. O caminho devolvido é LAB. Seu nome é o ID estável. Deixe LAB e seus registros fora do projeto real. Guarde o caminho para a pessoa.
 - Execute `python -B SCRIPT ensaiar LAB`. Havendo pacote legado oficial extraído e identificado, acrescente `--pacote-legado DIRETORIO`. Use somente distribuições locais conhecidas. O ensaio chama o setup normal e o mapa, a fila, o Kanban e o leitor de recibos de entrega. Os testes usam a mesma pasta LAB/projeto para os processos que disputam a trava. A pasta de conflito e a de migração são independentes.

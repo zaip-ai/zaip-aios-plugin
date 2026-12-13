@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia de growth e RevOps](./reference
 Reconstrua as etapas com definições observáveis de entrada e saída. Compare coortes compatíveis e leve em conta o tempo até a venda. Se os leads aumentaram sem crescimento da receita, verifique qualidade, tempo de contato e conversão entre etapas antes de ampliar a captação.
 
 Entregue uma ficha com público elegível, mudança, comparação, métrica principal, indicador de proteção, duração coerente com o ciclo e regra de decisão. Registre dono e limites de custo se conhecidos. Quando a amostra não sustentar inferência, descreva o resultado como exploratório e identifique a próxima evidência necessária.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

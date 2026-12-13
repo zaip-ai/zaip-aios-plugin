@@ -14,3 +14,5 @@ Aplique o método desta edição em [Design de produto e experiência](./referen
 Comece pela rota prioritária, visitante, aparelho e resultado desejado. Separe falha funcional de oportunidade de performance ou mensagem. Siga até o destino da ação e identifique a causa dominante antes de mudar vários fatores.
 
 Entregue uma lista curta por efeito em visitantes e, se a pessoa pediu execução, implemente a menor correção e confira o cenário antes e depois. Preserve design e mensuração existentes. Não extrapole ganho de conversão a partir de um score de laboratório.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

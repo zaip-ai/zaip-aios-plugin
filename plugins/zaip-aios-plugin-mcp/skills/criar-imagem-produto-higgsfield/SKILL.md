@@ -14,3 +14,5 @@ Use o plugin **Higgsfield** conectado nesta sessão. Consulte a assinatura das a
 3. Para o pedido de geração, use `generate_image` com modelo, prompt e referências no objeto `params`. Use o painel nativo para acompanhar o job criado. Verifique os ajustes retornados e apresente o resultado real em seu estado atual. Quando a imagem estiver disponível, confira a fidelidade do produto e a área útil para o texto do anúncio.
 
 **Se faltar acesso** — Entregue o prompt com referência, proporção e critérios visuais para reprodução. Identifique a imagem como pendente até existir resultado do serviço.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

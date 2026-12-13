@@ -14,3 +14,5 @@ Aplique o método desta edição em [Análise de dados e indicadores](./referenc
 Construa uma matriz de navegação, clique relevante e conversão aceita. Localize o produtor do evento, o dataLayer ou SDK, acionador, tag e destino. Verifique carregamento duplo, parâmetros proibidos, disparo em SPA e tratamento de erros do formulário.
 
 Teste ou simule sucesso, falha, repetição e consentimento recusado. Atribua a cada etapa a sua evidência, do payload local ao recebimento no fluxo correto. Entregue eventos ausentes, duplicados ou prematuros, seu efeito e a correção localizada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -18,3 +18,5 @@ Execute o [preparo do contrato](./scripts/preparar_contrato.py) com `python scri
 Para Node com SDK MCP 1.x, reutilize a [rota Streamable HTTP](./assets/rota-mcp.mjs) com Ajv 8 e JSON Schema draft-07. Monte a rota no caminho aprovado, atrás do middleware de autenticação e do parser JSON com limite de corpo. Forneça a função que recupera a identidade já validada pelo middleware e o mapa de handlers reais. Sujeito, conta e escopos vêm exclusivamente da identidade verificada. A rota filtra as tools pela autorização do chamador e valida cada chamada. Implemente a descoberta OAuth, o challenge HTTP e as políticas de Host/Origin no middleware do projeto. Fixe e teste as dependências no lockfile.
 
 Separe o endpoint autenticado do produto das capacidades públicas de plugins usando o [mapa de domínios](../configurar-dominios-da-stack/SKILL.md). Credenciais de negócio e Core privado ficam exclusivamente no backend autorizado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

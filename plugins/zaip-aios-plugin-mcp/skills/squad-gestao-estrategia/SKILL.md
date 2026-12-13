@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-john-financas` · Compara previsão e realizado e investiga desvios relevantes.
 - `especialista-dave-direcao-executiva` · Compara alternativas e identifica qual decisão cabe à direção executiva.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

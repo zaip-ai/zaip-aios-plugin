@@ -10,3 +10,5 @@ Confirme URL HTTPS, organização, ambiente e UID da fonte Prometheus que alimen
 Conceda somente consulta. Teste a leitura por `POST /api/ds/query` com uma série conhecida, seguida de tentativa de acesso a uma fonte de teste fora do escopo e verificação das permissões efetivas. Teste token revogado. Compare o resultado com o painel na mesma janela. Entregue somente URL autorizada, UID, organização, escopo, nome da variável `GRAFANA_TOKEN` e evidências. A skill de [consulta de métricas](../consultar-metricas-grafana/SKILL.md) usa essa configuração. [Contas de serviço](https://grafana.com/docs/grafana/latest/administration/service-accounts/)
 
 Use o domínio reservado no [mapa da stack](../configurar-dominios-da-stack/SKILL.md). Valide o login administrativo na rede autorizada e uma consulta real usando exclusivamente a identidade de leitura.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

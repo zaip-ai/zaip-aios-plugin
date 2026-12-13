@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 
-from config_projeto import MODOS
+from project_config import MODOS, OLD_PROFILES
 MARKER = ".agents/zaip-aios/version.md"
 NUMBER = r"(?:0|[1-9][0-9]*)"
 VERSION = rf"{NUMBER}\.{NUMBER}\.{NUMBER}"
@@ -45,6 +45,7 @@ def read_record(raw, target, *, exigir_perfil=False):
     if not isinstance(state, dict) or set(state) - {"perfil_esforco"} != {"alvo", "arquivos", "squads", "preferencias", "estado"}:
         raise ValueError(f"Campos inválidos em {MARKER}.")
     modo = state.get("perfil_esforco")
+    modo = OLD_PROFILES.get(modo, modo)
     if "perfil_esforco" in state and modo not in MODOS:
         raise ValueError(f"Perfil de esforço inválido em {MARKER}.")
     if exigir_perfil and (modo is None or state["estado"] != "verificado"):

@@ -19,6 +19,7 @@ Cuida da pauta e das conversas nos canais sociais. Identifica quando um comentá
 - Responder a uma interação pelo canal correto — `responder-interacao-canal`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Extrair cortes de vídeo para redes sociais — `extrair-cortes-video`
 
 ## Plugins da especialidade
 

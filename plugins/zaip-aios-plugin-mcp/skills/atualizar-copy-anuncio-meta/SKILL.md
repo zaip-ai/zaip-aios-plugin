@@ -24,3 +24,5 @@ Se confirmar que o material ainda não existe, aplique `criar-copy-anuncio-meta`
 Alinhe oferta, benefício demonstrável, ângulo criativo, etapa de consciência, formato e página de destino. Crie variantes que mudam uma hipótese reconhecível, como prova ou objeção. Identifique texto principal, título, descrição quando aplicável e CTA. Use as peças e as promessas autorizadas.
 
 Entregue uma matriz com texto final, hipótese, referência visual, destino e métrica do teste. Confira no formato solicitado onde o texto pode ser truncado. Na edição de uma variante, preserve a versão de controle e não publique o anúncio.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

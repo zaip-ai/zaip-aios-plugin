@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-gabi-dados` · Compara canais e coortes usando o mesmo período, denominador e regra de atribuição.
 - `especialista-ana-growth` · Compara custo de aquisição, qualidade das oportunidades e retorno por canal.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

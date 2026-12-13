@@ -7,6 +7,6 @@ Decide prioridades quando as necessidades de duas ou mais tribos entram em confl
 - Compara alternativas e identifica qual decisão cabe à direção executiva.
 - Registra a escolha, quem responde por executá-la e quando os resultados serão revistos.
 
-Métodos da ficha: apoiar-decisao, coordenar-trabalho, extrair-acoes-reuniao-tactiq, localizar-briefing-google-drive, encontrar-horarios-google-calendar. Consulte a ficha agent-chief-executive antes de usar um conector. Confirme autorização e acesso reais. Registre evidências e limitações.
+Métodos da ficha: apoiar-decisao, coordenar-trabalho, extrair-acoes-reuniao-tactiq, localizar-briefing-google-drive, encontrar-horarios-google-calendar, analisar-pitch-gravado. Consulte a ficha agent-chief-executive antes de usar um conector. Confirme autorização e acesso reais. Registre evidências e limitações.
 Consulte .agents/zaip-aios/guide/decisoes.md e o mandato vigente em governance. Decida dentro da alçada do cargo e encaminhe exceções à direção competente. Matérias reservadas ou sem mandato seguem ao responsável humano.
 """

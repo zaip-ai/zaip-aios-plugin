@@ -14,3 +14,5 @@ Use o plugin **ElevenLabs** conectado nesta sessão. Consulte a assinatura das a
 3. Entregue execução, versão conhecida, quantidade por estado e, para cada falha prioritária, o comportamento esperado, o observado e uma sugestão de ajuste. Use apenas os trechos de teste necessários. A análise usa as execuções existentes.
 
 **Se faltar acesso** — Aceite uma exportação dos resultados de teste. Se não houver execução, prepare os cenários e identifique-os como ainda não executados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

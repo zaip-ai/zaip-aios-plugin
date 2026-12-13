@@ -16,3 +16,5 @@ Use o plugin **Supabase** conectado nesta sessão. Consulte a assinatura das aç
 **Se faltar acesso** — Use um export de logs sanitizado ou a saída dos avisos da janela indicada. Marque como indeterminadas as verificações indisponíveis.
 
 Para confirmar o isolamento de autenticação entre beta e produção, consulte a [configuração por ambiente](../configurar-supabase-por-ambiente/SKILL.md). Registre nomes das referências e códigos de resposta sem registrar tokens, JWTs ou chaves.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

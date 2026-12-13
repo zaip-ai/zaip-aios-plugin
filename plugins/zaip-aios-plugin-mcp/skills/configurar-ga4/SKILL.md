@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Leia o fluxo da página, o plano de eventos e a integração existente no código ou em exportações. Identifique a propriedade e o fluxo pretendidos por rótulos não sensíveis. Para leads, um envio aceito pode emitir generate_lead. Defina o que conta como sucesso, quais parâmetros são necessários e quem emite o evento. Mantenha dados pessoais fora dos parâmetros.
 
 Entregue uma matriz de evento, gatilho, parâmetros, origem e teste. Confira sucesso, erro e repetição, inclusive navegação sem recarga. Um teste local pode provar a emissão única e a estrutura. Para afirmar recebimento ou disponibilização em relatórios, use evidência fornecida da propriedade correta. Deixe explícito o que só foi exercitado no projeto.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

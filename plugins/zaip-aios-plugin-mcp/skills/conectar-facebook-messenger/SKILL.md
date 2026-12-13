@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Confirme a Página e o sentido da conversa. Verifique permissões e condições de mensagens do canal no fluxo suportado. Separe lista de conversas, acesso ao histórico, recebimento futuro de notificações e envio de respostas.
 
 Faça uma leitura delimitada de uma conversa de teste ou já autorizada e registre o ativo. Ao planejar webhook, diferencie verificação, assinatura, assinatura dos eventos e processamento idempotente. Sem entrega observada deixe a recepção ao vivo como pendente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -16,3 +16,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Identifique conta, mídia, legenda final, ordem, formato, horário e fuso. Trate publicar agora, agendar e salvar como rascunho como efeitos distintos. Use o plugin, MCP ou API autorizada que realmente ofereça a ação. Na via de API, distinga criação do contêiner, processamento da mídia e publicação da mídia final.
 
 Após o pedido explícito e com destino determinado, faça uma única publicação ou agendamento. Verifique o identificador final e o estado por leitura posterior se disponível. Em perda de resposta, procure a peça antes de tentar de novo. Sem capacidade de publicar, entregue o material final e registre exatamente a etapa pendente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

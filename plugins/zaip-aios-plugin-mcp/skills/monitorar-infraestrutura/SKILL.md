@@ -27,3 +27,5 @@ Em uma VPS, confira no Grafana o estado esperado do beta e a quantidade de cont�
 Para observar a perda completa da VPS, copie o [Worker de disponibilidade](./assets/sonda-externa/worker.mjs) e o [exemplo Wrangler](./assets/sonda-externa/wrangler.example.jsonc). Associe seu KV, defina o domínio e os caminhos de leitura, cadastre o webhook autorizado como secret ALERT_URL e confira a franquia da conta antes do deploy. O cron usa duas falhas seguidas para abrir incidente e uma recuperação para encerrá-lo. Valide a entrega com destinatário de teste.
 
 Para conferir a cobertura de todo o backend e investigar falhas sem sair dos painéis, use a [auditoria de cobertura no Grafana](../auditar-cobertura-grafana/SKILL.md).
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

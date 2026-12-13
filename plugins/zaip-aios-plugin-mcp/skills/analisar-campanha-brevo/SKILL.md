@@ -14,3 +14,5 @@ Use o plugin **Brevo** conectado nesta sessão. Consulte a assinatura das açõe
 3. Ordene os links pela medida pedida, separe links de serviço dos CTAs de conteúdo e aponte a diferença. Entregue campanha, data, contagem, taxa quando calculável e uma mudança testável para o próximo disparo. Um clique sozinho não demonstra uma venda.
 
 **Se faltar acesso** — Peça a exportação das estatísticas da campanha, inclusive links. Identifique quais conclusões dependem dos campos ausentes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

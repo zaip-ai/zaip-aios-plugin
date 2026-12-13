@@ -31,3 +31,5 @@ Escolha com a pessoa uma ou duas prioridades viáveis no ciclo. Use o [modelo de
 ## Entregar ou retomar
 
 Devolva um plano utilizável por líder, as lacunas e o que precisa de aceite. Ao retomar, atualize a mesma ficha com a nova evidência. Fazer o curso ou executar uma tarefa marca a atividade como realizada; para concluir a meta, verifique o comportamento ou resultado acordado. Na ausência de autorização para gravar, entregue o rascunho no chat. Se houver registro autorizado, use a fonte restrita de pessoas acordada para o projeto e referencie o feedback na origem. Em um resumo para a diretoria, use apenas informações permitidas para aquele público.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

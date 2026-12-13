@@ -40,3 +40,5 @@ Use os nomes reais que seus produtores já utilizam. O padrão é `stack-demo` e
 - Em duas VPS, confira que os painéis atendem pelo nó ativo e que o nó reserva continua sem serviços ativos após reinício. Após uma [promoção autorizada](../promover-vps-de-contingencia/SKILL.md), repita o login e confira o estado das filas recuperadas antes de concluir a troca.
 
 Registre o domínio, nó, ambiente, revisão e respostas observadas. Diferencie a renderização local do template, o ensaio com Redis e a verificação no domínio público. O [projeto Bull Board](https://github.com/felixmosh/bull-board) documenta o adaptador BullMQ e a interface oficial.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

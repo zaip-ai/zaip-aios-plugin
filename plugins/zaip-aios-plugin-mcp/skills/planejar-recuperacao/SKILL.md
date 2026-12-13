@@ -16,3 +16,5 @@ Identifique o serviço crítico, dependências e quem pode restaurar. Registre a
 Descreva uma restauração em destino isolado e os critérios que atestam integridade e funcionalidade. Verifique uma jornada de negócio além da contagem de arquivos. Inclua o ponto de decisão antes de trocar tráfego ou promover a cópia. Entregue último teste conhecido, resultado e lacunas que impedem afirmar recuperação.
 
 Use o [ensaio de restauração](../ensaiar-restauracao-da-stack/SKILL.md) para vincular objetivo, arquivo e serviços verificados. Registre as dependências da estação, a recuperação do cofre e o tempo de reposição de host separadamente do tempo gasto para iniciar os clones.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

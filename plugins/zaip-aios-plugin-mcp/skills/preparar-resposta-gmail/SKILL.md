@@ -16,3 +16,5 @@ Use o plugin **Gmail** conectado nesta sessão. Consulte a assinatura das açõe
 3. Para um texto no chat, entregue o corpo pronto. Quando for solicitado um rascunho no Gmail, use `create_draft` com a conversa e os cabeçalhos de resposta aplicáveis, conferindo remetente e destinatários. Informe o ID ou link que o Gmail devolver. O envio exige pedido expresso.
 
 **Se faltar acesso** — Peça a conversa ou o trecho pertinente, devolva a resposta no chat e indique que não há rascunho salvo no Gmail.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

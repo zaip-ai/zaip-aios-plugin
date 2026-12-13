@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Leia a última migração aplicada segundo a evidência disponível e os consumidores do esquema. Para mudança incompatível, separe expansão, preenchimento, troca de leitura e remoção posterior. Estime bloqueios e tamanho usando dados fornecidos. Defina como retomar um preenchimento interrompido sem processar linhas duas vezes.
 
 Teste em uma base descartável representativa com linhas antigas, nulos e duplicatas. Compare contagens e invariantes antes e depois e confira a execução com versões de aplicação que coexistirão. Entregue a migração, a verificação e o plano de recuperação. Uma execução local só comprova o estado dessa base.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

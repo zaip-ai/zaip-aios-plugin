@@ -29,3 +29,5 @@ Ofereça devolutiva privada antes de levar interpretações à dupla ou ao grupo
 Use o cruzamento para desenvolvimento e colaboração. Para pedidos de ranking de líderes, compatibilidade numérica, seleção, promoção ou preenchimento da Nine Box com tipos, explique o que os dados permitem e redirecione a avaliação profissional para expectativas do papel, entregas e evidências independentes.
 
 [Modelo Everything DiSC](https://www.everythingdisc.com/the-science-behind-disc) · [Preferências MBTI](https://www.myersbriggs.org/my-mbti-personality-type/the-mbti-preferences/) · [Orientações de uso e confidencialidade](https://www.myersbriggs.org/using-type-as-a-professional/mbti-code-of-ethics/)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

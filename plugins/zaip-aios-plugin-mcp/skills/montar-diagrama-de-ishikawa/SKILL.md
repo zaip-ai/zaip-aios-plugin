@@ -35,3 +35,5 @@ Um rótulo como “falha humana” ainda não orienta um teste. Procure condiç�
 Se o pedido for apenas montar o diagrama, encerre com o desenho e a principal incerteza. Se houver pedido para resolver o problema, entregue também a próxima decisão: qual hipótese testar agora, qual ação seu resultado liberaria e como saber se funcionou.
 
 [Referência do método · American Society for Quality](https://asq.org/quality-resources/fishbone)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

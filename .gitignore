@@ -10,3 +10,7 @@
 !/.agents/plugins/marketplace.json
 __pycache__/
 *.pyc
+!/tools/
+/tools/*
+!/tools/release_integrity.py
+!/tools/release.allowed_signers

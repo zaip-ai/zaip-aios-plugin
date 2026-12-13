@@ -14,3 +14,5 @@ Use o plugin **Figma** conectado nesta sessão. Consulte a assinatura das açõe
 3. Entregue o link do frame, componentes reutilizáveis, tokens observados, regras de layout e estados demonstrados. Sinalize o que requer decisão, como erro, foco ou responsividade ausentes do arquivo. Mantenha medidas observadas e comportamento inferido identificáveis.
 
 **Se faltar acesso** — Peça o PNG ou PDF exportado. Produza a parte visual do handoff e indique quais tokens, variantes ou constraints dependem do arquivo editável.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

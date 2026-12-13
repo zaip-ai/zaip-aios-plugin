@@ -14,3 +14,5 @@ Aplique o método desta edição em [Governança de processos](./references/zaip
 Inventarie superfícies expostas, autenticação, autorização por recurso, isolamento, logs, segredos referenciados, dependências e permissões de CI. Examine configurações e código do próprio projeto. Em achado de segredo, oculte o valor e cite só local e natureza do risco.
 
 Entregue achados com arquivo, condição, impacto e correção mínima. Confirme correções com validação de configuração e testes defensivos de política em dados fictícios. Declare escopo e itens que dependem da infraestrutura. Não produza ataques ou exploração.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

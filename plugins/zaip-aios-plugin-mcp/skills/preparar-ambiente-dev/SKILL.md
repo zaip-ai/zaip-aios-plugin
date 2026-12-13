@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Leia o manifesto, o lockfile, o guia e a entrada real. Diferencie ferramenta presente, versão compatível, dependências resolvidas e aplicação pronta. Liste nomes de configurações obrigatórias sem imprimir valores. Em launchers ou previews, confira diretório de trabalho, argumentos, porta e sinal de prontidão em vez de assumir sucesso ao abrir um processo.
 
 Com as ferramentas já disponíveis, faça o menor teste local que percorra a inicialização. Quando faltar um pré-requisito, indique o efeito e como obtê-lo dentro do escopo do projeto. Preserve configurações pessoais. Entregue passos reproduzíveis, resultado observado e a ação necessária para encerrar a sessão de teste.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -14,3 +14,5 @@ Em CI, valide o documento, compare rotas e códigos com a API e verifique a pág
 Para montar a página, copie o [HTML](./assets/index.html) e o [inicializador](./assets/iniciar.js) para a rota de documentação. Copie do pacote fixado os arquivos swagger-ui.css e swagger-ui-bundle.js para a subpasta vendor. Sirva o contrato no caminho relativo indicado e respeite a licença da distribuição.
 
 No perfil VPS, publique os assets em Pages e use a [rota de documentação](../configurar-dominios-da-stack/SKILL.md) para `/docs/` e `/openapi.json` do hostname da API. Valide também `/docs` e `/doc`, um asset relativo e uma resposta `/v1/` do backend.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

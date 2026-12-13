@@ -30,3 +30,5 @@ Entregue o material no idioma e formato pedidos, identifique a fonte e diga o qu
 Use o [modelo de trabalho](./assets/plano-de-canais.md) para organizar os dados disponíveis. Se a equipe já adota um formato, preserve-o e aproveite apenas os campos pertinentes.
 
 Use a sequência de descoberta do guia. Diferencie estratégia central em `.agents/marketing/strategy.md` de campanha ou plano de período. Se o Brandbook está aprovado, consulte-o em leitura. Entregue somente o nível solicitado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

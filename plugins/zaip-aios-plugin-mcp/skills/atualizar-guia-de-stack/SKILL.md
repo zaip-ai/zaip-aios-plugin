@@ -28,3 +28,5 @@ Compare a fonte vigente com o pedido. Verifique uma troca de linguagem, bibliote
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Use o perfil completo e suas versões no guia de desenvolvimento. Registre a stack proposta, a escolhida, o que foi observado e os desvios em relação ao perfil na fonte de desenvolvimento. Os três invariantes acompanham adaptações.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -22,6 +22,7 @@ Transforma a oferta em campanhas que conectam uma necessidade do público a uma 
 - Comparar campanhas de mídia paga — `analisar-midia-multicanal`
 - Medir o resultado de um disparo no Brevo — `analisar-campanha-brevo`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
+- Analisar vídeo de concorrente — `analisar-video-concorrente`
 
 ## Plugins da especialidade
 

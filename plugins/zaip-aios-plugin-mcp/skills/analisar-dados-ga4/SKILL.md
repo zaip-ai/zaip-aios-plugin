@@ -14,3 +14,5 @@ Aplique o método desta edição em [Análise de dados e indicadores](./referenc
 Defina propriedade, fluxo, fuso, janela, filtros e pergunta. Diferencie usuário, sessão e evento. Confira se o escopo da dimensão de aquisição combina com o da métrica. Registre limitações do relatório, como limiares, dados parciais ou categorias agregadas se presentes.
 
 Entregue tendência, segmentação e hipóteses sustentadas pelos números. Reconcile totais e evite somar usuários únicos entre segmentos sobrepostos. Divergência com anúncios ou CRM exige comparar definições e atribuição antes de declarar erro.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

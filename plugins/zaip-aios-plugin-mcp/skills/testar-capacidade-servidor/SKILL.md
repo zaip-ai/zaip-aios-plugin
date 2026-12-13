@@ -12,3 +12,5 @@ Comece com uma verificação funcional e uma linha de base. Execute o cenário v
 Entregue carga prevista e realizada, requisições concluídas, p50/p95/p99, taxa de falhas, consumo máximo, tempo de recuperação e motivo de parada. Compare a capacidade demonstrada com o pico esperado. A estimativa acima da carga medida permanece hipótese. [Thresholds do k6](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
 
 Use a [linha de base local para k6](./assets/linha-base.js) com `k6 run assets/linha-base.js` quando a réplica local atender em `127.0.0.1:8080/health`. O exemplo mede vinte requisições com duas sessões. Para a etapa de capacidade, use o perfil de tráfego e os limites previamente definidos para aquele ambiente; registre também violações de threshold e iterações interrompidas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

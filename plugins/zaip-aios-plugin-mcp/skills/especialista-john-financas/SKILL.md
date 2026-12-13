@@ -22,3 +22,5 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 Para delegar, verifique a disponibilidade de `zaip-agent-financial-strategist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 Para estimar receita contratada, use `criar-previsao-receita`. Para saber quando faltará dinheiro, use `projetar-caixa-e-cenarios` com as datas reais de entrada e saída. Mostre a primeira insuficiência e o efeito de cada alternativa.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

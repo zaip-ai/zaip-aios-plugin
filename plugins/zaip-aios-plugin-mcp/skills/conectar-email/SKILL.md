@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Confirme provedor, endereço remetente e modo de uso. Distinga ler caixa, criar rascunho e enviar. Use o fluxo nativo de login. Teste primeiro uma pesquisa delimitada com o mínimo de metadados. Identifique caixas compartilhadas, aliases e permissões de envio separadamente.
 
 Registre o alias da caixa e quais operações foram verificadas. Quando a pessoa pedir um envio específico, confira destinatários, anexos e conteúdo e aponte para o ID da mensagem efetivamente aceita. Um rascunho salvo deve continuar identificado como rascunho.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

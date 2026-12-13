@@ -12,3 +12,5 @@ Para encontrar informação, identifique a empresa e consulte as fontes existent
 Para guardar, identifique se é um fato importante e duradouro necessário em outras tarefas ou se a pessoa pediu expressamente o registro. Busque primeiro uma fonte existente apropriada na pasta da área, como branding, design, marketing, growth ou operations. Atualize o trecho vigente, de forma concisa e com fonte, escopo e vigência conhecidos. Se nenhuma fonte servir e for necessário registrar, crie somente um arquivo específico na área responsável. Preserve conteúdo humano e trabalho concorrente. Se houver par vigente, reconcilie a alteração.
 
 Não crie índice geral, ficha genérica ou catálogo para cada entrega. Não duplique conversas, tentativas, planos pontuais ou conteúdos já acessíveis no original. Uma referência direta basta quando necessária. Preserve registros antigos e histórico; não apague nem migre automaticamente. Ao repetir pedido sem mudança, mantenha arquivos e datas. Informe onde foi registrado ou a fonte consultada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

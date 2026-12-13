@@ -14,3 +14,5 @@ Aplique o método desta edição em [Playbook de vendas](./references/zaip/venda
 Use critérios de negócio conhecidos, prazo acordado, última interação e próximo passo. Verifique oportunidade já aberta e dono atual. Dados incompletos ficam sinalizados, mantendo separadas urgência e qualidade.
 
 Entregue uma fila com justificativa, próximo contato sugerido e responsável conhecido. Trabalhe com identificadores mínimos e não envie mensagens ou mova registros a partir de um pedido apenas de priorização.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

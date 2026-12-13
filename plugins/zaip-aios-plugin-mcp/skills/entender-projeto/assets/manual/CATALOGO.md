@@ -1,14 +1,15 @@
-# Catálogo de tarefas da edição 4.2.1
+# Catálogo de tarefas da edição 4.5.1
 
-São 334 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 350 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
-## Primeiro uso e coordenação · 6
+## Primeiro uso e coordenação · 7
 
 - Atualizar memória da empresa — `atualizar-memoria-empresa`
 - Atualizar plugins usados — `atualizar-plugins-usados`
 - Coordenar um pedido com as perspectivas do ZAIP — `coordenar-trabalho`
 - Criar memória da empresa — `criar-memoria-empresa`
 - Entender ou preparar o projeto e configurar o ZAIP-AIOS como padrão — `entender-projeto`
+- Instalar plugins do projeto — `instalar-plugins-do-projeto`
 - Sincronizar Markdown e Word — `sincronizar-documentos`
 
 ## Arquitetura de software · 29
@@ -366,6 +367,24 @@ São 334 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Testar usabilidade de protótipo — `testar-usabilidade-prototipo`
 - Definir marco de ativação — `definir-marco-de-ativacao`
 - Analisar retenção por coorte — `analisar-retencao-por-coorte`
+
+## Análise de áudio, vídeo e gravações de tela · 15
+
+- Analisar criativo de anúncio em vídeo — `analisar-criativo-video`
+- Analisar vídeo de concorrente — `analisar-video-concorrente`
+- Revisar acabamento de vídeo publicitário — `revisar-video-publicitario`
+- Extrair cortes de vídeo para redes sociais — `extrair-cortes-video`
+- Analisar ligação comercial gravada — `analisar-ligacao-comercial`
+- Analisar atendimento gravado — `analisar-atendimento-gravado`
+- Identificar objeções comerciais recorrentes — `identificar-objecoes-comerciais`
+- Avaliar apresentação comercial gravada — `avaliar-apresentacao-comercial`
+- Investigar bug por vídeo de tela — `investigar-bug-por-video`
+- Analisar jornada de usuário gravada — `analisar-jornada-gravada`
+- Documentar processo a partir de vídeo — `documentar-processo-por-video`
+- Auditar processo gravado contra procedimento — `auditar-processo-gravado`
+- Analisar pitch gravado — `analisar-pitch-gravado`
+- Analisar treinamento gravado — `analisar-treinamento-gravado`
+- Analisar demonstração de produto — `analisar-demonstracao-produto`
 
 ## Aplicativos conectados, criação de plugins ZAIP e suporte · 22
 

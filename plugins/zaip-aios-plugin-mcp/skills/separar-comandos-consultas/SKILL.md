@@ -16,3 +16,5 @@ Selecione o fluxo real que recebe um comando ou uma consulta. Nomeie o comando, 
 Para projeções assíncronas, defina identificador e ordem de eventos por entidade, repetição, reconstrução e leitura logo após escrever. Teste projeção atrasada, evento duplicado e versão que chega fora de ordem. Entregue o contrato entre escrita e leitura e como identificar atraso aceitável ou perda.
 
 No perfil ZAIP, a fronteira lógica é invariante, inclusive com armazenamento compartilhado. Consultas não modificam dados, não publicam eventos e não importam portas de escrita. Separe infraestrutura física somente quando o caso justificar.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

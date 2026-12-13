@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Confira a Página, a janela e se o conector consegue listar mensagens recebidas e enviadas. Use o identificador do remetente no escopo da Página e verifique se há resposta posterior da equipe antes de classificar como pendente.
 
 Entregue conversas aguardando atendimento, tema e responsável conhecido. Preserve a separação em relação ao Instagram mesmo quando nomes coincidirem. Ao sugerir resposta, respeite privacidade, limites do canal e pedidos de interrupção de contato.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

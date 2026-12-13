@@ -1,7 +1,7 @@
 {
   "name": "zaip-aios-plugin-mcp",
-  "version": "4.2.1",
-  "description": "Coordinate 42 agents across 20 squads and 5 tribes with 334 skills in Portuguese. Project context guides work with current company decisions. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
+  "version": "4.5.1",
+  "description": "Coordinate 42 agents across 20 squads and 5 tribes with 350 skills in Portuguese. Review audio and video with timestamped evidence. Use persistent mode on demand where supported. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
   "author": {
     "name": "Zaip Tecnologia Estratégica LTDA",
     "email": "contato@zaip.com.br",
@@ -18,9 +18,9 @@
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "interface": {
-    "displayName": "ZAIP-AIOS",
+    "displayName": "ZAIP-AIOS v4",
     "shortDescription": "Coordinate 42 agents in Codex",
-    "longDescription": "Coordinate 42 agents across 20 squads and 5 tribes with 334 skills in Portuguese. Project context guides work with current company decisions. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
+    "longDescription": "Coordinate 42 agents across 20 squads and 5 tribes with 350 skills in Portuguese. Review audio and video with timestamped evidence. Use persistent mode on demand where supported. Project memory keeps decisions and deliverables from conversations for the next chat. PRDs define the problem and desired outcome. Specs set acceptance criteria. Agents claim tasks from the queue, test results and record evidence. Routines define recurring work and are scheduled on request.",
     "developerName": "Zaip Tecnologia Estratégica LTDA",
     "category": "Productivity",
     "websiteURL": "https://zaip.com.br",

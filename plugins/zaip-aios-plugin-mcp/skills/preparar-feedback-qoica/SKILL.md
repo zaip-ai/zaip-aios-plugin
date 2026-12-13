@@ -28,3 +28,5 @@ Convide a outra pessoa a falar logo após descrever o episódio se houver diverg
 **Exemplo fictício.** “Na reunião de terça, você apresentou o novo prazo antes de consultarmos a operação. Depois precisei ligar para o cliente para corrigir a data. Como você viu esse momento?” Faça uma pausa. Para retomar: “Se passarmos duas datas de novo, pode ficar difícil para o cliente organizar a entrega. O que te ajudaria a conferir o prazo? Posso deixar o contato da operação no convite da próxima reunião. Faz sentido para você?”
 
 [Referência prática sobre as cinco etapas](https://fliphtml5.com/mgdur/sxrm/Aplicar_Feedback/)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

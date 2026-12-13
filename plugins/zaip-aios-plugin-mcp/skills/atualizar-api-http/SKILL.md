@@ -28,3 +28,5 @@ Preserve o contrato de clientes existentes. Compare parâmetros, resposta, códi
 Entregue o artefato, os efeitos da mudança e a verificação que de fato realizou.
 
 Compare o contrato publicado pelo [Swagger](../documentar-api-swagger/SKILL.md) com casos do handler em cada ambiente, incluindo escopo de conta, erros e compatibilidade do cliente anterior.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

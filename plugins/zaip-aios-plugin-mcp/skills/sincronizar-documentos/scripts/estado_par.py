@@ -375,7 +375,7 @@ def executar(args):
         word = caminho_local(raiz, relativo.with_suffix(".docx"))
     nomes = [p.relative_to(raiz).as_posix() for p in (md, word)]
     nome_recibo = sha(nomes[0].encode()) + ".json"
-    recibo = caminho_local(raiz, Path(".agents/zaip-aios/pares") / nome_recibo)
+    recibo = caminho_local(raiz, Path(".agents/zaip-aios/pairs") / nome_recibo)
     # Mantenha a única base de um par já registrado por uma edição anterior.
     anterior = caminho_local(raiz, Path(".agents/zaip-free/pares") / nome_recibo)
     if anterior.exists():

@@ -27,3 +27,5 @@ Escolha a divergência ou lacuna que mais mudaria a interpretação. Descreva o 
 Em uma revisão, mantenha os itens sustentados, corrija atribuições e sinalize o que mudou. Termine com uma necessidade a investigar e uma pergunta sobre um episódio real. Se a pessoa quiser testar a hipótese, leve o recorte e a evidência ao Canvas da Validação. O mapa pode ser usado sozinho.
 
 [Folha do Mapa da Empatia](https://davidalpa.com/materiais/mapa-da-empatia.pdf)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

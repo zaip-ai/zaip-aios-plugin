@@ -24,3 +24,5 @@ Se confirmar que o material ainda não existe, aplique `criar-copy-conteudo` no 
 Identifique a pergunta do leitor, a tese, a prova disponível e o próximo passo adequado. Produza o texto completo no tom da marca, com título e abertura que anunciem uma informação concreta. Use exemplos proporcionais ao espaço. Não atribua falas ou resultados a clientes sem fonte.
 
 Entregue uma versão pronta para o canal. Se várias peças forem pedidas, mude a estrutura conforme o uso, preservando fatos e promessa. Na edição, mantenha a voz do autor e confira cada afirmação alterada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

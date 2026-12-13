@@ -20,5 +20,8 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Agrupar relatos de entrevistas por dificuldade observada — `sintetizar-entrevistas`
 - Criar brief de produto — `criar-brief-de-produto`
 - Criar relatório — `criar-relatorio`
+- Analisar jornada de usuário gravada — `analisar-jornada-gravada`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-ux-researcher` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

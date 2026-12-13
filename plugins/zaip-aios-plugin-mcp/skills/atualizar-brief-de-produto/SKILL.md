@@ -26,3 +26,5 @@ Com ausência confirmada, aplique `criar-brief-de-produto` para criar o material
 Compare a fonte vigente com o pedido. Verifique a decisão de escopo, o critério afetado e os casos que continuam válidos. Identifique as seções que dependem da decisão e atualize somente essas seções. Registre a origem da nova escolha e confira se exemplos, referências e critérios ainda concordam.
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md), a memória da empresa e 
 Confirme conta, propriedade, fluxo, fuso e papel autorizado. Separe acesso aos relatórios da capacidade de administrar configurações. Faça uma consulta delimitada por período com dimensão e métrica compatíveis. Em uma conta com várias marcas, consulte apenas a propriedade selecionada.
 
 Registre identidade da propriedade e capacidade observada, evitando expor dados de usuários. Uma consulta que funciona comprova acesso de leitura, enquanto o diagnóstico de uma tag exige seguir o evento do código até a propriedade. Sem conector, um relatório exportado permite começar a análise.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

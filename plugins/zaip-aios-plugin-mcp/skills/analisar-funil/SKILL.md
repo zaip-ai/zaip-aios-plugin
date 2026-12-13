@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia de growth e RevOps](./reference
 Estabeleça entidade, estágio, entrada, reentrada e saída. Diferencie fotografia do estoque de uma coorte acompanhada. Alinhe período de entrada, janela para conversão e tratamento de etapas puladas, perdas e reaberturas.
 
 Calcule conversão entre etapas e acumulada desde a primeira, mostrando contagens e tempo onde possível. Identifique o gargalo cujo tratamento mudaria o resultado final. Entregue definição reproduzível, segmentos relevantes e hipótese verificável.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

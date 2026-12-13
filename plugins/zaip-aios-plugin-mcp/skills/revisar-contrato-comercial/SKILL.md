@@ -10,3 +10,5 @@ Peça a versão datada da minuta, da proposta aprovada e dos aditivos aplicávei
 Compare escopo, preço, cobrança, prazo, renovação, aceite, responsabilidade, proteção de dados e rescisão. Para cada diferença, cite cláusula e trecho da proposta, detalhe a consequência operacional e formule uma pergunta ou alteração para revisão. Uma condição ausente na proposta permanece questão em aberto.
 
 Entregue primeiro os pontos que impedem avançar, seguidos das obrigações com responsável e vencimento. Helena e Renata verificam alçada e controles. Questão jurídica dependente de jurisdição, assinatura e aceitação de condição nova seguem ao responsável indicado. Sem proposta aprovada, entregue o inventário da minuta e sinalize a comparação pendente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

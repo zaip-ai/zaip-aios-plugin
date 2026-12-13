@@ -4,7 +4,7 @@ Para uma resposta ou plano pontual, entregue na conversa. Salve Markdown apenas 
 
 ## Conferir antes de usar
 
-Ao abrir, identifique quais arquivos mudaram e confira se os conteúdos correspondem. O recibo de um par novo em `.agents/zaip-aios/pares/` guarda o estado vigente de um único par, com caminhos relativos, SHA-256 e modalidade de conferência. Reutilize a mesma entrada. Uma base da edição 1.0.3 documenta os bytes da época e requer uma primeira comparação de conteúdo. Use a fonte e a vigência verificadas para decidir a precedência.
+Ao abrir, identifique quais arquivos mudaram e confira se os conteúdos correspondem. O recibo de um par novo em `.agents/zaip-aios/pairs/` guarda o estado vigente de um único par, com caminhos relativos, SHA-256 e modalidade de conferência. Reutilize a mesma entrada. Uma base da edição 1.0.3 documenta os bytes da época e requer uma primeira comparação de conteúdo. Use a fonte e a vigência verificadas para decidir a precedência.
 
 A skill `sincronizar-documentos` inclui um conferidor local opcional. Ele compara títulos e seus níveis, sequência dos parágrafos e das listas simples, destinos de links simples e conteúdo de cada linha e célula. Compare explicitamente valores, unidades, condições e fontes. Se o Word disser “dez dias” e o Markdown disser “sete dias”, preserve a diferença até identificar a informação correta. Sem Python, faça a mesma leitura com as ferramentas da sessão.
 

@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Identifique a conta profissional e o fluxo de integração realmente disponível. Consulte a documentação da Meta e o plugin ou MCP no cliente. Verifique separadamente publicação de mídia, leitura/moderação de comentários, leitura de conversas e resposta. Um token, uma Página vinculada ou um login bem-sucedido não demonstra sozinho todas as capacidades.
 
 Teste uma leitura da própria conta ou de conteúdo próprio e guarde o identificador público ou alias. Mantenha os escopos mínimos para o pedido. Se a publicação estiver disponível apenas no navegador da sessão, confirme a conta em uso e diferencie essa via de uma integração por API.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -10,3 +10,5 @@ Resolva o ID da conta e o produto contratado no CRM. Compare objetivo, prazo de 
 Explique quais sinais sustentam risco ou boa saúde e quais têm causa comum. Três contatos sobre o mesmo incidente podem representar um único problema persistente. Em serviços, procure marcos e aceite. Em SaaS, confira ativação e uso recorrente. Aplique pesos ou cortes numéricos apenas quando a empresa já os tiver definido.
 
 Entregue a Maia um plano com fatos e fontes, impacto no objetivo, hipótese, ação, responsável e data de revisão. Encaminhe o incidente pelo mesmo chamado a Nina. Se a base for insuficiente, marque a saúde como indeterminada e indique a próxima evidência necessária.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

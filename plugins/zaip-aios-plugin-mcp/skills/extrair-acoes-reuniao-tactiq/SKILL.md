@@ -14,3 +14,5 @@ Use o plugin **Tactiq** conectado nesta sessão. Consulte a assinatura das açõ
 3. Entregue uma tabela com decisão ou ação, responsável, prazo e referência ao trecho com minuto ou link retornado. Preserve datas relativas se a data da reunião estiver incerta. Entregue as pendências no chat; criar tarefas ou enviar follow-ups exige pedido próprio.
 
 **Se faltar acesso** — Peça a transcrição ou as notas disponíveis e identifique a fonte. Se o plano só expuser prévia, indique quais decisões não puderam ser verificadas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

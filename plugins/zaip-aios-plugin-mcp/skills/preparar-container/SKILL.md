@@ -22,3 +22,5 @@ Mantenha um arquivo Compose por aplicação e ambiente no Git. Use um nome de pr
 No pipeline autorizado, fixe a imagem por digest e direcione a atualização aos serviços alterados. Por exemplo, para uma API cujas dependências já estejam prontas, use `docker compose -p loja-prod -f compose.yaml up -d --no-deps api`. Na primeira implantação ou quando as dependências mudarem, inclua-as na ordem necessária. Confira volumes e saúde do projeto alvo. Compare ID, imagem, horário de início e resposta funcional de um serviço vizinho antes e depois. Use as etiquetas automáticas `com.docker.compose.project` e `com.docker.compose.service` no [painel de infraestrutura](../monitorar-infraestrutura/SKILL.md).
 
 No [perfil de uma VPS](../instalar-stack-1-vps/SKILL.md), dê healthcheck próprio ao serviço e mantenha a revisão OCI na imagem. Confira o arranque com o UID de produção em um Docker vazio e execute uma consulta de negócio sintética além do teste de processo.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

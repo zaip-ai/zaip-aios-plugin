@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-hugo-tracking` · Mapeia disparos, parâmetros, consentimento e destino esperado.
 - `especialista-mel-ativacao-retencao` · Define o marco de ativação e o intervalo de retorno que faz sentido para cada jornada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

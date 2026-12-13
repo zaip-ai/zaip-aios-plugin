@@ -14,3 +14,5 @@ Aplique o método desta edição em [Playbook de vendas](./references/zaip/venda
 Defina quem recebeu a oportunidade, quando ela entrou e quem era responsável no momento medido. Separe distribuição de leads, tempo de resposta, avanço de etapa, taxa de ganho, ticket e receita. Controle diferenças de canal, território, senioridade e ciclo com o material disponível.
 
 Entregue medidas por base elegível e oportunidades de apoio ou capacitação. Destaque pouca amostra, mudanças de carteira e períodos incompletos. Evite transformar associações em avaliação pessoal definitiva ou expor informação individual desnecessária.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

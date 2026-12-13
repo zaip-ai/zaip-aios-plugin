@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-ivo-tesouraria` · Confere pagador, competência, taxas, estornos e valor líquido.
 - `especialista-cora-contabil-fiscal` · Confere competência, documento fiscal e centro de custo de cada lançamento.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -26,3 +26,5 @@ Transforme o contexto disponível em poucas perguntas de situação. Explore um 
 Entregue um roteiro por bloco com intenção, pergunta e sinal de escuta. Por exemplo, depois de confirmar retrabalho, pergunte como ele afeta o prazo e o que mudaria se a equipe o reduzisse. Atualize a partir de objeções e transcrições autorizadas, sem expor dados pessoais.
 
 Use SPIN como banco de perguntas, com seguimentos orientados pelas respostas. Aplique o roteiro ao estágio comercial efetivo do guia. Registre lacunas BANT, evidências, próximo compromisso e passagem.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

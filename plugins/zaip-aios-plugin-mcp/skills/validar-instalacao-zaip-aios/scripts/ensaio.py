@@ -34,7 +34,7 @@ def exercise(lab, state, legacy=None):
         require(proc.returncode==0,stderr or stdout)
         return json.loads(stdout)
     def queue(*args,**kwargs):
-        return call(root/".agents/tools/fila.py",*args,**kwargs)
+        return call(root/".agents/tools/task_queue.py",*args,**kwargs)
     def passed(observation):
         save(lab, record(key,"legado" if key=="2d" else "fixture",PASS,observation),
              json.dumps({"observacao":observation,"operacoes":log},ensure_ascii=False,indent=2).encode())
@@ -44,7 +44,7 @@ def exercise(lab, state, legacy=None):
     def ready(card):
         return queue("pronto",card,"--fundamento","Pedido sintético autorizado na fixture")
     def owner(stack,*args):
-        p=subprocess.Popen([*prefix,str(root/".agents/tools/fila.py"),*args,"--executor","QA local"],
+        p=subprocess.Popen([*prefix,str(root/".agents/tools/task_queue.py"),*args,"--executor","QA local"],
                            cwd=root,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
         def close():
             if p.poll() is None:
@@ -72,21 +72,21 @@ def exercise(lab, state, legacy=None):
         first=call(package/setup_path,"--projeto",root)
         second=call(package/setup_path,"--projeto",root)
         require(first["versao_projeto"]==state["ambiente"]["versao_pacote"] and second["arquivos"]==[]
-                and guide.read_text("utf8").startswith("# Instruções da oficina")
+                and guide.read_text("utf8").startswith("<!-- zaip-aios:projeto:inicio -->")
                 and guide.read_text("utf8").count("<!-- zaip-aios:projeto:inicio -->")==1
                 and custom.read_bytes()==b"personalizado","Setup duplicou ou modificou conteúdo.")
-        passed("Setup repetido sem escritas, um bloco e texto personalizado preservado.")
+        passed("Setup repetido sem escritas, um bloco gerenciado e arquivo da equipe preservado.")
         key="2c"
         conflict=lab/"conflito"
         conflict.mkdir()
         call(package/setup_path,"--projeto",conflict)
-        changed=conflict/".agents/rules/fluxo-zaip.md"
+        changed=conflict/".agents/rules/zaip-workflow.md"
         changed.write_bytes(b"regra da equipe")
         proc=subprocess.run([*prefix,str(package/setup_path),"--projeto",str(conflict),"--atualizar"],
                             cwd=conflict,env=env,capture_output=True,timeout=45)
         result=json.loads(proc.stdout)
         log.append(result)
-        require(".agents/rules/fluxo-zaip.md" in result["pendencias"] and changed.read_bytes()==b"regra da equipe","Conflito ignorado.")
+        require(".agents/rules/zaip-workflow.md" in result["pendencias"] and changed.read_bytes()==b"regra da equipe","Conflito ignorado.")
         passed("Conflito explícito na regra da equipe, com bytes preservados.")
         if legacy:
             key="2d"
@@ -97,8 +97,9 @@ def exercise(lab, state, legacy=None):
             mig=lab/"migracao"
             mig.mkdir()
             call(previous/setup_path,"--projeto",mig)
-            note=mig/"AGENTS.md"
+            note=mig/".agents/memories/instalacao.md"
             note.write_bytes(note.read_bytes()+b"\nNota local de QA.\n")
+            note = note.with_name("installation.md")
             result=call(package/setup_path,"--projeto",mig,"--atualizar")
             require(result["versao_anterior"]==old_version and result["versao_projeto"]==new_version and
                     not result["pendencias"] and note.read_bytes().endswith(b"Nota local de QA.\n"),"Migração divergente.")
@@ -113,7 +114,7 @@ def exercise(lab, state, legacy=None):
         require(read(paths["tasks"]/"GOV.json")["estado"]=="Rascunho","GOV liberado.")
         passed("Rascunho preservado após tomada direta e aprovação sem mandato.")
         key="5b"
-        mandate=paths["governance"]/"mandato-ceo.md"
+        mandate=paths["governance"]/"ceo-mandate.md"
         mandate.write_text(mandate.read_text("utf8").replace("[]",json.dumps([{**route,"aprovacao_humana":"Aprovação sintética",
                            "limites":"Somente esta fixture","ate":"2099-01-01"}])),encoding="utf8")
         queue(*args)

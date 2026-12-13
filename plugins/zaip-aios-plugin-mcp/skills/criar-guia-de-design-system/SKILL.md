@@ -28,3 +28,5 @@ Organize os insumos necessários. Considere tokens semânticos, variantes, acess
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
 Use o guia de Design para ligar DESIGN.md, tokens, espécimes e consumidores. Preserve princípios, interação e acessibilidade e confira os efeitos visuais adotados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

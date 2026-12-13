@@ -20,5 +20,8 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Atualizar brandbook — `atualizar-brandbook`
 - Criar guia de design de produto — `criar-guia-de-design`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
+- Revisar acabamento de vídeo publicitário — `revisar-video-publicitario`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-brand-designer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

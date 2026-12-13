@@ -14,3 +14,5 @@ Aplique o método desta edição em [Estratégia e processo de marketing](./refe
 Uniformize período, moeda, fuso, unidade, definição de receita e janela. Mantenha conversões declaradas por plataforma em colunas separadas e procure uma base deduplicada de negócio. Documente a diferença entre somar gastos e somar atribuições de canais sobrepostos.
 
 Entregue visão por canal e total reconciliado, acompanhado de decisão e incerteza. Avalie volume incremental, qualidade e capacidade comercial quando houver evidência. A eficiência histórica sozinha não determina o retorno marginal da próxima verba.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

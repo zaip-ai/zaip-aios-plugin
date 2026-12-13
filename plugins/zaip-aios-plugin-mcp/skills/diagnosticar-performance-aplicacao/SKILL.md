@@ -14,3 +14,5 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 Fixe operação, distribuição de entradas, concorrência e volume. Registre a linha de base em termos relevantes, como p95 de latência, vazão ou memória máxima. Localize o tempo entre fila, CPU, banco e chamadas externas. Compare o custo de uma operação isolada com o custo acumulado por repetição. Se houver apenas código, liste os pontos que precisam de medição.
 
 Mude uma causa por vez e repita sob as mesmas condições. Confira erros, consumo de recursos e consistência dos resultados após o ajuste. Entregue medição antes e depois e o intervalo em que a comparação vale. Um teste de laboratório não comprova a mesma melhoria sob tráfego de produção.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

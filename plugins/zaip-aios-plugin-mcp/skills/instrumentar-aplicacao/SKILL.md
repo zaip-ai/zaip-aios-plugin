@@ -14,3 +14,5 @@ Aplique o método desta edição em [Arquitetura de software](./references/zaip/
 Comece por uma pergunta operacional como “o pedido ficou na fila ou falhou na entrega?”. Marque fronteiras com um identificador de correlação não sensível. Use contadores, duração e estado final onde distinguirem as causas. Evite valores pessoais, segredos e rótulos de cardinalidade ilimitada nas métricas.
 
 Associe cada alerta a um sintoma relevante, janela e ação que alguém pode tomar. Percorra uma requisição bem-sucedida e uma falha em ambiente local. Mostre a sequência efetivamente observada e as lacunas. Entregue o esquema e, se pedido, a implementação nos pontos da aplicação que produzem os sinais.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

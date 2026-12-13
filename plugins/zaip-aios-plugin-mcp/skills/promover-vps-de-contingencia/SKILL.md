@@ -32,3 +32,5 @@ Para um ensaio em máquinas distintas, o adaptador fornece `init ./ensaio --vm v
 4. Mantenha o antigo titular bloqueado. Para religá-lo, prepare antes uma quarentena que persista no boot, revogue credenciais de escrita e assegure que workers e callbacks permaneçam desabilitados. Reintegre-o como reserva após resincronização e teste de restauração. A devolução da titularidade exige uma nova promoção com outro ID.
 
 Use `--incident-at` com o timestamp Unix do primeiro impacto conhecido. Se omitido, o relógio de RTO começa na invocação do controlador. A simulação local e o ensaio QEMU exercitam dados sintéticos. Instalação de duas VPS, proteção da rede e publicação de releases têm seus próprios procedimentos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

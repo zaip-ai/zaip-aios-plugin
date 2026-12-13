@@ -14,3 +14,5 @@ Aplique o método desta edição em [Análise de dados e indicadores](./referenc
 Comece pela decisão que o leitor precisa tomar e associe cada visual a uma pergunta. Use série temporal para tendência e tabela para comparar valores ou consultar detalhes. Mostre unidade, período, fonte, granularidade e cobertura. Explicite quando a base de comparação mudou e confira os totais com a fonte.
 
 Escreva a leitura do resultado, a hipótese para o desvio e a ação ligada a quem decide. Use “a definir” se o responsável não foi fornecido. Em um painel, confira filtros vazios e o total após os filtros. Evite expor linhas pessoais em um resumo executivo. Entregue no formato pedido, com números calculados e as limitações que alteram a conclusão.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

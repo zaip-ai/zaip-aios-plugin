@@ -24,3 +24,5 @@ Se localizar o mesmo material, aplique `atualizar-criativo-anuncio-instagram` no
 Defina objetivo, oferta, promessa, prova, formato e ação. Esboce gancho visual, leitura em tela pequena, contraste, texto de apoio e margem para elementos da interface. Use os ativos autorizados. Para carrossel, dê uma função a cada slide. Para vídeo, especifique cenas, duração relativa, texto e áudio quando pertinentes.
 
 Produza o arquivo visual com ferramenta disponível quando a pessoa pedir a peça, examine o resultado e confira proporção e legibilidade. Se só houver recursos para briefing, entregue roteiro e direção de arte identificados como tais. Na revisão, localize a peça e preserve as variantes aprovadas.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

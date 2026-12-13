@@ -14,3 +14,5 @@ Aplique o método desta edição em [Operações e passagem de trabalho](./refer
 Identifique quem decide, o que precisa ser lido antes e quanto tempo existe. Monte uma pauta que conduza às escolhas e explicite a evidência faltante. Com notas posteriores, distinga fala, proposta, decisão e compromisso.
 
 Entregue o briefing ou a ata conforme o momento, com responsável e prazo somente quando constarem das fontes. Uma pauta não comprova que a reunião aconteceu. Atualize a memória empresarial apenas para decisões confirmadas que a pessoa pedir para guardar.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

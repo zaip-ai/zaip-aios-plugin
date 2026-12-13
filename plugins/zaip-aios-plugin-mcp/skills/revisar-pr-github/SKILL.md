@@ -16,3 +16,5 @@ Use o plugin **GitHub** conectado nesta sessão. Consulte a assinatura das açõ
 3. Entregue achados por impacto, com arquivo/linha quando verificável, condição da falha e ajuste recomendado. Identifique o SHA e os checks consultados. A ausência de runs nessa consulta não comprova CI verde. Entregue a revisão no chat, salvo pedido de publicação no PR.
 
 **Se faltar acesso** — Trabalhe com o patch e o log fornecidos. Qualifique o estado da revisão e dos checks conforme as fontes disponíveis.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

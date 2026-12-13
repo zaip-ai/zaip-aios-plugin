@@ -20,3 +20,5 @@ Entregue um quadro compacto com cliente, problema e solução por rodada e, logo
 **Exemplo fictício.** Oito lojas elegíveis recebem a mesma oferta de conciliação por R$ 90. O critério combinado é que pelo menos duas paguem em cinco dias. Três pedem uma demonstração e uma paga. Se o prazo acabou e a coleta está completa, o resultado é 1/8 e fica abaixo do critério. Se ainda é o segundo dia, a leitura é parcial. Antes de mudar o preço, investigue uma recusa. O aprendizado vale para aquela oferta, amostra e período.
 
 [Folha do Canvas da Validação](https://davidalpa.com/materiais/canvas-da-validacao.pdf)
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

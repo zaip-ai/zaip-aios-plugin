@@ -4,7 +4,7 @@ import json
 from hashlib import sha256
 from pathlib import Path
 
-from config_projeto import consultar
+from project_config import consultar
 from registro_instalacao import MARKER, package_version, read_record
 
 
@@ -21,10 +21,10 @@ FIXOS_ECONOMICO = {
     "zaip-agent-sdr": "low",
     "zaip-agent-social-community": "low",
 }
-FIXOS = {"equilibrado": FIXOS_EQUILIBRADO, "economico": FIXOS_ECONOMICO}
+FIXOS = {"Balanced": FIXOS_EQUILIBRADO, "Economic": FIXOS_ECONOMICO}
 DINAMICOS = {
-    "equilibrado": {"leve": "low", "normal": "medium", "critica": "high"},
-    "economico": {"leve": "low", "normal": "low", "critica": "medium"},
+    "Balanced": {"leve": "low", "normal": "medium", "critica": "high"},
+    "Economic": {"leve": "low", "normal": "low", "critica": "medium"},
 }
 CRITICOS = {"producao", "acao-externa", "irreversivel", "seguranca-dados",
             "migracao", "auditoria-ampla", "reversao-complexa"}
@@ -45,9 +45,9 @@ def classificar(sinais):
 
 
 def preferencias_ativas(modo, papel, preferencias):
-    if modo == "uniforme":
+    if modo == "Uniform":
         return {}
-    ativas = dict(preferencias)
+    ativas = {"model": "gpt-6.3-astra", **preferencias}
     if papel in FIXOS[modo]:
         ativas.setdefault("model_reasoning_effort", FIXOS[modo][papel])
     return ativas
@@ -58,7 +58,8 @@ def cabecalho_preferencias(ativas):
                    for k in sorted(ativas, reverse=True)).encode()
 
 
-def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None):
+def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
+          esforco_extra=None, disponiveis=(), objetivo="", aceite="", limite_minutos=None):
     if bool(modelo_chat) != bool(esforco_chat):
         raise ValueError("Informe juntos o modelo e o esforço observados no chat.")
     config = consultar(projeto)
@@ -83,7 +84,7 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None):
     # O registro também pode vir de uma edição com outros padrões por papel.
     if not perfil_local.startswith(cabecalho_preferencias(ativas) + b"name = "):
         raise ValueError("O papel precisa de outro TOML. Reaplique o setup e recarregue os perfis no host.")
-    if modo == "uniforme":
+    if modo == "Uniform":
         origem, effort = "chat", None
     elif "model_reasoning_effort" in ativas:
         origem = "preferencia" if "model_reasoning_effort" in preferencias.get(papel, {}) else "papel"
@@ -97,9 +98,28 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None):
     elif origem == "chat" and modelo_chat and esforco_chat:
         modelo, effort = modelo_chat, esforco_chat
         parametros = {"model": modelo, "reasoning_effort": effort}
-    return {"perfil": modo, "papel": papel, "criticidade": risco, "sinais": sorted(set(sinais)),
-            "origem": origem, "esforco_planejado": effort, "modelo_configurado": modelo,
-            "parametros_chamada": parametros}
+    resultado = {"perfil": modo, "papel": papel, "criticidade": risco, "sinais": sorted(set(sinais)),
+                 "origem": origem, "esforco_planejado": effort, "modelo_configurado": modelo,
+                 "parametros_chamada": parametros}
+    if not esforco_extra:
+        return resultado
+    if esforco_extra not in {"max", "persistent"}:
+        raise ValueError("Esforço adicional desconhecido.")
+    if esforco_extra == "persistent":
+        if not objetivo.strip() or not aceite.strip() or not limite_minutos or limite_minutos < 1:
+            raise ValueError("Informe objetivo, aceite verificável e limite positivo em minutos.")
+        resultado["execucao"] = {"objetivo": objetivo.strip(), "aceite": aceite.strip(),
+                                  "limite_minutos": limite_minutos}
+    if origem != "criticidade":
+        resultado["restricao"] = "O esforço segue o perfil, a preferência explícita ou o chat uniforme."
+    elif esforco_extra == "persistent" and modelo != "gpt-6.3-astra":
+        resultado["restricao"] = "O modo persistente exige um agente com GPT-6.3 Astra."
+    elif esforco_extra not in disponiveis:
+        resultado["restricao"] = "O cliente precisa oferecer esse esforço na chamada do agente."
+    else:
+        resultado.update(origem="sob-demanda", esforco_planejado=esforco_extra)
+        parametros["reasoning_effort"] = esforco_extra
+    return resultado
 
 
 if __name__ == "__main__":
@@ -109,8 +129,17 @@ if __name__ == "__main__":
     cli.add_argument("--sinal", action="append", choices=sorted(SINAIS), default=[])
     cli.add_argument("--modelo-chat", help="Modelo observado na sessão para reproduzir a escolha uniforme.")
     cli.add_argument("--esforco-chat", help="Esforço observado na mesma sessão.")
+    cli.add_argument("--esforco-extra", choices=["max", "persistent"], help="Somente nesta delegação.")
+    cli.add_argument("--disponivel", choices=["max", "persistent"], action="append", default=[],
+                     help="Nível anunciado pelo cliente para o modelo e a ferramenta de delegação.")
+    cli.add_argument("--objetivo", default="")
+    cli.add_argument("--aceite", default="")
+    cli.add_argument("--limite-minutos", type=int)
     args = cli.parse_args()
     try:
-        print(json.dumps(plano(args.projeto, args.papel, args.sinal, args.modelo_chat, args.esforco_chat), ensure_ascii=True))
+        resultado = plano(args.projeto, args.papel, args.sinal, args.modelo_chat, args.esforco_chat,
+                          esforco_extra=args.esforco_extra, disponiveis=args.disponivel,
+                          objetivo=args.objetivo, aceite=args.aceite, limite_minutos=args.limite_minutos)
+        print(json.dumps(resultado, ensure_ascii=True))
     except (OSError, ValueError) as erro:
         cli.exit(1, f"Calibração: {erro}\n")

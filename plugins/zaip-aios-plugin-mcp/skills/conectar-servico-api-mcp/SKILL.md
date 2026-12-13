@@ -16,3 +16,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Confirme a operação, o ativo, o proprietário da integração e o ambiente. Descubra as opções do cliente e confira o publicador e a origem na documentação oficial. Prefira um recurso já conectado que atenda ao pedido. Para API ou MCP customizado, prepare autenticação no fluxo seguro, escopos mínimos e configuração separada por projeto.
 
 A pedido, configure o vínculo pelo mecanismo suportado. Teste descoberta, identidade do ativo e uma operação de leitura delimitada. Para escrita, valide o contrato e só exerça uma mutação autorizada com destino definido. Documente o que falta quando o conector não cobre uma operação.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

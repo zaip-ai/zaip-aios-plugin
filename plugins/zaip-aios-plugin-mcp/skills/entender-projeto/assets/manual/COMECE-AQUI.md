@@ -2,17 +2,30 @@
 
 Peça **“Prepare o plugin para minha empresa”**. Um squad é uma equipe de trabalho que você escolhe pelo resultado. Você pode usar uma, combinar algumas ou preparar todas. Os guias já acompanham o plugin. A configuração guarda na pasta do projeto o que será útil na próxima conversa.
 
-Para instalar o projeto, peça **“Instale o ZAIP-AIOS neste projeto”**. O setup prepara a estrutura e os 42 perfis. As perguntas a seguir servem para escolher o primeiro trabalho depois da instalação.
+Para instalar o projeto, peça **“Instale o ZAIP-AIOS neste projeto”**. A instalação prepara a estrutura e os 42 especialistas. As perguntas a seguir servem para escolher o primeiro trabalho depois da instalação.
 
 ## A primeira conversa
 
-Se quiser usar as skills do ZAIP por padrão, selecione **ZAIP-AIOS Plugin** no Codex e diga **“Configure o ZAIP-AIOS como padrão”**. Escolha todos os projetos deste perfil ou apenas o projeto aberto. Você também pode dizer **“Remova a preferência do ZAIP-AIOS deste projeto”**. O preparo das equipes é opcional para esses pedidos.
+Se quiser usar as skills do ZAIP por padrão, selecione **ZAIP-AIOS v4** no Codex e diga **“Configure o ZAIP-AIOS como padrão”**. Escolha todos os projetos deste perfil ou apenas o projeto aberto. Você também pode dizer **“Remova a preferência do ZAIP-AIOS deste projeto”**. O preparo das equipes é opcional para esses pedidos.
 
 **1. Apresente a empresa, se quiser.** Depois de instalar, o agente pergunta como a empresa se chama e em que área atua. Você pode contar em uma frase o que oferece e para quem. Se quiser, informe também o número aproximado de colaboradores e uma faixa de faturamento anual com moeda e período. Responda no seu ritmo, pule um campo ou diga “agora não” para ir direto ao trabalho. Para retomar mais tarde, diga “Continue a configuração da empresa”.
 
 **2. Escolha a equipe pelo resultado.** Use o [menu por tribo](./TRIBOS.md). A pessoa pode pedir uma tribo, squads específicos ou todos. Se disser “quero vender mais”, identifique se precisa de aquisição, qualificação ou conversão. Para um problema após a venda, ofereça Implantação ou Sucesso do Cliente conforme o resultado em aberto.
 
 **3. Comece pela primeira entrega.** Confirme o foco somente se ele estiver em aberto. Use a seção de passagem na ficha da equipe para identificar quem recebe o trabalho e qual evidência encerra a etapa. Guarde a ordem escolhida e os focos já definidos. Em uma seleção múltipla, entregue o primeiro resultado antes de perguntar sobre a equipe seguinte.
+
+## Escolher o perfil do projeto
+
+Você pode começar sem mudar nada. O **Balanced** já vem ativo e ajusta o esforço da maioria dos agentes conforme o impacto da tarefa. Para voltar a ele, diga **“Volte ao perfil Balanced neste projeto.”**
+
+- Para uma rotina de resumos e organização de dados, experimente o **Economic**. Ele reduz o esforço de raciocínio em tarefas comuns e críticas dos agentes com esforço variável. Diga **“Use o perfil Economic neste projeto.”**
+- Para usar o modelo e o esforço que você selecionou na conversa, escolha o **Uniform**. Ele acompanha o chat quando o aplicativo permite e preserva suas preferências individuais para depois. Diga **“Use o perfil Uniform neste projeto.”**
+
+A escolha fica salva nesta pasta. Depois de trocar, abra um novo chat nela e pergunte **“Qual perfil está ativo neste projeto?”** [Veja a mesma tarefa nos três perfis](../guide/agent-effort.md).
+
+## Preparar as ferramentas da equipe
+
+Peça **“Instale os plugins salvos deste projeto”** para conferir o que falta. A conexão de cada conta é individual. Para incluir uma recomendação, diga **“Registre o Canva como plugin recomendado para a equipe”**. Você pode usar qualquer plugin autorizado e disponível, mesmo fora da lista.
 
 ## Voltar ao projeto
 

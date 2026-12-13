@@ -14,3 +14,5 @@ Aplique o método desta edição em [Governança de processos](./references/zaip
 Mapeie operação, ativo, versão declarada da API, modo do app, papel e permissões necessárias. Para erro de acesso, separe falta de escopo, expiração, ativo incorreto e restrição de modo com os códigos ou metadados já fornecidos. Evite pedir que a pessoa cole tokens ou segredos.
 
 Para webhook, diferencie verificação inicial, assinatura da entrega, inscrição no evento e processamento. Reproduza com payloads fictícios no adaptador local. Para revisão de app, relacione cada permissão a uma ação demonstrável, com pré-requisitos e evidência faltante. Entregue a correção local ou lista de ajustes por ativo. Aprovação, assinatura remota e entrega real dependem de evidência específica.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -14,3 +14,5 @@ Aplique o método desta edição em [Arquitetura de software](./references/zaip/
 Siga uma jornada crítica e as dependências que precisam estar prontas. Examine configuração por ambiente, saúde das dependências, capacidade conhecida, restauração, alertas acionáveis e responsável pelo atendimento. Associe cada requisito ao modo de falha que ele cobre. O tamanho do checklist deve acompanhar o risco da entrega.
 
 Monte um quadro com verificado, pendente e impacto, sempre acompanhado de evidência ou teste reproduzível. Use carga sintética local apenas quando couber no pedido e no ambiente. Aponte a menor condição para iniciar ou adiar a entrega e como perceber regressões. Mantenha distinta a decisão da equipe de publicar.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

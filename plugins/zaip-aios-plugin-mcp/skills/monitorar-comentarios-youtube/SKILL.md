@@ -14,3 +14,5 @@ Use a [central de canais](./references/zaip/canais.md) e confira os ativos autor
 Defina canal, vídeos, janela e critério de novidade. Diferencie comentário raiz de resposta. Ao percorrer a lista de threads, compare respostas incluídas com o total informado e busque as faltantes por comentário pai se a cobertura pedida exigir. Respeite quota e paginação.
 
 Remova duplicatas por IDs de vídeo e comentário, registre a janela totalmente lida e identifique vídeos com comentários desativados. Entregue temas, perguntas sem resposta e itens que precisam de moderação humana. Só altere o canal mediante ação solicitada.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -21,9 +21,12 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
+- Identificar objeções comerciais recorrentes — `identificar-objecoes-comerciais`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-sdr` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 
 ## Priorizar a carteira
 
 Ao ordenar contas para abordagem, aplique [Priorizar contas para prospecção](../priorizar-contas-prospeccao/SKILL.md). Use a fila para preparar as perguntas de qualificação.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

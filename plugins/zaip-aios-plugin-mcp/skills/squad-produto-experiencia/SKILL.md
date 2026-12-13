@@ -9,3 +9,5 @@ Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squa
 
 - `especialista-elisa-design` · Especifica componentes, navegação e hierarquia visual.
 - `especialista-ravi-pesquisa-experiencia` · Escolhe participantes e tarefas de acordo com a pergunta que a equipe precisa responder.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

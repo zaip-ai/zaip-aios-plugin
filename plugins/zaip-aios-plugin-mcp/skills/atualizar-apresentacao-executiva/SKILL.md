@@ -26,3 +26,5 @@ Se confirmar que o material ainda não existe, aplique `criar-apresentacao-execu
 Identifique público, tempo de fala e decisão. Organize a narrativa em contexto, evidência, opções, recomendação e próximos passos. Use títulos que expressem o achado e gráficos com unidade e fonte. Em apresentação comercial, conecte o problema à solução demonstrável.
 
 Quando solicitado arquivo, gere slides editáveis com a ferramenta disponível e confira renderização e leitura na tela. Se só houver roteiro, identifique esse formato. Na atualização, preserve tema e estrutura aprovada e revise os slides dependentes dos dados alterados.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -14,3 +14,5 @@ Use o plugin **ElevenCreative** conectado nesta sessão. Consulte a assinatura d
 3. Acompanhe o resultado no painel nativo. Se o cliente não o renderizar, use `creative_get_flow_run_status` com os IDs da geração. Apresente o áudio ou o link do fluxo com o estado real. Confira pronúncias e duração quando o resultado puder ser ouvido ou medido.
 
 **Se faltar acesso** — Entregue o roteiro de gravação com pausas e pronúncias e identifique a geração de áudio como pendente.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

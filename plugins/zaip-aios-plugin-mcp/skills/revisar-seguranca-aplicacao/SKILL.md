@@ -16,3 +16,5 @@ Identifique ativos, atores, entradas e limites entre componentes. Leia o caminho
 Entregue correções defensivas, como reduzir privilégios, validar no servidor ou minimizar informações em logs. Valide por testes locais de política e asserções sobre saídas esperadas usando dados fictícios. Uma revisão documental não certifica conformidade. Para uma exigência de governança informada, relacione-a a um controle, um responsável conhecido e sua evidência.
 
 Para endurecimento do sistema operacional de uma VPS, encaminhe à [segurança do host](../proteger-stack-1-vps/SKILL.md). Na aplicação, confira sessão, autorização no backend, escopo por conta, minimização dos logs e negação de acesso entre ambientes.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

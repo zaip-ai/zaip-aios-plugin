@@ -33,3 +33,5 @@ Consulte o [roteiro da função](./references/atuacao.md) para critérios, exemp
 - Configurar acesso do agente ao Grafana — `configurar-acesso-grafana`
 - Consultar métricas do servidor pelo Grafana — `consultar-metricas-grafana`
 - Testar capacidade e estresse controlado do servidor — `testar-capacidade-servidor`
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
