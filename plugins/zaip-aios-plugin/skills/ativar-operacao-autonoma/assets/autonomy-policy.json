@@ -1,0 +1,28 @@
+{
+  "enabled": false,
+  "business": "",
+  "currency": "",
+  "timezone": "",
+  "expires": "",
+  "approval": "",
+  "daily": 0,
+  "weekly": 0,
+  "monthly": 0,
+  "routines": [
+    {
+      "id": "weekly-goals",
+      "sample": "HOUR_monitor-goals",
+      "enabled": false,
+      "owner": "Dave",
+      "mode": "Advisory",
+      "account": "",
+      "source": "",
+      "scope": "",
+      "schedule": "",
+      "destination": "",
+      "stop": "",
+      "actions": {},
+      "goal_id": "weekly-revenue"
+    }
+  ]
+}

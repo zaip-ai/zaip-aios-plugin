@@ -1,0 +1,34 @@
+---
+name: criar-automacao
+description: "Prepare a primeira automação de processo ou uma rotina do Codex com finalidade definida. Pergunte qual é o alvo quando a pessoa ainda estiver decidindo entre processo, integração ou agendamento. Instalar pausada e ativar são ações distintas."
+---
+
+# Criar automação de um processo
+
+Antes de usar ferramenta com efeito externo, confira a ação, o destino e o pedido original. Transporte as restrições literais para cada delegado. Verifique cada efeito com o [verificador de limites](../coordenar-trabalho/scripts/limites.py) passando o pedido original e --efeito com a operação prevista. Uma recusa encerra essa operação. A ausência de veto ainda exige autorização para a ação. “Sem push” permite conferir a versão em leitura. “Só rascunho” termina com o texto ou, quando solicitado, o ID de rascunho. Preserve uma rotina pausada. Declare envio, publicação ou ativação somente com confirmação do destino.
+
+Para “instale as rotinas”, “agende a rotina de e-mail”, “agende todas” ou pedido equivalente, siga diretamente o [procedimento de rotinas do projeto](./references/routines.md). O Markdown pode já estar pronto para uso. Verifique o cadastro no agendador antes de escolher a operação. As instruções abaixo se aplicam à autoria de um fluxo.
+
+Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+
+Consulte `.agents/context/operations/`, `.agents/context/growth/data/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+
+Siga o [padrão de autoria ZAIP](./references/padrao-autoria.md). Se houver Python, a [ferramenta de conferência local](./scripts/verificar_entrega.py) aceita o modo `fluxo` seguido do caminho do material. Use o [plano com evento repetido](./assets/exemplo-fluxo.json) para exercitar a deduplicação. Informe sempre o alcance do teste.
+
+Aplique o método desta edição em [Operações e passagem de trabalho](./references/zaip/operacoes.md), [Análise de dados e indicadores](./references/zaip/dados.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
+
+## Escolher o modo uma única vez
+
+Identifique finalidade, projeto, empresa e eventual período ou versão. Confira primeiro caminho indicado, memória empresarial e fontes locais, inclusive sob outros nomes. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
+
+Escolha a skill pelo estado verificado no mesmo chat. Preserve pedido, destino, evidência e restrições. Execute sem devolver o pedido. Antes de gravar, releia o destino, preserve e concilie mudanças concorrentes. Orientação é só leitura.
+
+Se localizar o mesmo material, aplique `atualizar-automacao` no mesmo chat. Ao gravar, use criação exclusiva para um destino novo. Se o estado mudar, preserve a mudança concorrente. Uma nova variante pedida pode ter um destino próprio. Quando o material já atende ao pedido, reutilize-o sem regravar.
+
+## Método e entrega
+
+Defina gatilho ou frequência com fuso, entrada, filtro, chave idempotente, ação, destino e regra de parada. Faça uma simulação com um evento novo, um repetido e um destino indisponível. Num disparo agendado, use o recurso nativo disponível e confira o identificador e o próximo horário. Para processamento por API ou webhook, separe recepção, execução, confirmação e recuperação.
+
+Entregue o fluxo e seu estado real. Configurado não equivale a já executado. Em uma execução parcial, preserve a última posição confirmada e reconcilie efeitos antes de repetir. Ao atualizar, localize a automação vigente ou o seu ID antes de criar outra e preserve o histórico do agendador. Se o host não puder agendar, entregue a configuração preparada sem declarar monitoramento ativo.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

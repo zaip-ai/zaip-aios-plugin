@@ -1,0 +1,2336 @@
+{
+  "plugin": "zaip-aios-plugin",
+  "versao": "5.1.1",
+  "skills": {
+    "adaptar-conteudo-multicanal": {
+      "guia": "skills/adaptar-conteudo-multicanal/SKILL.md",
+      "fonte": "catalog/skills/adaptar-conteudo-multicanal/SKILL.md",
+      "sha256": "cb41178081d8f26365ffb51b21b92132a0cdecaafc21ae04bb3ba66471dcb758"
+    },
+    "adaptar-video-para-plataformas": {
+      "guia": "skills/adaptar-video-para-plataformas/SKILL.md",
+      "fonte": "catalog/skills/adaptar-video-para-plataformas/SKILL.md",
+      "sha256": "f10267beb91343e2940a1b679d58f37972a847ced1a3f3ab883d5fbc69f2f665"
+    },
+    "analisar-atendimento-gravado": {
+      "guia": "skills/analisar-atendimento-gravado/SKILL.md",
+      "fonte": "catalog/skills/analisar-atendimento-gravado/SKILL.md",
+      "sha256": "b2f3f50bf7ce8bfd2d60f35efaed9e471b2204bbc1def88fd231187697da41da"
+    },
+    "analisar-campanha-brevo": {
+      "guia": "skills/analisar-campanha-brevo/SKILL.md",
+      "fonte": "plugin/skills/analisar-campanha-brevo/SKILL.md",
+      "sha256": "0312050ca8617ff967c9138be583e829843dc473b69b0e6f27882cce202aba7d"
+    },
+    "analisar-campanhas-google-ads": {
+      "guia": "skills/analisar-campanhas-google-ads/SKILL.md",
+      "fonte": "catalog/skills/analisar-campanhas-google-ads/SKILL.md",
+      "sha256": "4387b1ab9d018b4c5c7ab5013a20285d4abf6784b1e123d77fdf9a5c20b5ab70"
+    },
+    "analisar-campanhas-meta": {
+      "guia": "skills/analisar-campanhas-meta/SKILL.md",
+      "fonte": "catalog/skills/analisar-campanhas-meta/SKILL.md",
+      "sha256": "f939f8995ce04ed0a0a2d74bb381f81a7dcc50962598c3f9eee89a49a9fda2bc"
+    },
+    "analisar-concorrencia": {
+      "guia": "skills/analisar-concorrencia/SKILL.md",
+      "fonte": "catalog/skills/analisar-concorrencia/SKILL.md",
+      "sha256": "f0e5d644d76db79293402b910797df8d0c026c7f648e77a37205e9382f237fe7"
+    },
+    "analisar-criativo-video": {
+      "guia": "skills/analisar-criativo-video/SKILL.md",
+      "fonte": "catalog/skills/analisar-criativo-video/SKILL.md",
+      "sha256": "b60429c6ee574c588f6c801ec78494c2457fe13330d3fb0ddda347ef958e444d"
+    },
+    "analisar-dados-ga4": {
+      "guia": "skills/analisar-dados-ga4/SKILL.md",
+      "fonte": "catalog/skills/analisar-dados-ga4/SKILL.md",
+      "sha256": "7b488348f53ccf0367169d3dfeaac98d730f8cac54913b172bf57a7a46e5cd02"
+    },
+    "analisar-dados": {
+      "guia": "skills/analisar-dados/SKILL.md",
+      "fonte": "catalog/skills/analisar-dados/SKILL.md",
+      "sha256": "e82f6b37cb7e1d06b69c1a9feccc9f6ac3494539e460bf5c3f561cc3a4936825"
+    },
+    "analisar-demonstracao-produto": {
+      "guia": "skills/analisar-demonstracao-produto/SKILL.md",
+      "fonte": "catalog/skills/analisar-demonstracao-produto/SKILL.md",
+      "sha256": "3a2516a49a827e2f17825a0dc788302a6772c532a282335acf49f0469064452d"
+    },
+    "analisar-desempenho-vendedores": {
+      "guia": "skills/analisar-desempenho-vendedores/SKILL.md",
+      "fonte": "catalog/skills/analisar-desempenho-vendedores/SKILL.md",
+      "sha256": "0fb46b8dab7b96f160d8fc61797a96f9447ef0af6d485cf90d2303d634da64ed"
+    },
+    "analisar-feedback-clientes": {
+      "guia": "skills/analisar-feedback-clientes/SKILL.md",
+      "fonte": "catalog/skills/analisar-feedback-clientes/SKILL.md",
+      "sha256": "7498ea26617c9846584436f83237bbe5f1cb89a46acd10b7699c32f7ebb9eb06"
+    },
+    "analisar-funil": {
+      "guia": "skills/analisar-funil/SKILL.md",
+      "fonte": "catalog/skills/analisar-funil/SKILL.md",
+      "sha256": "e861cf2b0be4efb6d0e833317f2abbd64a717ae1490520e5d46b487654b621d1"
+    },
+    "analisar-jornada-gravada": {
+      "guia": "skills/analisar-jornada-gravada/SKILL.md",
+      "fonte": "catalog/skills/analisar-jornada-gravada/SKILL.md",
+      "sha256": "dcdfe67d774f6366226e783fc430ee58ef9c297fd83c0ec8fbf12e342073a7db"
+    },
+    "analisar-ligacao-comercial": {
+      "guia": "skills/analisar-ligacao-comercial/SKILL.md",
+      "fonte": "catalog/skills/analisar-ligacao-comercial/SKILL.md",
+      "sha256": "a5b89d38dd7a9026addd6b2fa05f88040f71407028b12c9a58faf6507672614b"
+    },
+    "analisar-midia-multicanal": {
+      "guia": "skills/analisar-midia-multicanal/SKILL.md",
+      "fonte": "catalog/skills/analisar-midia-multicanal/SKILL.md",
+      "sha256": "95ee25e3ad4dc4eec4eaa8e38dd715936a5001fd071f3472ed356a7b2dab8f46"
+    },
+    "analisar-pitch-gravado": {
+      "guia": "skills/analisar-pitch-gravado/SKILL.md",
+      "fonte": "catalog/skills/analisar-pitch-gravado/SKILL.md",
+      "sha256": "f29f41989147f3cf1da72a08815f365acff6ab00db96901c3390acda3597d641"
+    },
+    "analisar-retencao-por-coorte": {
+      "guia": "skills/analisar-retencao-por-coorte/SKILL.md",
+      "fonte": "catalog/skills/analisar-retencao-por-coorte/SKILL.md",
+      "sha256": "a95eaf3738d699a8724f2acdf7e8b46018f8294896705ecc9ad7bd8a9e33e7b4"
+    },
+    "analisar-retencao-video": {
+      "guia": "skills/analisar-retencao-video/SKILL.md",
+      "fonte": "catalog/skills/analisar-retencao-video/SKILL.md",
+      "sha256": "a8835d5f6a36740cd2d095d8875271aa320478f0a778d689a3c8e39647b5421e"
+    },
+    "analisar-swot": {
+      "guia": "skills/analisar-swot/SKILL.md",
+      "fonte": "catalog/skills/analisar-swot/SKILL.md",
+      "sha256": "dcc9d5847a1b7673bdd08c94fc780359c9aa986e3417a80b08f64b1e4d9af50f"
+    },
+    "analisar-treinamento-gravado": {
+      "guia": "skills/analisar-treinamento-gravado/SKILL.md",
+      "fonte": "catalog/skills/analisar-treinamento-gravado/SKILL.md",
+      "sha256": "c242e31d92b41f4c116c73ad6f19d7be6c2d05f8b074440616068d341f159b09"
+    },
+    "analisar-vendas": {
+      "guia": "skills/analisar-vendas/SKILL.md",
+      "fonte": "catalog/skills/analisar-vendas/SKILL.md",
+      "sha256": "f6fdbffe32e83714dd24b037a2110874b40915f04a7b6aa2d0e4493ad32e6667"
+    },
+    "analisar-video-concorrente": {
+      "guia": "skills/analisar-video-concorrente/SKILL.md",
+      "fonte": "catalog/skills/analisar-video-concorrente/SKILL.md",
+      "sha256": "2386cc3ed48047b68e3ee3d603cae1d65016647712a29bf71b44a31479bef662"
+    },
+    "aplicar-effectuation": {
+      "guia": "skills/aplicar-effectuation/SKILL.md",
+      "fonte": "catalog/skills/aplicar-effectuation/SKILL.md",
+      "sha256": "65b8adec4ffc31a739bfc3789a5d6ff176e33d6ba74ce8fd9f1cb52e7e91760b"
+    },
+    "aplicar-identidade-de-marca": {
+      "guia": "skills/aplicar-identidade-de-marca/SKILL.md",
+      "fonte": "catalog/skills/aplicar-identidade-de-marca/SKILL.md",
+      "sha256": "62fe70de3ac6e2a0105f7bf3924f6e8b8d9e3d5f24db413f29fc1e2f8b1a16b0"
+    },
+    "apoiar-decisao": {
+      "guia": "skills/apoiar-decisao/SKILL.md",
+      "fonte": "catalog/skills/apoiar-decisao/SKILL.md",
+      "sha256": "58f65c6ac7d26a7f87d46df35dc92cac1447f9e70159ad52d78fff0eb0b5e180"
+    },
+    "apurar-receita-diaria": {
+      "guia": "skills/apurar-receita-diaria/SKILL.md",
+      "fonte": "catalog/skills/apurar-receita-diaria/SKILL.md",
+      "sha256": "54a6f14acd8f343accfcf52d84bfa44206b3ada0639d2a36115ba8035171be1e"
+    },
+    "atender-cliente-email": {
+      "guia": "skills/atender-cliente-email/SKILL.md",
+      "fonte": "catalog/skills/atender-cliente-email/SKILL.md",
+      "sha256": "84d293bf0b5d13f510e43ee352e00f7d2539aaee53884211c83a26a6ae1636a4"
+    },
+    "atender-cliente-whatsapp": {
+      "guia": "skills/atender-cliente-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/atender-cliente-whatsapp/SKILL.md",
+      "sha256": "425e3078d31ae9d6921194ef2b4d4c5426ccd020535528506df24eeef2563b87"
+    },
+    "ativar-operacao-autonoma": {
+      "guia": "skills/ativar-operacao-autonoma/SKILL.md",
+      "fonte": "catalog/skills/ativar-operacao-autonoma/SKILL.md",
+      "sha256": "e696ee4cb058b0d2b2093e3f2bf929f952409e4f765b747f09af61f71467766b"
+    },
+    "atualizar-api-http": {
+      "guia": "skills/atualizar-api-http/SKILL.md",
+      "fonte": "catalog/skills/atualizar-api-http/SKILL.md",
+      "sha256": "b9f879525e32283720e32ee45da713a1480b46be9dcef7e714e626ffac8bb2ef"
+    },
+    "atualizar-apresentacao-executiva": {
+      "guia": "skills/atualizar-apresentacao-executiva/SKILL.md",
+      "fonte": "catalog/skills/atualizar-apresentacao-executiva/SKILL.md",
+      "sha256": "9d0b8af6c5e1324318ed7fca63440159bb04748cf387f98d8bb75dd0c4f9630f"
+    },
+    "atualizar-automacao": {
+      "guia": "skills/atualizar-automacao/SKILL.md",
+      "fonte": "catalog/skills/atualizar-automacao/SKILL.md",
+      "sha256": "b3963381a80333e7a3fbbedb9722b431ab91c57095dd50bf0043000225a4a0c8"
+    },
+    "atualizar-brandbook": {
+      "guia": "skills/atualizar-brandbook/SKILL.md",
+      "fonte": "catalog/skills/atualizar-brandbook/SKILL.md",
+      "sha256": "b19907b9a0547b615448dffa8ce1efb4dc64eadaa8fb058592e1b98a61640994"
+    },
+    "atualizar-brief-de-produto": {
+      "guia": "skills/atualizar-brief-de-produto/SKILL.md",
+      "fonte": "catalog/skills/atualizar-brief-de-produto/SKILL.md",
+      "sha256": "062bdf1cc9294bd00f466b3987eeee118670ace598612cb747138cd1a8a70286"
+    },
+    "atualizar-calendario-editorial": {
+      "guia": "skills/atualizar-calendario-editorial/SKILL.md",
+      "fonte": "catalog/skills/atualizar-calendario-editorial/SKILL.md",
+      "sha256": "7649ab5bfb9e4a58e0969533a5b404855573c72984270b7ea4835657164bdc6a"
+    },
+    "atualizar-conteudo-instagram": {
+      "guia": "skills/atualizar-conteudo-instagram/SKILL.md",
+      "fonte": "catalog/skills/atualizar-conteudo-instagram/SKILL.md",
+      "sha256": "73a02619ce4dc6cdca37c6fa62e5da9549153b3d98e9d433ca5699f674049225"
+    },
+    "atualizar-conteudo-linkedin": {
+      "guia": "skills/atualizar-conteudo-linkedin/SKILL.md",
+      "fonte": "catalog/skills/atualizar-conteudo-linkedin/SKILL.md",
+      "sha256": "5d093cb8ab8e997b34581329007c96697a01bbfc98f3112e0b5f4509b7e36563"
+    },
+    "atualizar-copy-anuncio-meta": {
+      "guia": "skills/atualizar-copy-anuncio-meta/SKILL.md",
+      "fonte": "catalog/skills/atualizar-copy-anuncio-meta/SKILL.md",
+      "sha256": "fb6da17dfa68a00cc4cc73cfa5cd532668bb723389aa0a6a75594542cdb37c7f"
+    },
+    "atualizar-copy-conteudo": {
+      "guia": "skills/atualizar-copy-conteudo/SKILL.md",
+      "fonte": "catalog/skills/atualizar-copy-conteudo/SKILL.md",
+      "sha256": "66d3c6176969ba26a5dcf9c7ef177564a576cdd64efad39a6d36fc520c61dba1"
+    },
+    "atualizar-copy-site": {
+      "guia": "skills/atualizar-copy-site/SKILL.md",
+      "fonte": "catalog/skills/atualizar-copy-site/SKILL.md",
+      "sha256": "88af668190b2b8862bb5151a4a0bf706496057ada4d7441556bf5d8e5e3e895f"
+    },
+    "atualizar-criativo-anuncio-instagram": {
+      "guia": "skills/atualizar-criativo-anuncio-instagram/SKILL.md",
+      "fonte": "catalog/skills/atualizar-criativo-anuncio-instagram/SKILL.md",
+      "sha256": "b7297f513ed0dd7e8c930d596d1824c172bbd260ec8ac7dbb33056dfc1d9d023"
+    },
+    "atualizar-dependencias": {
+      "guia": "skills/atualizar-dependencias/SKILL.md",
+      "fonte": "catalog/skills/atualizar-dependencias/SKILL.md",
+      "sha256": "dc38789f6d87f4db756677a25b1ff06844ae893f92df5c47cc77623457108337"
+    },
+    "atualizar-documento": {
+      "guia": "skills/atualizar-documento/SKILL.md",
+      "fonte": "catalog/skills/atualizar-documento/SKILL.md",
+      "sha256": "72c79149bf7c177d8bca8ec55979cea16bd7fb90ffd7d34c536e5a95101e5b2f"
+    },
+    "atualizar-ensaio-fotografico": {
+      "guia": "skills/atualizar-ensaio-fotografico/SKILL.md",
+      "fonte": "catalog/skills/atualizar-ensaio-fotografico/SKILL.md",
+      "sha256": "0493b80d6b8fc58e7f6666059ea3936c3404d14f6f6a7e6a96b385b6c273a7bf"
+    },
+    "atualizar-estrategia-de-growth": {
+      "guia": "skills/atualizar-estrategia-de-growth/SKILL.md",
+      "fonte": "catalog/skills/atualizar-estrategia-de-growth/SKILL.md",
+      "sha256": "32ccd122efe1ec9ebafbc3f588d344d77b9caea10caf4fb6fba09417bc182401"
+    },
+    "atualizar-guia-de-arquitetura": {
+      "guia": "skills/atualizar-guia-de-arquitetura/SKILL.md",
+      "fonte": "catalog/skills/atualizar-guia-de-arquitetura/SKILL.md",
+      "sha256": "d4385197dd6f877d6f62be88d1739143671f97536030853ab0bb272928814609"
+    },
+    "atualizar-guia-de-design-system": {
+      "guia": "skills/atualizar-guia-de-design-system/SKILL.md",
+      "fonte": "catalog/skills/atualizar-guia-de-design-system/SKILL.md",
+      "sha256": "e11efb5e0a7332c7f65ba4e7c64d31332abeb55e5a3cbf158a4bfa1b26a574a4"
+    },
+    "atualizar-guia-de-design": {
+      "guia": "skills/atualizar-guia-de-design/SKILL.md",
+      "fonte": "catalog/skills/atualizar-guia-de-design/SKILL.md",
+      "sha256": "8856997409eea733ed81963905b7634835a379f04d5d1e1134f8cc90e9d48ea9"
+    },
+    "atualizar-guia-de-stack": {
+      "guia": "skills/atualizar-guia-de-stack/SKILL.md",
+      "fonte": "catalog/skills/atualizar-guia-de-stack/SKILL.md",
+      "sha256": "4285d2865da7f1c61834c458671d1cf15660bcca17cb14f24b8c39fbc3cd6fdb"
+    },
+    "atualizar-imagem": {
+      "guia": "skills/atualizar-imagem/SKILL.md",
+      "fonte": "catalog/skills/atualizar-imagem/SKILL.md",
+      "sha256": "84f10a224e49369540375a5f3f527ac031e15e1a470eb915ad481456a8d9e2da"
+    },
+    "atualizar-landing-page": {
+      "guia": "skills/atualizar-landing-page/SKILL.md",
+      "fonte": "catalog/skills/atualizar-landing-page/SKILL.md",
+      "sha256": "e5c83e7a3fd4d38b39e09373011ed34774584455cdea737604ad207705a3a981"
+    },
+    "atualizar-manual-de-operacoes": {
+      "guia": "skills/atualizar-manual-de-operacoes/SKILL.md",
+      "fonte": "catalog/skills/atualizar-manual-de-operacoes/SKILL.md",
+      "sha256": "7d8255ace04e57eb436fc3efe3d431cc5f1bc45640397702c08e02441d83c556"
+    },
+    "atualizar-matriz-de-governanca": {
+      "guia": "skills/atualizar-matriz-de-governanca/SKILL.md",
+      "fonte": "catalog/skills/atualizar-matriz-de-governanca/SKILL.md",
+      "sha256": "7dd17756021d9f89cbfa197566325d484253890bbdd2349871290fa65415614e"
+    },
+    "atualizar-mcp-local": {
+      "guia": "skills/atualizar-mcp-local/SKILL.md",
+      "fonte": "catalog/skills/atualizar-mcp-local/SKILL.md",
+      "sha256": "638411d2dc688a4e63e1d407ad7b255c8e7f7954e24ba83f9e49b3d49819daba"
+    },
+    "atualizar-memoria-empresa": {
+      "guia": "skills/atualizar-memoria-empresa/SKILL.md",
+      "fonte": "catalog/skills/atualizar-memoria-empresa/SKILL.md",
+      "sha256": "a211fbca807033c675c097606f808f6d0ae3cf23a97c3c4d83852dacf2b11570"
+    },
+    "atualizar-plano-anual-growth": {
+      "guia": "skills/atualizar-plano-anual-growth/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plano-anual-growth/SKILL.md",
+      "sha256": "4c1f77aeed81fe5df45b8e87b62571296b7b59f3536111db4f7ee1ed5e481ddb"
+    },
+    "atualizar-plano-cro": {
+      "guia": "skills/atualizar-plano-cro/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plano-cro/SKILL.md",
+      "sha256": "ae2057aa3068890fc7fb30aa3591254804915805297e265f1666f79264dfa52e"
+    },
+    "atualizar-plano-de-analise": {
+      "guia": "skills/atualizar-plano-de-analise/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plano-de-analise/SKILL.md",
+      "sha256": "ebd88df0bcd4b74e26d51411706811caf5336fb44902bc575e3e9346b0ef4c12"
+    },
+    "atualizar-plano-de-marketing": {
+      "guia": "skills/atualizar-plano-de-marketing/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plano-de-marketing/SKILL.md",
+      "sha256": "8c7a1b8715fad53f898b7ab638a02dbd5739af75dc3ddb3beafd286a87f9c185"
+    },
+    "atualizar-plano-de-vendas": {
+      "guia": "skills/atualizar-plano-de-vendas/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plano-de-vendas/SKILL.md",
+      "sha256": "ba5e1feb602c7193738fe31d12229e97991e71c69e0bf7c1c4c5a3fd864d0173"
+    },
+    "atualizar-plano-testes-ab": {
+      "guia": "skills/atualizar-plano-testes-ab/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plano-testes-ab/SKILL.md",
+      "sha256": "70aa967c1b935e018ea8cc5a03fcbf6e329632439bb200248755193f811c5706"
+    },
+    "atualizar-plataforma-de-marca": {
+      "guia": "skills/atualizar-plataforma-de-marca/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plataforma-de-marca/SKILL.md",
+      "sha256": "6d36bfbc264e3c80b134511bd6edd248dec71828a6994c106face8c9b8dd1541"
+    },
+    "atualizar-playbook-de-vendas": {
+      "guia": "skills/atualizar-playbook-de-vendas/SKILL.md",
+      "fonte": "catalog/skills/atualizar-playbook-de-vendas/SKILL.md",
+      "sha256": "be7c9d8d050b6959fe9fb0c70fa87126830fb476159d7f668d124604d2683401"
+    },
+    "atualizar-plugin": {
+      "guia": "skills/atualizar-plugin/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plugin/SKILL.md",
+      "sha256": "fc9b2593cd5b979e5cac6284f58e6104d003cdde3a26d8befb8aa21a014d787e"
+    },
+    "atualizar-plugins-usados": {
+      "guia": "skills/atualizar-plugins-usados/SKILL.md",
+      "fonte": "catalog/skills/atualizar-plugins-usados/SKILL.md",
+      "sha256": "27876b4ed143788672682b66ba872cb4500cd500a325d27630f8bb112d84e782"
+    },
+    "atualizar-previsao-receita": {
+      "guia": "skills/atualizar-previsao-receita/SKILL.md",
+      "fonte": "catalog/skills/atualizar-previsao-receita/SKILL.md",
+      "sha256": "40a1f920a17c1b3c70d186491afc0263afc85d66ae1ced1e9c332ea3f23ec5e4"
+    },
+    "atualizar-processo-receita-previsivel": {
+      "guia": "skills/atualizar-processo-receita-previsivel/SKILL.md",
+      "fonte": "catalog/skills/atualizar-processo-receita-previsivel/SKILL.md",
+      "sha256": "e59042361ed1f7bd3e0dc8a4a6dfb08f05c4f6df5e0de70fa9f0c834d8254d5c"
+    },
+    "atualizar-relatorio": {
+      "guia": "skills/atualizar-relatorio/SKILL.md",
+      "fonte": "catalog/skills/atualizar-relatorio/SKILL.md",
+      "sha256": "637018a0f387f1427c55341fbd8da6f5e38cd142af42db1f01d0bd5b531075d7"
+    },
+    "atualizar-roteiro-comercial": {
+      "guia": "skills/atualizar-roteiro-comercial/SKILL.md",
+      "fonte": "catalog/skills/atualizar-roteiro-comercial/SKILL.md",
+      "sha256": "1a8ae6ba5d453e93c4f5135164208e0c590655d174fb34e3da800269237219bb"
+    },
+    "atualizar-roteiro-spin-selling": {
+      "guia": "skills/atualizar-roteiro-spin-selling/SKILL.md",
+      "fonte": "catalog/skills/atualizar-roteiro-spin-selling/SKILL.md",
+      "sha256": "23126562e9e35e5a28983dc89f5ee3e04cd045958f3edd2fbf714f771bd846af"
+    },
+    "atualizar-skill": {
+      "guia": "skills/atualizar-skill/SKILL.md",
+      "fonte": "catalog/skills/atualizar-skill/SKILL.md",
+      "sha256": "16adaaaea66e392d255b95a9bc746b239709c1a092e776cc6eab6ebe8296c3fa"
+    },
+    "auditar-automacoes": {
+      "guia": "skills/auditar-automacoes/SKILL.md",
+      "fonte": "catalog/skills/auditar-automacoes/SKILL.md",
+      "sha256": "95d6017cbabf94a9a6ba5877b77453437a73ea61919d42fe442fad3572e6fd6d"
+    },
+    "auditar-cobertura-grafana": {
+      "guia": "skills/auditar-cobertura-grafana/SKILL.md",
+      "fonte": "catalog/skills/auditar-cobertura-grafana/SKILL.md",
+      "sha256": "61833390124a11543c016997ea25405c2d1daaa19bbf840ef732b2a7e516f3b3"
+    },
+    "auditar-processo-gravado": {
+      "guia": "skills/auditar-processo-gravado/SKILL.md",
+      "fonte": "catalog/skills/auditar-processo-gravado/SKILL.md",
+      "sha256": "b2c25e49ecd818f2661924f473de9fbbc3a2dea7b1a5cfd03567c89c2791e888"
+    },
+    "auditar-resultado-operacao-autonoma": {
+      "guia": "skills/auditar-resultado-operacao-autonoma/SKILL.md",
+      "fonte": "catalog/skills/auditar-resultado-operacao-autonoma/SKILL.md",
+      "sha256": "ae4f5247deb1f4dcb4691611e755cb742eae09d0e80566d29550cd7909e80248"
+    },
+    "auditar-seguranca-repositorio": {
+      "guia": "skills/auditar-seguranca-repositorio/SKILL.md",
+      "fonte": "catalog/skills/auditar-seguranca-repositorio/SKILL.md",
+      "sha256": "64185425dea742c10eb1abbe859c84f5e58b9da2f39a80d53d4cc56943882632"
+    },
+    "auditar-seo": {
+      "guia": "skills/auditar-seo/SKILL.md",
+      "fonte": "catalog/skills/auditar-seo/SKILL.md",
+      "sha256": "01654c9a535925dc4a07b6cb5df7a39db3e124084ce3d5cda4e339c3a7fb2ccc"
+    },
+    "auditar-sobreposicao-skills": {
+      "guia": "skills/auditar-sobreposicao-skills/SKILL.md",
+      "fonte": "catalog/skills/auditar-sobreposicao-skills/SKILL.md",
+      "sha256": "4bd17293f38f1a85d6c52f129c27ebc6207dd28138af8f9bd4963c19d0fd934c"
+    },
+    "auditar-tokens-instrucoes": {
+      "guia": "skills/auditar-tokens-instrucoes/SKILL.md",
+      "fonte": "catalog/skills/auditar-tokens-instrucoes/SKILL.md",
+      "sha256": "5031bf453cdd01f70038688e53833f51ec8ba6c46e2de01d16093aedef5cd4c4"
+    },
+    "avaliar-apresentacao-comercial": {
+      "guia": "skills/avaliar-apresentacao-comercial/SKILL.md",
+      "fonte": "catalog/skills/avaliar-apresentacao-comercial/SKILL.md",
+      "sha256": "3df7d1b094c6248827a9652589a5c6413a407eb5454910629ea195aa165312f7"
+    },
+    "avaliar-prontidao-aplicacao": {
+      "guia": "skills/avaliar-prontidao-aplicacao/SKILL.md",
+      "fonte": "catalog/skills/avaliar-prontidao-aplicacao/SKILL.md",
+      "sha256": "f34b3515644d60967cf016d5a63cb539887f8aad039519f956698e7627919f1c"
+    },
+    "avaliar-qualidade-conversa": {
+      "guia": "skills/avaliar-qualidade-conversa/SKILL.md",
+      "fonte": "catalog/skills/avaliar-qualidade-conversa/SKILL.md",
+      "sha256": "04c018bde41bd305127dd895fc7086f30eaf88f66c82b51e45aabe01aaeb8f41"
+    },
+    "avaliar-rentabilidade-operacao": {
+      "guia": "skills/avaliar-rentabilidade-operacao/SKILL.md",
+      "fonte": "catalog/skills/avaliar-rentabilidade-operacao/SKILL.md",
+      "sha256": "60c9f82b5bb2da7d54de0d94f9dfdbfdec6fb37268874fe0f5afc52e38e62586"
+    },
+    "avaliar-saude-da-conta": {
+      "guia": "skills/avaliar-saude-da-conta/SKILL.md",
+      "fonte": "catalog/skills/avaliar-saude-da-conta/SKILL.md",
+      "sha256": "f5d169f4d9b1e66788a6b504f97d27ba3ed74a738651d62d52602227ba7a60d1"
+    },
+    "avaliar-viabilidade-promocao": {
+      "guia": "skills/avaliar-viabilidade-promocao/SKILL.md",
+      "fonte": "catalog/skills/avaliar-viabilidade-promocao/SKILL.md",
+      "sha256": "728e8caeda7ad69cfd91e57f4c353a3bbf04bc73e21d37fc996b34e6e925488c"
+    },
+    "calcular-cac-ltv": {
+      "guia": "skills/calcular-cac-ltv/SKILL.md",
+      "fonte": "catalog/skills/calcular-cac-ltv/SKILL.md",
+      "sha256": "0f38db8ba45907b40a54ebb0a1680aca572ed398e7d4de32172caed1e834db5e"
+    },
+    "calcular-cpl-cpo-cpv": {
+      "guia": "skills/calcular-cpl-cpo-cpv/SKILL.md",
+      "fonte": "catalog/skills/calcular-cpl-cpo-cpv/SKILL.md",
+      "sha256": "fa160b8ca919cafb9d04bdd565b4a364ced48ba7d34469abf73e0fc05f519a89"
+    },
+    "calcular-lucro-por-canal": {
+      "guia": "skills/calcular-lucro-por-canal/SKILL.md",
+      "fonte": "catalog/skills/calcular-lucro-por-canal/SKILL.md",
+      "sha256": "f1300dad85dfeb45a328144c353b304865a046bd35f05fcfd4242c5ed2d9b5be"
+    },
+    "calcular-margem-contribuicao": {
+      "guia": "skills/calcular-margem-contribuicao/SKILL.md",
+      "fonte": "catalog/skills/calcular-margem-contribuicao/SKILL.md",
+      "sha256": "48814bfe18998d87fc65781ceeccbcd867660d41a70411fbc908c2803ac9b3b9"
+    },
+    "calcular-roas-equilibrio": {
+      "guia": "skills/calcular-roas-equilibrio/SKILL.md",
+      "fonte": "catalog/skills/calcular-roas-equilibrio/SKILL.md",
+      "sha256": "c52a51673d829f375e913094fb3eaa2eb134dfd806346209bf5207e08a4eee20"
+    },
+    "checar-deploy-producao": {
+      "guia": "skills/checar-deploy-producao/SKILL.md",
+      "fonte": "catalog/skills/checar-deploy-producao/SKILL.md",
+      "sha256": "15375c29f1b6fd9ebbc583e7ad8d3778beb14cec253335aa5a535748314f1f9e"
+    },
+    "checar-disponibilidade-kuma": {
+      "guia": "skills/checar-disponibilidade-kuma/SKILL.md",
+      "fonte": "catalog/skills/checar-disponibilidade-kuma/SKILL.md",
+      "sha256": "6569314d9fea50d0a77aaaebdca109cd5e64fd411b1ff6de0458946b1482918f"
+    },
+    "checar-pixel-meta": {
+      "guia": "skills/checar-pixel-meta/SKILL.md",
+      "fonte": "catalog/skills/checar-pixel-meta/SKILL.md",
+      "sha256": "de0e26198f59d79683dc7495a597e1a6c0b5a01c9cd203a48c28e2b44a1cfe67"
+    },
+    "checar-tagueamento-ga4": {
+      "guia": "skills/checar-tagueamento-ga4/SKILL.md",
+      "fonte": "catalog/skills/checar-tagueamento-ga4/SKILL.md",
+      "sha256": "24bd80b199041b7a59232e716f348a53db983a89cfc782d1c0cc8e2144c5db5c"
+    },
+    "checkup-infra": {
+      "guia": "skills/checkup-infra/SKILL.md",
+      "fonte": "catalog/skills/checkup-infra/SKILL.md",
+      "sha256": "1923353b80b462332d3235b6290ed42eb24f1c937f43b49ebdb4c87e24c5870b"
+    },
+    "comparar-campanhas-chatgpt-ads": {
+      "guia": "skills/comparar-campanhas-chatgpt-ads/SKILL.md",
+      "fonte": "plugin/skills/comparar-campanhas-chatgpt-ads/SKILL.md",
+      "sha256": "2996fdb029d7e085e8bd5cf676a664e7b1bc2b86306a56e5b8549b2828d49048"
+    },
+    "compor-musica-suno": {
+      "guia": "skills/compor-musica-suno/SKILL.md",
+      "fonte": "plugin/skills/compor-musica-suno/SKILL.md",
+      "sha256": "246ccd5f409de14dafb6f6adaa7a9a9de4df75b38230525ea81e5757031e1453"
+    },
+    "conciliar-faturas-stripe": {
+      "guia": "skills/conciliar-faturas-stripe/SKILL.md",
+      "fonte": "plugin/skills/conciliar-faturas-stripe/SKILL.md",
+      "sha256": "2a84d40fb766db918bdfcec70d4d29e8dadf985c6a1b490e8253803c7841e3b0"
+    },
+    "conciliar-movimentacoes-financeiras": {
+      "guia": "skills/conciliar-movimentacoes-financeiras/SKILL.md",
+      "fonte": "catalog/skills/conciliar-movimentacoes-financeiras/SKILL.md",
+      "sha256": "868b7321792e0639978ef45616d61bd71f250401e98a6b0f45a14ceb5d795db2"
+    },
+    "conduzir-chamado-ate-resolucao": {
+      "guia": "skills/conduzir-chamado-ate-resolucao/SKILL.md",
+      "fonte": "catalog/skills/conduzir-chamado-ate-resolucao/SKILL.md",
+      "sha256": "35f16801ae9169e8f81e993f13d671c4fb1a400f7b105b662ee4d01c8ab0d5c4"
+    },
+    "conduzir-implantacao-de-servico": {
+      "guia": "skills/conduzir-implantacao-de-servico/SKILL.md",
+      "fonte": "catalog/skills/conduzir-implantacao-de-servico/SKILL.md",
+      "sha256": "8365c1e3e7ab3408682ea238815f3bed8841f9052efc2602c487a8d6f04d5962"
+    },
+    "conduzir-venda-consultiva": {
+      "guia": "skills/conduzir-venda-consultiva/SKILL.md",
+      "fonte": "catalog/skills/conduzir-venda-consultiva/SKILL.md",
+      "sha256": "756d4eb8da219a50562b0bdf929b347b58c30c355628899992e9b3323eb66855"
+    },
+    "conectar-asaas": {
+      "guia": "skills/conectar-asaas/SKILL.md",
+      "fonte": "catalog/skills/conectar-asaas/SKILL.md",
+      "sha256": "9230c698e232ec6a11efae50bfb3e9fb464e91f7617c6aae5c0d33d2b6bfa31e"
+    },
+    "conectar-crm": {
+      "guia": "skills/conectar-crm/SKILL.md",
+      "fonte": "catalog/skills/conectar-crm/SKILL.md",
+      "sha256": "a64d787f66dbf3fd8206cdb0d46cfa1397bc80a44f3b68dae606e9092181e911"
+    },
+    "conectar-email": {
+      "guia": "skills/conectar-email/SKILL.md",
+      "fonte": "catalog/skills/conectar-email/SKILL.md",
+      "sha256": "0ed567dd144a2535c0f5cc4f9a660148a111840f2f1f962f5c136c12eeb04d5f"
+    },
+    "conectar-facebook-messenger": {
+      "guia": "skills/conectar-facebook-messenger/SKILL.md",
+      "fonte": "catalog/skills/conectar-facebook-messenger/SKILL.md",
+      "sha256": "f8900fa9a3ee6cbe4ab60eaf94add6d201035cfd19e885da0ebb3dbaaa311ffb"
+    },
+    "conectar-ga4": {
+      "guia": "skills/conectar-ga4/SKILL.md",
+      "fonte": "catalog/skills/conectar-ga4/SKILL.md",
+      "sha256": "8a71d8efc02b512de375bdcf32db75628d2a917d2ddfa78e494f6eb0471ff1ff"
+    },
+    "conectar-google-ads": {
+      "guia": "skills/conectar-google-ads/SKILL.md",
+      "fonte": "catalog/skills/conectar-google-ads/SKILL.md",
+      "sha256": "bcb344d076f8eab1c6c3d8e4e54da6bf2ce8d8ecf7f39ca26f3d0376fd38faa0"
+    },
+    "conectar-hotmart": {
+      "guia": "skills/conectar-hotmart/SKILL.md",
+      "fonte": "catalog/skills/conectar-hotmart/SKILL.md",
+      "sha256": "bffba4078d03c3d0ef4d4ab206a8a46a87d7f78dbf4964e3ad3f7f9c4f5685c7"
+    },
+    "conectar-instagram": {
+      "guia": "skills/conectar-instagram/SKILL.md",
+      "fonte": "catalog/skills/conectar-instagram/SKILL.md",
+      "sha256": "24763d613f61e65095c2574aae75b6aa9058f5da281a5946fe16dc77df7b9198"
+    },
+    "conectar-meta-ads": {
+      "guia": "skills/conectar-meta-ads/SKILL.md",
+      "fonte": "catalog/skills/conectar-meta-ads/SKILL.md",
+      "sha256": "1dc503d7c1cc7026f2e3cf45869e7a7218ef08c060e51a9c8b925418f8e9f9c8"
+    },
+    "conectar-servico-api-mcp": {
+      "guia": "skills/conectar-servico-api-mcp/SKILL.md",
+      "fonte": "catalog/skills/conectar-servico-api-mcp/SKILL.md",
+      "sha256": "2b5c0e978932bfd6acd95e575852240a7c21b1aa366419dfb88062cd9ac2b3a1"
+    },
+    "conectar-stripe": {
+      "guia": "skills/conectar-stripe/SKILL.md",
+      "fonte": "catalog/skills/conectar-stripe/SKILL.md",
+      "sha256": "7ffd0b7b891e667ac51cb53c603fda8a7ff5d204d4d9ba26c3c1ae98da19b479"
+    },
+    "conectar-whatsapp-cloud-api": {
+      "guia": "skills/conectar-whatsapp-cloud-api/SKILL.md",
+      "fonte": "catalog/skills/conectar-whatsapp-cloud-api/SKILL.md",
+      "sha256": "9963d239b553365ff4b558622a7dd88b62a0f3f2bd579fe0d6ec08ba7ec094c6"
+    },
+    "conectar-youtube": {
+      "guia": "skills/conectar-youtube/SKILL.md",
+      "fonte": "catalog/skills/conectar-youtube/SKILL.md",
+      "sha256": "bbbbf0bef55a11645412aeabcc270ca2e914ec0bc0d5496afd0818c807abf688"
+    },
+    "conferir-rota-worker-cloudflare": {
+      "guia": "skills/conferir-rota-worker-cloudflare/SKILL.md",
+      "fonte": "plugin/skills/conferir-rota-worker-cloudflare/SKILL.md",
+      "sha256": "14cf8fde5639da3f8411db2e8d762ad673c9d9073325131ab567f2d31bd92386"
+    },
+    "configurar-acesso-grafana": {
+      "guia": "skills/configurar-acesso-grafana/SKILL.md",
+      "fonte": "catalog/skills/configurar-acesso-grafana/SKILL.md",
+      "sha256": "ac44d6fbc83bbaacfd8aa0f36b7c6d47471a77841828858af06e8a6ada163395"
+    },
+    "configurar-autonomia-agentes": {
+      "guia": "skills/configurar-autonomia-agentes/SKILL.md",
+      "fonte": "catalog/skills/configurar-autonomia-agentes/SKILL.md",
+      "sha256": "b9884dfd6c4e711207b0e74c54c6e69ed6b1be0ab0cc8cb0c5e3f1e675fb8a80"
+    },
+    "configurar-bull-board": {
+      "guia": "skills/configurar-bull-board/SKILL.md",
+      "fonte": "catalog/skills/configurar-bull-board/SKILL.md",
+      "sha256": "066dec8e7ab4accd8a75a1f59249b025eac106babefd6989d1f638493f32d643"
+    },
+    "configurar-central-omnichannel": {
+      "guia": "skills/configurar-central-omnichannel/SKILL.md",
+      "fonte": "catalog/skills/configurar-central-omnichannel/SKILL.md",
+      "sha256": "4a2bd4214af7cc4a57995bdc9ba6d95a07497e0d4f979532ff530a4308e485ce"
+    },
+    "configurar-dominios-da-stack": {
+      "guia": "skills/configurar-dominios-da-stack/SKILL.md",
+      "fonte": "catalog/skills/configurar-dominios-da-stack/SKILL.md",
+      "sha256": "d39ccd2a3d7b36b907d522602485e47818795b114db295cbef6e4002737ac2dd"
+    },
+    "configurar-ga4": {
+      "guia": "skills/configurar-ga4/SKILL.md",
+      "fonte": "catalog/skills/configurar-ga4/SKILL.md",
+      "sha256": "65048acd440e14c29b8601795fe0e6b2cdaab84b44cc0b96388e44a730d1fa6c"
+    },
+    "configurar-github": {
+      "guia": "skills/configurar-github/SKILL.md",
+      "fonte": "catalog/skills/configurar-github/SKILL.md",
+      "sha256": "02c1a57f21c2f6ae313fb2053050f4de19bdcc0ca2142df2f307179f30370090"
+    },
+    "configurar-google-ads-mcp-no-chatgpt": {
+      "guia": "skills/configurar-google-ads-mcp-no-chatgpt/SKILL.md",
+      "fonte": "catalog/skills/configurar-google-ads-mcp-no-chatgpt/SKILL.md",
+      "sha256": "8c73f3d2ca3f408441e7f3b641f215db8bc4e819157053ec40aa8347b410c07f"
+    },
+    "configurar-gtm": {
+      "guia": "skills/configurar-gtm/SKILL.md",
+      "fonte": "catalog/skills/configurar-gtm/SKILL.md",
+      "sha256": "659faeea14a71ed383d1429a0a6859b1af443f504a02f639edc37ffe034041aa"
+    },
+    "configurar-kommo-pelo-navegador": {
+      "guia": "skills/configurar-kommo-pelo-navegador/SKILL.md",
+      "fonte": "catalog/skills/configurar-kommo-pelo-navegador/SKILL.md",
+      "sha256": "5275289693b6e2e47e8a2a7235bef6daaa55e17de8c65d540b6663d41cb1d355"
+    },
+    "configurar-meta-ads-mcp-no-chatgpt": {
+      "guia": "skills/configurar-meta-ads-mcp-no-chatgpt/SKILL.md",
+      "fonte": "catalog/skills/configurar-meta-ads-mcp-no-chatgpt/SKILL.md",
+      "sha256": "0a22984310716784e58ed16730aa03f479b348367adea31a33c015a8cf4732eb"
+    },
+    "configurar-supabase-por-ambiente": {
+      "guia": "skills/configurar-supabase-por-ambiente/SKILL.md",
+      "fonte": "catalog/skills/configurar-supabase-por-ambiente/SKILL.md",
+      "sha256": "b35c1c983b50ddf8c32aaf4c747f0499e73b2b07bf51dcc4a0d52246bbf8dfbc"
+    },
+    "confirmar-pagamento": {
+      "guia": "skills/confirmar-pagamento/SKILL.md",
+      "fonte": "catalog/skills/confirmar-pagamento/SKILL.md",
+      "sha256": "2d8fb0f49529d03d2e079b09e256cec3ac6defdcc6652a76b1cc38e6a0da249f"
+    },
+    "consolidar-aprendizado-experimento": {
+      "guia": "skills/consolidar-aprendizado-experimento/SKILL.md",
+      "fonte": "catalog/skills/consolidar-aprendizado-experimento/SKILL.md",
+      "sha256": "c307cdec6989864cc03774073096a9372090f464ed692a5d72eefa0f844aded2"
+    },
+    "consultar-documentacao-tecnica": {
+      "guia": "skills/consultar-documentacao-tecnica/SKILL.md",
+      "fonte": "catalog/skills/consultar-documentacao-tecnica/SKILL.md",
+      "sha256": "75620ea2b3036d33937630d741e573a225a1138d61a318d5f8b782eb912df4b4"
+    },
+    "consultar-metricas-grafana": {
+      "guia": "skills/consultar-metricas-grafana/SKILL.md",
+      "fonte": "catalog/skills/consultar-metricas-grafana/SKILL.md",
+      "sha256": "1ca45422bef47f2a15f936244c7db36e018cf6e3bed3aee62dd2fdac261ae02b"
+    },
+    "consultar-status-template-whatsapp": {
+      "guia": "skills/consultar-status-template-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/consultar-status-template-whatsapp/SKILL.md",
+      "sha256": "4c0e75fd30035e60e7162210dcfea36f862ce6315dd0f67a71098d779fc26472"
+    },
+    "controlar-frequencia-contato": {
+      "guia": "skills/controlar-frequencia-contato/SKILL.md",
+      "fonte": "catalog/skills/controlar-frequencia-contato/SKILL.md",
+      "sha256": "4d0fba628a8a0a151651b625e79ef7133d584caa91618bd25febd350712db323"
+    },
+    "coordenar-movimentacao-de-pessoas": {
+      "guia": "skills/coordenar-movimentacao-de-pessoas/SKILL.md",
+      "fonte": "catalog/skills/coordenar-movimentacao-de-pessoas/SKILL.md",
+      "sha256": "bb31475710b0f505a725580d6dab3b96719964523e68009ca83a292ef31b7f8d"
+    },
+    "coordenar-trabalho": {
+      "guia": "skills/coordenar-trabalho/SKILL.md",
+      "fonte": "catalog/skills/coordenar-trabalho/SKILL.md",
+      "sha256": "7a23cbbad3dfd9a275b0832ebc63a07ba2f60dfae63c90c41be7a86ca0f29270"
+    },
+    "corrigir-codificacao-texto": {
+      "guia": "skills/corrigir-codificacao-texto/SKILL.md",
+      "fonte": "catalog/skills/corrigir-codificacao-texto/SKILL.md",
+      "sha256": "239620ac75fc50f748897644f8f2b799dbc404c59cf33a6385b977dab5ea9237"
+    },
+    "criar-api-http": {
+      "guia": "skills/criar-api-http/SKILL.md",
+      "fonte": "catalog/skills/criar-api-http/SKILL.md",
+      "sha256": "cc9a73c5edbf925b6db6ea7697c1fb9460277965677bce700b05184c195eb820"
+    },
+    "criar-apresentacao-executiva": {
+      "guia": "skills/criar-apresentacao-executiva/SKILL.md",
+      "fonte": "catalog/skills/criar-apresentacao-executiva/SKILL.md",
+      "sha256": "f9b7e82d1432b3141d6dae7c5d5666f5c4bb6bc83a033a4caff6a0f35abd4899"
+    },
+    "criar-automacao-boas-vindas": {
+      "guia": "skills/criar-automacao-boas-vindas/SKILL.md",
+      "fonte": "catalog/skills/criar-automacao-boas-vindas/SKILL.md",
+      "sha256": "7f275600c060d3889c4153507d1c801c01253df7e17da6436585ec2316600664"
+    },
+    "criar-automacao-carrinho-abandonado": {
+      "guia": "skills/criar-automacao-carrinho-abandonado/SKILL.md",
+      "fonte": "catalog/skills/criar-automacao-carrinho-abandonado/SKILL.md",
+      "sha256": "02dd78090a52ad5619bb010f454ec7d307db60526c6b92f36edf9bb9e57692d1"
+    },
+    "criar-automacao-comentario-conversao": {
+      "guia": "skills/criar-automacao-comentario-conversao/SKILL.md",
+      "fonte": "catalog/skills/criar-automacao-comentario-conversao/SKILL.md",
+      "sha256": "0cad3261e769f7faf086b4c18c67cecffd3dbb6dd744f251a5e5afb1da138a5c"
+    },
+    "criar-automacao-pos-compra": {
+      "guia": "skills/criar-automacao-pos-compra/SKILL.md",
+      "fonte": "catalog/skills/criar-automacao-pos-compra/SKILL.md",
+      "sha256": "4a5ccba11d3b370d92b2334ebe80a01e6eea78b0a74883d1cadf64a1908be15d"
+    },
+    "criar-automacao-reativacao": {
+      "guia": "skills/criar-automacao-reativacao/SKILL.md",
+      "fonte": "catalog/skills/criar-automacao-reativacao/SKILL.md",
+      "sha256": "aa5ee42b40d9089f4a9e6f2f1aaf280dc2fa28536b41139d6e20b5d32b69f011"
+    },
+    "criar-automacao": {
+      "guia": "skills/criar-automacao/SKILL.md",
+      "fonte": "catalog/skills/criar-automacao/SKILL.md",
+      "sha256": "fa776581042ac686b98b5268d7de9d1431b0b1b582f77374f4a10f914d529d78"
+    },
+    "criar-brandbook": {
+      "guia": "skills/criar-brandbook/SKILL.md",
+      "fonte": "catalog/skills/criar-brandbook/SKILL.md",
+      "sha256": "ad53e90a3c70a3fd57d8d9d0bf62ab44d5ca4eb2fe4688752e9f19b7c57f79b8"
+    },
+    "criar-brief-de-produto": {
+      "guia": "skills/criar-brief-de-produto/SKILL.md",
+      "fonte": "catalog/skills/criar-brief-de-produto/SKILL.md",
+      "sha256": "750272894d5ffbaac148f67cd78a22f4fba679ee71de3bbe743c9301359995cc"
+    },
+    "criar-calendario-editorial": {
+      "guia": "skills/criar-calendario-editorial/SKILL.md",
+      "fonte": "catalog/skills/criar-calendario-editorial/SKILL.md",
+      "sha256": "d37015d738fc868a5e79ecaa05470d2e45bbb0e01ead0c175264e06cb2626e28"
+    },
+    "criar-campanha-chatgpt-ads": {
+      "guia": "skills/criar-campanha-chatgpt-ads/SKILL.md",
+      "fonte": "catalog/skills/criar-campanha-chatgpt-ads/SKILL.md",
+      "sha256": "49f6cb9d36b5806b0877bb8356c45614496a9e46155ea7c0bfd35b548661ce95"
+    },
+    "criar-campanha-email-marketing": {
+      "guia": "skills/criar-campanha-email-marketing/SKILL.md",
+      "fonte": "catalog/skills/criar-campanha-email-marketing/SKILL.md",
+      "sha256": "d1b339c48897d85b58b4a9702d5c3243b4789632571e2db1037ed03008603ce0"
+    },
+    "criar-campanha-google-ads": {
+      "guia": "skills/criar-campanha-google-ads/SKILL.md",
+      "fonte": "catalog/skills/criar-campanha-google-ads/SKILL.md",
+      "sha256": "43a75a10b6bbcc03c3265235a127d09d801e46cd9ce2cbbc1a4cbb37ae8b120a"
+    },
+    "criar-campanha-meta-ads": {
+      "guia": "skills/criar-campanha-meta-ads/SKILL.md",
+      "fonte": "catalog/skills/criar-campanha-meta-ads/SKILL.md",
+      "sha256": "db37bde9e7583bec2dcbe79cbff424fdc6cdf6d5c7a49e439fdd27626e3b9f58"
+    },
+    "criar-conteudo-facebook": {
+      "guia": "skills/criar-conteudo-facebook/SKILL.md",
+      "fonte": "catalog/skills/criar-conteudo-facebook/SKILL.md",
+      "sha256": "93afd4995aa91c48f6f7a6a7bee7a06d08bee693a55308502493586929103092"
+    },
+    "criar-conteudo-instagram": {
+      "guia": "skills/criar-conteudo-instagram/SKILL.md",
+      "fonte": "catalog/skills/criar-conteudo-instagram/SKILL.md",
+      "sha256": "abf8d78896bad17efb8ce1e40d387d756fccdfaf01754f1fb0cd14e957c57d0d"
+    },
+    "criar-conteudo-linkedin": {
+      "guia": "skills/criar-conteudo-linkedin/SKILL.md",
+      "fonte": "catalog/skills/criar-conteudo-linkedin/SKILL.md",
+      "sha256": "912b23d4135ec45e58cc87f557356cde07ddb68bd78c4499a4010d118190246d"
+    },
+    "criar-conteudo-tiktok": {
+      "guia": "skills/criar-conteudo-tiktok/SKILL.md",
+      "fonte": "catalog/skills/criar-conteudo-tiktok/SKILL.md",
+      "sha256": "0562b4430f84a682e50b528587f6d2b641d6e9e29eafcc87e2dd672883ed721b"
+    },
+    "criar-conteudo-youtube": {
+      "guia": "skills/criar-conteudo-youtube/SKILL.md",
+      "fonte": "catalog/skills/criar-conteudo-youtube/SKILL.md",
+      "sha256": "f3ab943f339f555b3f0b2ea62cd8421c5675a510ea6aa7122f88e87425dc3c91"
+    },
+    "criar-copy-anuncio-meta": {
+      "guia": "skills/criar-copy-anuncio-meta/SKILL.md",
+      "fonte": "catalog/skills/criar-copy-anuncio-meta/SKILL.md",
+      "sha256": "b4682a3755d3c17fda20d63c665971d707b032288bfd20fbcb654b6c43c2e3ff"
+    },
+    "criar-copy-conteudo": {
+      "guia": "skills/criar-copy-conteudo/SKILL.md",
+      "fonte": "catalog/skills/criar-copy-conteudo/SKILL.md",
+      "sha256": "806ee78c5193fa33269541e5e1901d9a9b9e42440358f9631813fde6823548cb"
+    },
+    "criar-copy-site": {
+      "guia": "skills/criar-copy-site/SKILL.md",
+      "fonte": "catalog/skills/criar-copy-site/SKILL.md",
+      "sha256": "b12678330a2131dcf4c8f41e0c443b7774a4a0e4bc50c8c30bc5eae2e308af30"
+    },
+    "criar-criativo-anuncio-instagram": {
+      "guia": "skills/criar-criativo-anuncio-instagram/SKILL.md",
+      "fonte": "catalog/skills/criar-criativo-anuncio-instagram/SKILL.md",
+      "sha256": "63b69959ccaa5092489ba0d572dd954e8e5fd2804d7ed9ec8e89ad30338a3485"
+    },
+    "criar-documento": {
+      "guia": "skills/criar-documento/SKILL.md",
+      "fonte": "catalog/skills/criar-documento/SKILL.md",
+      "sha256": "aa17b6104769d145e4455f131ad695e2d7d7ec3f31e78045f05d46ec9270fe58"
+    },
+    "criar-ensaio-fotografico": {
+      "guia": "skills/criar-ensaio-fotografico/SKILL.md",
+      "fonte": "catalog/skills/criar-ensaio-fotografico/SKILL.md",
+      "sha256": "dc69843d07641aaf38a3ffdf4690674b05058148e6882ff4b380a9a0daa07f2b"
+    },
+    "criar-estrategia-de-growth": {
+      "guia": "skills/criar-estrategia-de-growth/SKILL.md",
+      "fonte": "catalog/skills/criar-estrategia-de-growth/SKILL.md",
+      "sha256": "8b609a9a755638e8a6bd0eec64e35613d20d91c5e06f40f707900c691b40f338"
+    },
+    "criar-guia-de-arquitetura": {
+      "guia": "skills/criar-guia-de-arquitetura/SKILL.md",
+      "fonte": "catalog/skills/criar-guia-de-arquitetura/SKILL.md",
+      "sha256": "36daee3c694a8579337f8757dd92488f46cbf76a9841bcf696b05f366decc372"
+    },
+    "criar-guia-de-design-system": {
+      "guia": "skills/criar-guia-de-design-system/SKILL.md",
+      "fonte": "catalog/skills/criar-guia-de-design-system/SKILL.md",
+      "sha256": "eb4b6c0f460e23fa2ecfff69832a83e68e8fcc5862479ac45c7c813602c4cf5c"
+    },
+    "criar-guia-de-design": {
+      "guia": "skills/criar-guia-de-design/SKILL.md",
+      "fonte": "catalog/skills/criar-guia-de-design/SKILL.md",
+      "sha256": "7a53b15ed3b83db4c81ff54e45ff74043630563b215f4f1b10690d062f639e24"
+    },
+    "criar-guia-de-stack": {
+      "guia": "skills/criar-guia-de-stack/SKILL.md",
+      "fonte": "catalog/skills/criar-guia-de-stack/SKILL.md",
+      "sha256": "fcd14677a6dd4ecf79319ac7de9b87177a925c7220a0728a3b322145e2271b94"
+    },
+    "criar-imagem-produto-higgsfield": {
+      "guia": "skills/criar-imagem-produto-higgsfield/SKILL.md",
+      "fonte": "plugin/skills/criar-imagem-produto-higgsfield/SKILL.md",
+      "sha256": "c1a45b54e8866b680663f7db6b9d8f07e96589e669aa410c8f62348488580df2"
+    },
+    "criar-imagem": {
+      "guia": "skills/criar-imagem/SKILL.md",
+      "fonte": "catalog/skills/criar-imagem/SKILL.md",
+      "sha256": "0e98719566f1f71a804f2c6079c44c487e8fcaafa04de75178d871269f1637ba"
+    },
+    "criar-kit-de-marca": {
+      "guia": "skills/criar-kit-de-marca/SKILL.md",
+      "fonte": "catalog/skills/criar-kit-de-marca/SKILL.md",
+      "sha256": "cfdb9506629c2cd9ada35c159c0ab12c75084e6993eb8dd61ce73be80b14028c"
+    },
+    "criar-landing-page": {
+      "guia": "skills/criar-landing-page/SKILL.md",
+      "fonte": "catalog/skills/criar-landing-page/SKILL.md",
+      "sha256": "9526a5afa0884ae10a51938d47452e213a95235e33ab27bcd6e17af4cc15979f"
+    },
+    "criar-lp-com-template-padrao": {
+      "guia": "skills/criar-lp-com-template-padrao/SKILL.md",
+      "fonte": "catalog/skills/criar-lp-com-template-padrao/SKILL.md",
+      "sha256": "2f31bdb98165aeec818fc28f02894f60b486e53e8747ad07b2929ecbb622bd95"
+    },
+    "criar-manual-de-operacoes": {
+      "guia": "skills/criar-manual-de-operacoes/SKILL.md",
+      "fonte": "catalog/skills/criar-manual-de-operacoes/SKILL.md",
+      "sha256": "642c01761fb25fddac6fcfdd879e989515fc11991f956380758eb278be8aa8fe"
+    },
+    "criar-matriz-de-governanca": {
+      "guia": "skills/criar-matriz-de-governanca/SKILL.md",
+      "fonte": "catalog/skills/criar-matriz-de-governanca/SKILL.md",
+      "sha256": "24a341dc61144003b28d21db5496ad58a3d3ce4fc5a86679c2b767099b95576f"
+    },
+    "criar-mcp-local": {
+      "guia": "skills/criar-mcp-local/SKILL.md",
+      "fonte": "catalog/skills/criar-mcp-local/SKILL.md",
+      "sha256": "84f13260824e2f59a783efd6c50aad4544c3ec494b06a273963b14ff374b1c09"
+    },
+    "criar-mcp-plugin-openai": {
+      "guia": "skills/criar-mcp-plugin-openai/SKILL.md",
+      "fonte": "catalog/skills/criar-mcp-plugin-openai/SKILL.md",
+      "sha256": "896bd392f1512c046fe5e3857a78b396f26776b37b5610adf6eac57188cc152f"
+    },
+    "criar-mcp-remoto": {
+      "guia": "skills/criar-mcp-remoto/SKILL.md",
+      "fonte": "catalog/skills/criar-mcp-remoto/SKILL.md",
+      "sha256": "0b718a8a06583e773a4544e22a3d041b98c0dbb4cc43935fdf6b2c7adc8b6141"
+    },
+    "criar-memoria-empresa": {
+      "guia": "skills/criar-memoria-empresa/SKILL.md",
+      "fonte": "catalog/skills/criar-memoria-empresa/SKILL.md",
+      "sha256": "7fddc9553685d3939ec30deb4215c9eb131c2116713f953a561fb6894467eb1b"
+    },
+    "criar-oferta-irresistivel": {
+      "guia": "skills/criar-oferta-irresistivel/SKILL.md",
+      "fonte": "catalog/skills/criar-oferta-irresistivel/SKILL.md",
+      "sha256": "8ea728df48ec5c04ab808df4bf3af73de58393e4015571b0155b5d3eaba0e3eb"
+    },
+    "criar-plano-anual-growth": {
+      "guia": "skills/criar-plano-anual-growth/SKILL.md",
+      "fonte": "catalog/skills/criar-plano-anual-growth/SKILL.md",
+      "sha256": "4823a7ab27afea575da5828ddae6f6548cc5d7b1b325ab34fe1a5c532b8aff91"
+    },
+    "criar-plano-cro": {
+      "guia": "skills/criar-plano-cro/SKILL.md",
+      "fonte": "catalog/skills/criar-plano-cro/SKILL.md",
+      "sha256": "38b13a655304b344691484acef70feb9a609423f175d4db4d4226325e563b78c"
+    },
+    "criar-plano-de-analise": {
+      "guia": "skills/criar-plano-de-analise/SKILL.md",
+      "fonte": "catalog/skills/criar-plano-de-analise/SKILL.md",
+      "sha256": "1a23f8d300fa7fb7e13150192b5374848c784c96aa9abb04fb013e1fa76543fc"
+    },
+    "criar-plano-de-marketing": {
+      "guia": "skills/criar-plano-de-marketing/SKILL.md",
+      "fonte": "catalog/skills/criar-plano-de-marketing/SKILL.md",
+      "sha256": "f6369d50d6dc995fbd7b997ce80dd0163bcbb5f46d26a6148cfe5b2dfa0aaa10"
+    },
+    "criar-plano-de-vendas": {
+      "guia": "skills/criar-plano-de-vendas/SKILL.md",
+      "fonte": "catalog/skills/criar-plano-de-vendas/SKILL.md",
+      "sha256": "1df78f13c1d44bb2612a57f45302e9618fc5c929e70916b571b5afcc8ab41402"
+    },
+    "criar-plano-testes-ab": {
+      "guia": "skills/criar-plano-testes-ab/SKILL.md",
+      "fonte": "catalog/skills/criar-plano-testes-ab/SKILL.md",
+      "sha256": "63d9e351d7630f77d1e27976d09acfd7188f978a6f5c527bc1721c7d00e984a1"
+    },
+    "criar-plataforma-de-marca": {
+      "guia": "skills/criar-plataforma-de-marca/SKILL.md",
+      "fonte": "catalog/skills/criar-plataforma-de-marca/SKILL.md",
+      "sha256": "2e47d74469cc4036a123786e9ed4593fe12adaf07299d701fa6f3ea43d1a38d2"
+    },
+    "criar-playbook-de-vendas": {
+      "guia": "skills/criar-playbook-de-vendas/SKILL.md",
+      "fonte": "catalog/skills/criar-playbook-de-vendas/SKILL.md",
+      "sha256": "292c460bdf6405b70133d7ceb6c4f49d8346a216ed8caacf10ec4f29c79ee141"
+    },
+    "criar-plugin-kommo-crm": {
+      "guia": "skills/criar-plugin-kommo-crm/SKILL.md",
+      "fonte": "catalog/skills/criar-plugin-kommo-crm/SKILL.md",
+      "sha256": "1c597c0611a9cb3ef3d1683a1ce420c8f7a8bf5d8f7ded4334149408fa585e11"
+    },
+    "criar-plugin-zaip": {
+      "guia": "skills/criar-plugin-zaip/SKILL.md",
+      "fonte": "plugin/skills/criar-plugin-zaip/SKILL.md",
+      "sha256": "bae9671649d4a17ca6cc971b2fb7cb71b376bfa9055d07eb3d41b8821847f93f"
+    },
+    "criar-plugin": {
+      "guia": "skills/criar-plugin/SKILL.md",
+      "fonte": "catalog/skills/criar-plugin/SKILL.md",
+      "sha256": "1f2e7fede12143bc792187d0ed6b6b6c62a9518779986bf2962382d39e09e2fb"
+    },
+    "criar-previsao-receita": {
+      "guia": "skills/criar-previsao-receita/SKILL.md",
+      "fonte": "catalog/skills/criar-previsao-receita/SKILL.md",
+      "sha256": "a78d7204d5bc78db78f95dfe4df99fde8889438cde96387214344d54c291227d"
+    },
+    "criar-processo-receita-previsivel": {
+      "guia": "skills/criar-processo-receita-previsivel/SKILL.md",
+      "fonte": "catalog/skills/criar-processo-receita-previsivel/SKILL.md",
+      "sha256": "b5d11221c2bad42517837794cd759f8632296e15bc3842059b820b235133f020"
+    },
+    "criar-programa-indicacao": {
+      "guia": "skills/criar-programa-indicacao/SKILL.md",
+      "fonte": "catalog/skills/criar-programa-indicacao/SKILL.md",
+      "sha256": "5c468635eb80d039e130d5a185ce47f27fa36fe57fba835c03da1a9c5d93a5ef"
+    },
+    "criar-promocao-comercial": {
+      "guia": "skills/criar-promocao-comercial/SKILL.md",
+      "fonte": "catalog/skills/criar-promocao-comercial/SKILL.md",
+      "sha256": "f0198d85f5290025ac92adf329342b2d85471c94c31a3befda8e4c2a26cc8ad8"
+    },
+    "criar-relatorio": {
+      "guia": "skills/criar-relatorio/SKILL.md",
+      "fonte": "catalog/skills/criar-relatorio/SKILL.md",
+      "sha256": "6683b83bbb48105a5ad65e6a3cb85d96407ce66dfb5a6cccf91926a546425e89"
+    },
+    "criar-roteiro-comercial": {
+      "guia": "skills/criar-roteiro-comercial/SKILL.md",
+      "fonte": "catalog/skills/criar-roteiro-comercial/SKILL.md",
+      "sha256": "5e4bbf1bb2292068862947fbfc66f5f0312b9462e45ab60d452e4a76dfe76174"
+    },
+    "criar-roteiro-spin-selling": {
+      "guia": "skills/criar-roteiro-spin-selling/SKILL.md",
+      "fonte": "catalog/skills/criar-roteiro-spin-selling/SKILL.md",
+      "sha256": "94c417a1508a84eb3dba00debad02ef2d256271bc05e8b00d44031357a76d28e"
+    },
+    "criar-roteiro-video-curto": {
+      "guia": "skills/criar-roteiro-video-curto/SKILL.md",
+      "fonte": "catalog/skills/criar-roteiro-video-curto/SKILL.md",
+      "sha256": "02a4b1e0d9331cbeec3ea4bdeae01cbebc3d967113799684577221dbda24a935"
+    },
+    "criar-roteiro-video-longo": {
+      "guia": "skills/criar-roteiro-video-longo/SKILL.md",
+      "fonte": "catalog/skills/criar-roteiro-video-longo/SKILL.md",
+      "sha256": "35d455380934c70c9a9300adf2fca7357705879ef958e88127198ed41ebbaa72"
+    },
+    "criar-sequencia-nutricao": {
+      "guia": "skills/criar-sequencia-nutricao/SKILL.md",
+      "fonte": "catalog/skills/criar-sequencia-nutricao/SKILL.md",
+      "sha256": "3dd3a22bf32a90ba8750d8441ad99a29fe3a87809c1256ebee7cecc926c1761d"
+    },
+    "criar-skill": {
+      "guia": "skills/criar-skill/SKILL.md",
+      "fonte": "catalog/skills/criar-skill/SKILL.md",
+      "sha256": "7cdeb46c04f13f13565bcffaacde49b896b041de9343469232b92e29268f2d74"
+    },
+    "criar-storyboard-video": {
+      "guia": "skills/criar-storyboard-video/SKILL.md",
+      "fonte": "catalog/skills/criar-storyboard-video/SKILL.md",
+      "sha256": "69350d62aa156c54c309a7fbe7831a3fff8a29b0fc294781b4301084bc514a2f"
+    },
+    "criar-template-whatsapp": {
+      "guia": "skills/criar-template-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/criar-template-whatsapp/SKILL.md",
+      "sha256": "b8fb4e0d3a68c169fe6fd273f568ede28860ffae823c80876341261199908de3"
+    },
+    "criar-thumbnail-youtube": {
+      "guia": "skills/criar-thumbnail-youtube/SKILL.md",
+      "fonte": "catalog/skills/criar-thumbnail-youtube/SKILL.md",
+      "sha256": "2ba5f0496f2a69cc743681213c940cc0463ed5464ac070a216c995408c6675ae"
+    },
+    "criar-variacao-oferta": {
+      "guia": "skills/criar-variacao-oferta/SKILL.md",
+      "fonte": "catalog/skills/criar-variacao-oferta/SKILL.md",
+      "sha256": "44163485eeb1b683ccf8f4f78307ae852518fd12434c4b67be4a419dbc8e2bcb"
+    },
+    "definir-cache": {
+      "guia": "skills/definir-cache/SKILL.md",
+      "fonte": "catalog/skills/definir-cache/SKILL.md",
+      "sha256": "dea4fb428a032fc12d3cd7b19a67fb22da7a529365d9c412e1e7921ee8e414ba"
+    },
+    "definir-marco-de-ativacao": {
+      "guia": "skills/definir-marco-de-ativacao/SKILL.md",
+      "fonte": "catalog/skills/definir-marco-de-ativacao/SKILL.md",
+      "sha256": "a17376f7b22a43d600bb14910e199684c50f938e054760fef4ccb5ef69fe286e"
+    },
+    "definir-metas-empresariais": {
+      "guia": "skills/definir-metas-empresariais/SKILL.md",
+      "fonte": "catalog/skills/definir-metas-empresariais/SKILL.md",
+      "sha256": "2ed5cad2e08022b81d618be02e08fb620e059c4a26e73e9daf72ed9bda73be3a"
+    },
+    "deploy-github": {
+      "guia": "skills/deploy-github/SKILL.md",
+      "fonte": "catalog/skills/deploy-github/SKILL.md",
+      "sha256": "ccb2428198d62179de59b79e388b883de459f7f4be3b001919646780396522d6"
+    },
+    "desdobrar-metas-semanais": {
+      "guia": "skills/desdobrar-metas-semanais/SKILL.md",
+      "fonte": "catalog/skills/desdobrar-metas-semanais/SKILL.md",
+      "sha256": "62b881d153d51835105c560f054214b133c01c8aaeb8bb092696029c707a7d3f"
+    },
+    "desenhar-arquitetura": {
+      "guia": "skills/desenhar-arquitetura/SKILL.md",
+      "fonte": "catalog/skills/desenhar-arquitetura/SKILL.md",
+      "sha256": "6bae60fb7b48b06ac80992de108bf0bf755b74fdc6b365d0d1c42d28a9ff32eb"
+    },
+    "desenvolver-alternativas-monetizacao": {
+      "guia": "skills/desenvolver-alternativas-monetizacao/SKILL.md",
+      "fonte": "catalog/skills/desenvolver-alternativas-monetizacao/SKILL.md",
+      "sha256": "d9cc67488f95174ccad74b07589172659ac128058c1de1791d36a65fc04acf5c"
+    },
+    "desenvolver-frontend": {
+      "guia": "skills/desenvolver-frontend/SKILL.md",
+      "fonte": "catalog/skills/desenvolver-frontend/SKILL.md",
+      "sha256": "2f31e5895b74cf9eb6bfc7ab84d9674d348e60ef248d3de0166998958f29baac"
+    },
+    "design-system-maker": {
+      "guia": "skills/design-system-maker/SKILL.md",
+      "fonte": "catalog/skills/design-system-maker/SKILL.md",
+      "sha256": "baea7330caa1a3206aca5b3c6dc81082cbea70dabba888a72aed0c89f3ab08f3"
+    },
+    "detectar-fadiga-criativos": {
+      "guia": "skills/detectar-fadiga-criativos/SKILL.md",
+      "fonte": "catalog/skills/detectar-fadiga-criativos/SKILL.md",
+      "sha256": "6ea73f25ca5e54f484dd75834177419cec14775e8ccbc450a8f8c5d73480dbf5"
+    },
+    "diagnosticar-cobranca-e-acesso": {
+      "guia": "skills/diagnosticar-cobranca-e-acesso/SKILL.md",
+      "fonte": "catalog/skills/diagnosticar-cobranca-e-acesso/SKILL.md",
+      "sha256": "b51e8557264476bd4eb878ef50811d366022001e03f18c85f9caf635042d2cb2"
+    },
+    "diagnosticar-performance-aplicacao": {
+      "guia": "skills/diagnosticar-performance-aplicacao/SKILL.md",
+      "fonte": "catalog/skills/diagnosticar-performance-aplicacao/SKILL.md",
+      "sha256": "7d9ded33572df146939cbcbd5f66d9bcd3875a0986e7245684981e351b55ef44"
+    },
+    "diagnosticar-saude-supabase": {
+      "guia": "skills/diagnosticar-saude-supabase/SKILL.md",
+      "fonte": "plugin/skills/diagnosticar-saude-supabase/SKILL.md",
+      "sha256": "5cdeda7a32d48805ec54c84540fa98e62d57c7c533d94eb2f6d528cd19d0f353"
+    },
+    "distribuir-orcamento-departamentos": {
+      "guia": "skills/distribuir-orcamento-departamentos/SKILL.md",
+      "fonte": "catalog/skills/distribuir-orcamento-departamentos/SKILL.md",
+      "sha256": "ed2379b542d2bcd1d6dc0789547edb01ab9cd0cf77d2f314308d0ac8f34543a2"
+    },
+    "documentar-api-swagger": {
+      "guia": "skills/documentar-api-swagger/SKILL.md",
+      "fonte": "catalog/skills/documentar-api-swagger/SKILL.md",
+      "sha256": "32a2411d61407b957c860ad1b626e9de5e5396429e4a8f0b269a6a16a347e70d"
+    },
+    "documentar-processo-por-video": {
+      "guia": "skills/documentar-processo-por-video/SKILL.md",
+      "fonte": "catalog/skills/documentar-processo-por-video/SKILL.md",
+      "sha256": "b57422c03c96bc11b2fae3562958740932d7d5a03fad33cdd503207ab8cf31a2"
+    },
+    "documentar-processo": {
+      "guia": "skills/documentar-processo/SKILL.md",
+      "fonte": "catalog/skills/documentar-processo/SKILL.md",
+      "sha256": "2238a60ec24d04660030ce7290b0e856bab81820be2e740e60af46a204c2d8b2"
+    },
+    "editar-video-automaticamente": {
+      "guia": "skills/editar-video-automaticamente/SKILL.md",
+      "fonte": "catalog/skills/editar-video-automaticamente/SKILL.md",
+      "sha256": "684a887027cd0236ac8aed308adaa58e94b89bf2fafafa8278b1983a56d5ad70"
+    },
+    "elaborar-dre-gerencial": {
+      "guia": "skills/elaborar-dre-gerencial/SKILL.md",
+      "fonte": "catalog/skills/elaborar-dre-gerencial/SKILL.md",
+      "sha256": "0f3550a2b17f7964c644fde22f6601b5009cfdcb09eb99d3c62653aa8b0e62d7"
+    },
+    "encontrar-horarios-google-calendar": {
+      "guia": "skills/encontrar-horarios-google-calendar/SKILL.md",
+      "fonte": "plugin/skills/encontrar-horarios-google-calendar/SKILL.md",
+      "sha256": "237ba3f220f46d882da5fddadac5ee02228249999f7e4dc76aad0a0418d49043"
+    },
+    "ensaiar-restauracao-da-stack": {
+      "guia": "skills/ensaiar-restauracao-da-stack/SKILL.md",
+      "fonte": "catalog/skills/ensaiar-restauracao-da-stack/SKILL.md",
+      "sha256": "03010a5de5102353596580aa6d816f6e0cca3cbe100086e137b46ed9fc0514e2"
+    },
+    "entender-projeto": {
+      "guia": "skills/entender-projeto/SKILL.md",
+      "fonte": "catalog/skills/entender-projeto/SKILL.md",
+      "sha256": "dc4ee4b21ce104dda9167af3e46d57386782b5597c2c7736eda2ca1fc371b52b"
+    },
+    "escalar-campanhas-rentaveis": {
+      "guia": "skills/escalar-campanhas-rentaveis/SKILL.md",
+      "fonte": "catalog/skills/escalar-campanhas-rentaveis/SKILL.md",
+      "sha256": "f9609e053a0f92e6230ee6dc2c0627f2d84e1567f80daf624bbb8cf8ce9a0453"
+    },
+    "escrever-copy": {
+      "guia": "skills/escrever-copy/SKILL.md",
+      "fonte": "catalog/skills/escrever-copy/SKILL.md",
+      "sha256": "a968fc376f264910f5a0ddc40107170bf6b4b29d803e6570dcb6f3299772fe20"
+    },
+    "especialista-aaron-vendas": {
+      "guia": "skills/especialista-aaron-vendas/SKILL.md",
+      "fonte": "catalog/skills/especialista-aaron-vendas/SKILL.md",
+      "sha256": "212d8b42d2fd03a6064013f18e3e957b2a3ff1f1e3813bdf63c09d8470eccb9a"
+    },
+    "especialista-ana-growth": {
+      "guia": "skills/especialista-ana-growth/SKILL.md",
+      "fonte": "catalog/skills/especialista-ana-growth/SKILL.md",
+      "sha256": "c995345eb0ecbc119aee1d6c881a0cceaae317418469d760a064b0aa3e5983bf"
+    },
+    "especialista-bia-produto": {
+      "guia": "skills/especialista-bia-produto/SKILL.md",
+      "fonte": "catalog/skills/especialista-bia-produto/SKILL.md",
+      "sha256": "025d2f0a465b4131ed988c83afeac17b34fdc442d97d810dd7a9b7deaa4c1fe2"
+    },
+    "especialista-caio-implantacao": {
+      "guia": "skills/especialista-caio-implantacao/SKILL.md",
+      "fonte": "catalog/skills/especialista-caio-implantacao/SKILL.md",
+      "sha256": "1a7fa0f6e5e06db975198c4d6c409bb4add01760c015e36eed4df48a29c504dd"
+    },
+    "especialista-clara-operacoes": {
+      "guia": "skills/especialista-clara-operacoes/SKILL.md",
+      "fonte": "catalog/skills/especialista-clara-operacoes/SKILL.md",
+      "sha256": "a3c6377a999b5c567a6d789b3a75ec4887271c12b79d7d5642699c76b1a00769"
+    },
+    "especialista-cora-contabil-fiscal": {
+      "guia": "skills/especialista-cora-contabil-fiscal/SKILL.md",
+      "fonte": "catalog/skills/especialista-cora-contabil-fiscal/SKILL.md",
+      "sha256": "63b61e128f84c05d7b842cf7fc4b7ff2544f49a9e561e34686a9b8f1a8cd398a"
+    },
+    "especialista-dan-infraestrutura": {
+      "guia": "skills/especialista-dan-infraestrutura/SKILL.md",
+      "fonte": "catalog/skills/especialista-dan-infraestrutura/SKILL.md",
+      "sha256": "023deb9a7f4a2c816665e1541138787d83ac50506d783fb48bbc72924ab546b1"
+    },
+    "especialista-dani-sdr": {
+      "guia": "skills/especialista-dani-sdr/SKILL.md",
+      "fonte": "catalog/skills/especialista-dani-sdr/SKILL.md",
+      "sha256": "427479a9c70c25aee49240a94111bf1c53ed78e408b1d28d54f4d7114efa8f7f"
+    },
+    "especialista-danilo-integracao-dados": {
+      "guia": "skills/especialista-danilo-integracao-dados/SKILL.md",
+      "fonte": "catalog/skills/especialista-danilo-integracao-dados/SKILL.md",
+      "sha256": "413f8b56aac176e26a895d9e5cd5b7711d6c76040868b39770dec2737010b208"
+    },
+    "especialista-dave-direcao-executiva": {
+      "guia": "skills/especialista-dave-direcao-executiva/SKILL.md",
+      "fonte": "catalog/skills/especialista-dave-direcao-executiva/SKILL.md",
+      "sha256": "cc24199edfc958f9bcd15f544fcdbc7c177e7a43a65f046d1dc87de30287ec50"
+    },
+    "especialista-doug-frontend": {
+      "guia": "skills/especialista-doug-frontend/SKILL.md",
+      "fonte": "catalog/skills/especialista-doug-frontend/SKILL.md",
+      "sha256": "27b8fec35d4016cfd791df8725e84ed04dc5ca3f3fea69345e219c05a2963deb"
+    },
+    "especialista-elisa-design": {
+      "guia": "skills/especialista-elisa-design/SKILL.md",
+      "fonte": "catalog/skills/especialista-elisa-design/SKILL.md",
+      "sha256": "0f029a912547dfae4ff95ea9b8287f2e7f824a461643875d8843b6dc640287c0"
+    },
+    "especialista-enzo-midia-paga": {
+      "guia": "skills/especialista-enzo-midia-paga/SKILL.md",
+      "fonte": "catalog/skills/especialista-enzo-midia-paga/SKILL.md",
+      "sha256": "89fcf07dce3a1a2ee197a7a56aa6a1ef0c59956c387be7b289ae3ab9dfdb29d9"
+    },
+    "especialista-gabi-dados": {
+      "guia": "skills/especialista-gabi-dados/SKILL.md",
+      "fonte": "catalog/skills/especialista-gabi-dados/SKILL.md",
+      "sha256": "eb81e66551fb9400c3fdfaf79d92c8e8250f30df57a127dc1236d3abe0c9010a"
+    },
+    "especialista-gui-qualidade": {
+      "guia": "skills/especialista-gui-qualidade/SKILL.md",
+      "fonte": "catalog/skills/especialista-gui-qualidade/SKILL.md",
+      "sha256": "2e35d83772a1a69b65670eb4e1cd52ab4c8f49a803ccbff02ba62fe48f7d1fb6"
+    },
+    "especialista-helena-contratos": {
+      "guia": "skills/especialista-helena-contratos/SKILL.md",
+      "fonte": "catalog/skills/especialista-helena-contratos/SKILL.md",
+      "sha256": "aafb0b649eb0b3b712cf3b781dd60c38a54d841ffa14c217ff487d2b51825fe4"
+    },
+    "especialista-hugo-tracking": {
+      "guia": "skills/especialista-hugo-tracking/SKILL.md",
+      "fonte": "catalog/skills/especialista-hugo-tracking/SKILL.md",
+      "sha256": "2bb7a328d557ab9dc5be6c309eb7a7993952c434375f39a9ae93ae2f50c77aa7"
+    },
+    "especialista-iris-cro": {
+      "guia": "skills/especialista-iris-cro/SKILL.md",
+      "fonte": "catalog/skills/especialista-iris-cro/SKILL.md",
+      "sha256": "0351aabff45169659d4c952d99591bec7e723bfefbca0f69bda2191a14e5ff8a"
+    },
+    "especialista-ivo-tesouraria": {
+      "guia": "skills/especialista-ivo-tesouraria/SKILL.md",
+      "fonte": "catalog/skills/especialista-ivo-tesouraria/SKILL.md",
+      "sha256": "e8b4aaf0424be8feaae0fa7567babb7eea8e156c454e6ccd86455477b9c2dcc9"
+    },
+    "especialista-john-financas": {
+      "guia": "skills/especialista-john-financas/SKILL.md",
+      "fonte": "catalog/skills/especialista-john-financas/SKILL.md",
+      "sha256": "b18a9a1e4224c3661d8a36daf2774007f1ca3e8aa5b81fc71084fe67e855f9f4"
+    },
+    "especialista-jonny-sites": {
+      "guia": "skills/especialista-jonny-sites/SKILL.md",
+      "fonte": "catalog/skills/especialista-jonny-sites/SKILL.md",
+      "sha256": "f5b8b14a6c81c4ef159c3fc5f9c146c272b4b14520fcf58441c33aaa50be7775"
+    },
+    "especialista-lara-design-marca": {
+      "guia": "skills/especialista-lara-design-marca/SKILL.md",
+      "fonte": "catalog/skills/especialista-lara-design-marca/SKILL.md",
+      "sha256": "b875938af4d4846943aa06bcdc69cf3dbd729bfbf65e2dc4116f795f657f2d97"
+    },
+    "especialista-leo-plataforma": {
+      "guia": "skills/especialista-leo-plataforma/SKILL.md",
+      "fonte": "catalog/skills/especialista-leo-plataforma/SKILL.md",
+      "sha256": "9b22bef4ea0d55cdca419cc824839946eb3a31116d5493193823221ae1283f20"
+    },
+    "especialista-lia-redacao": {
+      "guia": "skills/especialista-lia-redacao/SKILL.md",
+      "fonte": "catalog/skills/especialista-lia-redacao/SKILL.md",
+      "sha256": "6a945aa863b4b3238320ab21e34e362eb083cc2c2f9b00a3c08ef25f6cf4714d"
+    },
+    "especialista-lucia-marketing": {
+      "guia": "skills/especialista-lucia-marketing/SKILL.md",
+      "fonte": "catalog/skills/especialista-lucia-marketing/SKILL.md",
+      "sha256": "77f35df621aa2ced4dcaf3525b3d7009aee81265c481a0d745fafa6b4d72c3f6"
+    },
+    "especialista-luiz-seguranca": {
+      "guia": "skills/especialista-luiz-seguranca/SKILL.md",
+      "fonte": "catalog/skills/especialista-luiz-seguranca/SKILL.md",
+      "sha256": "53c08a0f123edca4feceec4798eb9e8b648db426d0698429c73d4827e8f25f31"
+    },
+    "especialista-maia-sucesso-cliente": {
+      "guia": "skills/especialista-maia-sucesso-cliente/SKILL.md",
+      "fonte": "catalog/skills/especialista-maia-sucesso-cliente/SKILL.md",
+      "sha256": "e44fe11408e492bfab8d6c66d0ef68c5f05450d238ae98988f6c8a9a6dc9b321"
+    },
+    "especialista-manu-direcao-produto": {
+      "guia": "skills/especialista-manu-direcao-produto/SKILL.md",
+      "fonte": "catalog/skills/especialista-manu-direcao-produto/SKILL.md",
+      "sha256": "40f8cb2dd34b976a812927378094bfdfe5225d40a25cf9c62b60cc2ad0fc71cf"
+    },
+    "especialista-marina-pessoas": {
+      "guia": "skills/especialista-marina-pessoas/SKILL.md",
+      "fonte": "catalog/skills/especialista-marina-pessoas/SKILL.md",
+      "sha256": "ca14edf7b9ba3ee945f225d8399d3abbc6c8a5e6acb2fc5f4d08a2c7509ead93"
+    },
+    "especialista-mel-ativacao-retencao": {
+      "guia": "skills/especialista-mel-ativacao-retencao/SKILL.md",
+      "fonte": "catalog/skills/especialista-mel-ativacao-retencao/SKILL.md",
+      "sha256": "a0e18bdac41ac293683597e4ade7f91b26d433211ff4c45e353116dcdbb0d5d2"
+    },
+    "especialista-nanda-engenharia": {
+      "guia": "skills/especialista-nanda-engenharia/SKILL.md",
+      "fonte": "catalog/skills/especialista-nanda-engenharia/SKILL.md",
+      "sha256": "580e617128fb050618b776c3ca870f3f1960e00be3af06353a7348f0979ac7df"
+    },
+    "especialista-nina-atendimento": {
+      "guia": "skills/especialista-nina-atendimento/SKILL.md",
+      "fonte": "catalog/skills/especialista-nina-atendimento/SKILL.md",
+      "sha256": "1298af8b493e8758535ab0c3c0c5be1322282471c558806afbc8350becb76185"
+    },
+    "especialista-paula-qualidade": {
+      "guia": "skills/especialista-paula-qualidade/SKILL.md",
+      "fonte": "catalog/skills/especialista-paula-qualidade/SKILL.md",
+      "sha256": "981dcd2efaaf386554c3471cf84b9cc105f0d1470edd283bba0757ab1a5ca13f"
+    },
+    "especialista-rafa-lideranca-tecnica": {
+      "guia": "skills/especialista-rafa-lideranca-tecnica/SKILL.md",
+      "fonte": "catalog/skills/especialista-rafa-lideranca-tecnica/SKILL.md",
+      "sha256": "43f8b936c576d14771828dfce3267de66b3b12e5243f731292d3280a3882ff31"
+    },
+    "especialista-ravi-pesquisa-experiencia": {
+      "guia": "skills/especialista-ravi-pesquisa-experiencia/SKILL.md",
+      "fonte": "catalog/skills/especialista-ravi-pesquisa-experiencia/SKILL.md",
+      "sha256": "aaa259eb1a69a089fd8d6145d27e42e745e41f1a46a2d987523b6e575744a12c"
+    },
+    "especialista-renata-governanca": {
+      "guia": "skills/especialista-renata-governanca/SKILL.md",
+      "fonte": "catalog/skills/especialista-renata-governanca/SKILL.md",
+      "sha256": "ba9107cce7bd37cf943f59f06d639b513679d2ed24d40061a520659375ee4328"
+    },
+    "especialista-robert-branding": {
+      "guia": "skills/especialista-robert-branding/SKILL.md",
+      "fonte": "catalog/skills/especialista-robert-branding/SKILL.md",
+      "sha256": "f7750efe5ca5d1f24a9a580f7fcacc3b383a239d336432438554ee7718e00579"
+    },
+    "especialista-sol-social-comunidade": {
+      "guia": "skills/especialista-sol-social-comunidade/SKILL.md",
+      "fonte": "catalog/skills/especialista-sol-social-comunidade/SKILL.md",
+      "sha256": "c43588f7d850bca1c7ff0e93216fdff8ce2b374a1ea57e5435bc375232b84766"
+    },
+    "especialista-tati-refatoracao": {
+      "guia": "skills/especialista-tati-refatoracao/SKILL.md",
+      "fonte": "catalog/skills/especialista-tati-refatoracao/SKILL.md",
+      "sha256": "a16f44f5c24e725f54a3219f179cef636abd2987e08153ab90d32b7b7e8a7ca0"
+    },
+    "especialista-theo-parcerias": {
+      "guia": "skills/especialista-theo-parcerias/SKILL.md",
+      "fonte": "catalog/skills/especialista-theo-parcerias/SKILL.md",
+      "sha256": "2f6b615e37ecd2c2eeb1bdb0544c51808d945baf8b3568485988ae9df841c479"
+    },
+    "especialista-vera-payments-billing": {
+      "guia": "skills/especialista-vera-payments-billing/SKILL.md",
+      "fonte": "catalog/skills/especialista-vera-payments-billing/SKILL.md",
+      "sha256": "de76434000104da6721ad1912ccb5556ef2772daafdadb39bf185441b32c3f78"
+    },
+    "especialista-will-engenharia-dados": {
+      "guia": "skills/especialista-will-engenharia-dados/SKILL.md",
+      "fonte": "catalog/skills/especialista-will-engenharia-dados/SKILL.md",
+      "sha256": "beada219207f71a144e7fe31ba9fc5d8ff22a4dbc5bc78e05b5b3a0259aee614"
+    },
+    "especificar-tela-figma": {
+      "guia": "skills/especificar-tela-figma/SKILL.md",
+      "fonte": "plugin/skills/especificar-tela-figma/SKILL.md",
+      "sha256": "da0d3bf13abaed948b73372d396a793fb55614f9b6e72e859b3d43311d5a96a8"
+    },
+    "estruturar-vendas-crm": {
+      "guia": "skills/estruturar-vendas-crm/SKILL.md",
+      "fonte": "catalog/skills/estruturar-vendas-crm/SKILL.md",
+      "sha256": "584782463ff7d6fb47536bb82c498814f78358c3488a4ce32755324965be4042"
+    },
+    "executar-campanha-whatsapp": {
+      "guia": "skills/executar-campanha-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/executar-campanha-whatsapp/SKILL.md",
+      "sha256": "82da849f75fc396f0e6beffac69f3a2b431640730f06de7a9a49d02652e8b416"
+    },
+    "executar-ciclo-gestao-diario": {
+      "guia": "skills/executar-ciclo-gestao-diario/SKILL.md",
+      "fonte": "catalog/skills/executar-ciclo-gestao-diario/SKILL.md",
+      "sha256": "232453496939480c369c2ca4b511b9d6e935b00aecece3d3eed6352b63bf6993"
+    },
+    "executar-followup-comercial": {
+      "guia": "skills/executar-followup-comercial/SKILL.md",
+      "fonte": "catalog/skills/executar-followup-comercial/SKILL.md",
+      "sha256": "319f4526fc7fb37c58cccbe8f2dde5f2ffe5c9ebb98e485c15536f2da822326d"
+    },
+    "executar-qa-entrega": {
+      "guia": "skills/executar-qa-entrega/SKILL.md",
+      "fonte": "catalog/skills/executar-qa-entrega/SKILL.md",
+      "sha256": "bc29e973135af436949db2b9b1c26df833e6353ff9ca525105de56c8bc2d143f"
+    },
+    "executar-reuniao-semanal-diretoria": {
+      "guia": "skills/executar-reuniao-semanal-diretoria/SKILL.md",
+      "fonte": "catalog/skills/executar-reuniao-semanal-diretoria/SKILL.md",
+      "sha256": "7749b055a2097c50157c8ac79db5092433a81bac02ea5d0ad72a5b14235eb905"
+    },
+    "executar-teste-ab-anuncios": {
+      "guia": "skills/executar-teste-ab-anuncios/SKILL.md",
+      "fonte": "catalog/skills/executar-teste-ab-anuncios/SKILL.md",
+      "sha256": "e8833cd03bcd246b7fa562b43f802d24e15fc3545d043e2f8a9530381abdd817"
+    },
+    "executar-teste-ab-atendimento": {
+      "guia": "skills/executar-teste-ab-atendimento/SKILL.md",
+      "fonte": "catalog/skills/executar-teste-ab-atendimento/SKILL.md",
+      "sha256": "e02dc7bb5de85619f6280d8d6fb96dbe9544d7b8c9ab0bafe1958ea937e10460"
+    },
+    "executar-teste-ab-email": {
+      "guia": "skills/executar-teste-ab-email/SKILL.md",
+      "fonte": "catalog/skills/executar-teste-ab-email/SKILL.md",
+      "sha256": "b59ecbb8e5fefe19850194350b4c5531fbdd6aa5b8dcbe12e44aab8dc3835a58"
+    },
+    "executar-teste-ab-landing-page": {
+      "guia": "skills/executar-teste-ab-landing-page/SKILL.md",
+      "fonte": "catalog/skills/executar-teste-ab-landing-page/SKILL.md",
+      "sha256": "fed03bf4dc88a0859c61b4ad2882c620ee124b129c02452b405523d2e53f29a1"
+    },
+    "executar-teste-ab-oferta": {
+      "guia": "skills/executar-teste-ab-oferta/SKILL.md",
+      "fonte": "catalog/skills/executar-teste-ab-oferta/SKILL.md",
+      "sha256": "307c2b3e6c51c3cda78dc969e62ad8708a206b8fc61a836dc5991860f66837e0"
+    },
+    "executar-teste-ab-template-whatsapp": {
+      "guia": "skills/executar-teste-ab-template-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/executar-teste-ab-template-whatsapp/SKILL.md",
+      "sha256": "eb5cf586dfe0985ad78d882325b4b0d872cf91d4b45c619671eb5f626cfab133"
+    },
+    "extrair-acoes-reuniao-tactiq": {
+      "guia": "skills/extrair-acoes-reuniao-tactiq/SKILL.md",
+      "fonte": "plugin/skills/extrair-acoes-reuniao-tactiq/SKILL.md",
+      "sha256": "e2cbdd2a0e0f6092cdafea55e05867cce9f655e96f94ffcf6c756110bcfe745a"
+    },
+    "extrair-cortes-video": {
+      "guia": "skills/extrair-cortes-video/SKILL.md",
+      "fonte": "catalog/skills/extrair-cortes-video/SKILL.md",
+      "sha256": "af779c6695d20a3fe8ca12f19948a80659203faaa4e84c2be02821c27ae45a7d"
+    },
+    "gerar-checkout-personalizado": {
+      "guia": "skills/gerar-checkout-personalizado/SKILL.md",
+      "fonte": "catalog/skills/gerar-checkout-personalizado/SKILL.md",
+      "sha256": "4694a51f5a2d7e9be3a8f566da6edb3b4772556342ffddab7931b0a28eb5feeb"
+    },
+    "gerar-legendas-dinamicas": {
+      "guia": "skills/gerar-legendas-dinamicas/SKILL.md",
+      "fonte": "catalog/skills/gerar-legendas-dinamicas/SKILL.md",
+      "sha256": "74fd76face4a656fd3ce61720a2bb178e1481efb829579b748e66a23345518df"
+    },
+    "gerar-video-avatar-heygen": {
+      "guia": "skills/gerar-video-avatar-heygen/SKILL.md",
+      "fonte": "plugin/skills/gerar-video-avatar-heygen/SKILL.md",
+      "sha256": "117b1b024cb16692bd7d86c9165c74cde7612f194173ca7712b6469494fa2aea"
+    },
+    "gerenciar-assinatura-cliente": {
+      "guia": "skills/gerenciar-assinatura-cliente/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-assinatura-cliente/SKILL.md",
+      "sha256": "4e7620984532fc79032b2fdeff8063595fe6ce841f2cf596738fabc4c7237d83"
+    },
+    "gerenciar-calendario-multicanal": {
+      "guia": "skills/gerenciar-calendario-multicanal/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-calendario-multicanal/SKILL.md",
+      "sha256": "77d37d06d8964f71adebdf7ef6f6ae306d7b8ca3c105aeefa54c9d046fa5128d"
+    },
+    "gerenciar-campanha-autonoma": {
+      "guia": "skills/gerenciar-campanha-autonoma/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-campanha-autonoma/SKILL.md",
+      "sha256": "633e4203e792e872b36d73b7f546d3a91ea669ea782a065d3579ae5e82ca17b5"
+    },
+    "gerenciar-comunidade-clientes": {
+      "guia": "skills/gerenciar-comunidade-clientes/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-comunidade-clientes/SKILL.md",
+      "sha256": "1b4342661975ac29a7c8dfc69e49dee51e930f288c2fd842176954a6427dff96"
+    },
+    "gerenciar-consentimento-comunicacao": {
+      "guia": "skills/gerenciar-consentimento-comunicacao/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-consentimento-comunicacao/SKILL.md",
+      "sha256": "fa16f3efbf869959f9330fcd784fa90d5a887944f8a393f9c39cc258ddd4b1a5"
+    },
+    "gerenciar-expansao-receita": {
+      "guia": "skills/gerenciar-expansao-receita/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-expansao-receita/SKILL.md",
+      "sha256": "db9483c2a396ded35ee40869b4231d743ff65ff4cdd8b9cba1894fd1fabec80f"
+    },
+    "gerenciar-programa-indicacao": {
+      "guia": "skills/gerenciar-programa-indicacao/SKILL.md",
+      "fonte": "catalog/skills/gerenciar-programa-indicacao/SKILL.md",
+      "sha256": "8985c09834100a14f108133591d261a021e38093f1580d24cce11ae80677f9b2"
+    },
+    "gerir-segredos": {
+      "guia": "skills/gerir-segredos/SKILL.md",
+      "fonte": "catalog/skills/gerir-segredos/SKILL.md",
+      "sha256": "685d469281a5275f70f0eaffc71869169ad2c86de9b117502dd9c6065b3a6064"
+    },
+    "google-ads": {
+      "guia": "skills/google-ads/SKILL.md",
+      "fonte": "catalog/skills/google-ads/SKILL.md",
+      "sha256": "9f3f0951834b657ec55542f3dc89a61676149b6f496822d33f502da9fedea895"
+    },
+    "identificar-desvios-financeiros": {
+      "guia": "skills/identificar-desvios-financeiros/SKILL.md",
+      "fonte": "catalog/skills/identificar-desvios-financeiros/SKILL.md",
+      "sha256": "b6430b5225b6102e2e3543b17d8da9b9693cc56ea072b29ea5a86742228d9af9"
+    },
+    "identificar-gargalo-negocio": {
+      "guia": "skills/identificar-gargalo-negocio/SKILL.md",
+      "fonte": "catalog/skills/identificar-gargalo-negocio/SKILL.md",
+      "sha256": "5ee97868bad51165960848e04cb16ffe385e5d767f531ba0de25b38a9ff222a2"
+    },
+    "identificar-objecoes-comerciais": {
+      "guia": "skills/identificar-objecoes-comerciais/SKILL.md",
+      "fonte": "catalog/skills/identificar-objecoes-comerciais/SKILL.md",
+      "sha256": "cf662a0b477522106df7dcab1f7d60282bec2bc7a47c5d6509cdad60f4e8732c"
+    },
+    "identificar-oportunidade-produto": {
+      "guia": "skills/identificar-oportunidade-produto/SKILL.md",
+      "fonte": "catalog/skills/identificar-oportunidade-produto/SKILL.md",
+      "sha256": "3ea5a6269e0585e32361a2fd0d6ad09fd0e6d0658240d15b94e1de2c5ca31963"
+    },
+    "identificar-oportunidades-receita": {
+      "guia": "skills/identificar-oportunidades-receita/SKILL.md",
+      "fonte": "catalog/skills/identificar-oportunidades-receita/SKILL.md",
+      "sha256": "b9c5fc7e5540b8274e219b357626473e8b2a381b77c04c2efed835584458da1b"
+    },
+    "implementar-backend": {
+      "guia": "skills/implementar-backend/SKILL.md",
+      "fonte": "catalog/skills/implementar-backend/SKILL.md",
+      "sha256": "fdd0300e6c853f878245950f42c8d205cf99fc1276d7761b70d4a22cb8a7d522"
+    },
+    "implementar-uploads": {
+      "guia": "skills/implementar-uploads/SKILL.md",
+      "fonte": "catalog/skills/implementar-uploads/SKILL.md",
+      "sha256": "878c28fdf05a6570b7e80149b1261161816bb0a688b4edfbe7dfe018660297d4"
+    },
+    "instalar-plugins-do-projeto": {
+      "guia": "skills/instalar-plugins-do-projeto/SKILL.md",
+      "fonte": "catalog/skills/instalar-plugins-do-projeto/SKILL.md",
+      "sha256": "1868d70fd180284e93666c5ee845b625bad26195700ccc2b547bb4bbfa4bfa57"
+    },
+    "instalar-stack-1-vps": {
+      "guia": "skills/instalar-stack-1-vps/SKILL.md",
+      "fonte": "catalog/skills/instalar-stack-1-vps/SKILL.md",
+      "sha256": "6dd39ca3e627a87b24f20233949e92ab097ff3f2996c574f1a4e39b0d24e8995"
+    },
+    "instalar-stack-2-vps": {
+      "guia": "skills/instalar-stack-2-vps/SKILL.md",
+      "fonte": "catalog/skills/instalar-stack-2-vps/SKILL.md",
+      "sha256": "c63a3d137d5731f50e1296fe1b83df28c4f5b2dc337856298032ff699a4660f1"
+    },
+    "instrumentar-aplicacao": {
+      "guia": "skills/instrumentar-aplicacao/SKILL.md",
+      "fonte": "catalog/skills/instrumentar-aplicacao/SKILL.md",
+      "sha256": "6dc7761b3385321772ab8a3a6049156e7598f4dd5ba1493ab37e884211af61fe"
+    },
+    "integrar-apis-webhooks": {
+      "guia": "skills/integrar-apis-webhooks/SKILL.md",
+      "fonte": "catalog/skills/integrar-apis-webhooks/SKILL.md",
+      "sha256": "f96158a7a568be28ddb0aba3c6917ef72a62c0e29111c1b0b3d6ff9dafd1baca"
+    },
+    "investigar-bug-por-video": {
+      "guia": "skills/investigar-bug-por-video/SKILL.md",
+      "fonte": "catalog/skills/investigar-bug-por-video/SKILL.md",
+      "sha256": "2d6734776eacca8802032992b09941e4a92488e06c909bdf12c9ba6397436487"
+    },
+    "investigar-problema": {
+      "guia": "skills/investigar-problema/SKILL.md",
+      "fonte": "catalog/skills/investigar-problema/SKILL.md",
+      "sha256": "4a1fa5ff2e64d998cadcf6ae6b749931a5b9f5d627c9b8f9923e28f857f07a66"
+    },
+    "investigar-qualidade-com-data": {
+      "guia": "skills/investigar-qualidade-com-data/SKILL.md",
+      "fonte": "plugin/skills/investigar-qualidade-com-data/SKILL.md",
+      "sha256": "9c8e093aef4105fae3c7a2e585b4063b7a985ed28bbe800c1a206fe5efdc9ebf"
+    },
+    "isolar-acesso-por-conta": {
+      "guia": "skills/isolar-acesso-por-conta/SKILL.md",
+      "fonte": "catalog/skills/isolar-acesso-por-conta/SKILL.md",
+      "sha256": "2c78502eb7ff2b97c084f9b22996f8fdb6f48e946728bcf398d0ca892047de15"
+    },
+    "ler-teste-ab": {
+      "guia": "skills/ler-teste-ab/SKILL.md",
+      "fonte": "catalog/skills/ler-teste-ab/SKILL.md",
+      "sha256": "9a5fb2efc6dc34519850d082e28e5486f00c7f2b57dcb5a858d288f48be37100"
+    },
+    "liberar-acesso-produto": {
+      "guia": "skills/liberar-acesso-produto/SKILL.md",
+      "fonte": "catalog/skills/liberar-acesso-produto/SKILL.md",
+      "sha256": "70585035cb13e760fa61f64cefcb9b967d82e94f81e1038d39743e56f5e3537a"
+    },
+    "localizar-briefing-google-drive": {
+      "guia": "skills/localizar-briefing-google-drive/SKILL.md",
+      "fonte": "plugin/skills/localizar-briefing-google-drive/SKILL.md",
+      "sha256": "631e5452d9579d2ddfd0ed1962052e0b99730bf4c1f5dd4dad9111c385782625"
+    },
+    "localizar-contato-google-contacts": {
+      "guia": "skills/localizar-contato-google-contacts/SKILL.md",
+      "fonte": "plugin/skills/localizar-contato-google-contacts/SKILL.md",
+      "sha256": "239adea5976ca507dda5ccab3dc50b4d0c33e9f06ed04987e29a9beda257c7bb"
+    },
+    "medir-conversoes-google-ads": {
+      "guia": "skills/medir-conversoes-google-ads/SKILL.md",
+      "fonte": "catalog/skills/medir-conversoes-google-ads/SKILL.md",
+      "sha256": "4ff77bae20e0bbf4092d109a929f7c8b7518c6e2393b672b8f80ef2f48894255"
+    },
+    "medir-conversoes-meta": {
+      "guia": "skills/medir-conversoes-meta/SKILL.md",
+      "fonte": "catalog/skills/medir-conversoes-meta/SKILL.md",
+      "sha256": "b3fa40feb486ebb9981a53d2579ba4bff572d0628bcb2dd68dd4c79c70821ba4"
+    },
+    "melhorar-formulario-lp": {
+      "guia": "skills/melhorar-formulario-lp/SKILL.md",
+      "fonte": "catalog/skills/melhorar-formulario-lp/SKILL.md",
+      "sha256": "de25be9e2de01e5e2eeba96a391ababb63a048691a19fbe3d1ab7a2b1cbda73a"
+    },
+    "meta-ads": {
+      "guia": "skills/meta-ads/SKILL.md",
+      "fonte": "catalog/skills/meta-ads/SKILL.md",
+      "sha256": "387d5d666f44571ffe95922f81d1769704457b3be9d4d7522542ecfff19f1b20"
+    },
+    "migrar-banco": {
+      "guia": "skills/migrar-banco/SKILL.md",
+      "fonte": "catalog/skills/migrar-banco/SKILL.md",
+      "sha256": "523c8b284163e80c182e40fe8aee20e80a1c0cd11199c2b48fac58b61fc758b5"
+    },
+    "modelar-dados": {
+      "guia": "skills/modelar-dados/SKILL.md",
+      "fonte": "catalog/skills/modelar-dados/SKILL.md",
+      "sha256": "e8a281c8137b07df9b48599d8da5f169ead69090b4f8992c1a01f84b21d0e6d9"
+    },
+    "monitorar-comentarios-instagram": {
+      "guia": "skills/monitorar-comentarios-instagram/SKILL.md",
+      "fonte": "catalog/skills/monitorar-comentarios-instagram/SKILL.md",
+      "sha256": "52f69f6fd743471ea742cfe9b3dfa97dea0bff56cc3daeaf09be6dcc755af8b4"
+    },
+    "monitorar-comentarios-youtube": {
+      "guia": "skills/monitorar-comentarios-youtube/SKILL.md",
+      "fonte": "catalog/skills/monitorar-comentarios-youtube/SKILL.md",
+      "sha256": "870eda078c1902cad7b469c5788664a9f0fb6e9440e0ffbf2767fe2773a4d994"
+    },
+    "monitorar-custo-aquisicao": {
+      "guia": "skills/monitorar-custo-aquisicao/SKILL.md",
+      "fonte": "catalog/skills/monitorar-custo-aquisicao/SKILL.md",
+      "sha256": "5303f2c346674ece728748a09e92e7f4036701d106eb72b1667a7700c4f54ef4"
+    },
+    "monitorar-custo-operacional-ia": {
+      "guia": "skills/monitorar-custo-operacional-ia/SKILL.md",
+      "fonte": "catalog/skills/monitorar-custo-operacional-ia/SKILL.md",
+      "sha256": "c8fd89b626c693054911f42ee065384535792701c59d34239944249a2edce3cf"
+    },
+    "monitorar-directs-instagram": {
+      "guia": "skills/monitorar-directs-instagram/SKILL.md",
+      "fonte": "catalog/skills/monitorar-directs-instagram/SKILL.md",
+      "sha256": "2ccc78189681fb67974ff6a4a6a1b2ddb0b152c153df65761830a68ddbad6186"
+    },
+    "monitorar-entregabilidade-email": {
+      "guia": "skills/monitorar-entregabilidade-email/SKILL.md",
+      "fonte": "catalog/skills/monitorar-entregabilidade-email/SKILL.md",
+      "sha256": "aa727a8d61997267523a9c9f92bf7bcde856bfaeef85f6c910da59c6d4fd15fc"
+    },
+    "monitorar-infraestrutura": {
+      "guia": "skills/monitorar-infraestrutura/SKILL.md",
+      "fonte": "catalog/skills/monitorar-infraestrutura/SKILL.md",
+      "sha256": "4cb09649c2f0e7720623e2bbe39d23f702ca8542c626c67e1c2576f876b2fecb"
+    },
+    "monitorar-integridade-funil": {
+      "guia": "skills/monitorar-integridade-funil/SKILL.md",
+      "fonte": "catalog/skills/monitorar-integridade-funil/SKILL.md",
+      "sha256": "6286e41124dd48480a83e2c1d2c2d30ae3459fcd37cd74fccbcf0454c3b1c8cb"
+    },
+    "monitorar-messenger-facebook": {
+      "guia": "skills/monitorar-messenger-facebook/SKILL.md",
+      "fonte": "catalog/skills/monitorar-messenger-facebook/SKILL.md",
+      "sha256": "6c5ca0dc967a6e7bbbf3fa1315eb2ac41dc3c02f99bd976136f43a9ab226b432"
+    },
+    "monitorar-qualidade-whatsapp": {
+      "guia": "skills/monitorar-qualidade-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/monitorar-qualidade-whatsapp/SKILL.md",
+      "sha256": "0b60082e877ac79da679d16229c75ce571f0382dbe9a583d46665d23319130eb"
+    },
+    "montar-alpa-canvas": {
+      "guia": "skills/montar-alpa-canvas/SKILL.md",
+      "fonte": "catalog/skills/montar-alpa-canvas/SKILL.md",
+      "sha256": "ea8cf96a8f36df5be92138e939711604d9f505387d5679dd67551751c3675b2c"
+    },
+    "montar-avaliacao-nine-box": {
+      "guia": "skills/montar-avaliacao-nine-box/SKILL.md",
+      "fonte": "catalog/skills/montar-avaliacao-nine-box/SKILL.md",
+      "sha256": "b1ec2ac8cf878aeb8d7da450854aacdc4ea7baca856f08c2705b343e79c8efc7"
+    },
+    "montar-business-model-canvas": {
+      "guia": "skills/montar-business-model-canvas/SKILL.md",
+      "fonte": "catalog/skills/montar-business-model-canvas/SKILL.md",
+      "sha256": "2c6fa62c9db62d919141e3687f77b6ca8210481e75ec72fb42c2bc24585752eb"
+    },
+    "montar-canvas-da-validacao": {
+      "guia": "skills/montar-canvas-da-validacao/SKILL.md",
+      "fonte": "catalog/skills/montar-canvas-da-validacao/SKILL.md",
+      "sha256": "34a2ab986b5e7ab8b8911238e52d22f939eb9487337bbc80ab6d7a49f7ea67ea"
+    },
+    "montar-canvas-proposta-de-valor": {
+      "guia": "skills/montar-canvas-proposta-de-valor/SKILL.md",
+      "fonte": "catalog/skills/montar-canvas-proposta-de-valor/SKILL.md",
+      "sha256": "cddb92bb21e3c3aee2a0a79e9bd3904e2790932570390e66a5e5bef08e1cf7ad"
+    },
+    "montar-diagrama-de-ishikawa": {
+      "guia": "skills/montar-diagrama-de-ishikawa/SKILL.md",
+      "fonte": "catalog/skills/montar-diagrama-de-ishikawa/SKILL.md",
+      "sha256": "8468396c0ea4da91f902316df4f5a923d0a9e9fc6c66ee351af3d938627ec5a7"
+    },
+    "montar-lean-canvas": {
+      "guia": "skills/montar-lean-canvas/SKILL.md",
+      "fonte": "catalog/skills/montar-lean-canvas/SKILL.md",
+      "sha256": "69de551b3ef2a12e44b86ac368a5f43f86d38ddd150923fe7abaff4d2d19ac11"
+    },
+    "montar-mapa-da-empatia": {
+      "guia": "skills/montar-mapa-da-empatia/SKILL.md",
+      "fonte": "catalog/skills/montar-mapa-da-empatia/SKILL.md",
+      "sha256": "024195aa6a2787fc93b4155c22586aa71e8d0b139d4e8e870bcdafda3a7f5ddf"
+    },
+    "montar-mvp-canvas": {
+      "guia": "skills/montar-mvp-canvas/SKILL.md",
+      "fonte": "catalog/skills/montar-mvp-canvas/SKILL.md",
+      "sha256": "82d41bd127a491b83f9a1c392d623b5b47c50c46b8a8cdeb929f8272517dfa1e"
+    },
+    "montar-pdi-de-lideranca": {
+      "guia": "skills/montar-pdi-de-lideranca/SKILL.md",
+      "fonte": "catalog/skills/montar-pdi-de-lideranca/SKILL.md",
+      "sha256": "f470ce95c2d9e9aad9ad6dd65f934ccb159fa50a06d0036e544fa9232dcf4914"
+    },
+    "montar-pm-canvas": {
+      "guia": "skills/montar-pm-canvas/SKILL.md",
+      "fonte": "catalog/skills/montar-pm-canvas/SKILL.md",
+      "sha256": "3abfe44ca74d0ec1a679f75b94eb22da3251e52e8fd93581a3750462d6dd335e"
+    },
+    "operar-com-dot": {
+      "guia": "skills/operar-com-dot/SKILL.md",
+      "fonte": "catalog/skills/operar-com-dot/SKILL.md",
+      "sha256": "96e92cbba61798f04820b2493de72abf212ff7e9cdb4113316070f5e2845c6f8"
+    },
+    "organizar-design-system": {
+      "guia": "skills/organizar-design-system/SKILL.md",
+      "fonte": "catalog/skills/organizar-design-system/SKILL.md",
+      "sha256": "12e186dc54e4e6614a55a757e74a579cc0f494302562b8c2f04b8878639ffeca"
+    },
+    "organizar-dia-de-trabalho": {
+      "guia": "skills/organizar-dia-de-trabalho/SKILL.md",
+      "fonte": "catalog/skills/organizar-dia-de-trabalho/SKILL.md",
+      "sha256": "12b14529390b1f2d658234e25175dbe26ec83ddae796eb85db4f454c23d82160"
+    },
+    "otimizar-conteudo-por-desempenho": {
+      "guia": "skills/otimizar-conteudo-por-desempenho/SKILL.md",
+      "fonte": "catalog/skills/otimizar-conteudo-por-desempenho/SKILL.md",
+      "sha256": "2c75458a67daadd117ebca33d5551ee8a2b99ce46fc5cda819d5be899325a2d1"
+    },
+    "otimizar-conversao-lp": {
+      "guia": "skills/otimizar-conversao-lp/SKILL.md",
+      "fonte": "catalog/skills/otimizar-conversao-lp/SKILL.md",
+      "sha256": "8b2c3d454b1bc75881e03cb7fdfbdebc2ad2e4bf9b2e36ebc8d4980dafcf784c"
+    },
+    "otimizar-imagens": {
+      "guia": "skills/otimizar-imagens/SKILL.md",
+      "fonte": "catalog/skills/otimizar-imagens/SKILL.md",
+      "sha256": "440d647f61df56ab04934e5a1d7bded7ba01fe950ebd92a66028773692e9ade3"
+    },
+    "otimizar-instrucoes-pt-br": {
+      "guia": "skills/otimizar-instrucoes-pt-br/SKILL.md",
+      "fonte": "catalog/skills/otimizar-instrucoes-pt-br/SKILL.md",
+      "sha256": "841453e42c78b783ce333a31f7595ae1e8297fd115a6a9cde438aa5b188f6754"
+    },
+    "otimizar-midia-paga": {
+      "guia": "skills/otimizar-midia-paga/SKILL.md",
+      "fonte": "catalog/skills/otimizar-midia-paga/SKILL.md",
+      "sha256": "266643b4aa90ae79386a0268ae337f2d17bfa487d8a652fbe30162366b42065c"
+    },
+    "otimizar-performance-web": {
+      "guia": "skills/otimizar-performance-web/SKILL.md",
+      "fonte": "catalog/skills/otimizar-performance-web/SKILL.md",
+      "sha256": "1d52aa4081af750c3ea37c8280bc28959a0b28613f4106b042bf2c298f852618"
+    },
+    "otimizar-script-comercial": {
+      "guia": "skills/otimizar-script-comercial/SKILL.md",
+      "fonte": "catalog/skills/otimizar-script-comercial/SKILL.md",
+      "sha256": "fe81bebbd658bbd4b3e47affa1017408ba0c078e93baa2609b95deb850ba37ac"
+    },
+    "otimizar-site": {
+      "guia": "skills/otimizar-site/SKILL.md",
+      "fonte": "catalog/skills/otimizar-site/SKILL.md",
+      "sha256": "eb1104ea6ad8d4e9dc4002061ed2a8732e14c5715fd8e8267bc4dd8238f46213"
+    },
+    "otimizar-video-publicado": {
+      "guia": "skills/otimizar-video-publicado/SKILL.md",
+      "fonte": "catalog/skills/otimizar-video-publicado/SKILL.md",
+      "sha256": "3fd07bd64b2dc1b0e389e176b4c78170df32bd05d9de91d169d40165b03cb1da"
+    },
+    "pausar-anuncios-deficitarios": {
+      "guia": "skills/pausar-anuncios-deficitarios/SKILL.md",
+      "fonte": "catalog/skills/pausar-anuncios-deficitarios/SKILL.md",
+      "sha256": "2c0aba3ae779ae8d0df4540edc058be691512005184295e1aa4b209f97228cae"
+    },
+    "personalizar-jornada-conversao": {
+      "guia": "skills/personalizar-jornada-conversao/SKILL.md",
+      "fonte": "catalog/skills/personalizar-jornada-conversao/SKILL.md",
+      "sha256": "b1a58726a33543d16fe6d3528eede6ba45965672c2398e33a1b131ba035e6244"
+    },
+    "pesquisar-perfis-disc-mbti": {
+      "guia": "skills/pesquisar-perfis-disc-mbti/SKILL.md",
+      "fonte": "catalog/skills/pesquisar-perfis-disc-mbti/SKILL.md",
+      "sha256": "fe279fdbd930f84f93d331dbe6d69c0ce00377e92b356c081cd3eeaa5f0d6078"
+    },
+    "planejar-campanha": {
+      "guia": "skills/planejar-campanha/SKILL.md",
+      "fonte": "catalog/skills/planejar-campanha/SKILL.md",
+      "sha256": "1436e84923b8a32a70ca97cdfb2e53fb6f242da8dfbbd1bde835db161ec46d1b"
+    },
+    "planejar-conteudo-cinco-niveis-consciencia": {
+      "guia": "skills/planejar-conteudo-cinco-niveis-consciencia/SKILL.md",
+      "fonte": "catalog/skills/planejar-conteudo-cinco-niveis-consciencia/SKILL.md",
+      "sha256": "4b6d970e8e5280cb83ef65e181a380d3e3a7092d7b34f5afd4f7da28327bafeb"
+    },
+    "planejar-entrevista-de-produto": {
+      "guia": "skills/planejar-entrevista-de-produto/SKILL.md",
+      "fonte": "catalog/skills/planejar-entrevista-de-produto/SKILL.md",
+      "sha256": "aa881e32f76482b89e95ceb72a674ac24b243b24cfecee7e2ce73d892aaf2500"
+    },
+    "planejar-growth-revops": {
+      "guia": "skills/planejar-growth-revops/SKILL.md",
+      "fonte": "catalog/skills/planejar-growth-revops/SKILL.md",
+      "sha256": "a8f6ac79daef6953a93e0cb3e0bff3947094c9237de222858c1b48c3bfab278c"
+    },
+    "planejar-infraestrutura": {
+      "guia": "skills/planejar-infraestrutura/SKILL.md",
+      "fonte": "catalog/skills/planejar-infraestrutura/SKILL.md",
+      "sha256": "59f78d9004f5b0395e2ff797de08556fe586161c44a85ef7144546604bdb0fa9"
+    },
+    "planejar-integracao-ferramentas": {
+      "guia": "skills/planejar-integracao-ferramentas/SKILL.md",
+      "fonte": "catalog/skills/planejar-integracao-ferramentas/SKILL.md",
+      "sha256": "cca9e764c2e7d9adf72acaebee78307d7e93c9754a12c33d6d3303fbf60f308e"
+    },
+    "planejar-mensuracao": {
+      "guia": "skills/planejar-mensuracao/SKILL.md",
+      "fonte": "catalog/skills/planejar-mensuracao/SKILL.md",
+      "sha256": "36c89dbf5da7d2135c025ce41be49f307323ee199ef7dc3263d566ef15d913b7"
+    },
+    "planejar-mudanca": {
+      "guia": "skills/planejar-mudanca/SKILL.md",
+      "fonte": "catalog/skills/planejar-mudanca/SKILL.md",
+      "sha256": "8c04cda92877fa2aa1dcacf2084b2be0aadfc35690c62323f50c222bfc3a99d0"
+    },
+    "planejar-outbound-whatsapp": {
+      "guia": "skills/planejar-outbound-whatsapp/SKILL.md",
+      "fonte": "catalog/skills/planejar-outbound-whatsapp/SKILL.md",
+      "sha256": "06447dc87744f982574fe1d75de8b491326ce361516db2c6f78944cfc20e544b"
+    },
+    "planejar-recuperacao": {
+      "guia": "skills/planejar-recuperacao/SKILL.md",
+      "fonte": "catalog/skills/planejar-recuperacao/SKILL.md",
+      "sha256": "e395752c968541899e8bb40961b7930a36a0dc2f3c6a387d4a2b61729349d8b5"
+    },
+    "planejar-testes": {
+      "guia": "skills/planejar-testes/SKILL.md",
+      "fonte": "catalog/skills/planejar-testes/SKILL.md",
+      "sha256": "5fe0f3d5bc6d22661053b1d6bdd1450c5329e7e2d1060a31d9887b917c95fd7d"
+    },
+    "preparar-ambiente-dev": {
+      "guia": "skills/preparar-ambiente-dev/SKILL.md",
+      "fonte": "catalog/skills/preparar-ambiente-dev/SKILL.md",
+      "sha256": "815bc0c0e2b629249487ee7bab91a0323ff12c5b944b7301530d273eaa66eaef"
+    },
+    "preparar-cloudflare": {
+      "guia": "skills/preparar-cloudflare/SKILL.md",
+      "fonte": "catalog/skills/preparar-cloudflare/SKILL.md",
+      "sha256": "f053d06c41e6911393747450df94b6416c7004cf17acf51b50730ec7409f3d8f"
+    },
+    "preparar-container": {
+      "guia": "skills/preparar-container/SKILL.md",
+      "fonte": "catalog/skills/preparar-container/SKILL.md",
+      "sha256": "8172333298c446dca21a12f0ffc80a8540d3d32fa9bf0f00f4cb24a3f4a5ec64"
+    },
+    "preparar-email": {
+      "guia": "skills/preparar-email/SKILL.md",
+      "fonte": "catalog/skills/preparar-email/SKILL.md",
+      "sha256": "7f8a4056a465ddf3b213b2188d20617e75e0c85b0188d131ab29eeebb86d5e04"
+    },
+    "preparar-faturamento-de-servicos": {
+      "guia": "skills/preparar-faturamento-de-servicos/SKILL.md",
+      "fonte": "catalog/skills/preparar-faturamento-de-servicos/SKILL.md",
+      "sha256": "e6fecac8f8a449f50de1be3f4bb46d881c9f4afebaeb2733ba8d5ae7dad619bc"
+    },
+    "preparar-fechamento-contabil": {
+      "guia": "skills/preparar-fechamento-contabil/SKILL.md",
+      "fonte": "catalog/skills/preparar-fechamento-contabil/SKILL.md",
+      "sha256": "b9a9b5ba1517cb7c1bade082f8f8ad36eeafbd845ab7b01eab2ff2d2625b58d8"
+    },
+    "preparar-feedback-qoica": {
+      "guia": "skills/preparar-feedback-qoica/SKILL.md",
+      "fonte": "catalog/skills/preparar-feedback-qoica/SKILL.md",
+      "sha256": "16caf44d4b9869b6658693ecf3282f4258c95fa502520913c56bebc714bfa32e"
+    },
+    "preparar-notas-de-versao": {
+      "guia": "skills/preparar-notas-de-versao/SKILL.md",
+      "fonte": "catalog/skills/preparar-notas-de-versao/SKILL.md",
+      "sha256": "2620772c0e6d3378598ce945698f6f2b8205a5c1ac23f43c9e1dd0234e6a7e4e"
+    },
+    "preparar-pipeline-github": {
+      "guia": "skills/preparar-pipeline-github/SKILL.md",
+      "fonte": "catalog/skills/preparar-pipeline-github/SKILL.md",
+      "sha256": "88d6e036c00de023f8910703b91e9b560cfb849e60e9cf30e3af1ab1bb5ba105"
+    },
+    "preparar-resposta-gmail": {
+      "guia": "skills/preparar-resposta-gmail/SKILL.md",
+      "fonte": "plugin/skills/preparar-resposta-gmail/SKILL.md",
+      "sha256": "7d7b72360f63261c5a32f0e182031c0605404227deee6bd15f571e309e14e7c6"
+    },
+    "preparar-reuniao": {
+      "guia": "skills/preparar-reuniao/SKILL.md",
+      "fonte": "catalog/skills/preparar-reuniao/SKILL.md",
+      "sha256": "897f79ddf510108349dc604abb9da24d4658f012472bfc70917c655e15d4ed1d"
+    },
+    "priorizar-carteira": {
+      "guia": "skills/priorizar-carteira/SKILL.md",
+      "fonte": "catalog/skills/priorizar-carteira/SKILL.md",
+      "sha256": "61b92eb33490ba59b8129079bd1dacf8ef232e1d46b67f377017ca5ef41f07b1"
+    },
+    "priorizar-contas-prospeccao": {
+      "guia": "skills/priorizar-contas-prospeccao/SKILL.md",
+      "fonte": "catalog/skills/priorizar-contas-prospeccao/SKILL.md",
+      "sha256": "4dcb67d431dd8629c3ad93fe74cbbf5b88c182e93e909a71f5c867a885afe31a"
+    },
+    "priorizar-melhoria-produto": {
+      "guia": "skills/priorizar-melhoria-produto/SKILL.md",
+      "fonte": "catalog/skills/priorizar-melhoria-produto/SKILL.md",
+      "sha256": "5b7b2b2122f1bd1f50b487b84d23794894004e34e56ed785cac5df7c18867255"
+    },
+    "processar-filas": {
+      "guia": "skills/processar-filas/SKILL.md",
+      "fonte": "catalog/skills/processar-filas/SKILL.md",
+      "sha256": "5d73ddbc9b77f0e0d38957af40c155054ab88aefeebc15a6cabd9704d6220833"
+    },
+    "processar-reembolso-autorizado": {
+      "guia": "skills/processar-reembolso-autorizado/SKILL.md",
+      "fonte": "catalog/skills/processar-reembolso-autorizado/SKILL.md",
+      "sha256": "0cd60c3d0bfae72fa8875d221ac66a010580995d00628d74de513d7d779b0235"
+    },
+    "produzir-locucao-elevencreative": {
+      "guia": "skills/produzir-locucao-elevencreative/SKILL.md",
+      "fonte": "plugin/skills/produzir-locucao-elevencreative/SKILL.md",
+      "sha256": "4f0cd55eddad9425a4e045f1c2cd732ddcb5a855cd48f7d4bf9bd32c2679669c"
+    },
+    "produzir-video-marketing": {
+      "guia": "skills/produzir-video-marketing/SKILL.md",
+      "fonte": "catalog/skills/produzir-video-marketing/SKILL.md",
+      "sha256": "b81a9e5b7d3371375f9d36223186d464ef29c9825481d82a8c33cb5607a04230"
+    },
+    "projetar-caixa-e-cenarios": {
+      "guia": "skills/projetar-caixa-e-cenarios/SKILL.md",
+      "fonte": "catalog/skills/projetar-caixa-e-cenarios/SKILL.md",
+      "sha256": "1ff808a94ae7e267138523bcf368da3ceaf7496ad97f691477dcf6733003e644"
+    },
+    "projetar-meta-semanal": {
+      "guia": "skills/projetar-meta-semanal/SKILL.md",
+      "fonte": "catalog/skills/projetar-meta-semanal/SKILL.md",
+      "sha256": "aaee4c59a0197472c6ab41307faf59c62d2326d7d7839891487ce875662a47c3"
+    },
+    "promover-variante-vencedora": {
+      "guia": "skills/promover-variante-vencedora/SKILL.md",
+      "fonte": "catalog/skills/promover-variante-vencedora/SKILL.md",
+      "sha256": "e17c3395e3af0e7125df782bd1f441b4b81e516b60781052bd9d6da20bb3ed98"
+    },
+    "promover-vps-de-contingencia": {
+      "guia": "skills/promover-vps-de-contingencia/SKILL.md",
+      "fonte": "catalog/skills/promover-vps-de-contingencia/SKILL.md",
+      "sha256": "5d8d1e95b52ddde91c32289e99a0406bbd7d184c7c9e466b79f7038af2cafbe0"
+    },
+    "proteger-stack-1-vps": {
+      "guia": "skills/proteger-stack-1-vps/SKILL.md",
+      "fonte": "catalog/skills/proteger-stack-1-vps/SKILL.md",
+      "sha256": "5bada28ea73ac7a9884b4311d1506943231c4124d54c9c30fb8770cc842bfba4"
+    },
+    "proteger-stack-2-vps": {
+      "guia": "skills/proteger-stack-2-vps/SKILL.md",
+      "fonte": "catalog/skills/proteger-stack-2-vps/SKILL.md",
+      "sha256": "ed9fdf6d84a7b1729c71e953850f51e33a5c20ca7e1952544b5d27acd4bea836"
+    },
+    "publicar-campanha-autorizada": {
+      "guia": "skills/publicar-campanha-autorizada/SKILL.md",
+      "fonte": "catalog/skills/publicar-campanha-autorizada/SKILL.md",
+      "sha256": "a22552b9b931ba702db842bad28263add4ffa9854ed163dc6202d6308ff1ddd4"
+    },
+    "publicar-em-comunidades": {
+      "guia": "skills/publicar-em-comunidades/SKILL.md",
+      "fonte": "catalog/skills/publicar-em-comunidades/SKILL.md",
+      "sha256": "6addea5058659dbf22c198f3d9c21db75fd105a860953ddba43c9ebbb5291132"
+    },
+    "publicar-facebook": {
+      "guia": "skills/publicar-facebook/SKILL.md",
+      "fonte": "catalog/skills/publicar-facebook/SKILL.md",
+      "sha256": "b7313e62ff066cb9749acf1bd1076fbf80c047e09b634f0545dadfaa0c01e7b5"
+    },
+    "publicar-instagram": {
+      "guia": "skills/publicar-instagram/SKILL.md",
+      "fonte": "catalog/skills/publicar-instagram/SKILL.md",
+      "sha256": "fb5bc437967ee1117407eccc6ed45929488558f8d26102d47100b90d326690ed"
+    },
+    "publicar-linkedin": {
+      "guia": "skills/publicar-linkedin/SKILL.md",
+      "fonte": "catalog/skills/publicar-linkedin/SKILL.md",
+      "sha256": "4308458ec1c35ab097d58f03077351100e2e3c61708feffcd3979bd64ab41768"
+    },
+    "publicar-tiktok": {
+      "guia": "skills/publicar-tiktok/SKILL.md",
+      "fonte": "catalog/skills/publicar-tiktok/SKILL.md",
+      "sha256": "86d902b7d43e9106e226b90020c83a7d8ddf953b017a59e3d0255016b32b9f09"
+    },
+    "publicar-youtube": {
+      "guia": "skills/publicar-youtube/SKILL.md",
+      "fonte": "catalog/skills/publicar-youtube/SKILL.md",
+      "sha256": "bd37d031e4c9eb74eb3dcd2444189e462030ca3ac2381967341c7feca5920a86"
+    },
+    "qualificar-lead-automaticamente": {
+      "guia": "skills/qualificar-lead-automaticamente/SKILL.md",
+      "fonte": "catalog/skills/qualificar-lead-automaticamente/SKILL.md",
+      "sha256": "197f06a3ba54ee7e8505c489f3027e8e5cd20172242dbe2ec908bcdf75ce7a74"
+    },
+    "qualificar-parceria-comercial": {
+      "guia": "skills/qualificar-parceria-comercial/SKILL.md",
+      "fonte": "catalog/skills/qualificar-parceria-comercial/SKILL.md",
+      "sha256": "8f628952ae4895e2dc9a40f9ace4c6efa921e67e9df801f239339387e12e8028"
+    },
+    "reconciliar-infra-terraform": {
+      "guia": "skills/reconciliar-infra-terraform/SKILL.md",
+      "fonte": "catalog/skills/reconciliar-infra-terraform/SKILL.md",
+      "sha256": "2a4ed62ef33e2424b7b507e9f66cc8a3135841adca5e48152518ecd65b34d03f"
+    },
+    "recuperar-pagamento-pendente": {
+      "guia": "skills/recuperar-pagamento-pendente/SKILL.md",
+      "fonte": "catalog/skills/recuperar-pagamento-pendente/SKILL.md",
+      "sha256": "829171b9bf47a2a6f3d5fbaca24ac523071566742e695d1579ea43f7b9e9f87e"
+    },
+    "redesenhar-interface": {
+      "guia": "skills/redesenhar-interface/SKILL.md",
+      "fonte": "catalog/skills/redesenhar-interface/SKILL.md",
+      "sha256": "28f54e85c93040b1b4bb8f4702690daf646535b32c4f542a3cb90eb24b87f364"
+    },
+    "redistribuir-verba-midia": {
+      "guia": "skills/redistribuir-verba-midia/SKILL.md",
+      "fonte": "catalog/skills/redistribuir-verba-midia/SKILL.md",
+      "sha256": "e9432612d93ebc8e76bb64445709aedfe28b7835b47d5974357d7677b588e835"
+    },
+    "refatorar-projeto": {
+      "guia": "skills/refatorar-projeto/SKILL.md",
+      "fonte": "catalog/skills/refatorar-projeto/SKILL.md",
+      "sha256": "fc8771b2e67ae097e9d1f03fc4b26436e9309988d484ddd4415c5c8a091e3a43"
+    },
+    "relatar-indicadores": {
+      "guia": "skills/relatar-indicadores/SKILL.md",
+      "fonte": "catalog/skills/relatar-indicadores/SKILL.md",
+      "sha256": "66d703aff986a090864af5132d929ef3d7fba70d196ebbe231a2541e0b15f37d"
+    },
+    "replanejar-meta-em-risco": {
+      "guia": "skills/replanejar-meta-em-risco/SKILL.md",
+      "fonte": "catalog/skills/replanejar-meta-em-risco/SKILL.md",
+      "sha256": "719f8d5758e376b21b77f60879fa867d65c76554ee8d83a067ec4e5697bf83e3"
+    },
+    "reportar-erro-zaip": {
+      "guia": "skills/reportar-erro-zaip/SKILL.md",
+      "fonte": "plugin/skills/reportar-erro-zaip/SKILL.md",
+      "sha256": "d2ec1a4272437eb75a7d52e5e1547be1ee48e7fd0d03a0cc3ac1224e49dca660"
+    },
+    "resolver-solicitacao-pos-venda": {
+      "guia": "skills/resolver-solicitacao-pos-venda/SKILL.md",
+      "fonte": "catalog/skills/resolver-solicitacao-pos-venda/SKILL.md",
+      "sha256": "377b3eb1c00eceed8de047c67f25fd145c5d0f15ccf776fd7f62f43579f2c08c"
+    },
+    "responder-duvida-produto": {
+      "guia": "skills/responder-duvida-produto/SKILL.md",
+      "fonte": "catalog/skills/responder-duvida-produto/SKILL.md",
+      "sha256": "d281a5dbf48318f9f642a6bbdc4a5376df6ec287befc78540495e07a14e6f574"
+    },
+    "responder-interacao-canal": {
+      "guia": "skills/responder-interacao-canal/SKILL.md",
+      "fonte": "catalog/skills/responder-interacao-canal/SKILL.md",
+      "sha256": "0b258ad73faa90d70f03ec01326f5b9809f2ed57654a4948d4532c16e1849763"
+    },
+    "resumir-consumo-servidor": {
+      "guia": "skills/resumir-consumo-servidor/SKILL.md",
+      "fonte": "catalog/skills/resumir-consumo-servidor/SKILL.md",
+      "sha256": "1fe773baf275e0fbb4806bb3e06f6a9cd19a9b44d6541772ebcd3cf79f568260"
+    },
+    "resumir-tarefas": {
+      "guia": "skills/resumir-tarefas/SKILL.md",
+      "fonte": "catalog/skills/resumir-tarefas/SKILL.md",
+      "sha256": "cc4f2bc0780d3f5ab4a9ced0d9c30dbee4c437de62f0ec47f31f9e9f3341231f"
+    },
+    "revisar-apresentacao-canva": {
+      "guia": "skills/revisar-apresentacao-canva/SKILL.md",
+      "fonte": "plugin/skills/revisar-apresentacao-canva/SKILL.md",
+      "sha256": "f3f90c8e65a9eca6917f3392d91ab19688c3d111240c6d9e6b70be479f0e77ca"
+    },
+    "revisar-contrato-comercial": {
+      "guia": "skills/revisar-contrato-comercial/SKILL.md",
+      "fonte": "catalog/skills/revisar-contrato-comercial/SKILL.md",
+      "sha256": "cdd6c4d5125389ffca3215f156c1fcfb53d241c04988ba8ed1a15104bfeeec4b"
+    },
+    "revisar-entrega": {
+      "guia": "skills/revisar-entrega/SKILL.md",
+      "fonte": "catalog/skills/revisar-entrega/SKILL.md",
+      "sha256": "51e00e0d7d0ffb6cb048274ca96c7c6ec2cfab43ca7032c0648d01a5627d537b"
+    },
+    "revisar-integracao-meta": {
+      "guia": "skills/revisar-integracao-meta/SKILL.md",
+      "fonte": "catalog/skills/revisar-integracao-meta/SKILL.md",
+      "sha256": "df22ad38bee4ee2e5abf0ff2658c5e958a3c4feb7c750f21acdee62a14a2781f"
+    },
+    "revisar-pr-github": {
+      "guia": "skills/revisar-pr-github/SKILL.md",
+      "fonte": "plugin/skills/revisar-pr-github/SKILL.md",
+      "sha256": "e5f6883e0557a9ddeb3c00475fe5527e4b1e625e20141df021fda70d3541958b"
+    },
+    "revisar-prontidao-site": {
+      "guia": "skills/revisar-prontidao-site/SKILL.md",
+      "fonte": "catalog/skills/revisar-prontidao-site/SKILL.md",
+      "sha256": "de5ba0153d7ff9341e6e2b5792d2dd5ec326c3e7b6896a7b9e2ec5642ca3dc20"
+    },
+    "revisar-seguranca-aplicacao": {
+      "guia": "skills/revisar-seguranca-aplicacao/SKILL.md",
+      "fonte": "catalog/skills/revisar-seguranca-aplicacao/SKILL.md",
+      "sha256": "285b4c2e64f3ee862beb204a2604dd8437fc3fa440954a86b08c9101343878cc"
+    },
+    "revisar-testes-agente-elevenlabs": {
+      "guia": "skills/revisar-testes-agente-elevenlabs/SKILL.md",
+      "fonte": "plugin/skills/revisar-testes-agente-elevenlabs/SKILL.md",
+      "sha256": "677590b19dc73759a7559ffa3847b56f311f46c1d7984346df8e6aa6539532c9"
+    },
+    "revisar-video-publicitario": {
+      "guia": "skills/revisar-video-publicitario/SKILL.md",
+      "fonte": "catalog/skills/revisar-video-publicitario/SKILL.md",
+      "sha256": "107a1ff7761357dd9f7ebba812a1530cbd2eb4566e9f88700e802cfed0dad95e"
+    },
+    "revogar-acesso-produto": {
+      "guia": "skills/revogar-acesso-produto/SKILL.md",
+      "fonte": "catalog/skills/revogar-acesso-produto/SKILL.md",
+      "sha256": "97d85893cca8764ce366eda198f4b5c03f637a4ada2748b2428ee71d273c3e90"
+    },
+    "segmentar-base-contatos": {
+      "guia": "skills/segmentar-base-contatos/SKILL.md",
+      "fonte": "catalog/skills/segmentar-base-contatos/SKILL.md",
+      "sha256": "0a90fe999a3349465667a93487779262ae3c54b70b43c2f9cb62fd30c9764a71"
+    },
+    "separar-comandos-consultas": {
+      "guia": "skills/separar-comandos-consultas/SKILL.md",
+      "fonte": "catalog/skills/separar-comandos-consultas/SKILL.md",
+      "sha256": "e11809a6aaf5774e378d11f19abe695febdd77bdca6ae62e19718defbdc8c9fa"
+    },
+    "sincronizar-documentos": {
+      "guia": "skills/sincronizar-documentos/SKILL.md",
+      "fonte": "catalog/skills/sincronizar-documentos/SKILL.md",
+      "sha256": "88d5c3c1be7ea3879cc3cf23648b8da6114d5e4a92e4ab5b2f8bda1eb501b177"
+    },
+    "sincronizar-lead-crm": {
+      "guia": "skills/sincronizar-lead-crm/SKILL.md",
+      "fonte": "catalog/skills/sincronizar-lead-crm/SKILL.md",
+      "sha256": "766f67df9c3f1df8ad1dc4eee9c9bef6b3894aa6cc38bad9b1169c6489a8c1c1"
+    },
+    "sintetizar-entrevistas": {
+      "guia": "skills/sintetizar-entrevistas/SKILL.md",
+      "fonte": "catalog/skills/sintetizar-entrevistas/SKILL.md",
+      "sha256": "3575bf7d4e3927e5e82a914de981153257d2b13d83f621e3eb7a122c52ea8170"
+    },
+    "squad-gestao-estrategia": {
+      "guia": "skills/squad-gestao-estrategia/SKILL.md",
+      "fonte": "catalog/skills/squad-gestao-estrategia/SKILL.md",
+      "sha256": "4a99f1040aff4358192ada0b2360564c5b7289042e7183cf3eeef497734ad17e"
+    },
+    "squad-gestao-financeiro": {
+      "guia": "skills/squad-gestao-financeiro/SKILL.md",
+      "fonte": "catalog/skills/squad-gestao-financeiro/SKILL.md",
+      "sha256": "32d79f1e711c9fdaa083048a305974017c84e6645f2a9e479e10632bf0fe4ce6"
+    },
+    "squad-gestao-juridico": {
+      "guia": "skills/squad-gestao-juridico/SKILL.md",
+      "fonte": "catalog/skills/squad-gestao-juridico/SKILL.md",
+      "sha256": "b85c60360f060ad0d852ba15432ccbd29902426825066ebd0c28360cd3f20d18"
+    },
+    "squad-gestao-payments-billing": {
+      "guia": "skills/squad-gestao-payments-billing/SKILL.md",
+      "fonte": "catalog/skills/squad-gestao-payments-billing/SKILL.md",
+      "sha256": "c7b169af661c3578a0d7bce9c3fcd3aeeb9d38bf71df2624b2dd9ae66c9e2458"
+    },
+    "squad-growth-aquisicao": {
+      "guia": "skills/squad-growth-aquisicao/SKILL.md",
+      "fonte": "catalog/skills/squad-growth-aquisicao/SKILL.md",
+      "sha256": "e3f846abb381cd059a44b1ee09dc2a888c9cd2aca8a36fc06e21cbe4f01cd792"
+    },
+    "squad-growth-conteudo": {
+      "guia": "skills/squad-growth-conteudo/SKILL.md",
+      "fonte": "catalog/skills/squad-growth-conteudo/SKILL.md",
+      "sha256": "70a3788159e8f317efe925ca558a29077f5988a1f3be3b9f71f66932c6847079"
+    },
+    "squad-growth-revops": {
+      "guia": "skills/squad-growth-revops/SKILL.md",
+      "fonte": "catalog/skills/squad-growth-revops/SKILL.md",
+      "sha256": "7294ba33dc227b4c4ea820db893d785655c0d8e01caae978db23063388e31928"
+    },
+    "squad-growth-vendas": {
+      "guia": "skills/squad-growth-vendas/SKILL.md",
+      "fonte": "catalog/skills/squad-growth-vendas/SKILL.md",
+      "sha256": "ef29e0cc4b27bfbd03e632d626d80e176d4a978ae4f6a96df4e4453e500d6267"
+    },
+    "squad-operacoes-clientes": {
+      "guia": "skills/squad-operacoes-clientes/SKILL.md",
+      "fonte": "catalog/skills/squad-operacoes-clientes/SKILL.md",
+      "sha256": "6a5cd55abaf5cb0a1a76e968be087950ead83130534613b2308e369fd85f4160"
+    },
+    "squad-operacoes-entrega": {
+      "guia": "skills/squad-operacoes-entrega/SKILL.md",
+      "fonte": "catalog/skills/squad-operacoes-entrega/SKILL.md",
+      "sha256": "d0ed692c93dcc05072efae56cc1bc4949d5179850b62f3769198c9d25f2ef3b8"
+    },
+    "squad-operacoes-pessoas": {
+      "guia": "skills/squad-operacoes-pessoas/SKILL.md",
+      "fonte": "catalog/skills/squad-operacoes-pessoas/SKILL.md",
+      "sha256": "e59a08533748d88adbb7983f6fe70c2910acf778820b1879802298404935267c"
+    },
+    "squad-operacoes-qualidade": {
+      "guia": "skills/squad-operacoes-qualidade/SKILL.md",
+      "fonte": "catalog/skills/squad-operacoes-qualidade/SKILL.md",
+      "sha256": "54a30b312d511bb703f34050991f72c93e6e1065d7c12b29b7f22f6514c18d63"
+    },
+    "squad-produto-branding": {
+      "guia": "skills/squad-produto-branding/SKILL.md",
+      "fonte": "catalog/skills/squad-produto-branding/SKILL.md",
+      "sha256": "492238b028fa8292388d41e39958c02007c28b1d2e94152294a6b0e40b3f48a7"
+    },
+    "squad-produto-experiencia": {
+      "guia": "skills/squad-produto-experiencia/SKILL.md",
+      "fonte": "catalog/skills/squad-produto-experiencia/SKILL.md",
+      "sha256": "2bae389f8cd22c213b9c3666ba4e9d18787ad1b008045b0dc7793e09e4809939"
+    },
+    "squad-produto-portfolio": {
+      "guia": "skills/squad-produto-portfolio/SKILL.md",
+      "fonte": "catalog/skills/squad-produto-portfolio/SKILL.md",
+      "sha256": "752d04803ab8bbe66b920b3fef89d63d4d5dd0cde6f9125a305a008ffe2c4277"
+    },
+    "squad-produto-retencao": {
+      "guia": "skills/squad-produto-retencao/SKILL.md",
+      "fonte": "catalog/skills/squad-produto-retencao/SKILL.md",
+      "sha256": "6fcbd7a0f165ad2d7840e9c44b0599cea0272ebc35bf31e1105d402f0ea6f02a"
+    },
+    "squad-tecnologia-dados": {
+      "guia": "skills/squad-tecnologia-dados/SKILL.md",
+      "fonte": "catalog/skills/squad-tecnologia-dados/SKILL.md",
+      "sha256": "5dc4e3241b810608f89c751e842efc0d0c744a2de53352a2e31020705750f449"
+    },
+    "squad-tecnologia-engenharia": {
+      "guia": "skills/squad-tecnologia-engenharia/SKILL.md",
+      "fonte": "catalog/skills/squad-tecnologia-engenharia/SKILL.md",
+      "sha256": "b1b360cf77e7bb17054f050c383e837f100f9a0a6d4e8dc1be929dbd977a58e8"
+    },
+    "squad-tecnologia-infra": {
+      "guia": "skills/squad-tecnologia-infra/SKILL.md",
+      "fonte": "catalog/skills/squad-tecnologia-infra/SKILL.md",
+      "sha256": "367457dcfff3d4f1afcbe6b192ebbbb8cd81e9a3bbc1c592e493454f7ad86a2a"
+    },
+    "squad-tecnologia-plataforma": {
+      "guia": "skills/squad-tecnologia-plataforma/SKILL.md",
+      "fonte": "catalog/skills/squad-tecnologia-plataforma/SKILL.md",
+      "sha256": "3e39930cd3e968f2a57dd175b740c21683b8d4de7797b29abdf4739f1c158bc7"
+    },
+    "submeter-template-aprovacao-meta": {
+      "guia": "skills/submeter-template-aprovacao-meta/SKILL.md",
+      "fonte": "catalog/skills/submeter-template-aprovacao-meta/SKILL.md",
+      "sha256": "1e12fd4d01030944fe3f10f59b7e1425ac57505d462265b787b262b43b07024a"
+    },
+    "testar-capacidade-servidor": {
+      "guia": "skills/testar-capacidade-servidor/SKILL.md",
+      "fonte": "catalog/skills/testar-capacidade-servidor/SKILL.md",
+      "sha256": "09a13a05afd349de2c38a58126662caa71efb9b8e19f5d26fb29d2953b42bd2d"
+    },
+    "testar-usabilidade-prototipo": {
+      "guia": "skills/testar-usabilidade-prototipo/SKILL.md",
+      "fonte": "catalog/skills/testar-usabilidade-prototipo/SKILL.md",
+      "sha256": "c11476b02b9bc2dc7ba1250a1b9940806ab888fb537a09eec6845086833e11a4"
+    },
+    "transferir-atendimento-humano": {
+      "guia": "skills/transferir-atendimento-humano/SKILL.md",
+      "fonte": "catalog/skills/transferir-atendimento-humano/SKILL.md",
+      "sha256": "183284eb8389f757dd60c6a97086a03e1e2b9fa3d991bef730949fa420499e0a"
+    },
+    "transformar-conversas-em-melhorias": {
+      "guia": "skills/transformar-conversas-em-melhorias/SKILL.md",
+      "fonte": "catalog/skills/transformar-conversas-em-melhorias/SKILL.md",
+      "sha256": "abe77fb5f716e0cf99ed688d8e99b6da240fbf6414d779865d7fd8cbc41ff849"
+    },
+    "transformar-video-longo-em-shorts": {
+      "guia": "skills/transformar-video-longo-em-shorts/SKILL.md",
+      "fonte": "catalog/skills/transformar-video-longo-em-shorts/SKILL.md",
+      "sha256": "0fb30b224d3d6628c11c6251b1f4778919e959aec7a2db21ccbeb35c8f6fbe06"
+    },
+    "triar-achados-daybreak": {
+      "guia": "skills/triar-achados-daybreak/SKILL.md",
+      "fonte": "plugin/skills/triar-achados-daybreak/SKILL.md",
+      "sha256": "610070c6b0799d889535450c4bfc12e335e39cfabaf8383e90fe95c27a2a9a37"
+    },
+    "triar-caixa-omnichannel": {
+      "guia": "skills/triar-caixa-omnichannel/SKILL.md",
+      "fonte": "catalog/skills/triar-caixa-omnichannel/SKILL.md",
+      "sha256": "8cfb7c41a89ab45de06956950449cb54fd00055fe5fb8e1f6a18be73ffc86696"
+    },
+    "validar-elegibilidade-contato": {
+      "guia": "skills/validar-elegibilidade-contato/SKILL.md",
+      "fonte": "catalog/skills/validar-elegibilidade-contato/SKILL.md",
+      "sha256": "eba7de35f1a463ec35742842f1a225e0eea4ae060311d0d44f074a9951d8b5e8"
+    },
+    "validar-instalacao-zaip-aios": {
+      "guia": "skills/validar-instalacao-zaip-aios/SKILL.md",
+      "fonte": "catalog/skills/validar-instalacao-zaip-aios/SKILL.md",
+      "sha256": "f5f0e7c8867a674e573146fdd05c383218e74bd0d442c9834005f032ef1ff7d1"
+    },
+    "validar-tracking-ponta-a-ponta": {
+      "guia": "skills/validar-tracking-ponta-a-ponta/SKILL.md",
+      "fonte": "catalog/skills/validar-tracking-ponta-a-ponta/SKILL.md",
+      "sha256": "64733713f1aed5fe20899ba2aa8ed838f0fc99cd1bf3cf9f2a40a3f873129080"
+    }
+  }
+}

@@ -29,9 +29,12 @@ def inventory(archive):
                 dependencies[name] = {k: package[k] for k in ("dependencies", "devDependencies") if k in package}
             elif name.endswith("/requirements.txt"):
                 dependencies[name] = z.read(name).decode().splitlines()
+        runtime = {"python": ">=3.11", "modules": "stdlib"}
+        if "skills/ativar-operacao-autonoma/scripts/owner.py" in files:
+            runtime["optional"] = {"protected_executor": ["cryptography (Ed25519)"]}
         return {"plugin": manifest["name"], "version": manifest["version"],
                 "archive_sha256": sha256(archive.read_bytes()).hexdigest(), "files": files,
-                "runtime": {"python": ">=3.11", "modules": "stdlib"}, "bundled_manifests": dependencies}
+                "runtime": runtime, "bundled_manifests": dependencies}
 
 
 def verify(artifact, signature):

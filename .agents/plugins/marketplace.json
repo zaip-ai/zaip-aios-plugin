@@ -2,10 +2,10 @@
   "name": "zaip-aios",
   "plugins": [
     {
-      "name": "zaip-aios-plugin-mcp",
+      "name": "zaip-aios-plugin",
       "source": {
         "source": "local",
-        "path": "./plugins/zaip-aios-plugin-mcp"
+        "path": "./plugins/zaip-aios-plugin"
       },
       "policy": {
         "installation": "AVAILABLE",

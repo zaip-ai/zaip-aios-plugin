@@ -1,0 +1,18 @@
+---
+name: desenhar-arquitetura
+description: "Compare alternativas de módulos, interfaces e dependências para uma mudança arquitetural ancorada no projeto existente."
+---
+
+# Desenhar a arquitetura de uma mudança
+
+Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+
+Consulte `.agents/context/technology/architecture/`, `.agents/context/technology/development/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+
+Aplique o método desta edição em [Arquitetura de software](./references/zaip/arquitetura.md), [Stack e convenções de desenvolvimento](./references/zaip/desenvolvimento.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
+
+Mapeie uma jornada de ponta a ponta e o código que hoje detém cada responsabilidade. Identifique a força que motiva a mudança, como necessidade de isolamento, latência ou autonomia de evolução. Desenhe a opção mínima viável e uma alternativa relevante. Para cada uma, registre custo de migração, dependência nova e modo de falha.
+
+Entregue o desenho com limites, direção das chamadas, propriedade dos dados e primeiro incremento verificável. Registre decisões importantes com contexto, opção escolhida e condição que justificaria revê-la. Use restrições fornecidas pela equipe e marque volumes, custos e requisitos ainda desconhecidos.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

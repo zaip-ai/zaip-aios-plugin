@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- ZAIP dashboard -->
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' file:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src blob:; frame-src file:">
+<meta name="zaip-template" content="__TEMPLATE__">
+<link rel="stylesheet" href="../../.local/dashboard/revision.css">
+<link rel="icon" type="image/png" sizes="40x40" href="data:image/png;base64,__FAVICON__">
+<title>Dashboard ZAIP AIOS</title>
+<style>__STYLE__</style></head>
+<body>
+<div class="railHead">
+<img class="wordmark" alt="Zaip" src="data:image/png;base64,__LOGO__" width="66" height="36">
+<img class="monogram" alt="Zaip" src="data:image/png;base64,__ICON__" width="54" height="54">
+<button id="rail" aria-controls="sidebar" type="button"></button>
+</div>
+<header><div class="identity"><div class="row"><strong>Dashboard ZAIP AIOS</strong><span id="repo"></span></div><small id="stamp"></small></div>
+<div class="toolbar" id="toolbar"></div></header>
+<nav id="sidebar" aria-label="Dashboard"></nav>
+<main>
+<div id="context" class="row spread"><h1 id="title" class="company"></h1><div class="topFilter"></div></div>
+<small id="sync" role="status"></small>
+<div id="menu" hidden></div>
+<div id="notice" role="status"></div>
+<section id="metrics"></section>
+<div class="row" id="tools"></div>
+<section id="view"></section>
+<footer id="foot"></footer>
+</main>
+<div id="startup" role="status">Preparando o painel local… <progress></progress></div>
+<script>
+'use strict'
+void (async()=>{
+__SCRIPT__
+})().catch(e=>{
+ const note=document.getElementById('startup')||document.getElementById('notice')
+ note.textContent='Não foi possível abrir os dados locais. Peça ao Codex para executar o setup do ZAIP-AIOS nesta pasta.'
+ console.error(e)
+})
+</script></body></html>

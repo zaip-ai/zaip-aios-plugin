@@ -1,0 +1,12 @@
+{
+  "id": "weekly-revenue",
+  "metric": "net-revenue",
+  "unit": "BRL",
+  "target": null,
+  "owner": "John",
+  "source": "",
+  "status": "draft",
+  "approval": "",
+  "start": "",
+  "end": ""
+}

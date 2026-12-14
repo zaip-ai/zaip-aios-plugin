@@ -1,0 +1,312 @@
+const linkedWork=new Map(all.filter(x=>!x._group).map(x=>[x.tipo+':'+x.id,x]))
+const linkedMemory=new Map(P.memories.filter(x=>!x._group).map(x=>[x.file,x]))
+const workPool=()=>[...linkedWork.values()]
+const taskPool=()=>[...taskById.values()]
+const memoryPool=()=>[...linkedMemory.values()]
+const lookup=(kind,id)=>id&&workPool().find(x=>x.tipo===kind&&x.id===id)
+const knownSpec=r=>lookup('spec',r.spec)
+const knownPrd=r=>lookup('prd',r.prd||knownSpec(r)?.prd)
+const related=r=>r.tipo==='prd'?taskPool().filter(x=>knownSpec(x)?.prd===r.id):taskPool().filter(x=>x.spec===r.id)
+const docName=r=>r.title||r.id
+// Use the same links for the conversation badge and the tasks in its detail.
+const taskById=new Map(tasks.filter(x=>!x._group).map(r=>[r.id,r])),chatTasks=new Map()
+for(const {chat,task} of [...tasks.map(r=>({chat:r.chat,task:r.id})),...P.memories]){
+ if(!chat||!task)continue
+ if(!chatTasks.has(chat))chatTasks.set(chat,new Set())
+ chatTasks.get(chat).add(task)
+}
+function workStatus(r){
+ if(!r)return
+ // The queue can project a ready task as blocked or an active one as under review.
+ if(r.coluna==='Planejamento'&&r.estado==='Rascunho')return 'Rascunho'
+ if(stages.includes(r.coluna))return r.coluna
+ const raw=r.estado||r.attempts?.at(-1)?.fase||r.moves?.at(-1)?.estado
+ return ({'Pronto':'Pronto para Executar','Em execução':'Execução','Em verificação':'Verificação'})[raw]||raw
+}
+function memoryStatus(x){
+ if(x.task)return workStatus(taskById.get(x.task))
+ if(x.kind!=='conversations'||!chatTasks.has(x.chat))return x.status
+ const states=new Set([...chatTasks.get(x.chat)].map(id=>workStatus(taskById.get(id))))
+ const attention=['Bloqueado','Falhado','Execução','Verificação','Pronto para Executar','Planejamento','Definição','Rascunho']
+ const active=attention.find(k=>states.has(k))
+ if(active)return active
+ if([...states].every(k=>k==='Concluído'||k==='Cancelado'))return states.has('Concluído')?'Concluído':'Cancelado'
+}
+function taskLink(p,r){
+ link(p,docName(r),r.id+' · '+(r.owner||type(r)),()=>detail(r),workStatus(r))
+}
+function query(p,placeholder,change){
+ const x=el(p,'input');x.type='search';x.placeholder=x.ariaLabel=placeholder;x.value=state.q
+ x.oninput=()=>{state.q=x.value;change()};return x
+}
+function copy(p,label,value){
+ const b=btn(p,label,async()=>{
+ try{await navigator.clipboard.writeText(value);b.querySelector('span').textContent=t('Copiado','Copied')}
+ catch{if(!b.isConnected)return;const {body}=popup(label,null,'compact');const x=el(body,'textarea');x.value=value;x.select()}
+ },'','copy')
+}
+function documentView(row){
+ const {body}=popup(docName(row),row.arquivo,'reader')
+ if(row.truncated)text(body,t('Prévia limitada. Consulte o arquivo original para ler o restante.','Limited preview. Open the original file to read the rest.'),'warn')
+ copy(body,t('Copiar caminho','Copy path'),row.arquivo)
+ el(body,'pre','',row.body)
+}
+function detail(r){
+ if(!r)return
+ const key=r.tipo+':'+r.id
+ if(revisitPopup(key))return
+ if(rowSources.has(r)&&!hydrated.has(r))return loadTrace(r,detail)
+ if(r.tipo!=='task')return documentDetail(r,key)
+ const {m,body,h}=popup(t('Carregando rastreabilidade','Loading trace'),r.id,'trace',key)
+ body.ariaBusy='true'
+ for(const n of [4,4,6]){
+  const a=box(body,n===6?'steps':'stats')
+  for(let j=0;j<n;j++)box(a,'skeleton')
+ }
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!m.open||!body.isConnected)return
+  const title=h.querySelector('h2')
+  title.textContent=docName(r);title.title=docName(r)
+  h.querySelector('small').remove()
+  const links=box(title.parentNode,'row traceLinks')
+  el(links,'span','tiny',t('Rastreabilidade','Traceability'))
+  copy(links,r.id,r.id)
+  btn(links,t('Mapa de vínculos','Relationship map'),()=>traceMap(r),'','trace')
+  for(const [label,obj] of [['PRD',knownPrd(r)],['SPEC',knownSpec(r)]]){
+   if(obj)btn(links,label+' · '+obj.id,()=>detail(obj),'','arrow').title=docName(obj)
+   else small(links,label+' · '+((label==='PRD'?knownSpec(r)?.prd:r.spec)||t('Sem vínculo','Not linked')))
+  }
+  m.setAttribute('aria-label',docName(r))
+  body.replaceChildren();body.ariaBusy='false'
+  trace(body,r)
+ }))
+}
+function documentDetail(r,key){
+ const {body}=popup(docName(r),type(r)+' · '+stage(r.coluna)+' · '+r.id,'',key)
+ const rows=related(r),count=rows.filter(x=>x.coluna==='Concluído').length
+ const buttons=box(body,'row spread')
+ btn(buttons,t('Ler documento','Read document'),()=>documentView(r),'','book')
+ copy(buttons,t('Copiar ID','Copy ID'),r.id)
+ if(knownPrd(r))link(body,t('Voltar ao PRD','Back to PRD'),docName(knownPrd(r)),()=>detail(knownPrd(r)),workStatus(knownPrd(r)))
+ const a=box(body,'stats');stat(a,t('Tarefas','Tasks'),rows.length);stat(a,t('Concluídas','Completed'),count);stat(a,t('Progresso','Progress'),percent(count,rows.length))
+ if(rows.length)progress(body,count*100/rows.length)
+ if(r.aviso)text(body,r.aviso,'warn')
+ if(r.tipo==='prd'){
+  el(body,'h3','',t('SPECs deste PRD','Specs in this PRD'))
+  const g=box(body,'grid')
+  for(const spec of workPool().filter(x=>x.tipo==='spec'&&x.prd===r.id)){
+   link(g,docName(spec),spec.id+' · '+spec.tasks_concluidas+'/'+spec.tasks+' '+t('tarefas','tasks'),()=>detail(spec),workStatus(spec))
+  }
+  if(!g.children.length)empty(g)
+ }
+ const filters=box(body,'fields'),q=field(filters,t('Buscar tarefa','Find a task'))
+ const f=pick(filters,{'':t('Todos os estados','All statuses'),...Object.fromEntries(stages.map(k=>[k,stage(k)]))},'',draw,t('Estado','Status'))
+ const list=box(body,'listing')
+ function draw(){list.replaceChildren();for(const x of rows.filter(x=>(!f.value||x.coluna===f.value)&&match([x.id,x.title,x.spec],q.value)))taskLink(list,x)
+ if(!list.children.length)empty(list,t('Nenhuma tarefa correspondente.','No matching tasks.'))}
+ q.oninput=draw;draw()
+}
+function memoryLinks(r){
+ const chatIds=new Set([r.chat,...memoryPool().filter(x=>x.task===r.id).map(x=>x.chat)].filter(Boolean))
+ return memoryPool().filter(x=>x.task===r.id||(x.kind==='conversations'&&chatIds.has(x.chat)))
+}
+function trace(p,r){
+ const spec=knownSpec(r),prd=knownPrd(r),mem=memoryLinks(r)
+ const linked=mem.filter(x=>x.kind==='decisions'),chats=mem.filter(x=>x.kind==='conversations')
+ const attempts=r.attempts||[],proof=attempts.flatMap(x=>Object.entries(x.proof)),files=attempts.flatMap(x=>x.refs)
+ const decisions=linked.length?linked.map(x=>[x.text,x.file,()=>memoryView(x),memoryStatus(x)]):r.decision?.resultado?[[r.decision.resultado,r.decision.por+' · '+r.decision.fundamento]]:[]
+ const docs=x=>x?[[docName(x),x.arquivo,()=>detail(x),workStatus(x)]]:[]
+ const steps=[
+  [t('Definição','Definition'),t('Requisitos e PRD','Requirements and PRD'),docs(prd)],
+  [t('Planejamento','Planning'),t('SPEC e dependências','Spec and dependencies'),[...docs(spec),...r.depende.map(id=>{const item=lookup('task',id);return [id,item?.title||t('Referência ausente','Missing link'),item?()=>detail(item):null,workStatus(item)]})]],
+  [t('Execução','Execution'),t('Tentativas e conversas','Attempts and conversations'),[
+   ...attempts.map(x=>[x.executor+' · '+dt(x.inicio,true),[x.estado||x.fase,x.atividade,x.resultado,x.proximo].filter(Boolean).join(' · ')]),
+   ...chats.map(x=>[x.text,x.file,()=>memoryView(x),memoryStatus(x)])]],
+  [t('Decisões','Decisions'),t('Motivos e responsáveis','Reasons and owners'),decisions],
+  [t('Verificação','Verification'),t('Critérios e verificações','Criteria and checks'),r.criteria.map(k=>[k,attempts.at(-1)?.proof[k]||t('Aguardando comprovação','Awaiting evidence')])],
+  [t('Evidências','Evidence'),t('Entregas, análises e arquivos','Deliveries, analyses and files'),[
+    ...proof,...files.map(f=>[f,t('Referência registrada','Recorded reference')]),
+    ...mem.filter(x=>['deliveries','analyses'].includes(x.kind)).map(x=>[x.text,x.file,()=>memoryView(x),memoryStatus(x)])]]
+ ]
+ const first=box(p,'stats')
+ stat(first,t('Criada em','Created'),dt(r.created,true));stat(first,t('Estado','Status'),stage(r.coluna),r.priority||type(r))
+ stat(first,t('Responsável','Owner'),r.owner||'—',r.area);stat(first,t('Prazo','Deadline'),dt(r.due))
+ const summary=box(p,'stats'),done=steps.filter((x,i)=>i===4?proof.length||r.moves.some(m=>m.estado==='Verificação'):x[2].length).length
+ stat(summary,t('Etapas com registro','Recorded stages'),done+' / 6')
+ stat(summary,t('Tentativas','Attempts'),attempts.length)
+ stat(summary,t('Critérios com prova','Criteria with proof'),r.criteria.filter(k=>attempts.at(-1)?.proof[k]).length+' / '+r.criteria.length)
+ stat(summary,t('Memórias vinculadas','Linked records'),mem.length)
+ const bands=box(p,'steps')
+ steps.forEach(([title,desc,records],i)=>{
+  const b=btn(bands,'',()=>{
+   const {body}=popup(title,desc+' · '+r.id,'reader')
+   if(!records.length)empty(body,t('Nenhum vínculo registrado para esta etapa.','No recorded link for this stage.'))
+   for(const [name,info,open,status] of records){
+    if(open)link(body,name,info,open,status)
+    else{const a=box(body);el(a,'h3','',name);text(a,info,'reading muted')}
+   }
+  },'step')
+  b.style.setProperty('--tone',['#b8a0ff','#85adff','#ffe083','#ffae68','#ff8389','#64e6bd'][i])
+  el(b,'strong','',String(i+1).padStart(2,'0'));el(b,'b','',title);text(b,desc,'muted')
+  small(b,records.length+' · '+t('Ver etapa','View stage')+' →')
+ })
+ const history=card(p,t('Histórico da tarefa','Task history'),r.body)
+ if(r.aviso)text(history,r.aviso,'warn')
+ for(const m of r.moves){const a=box(history,'row sep');badge(a,stage(m.estado),tone(m.estado));small(a,dt(m.em,true))}
+ small(history,r.arquivo)
+}
+function memoryView(x){
+ const key='memory:'+x.file
+ if(revisitPopup(key))return
+ if(rowSources.has(x)&&!hydrated.has(x))return loadTrace(x,memoryView)
+ const {body}=popup(kinds()[x.kind],dt(x.at,true),'reader',key)
+ text(body,x.text,'reading');el(body,'div','mono muted',x.file);copy(body,t('Copiar caminho','Copy path'),x.file)
+ if(x.task&&lookup('task',x.task))taskLink(body,lookup('task',x.task))
+ if(!x.chat)return
+ const same=memoryPool().filter(m=>m.chat===x.chat&&m.file!==x.file)
+ if(x.kind==='conversations'){
+  const ids=chatTasks.get(x.chat)
+  if(ids)for(const row of taskPool())if(ids.has(row.id))taskLink(body,row)
+  feed(body,same)
+ }else{
+  const chat=same.find(m=>m.kind==='conversations')
+  if(chat)link(body,t('Conversa de origem','Source conversation'),chat.text,()=>memoryView(chat),memoryStatus(chat))
+  else small(body,t('Conversa','Conversation')+' · '+x.chat)
+ }
+}
+// Percorre as páginas filtradas sem manter todos os registros descompactados.
+function csvExport(filename,columns,values){
+ const title=t('Exportar CSV','Export CSV')
+ const button=btn($('tools'),title,save,'primary','download')
+ button.id='exportCsv'
+ const label=button.querySelector('span')
+ const invalidDates=()=>!!$('context').querySelector('[aria-invalid=true]')
+ const separator=en()?',':';'
+ const quote=x=>{let value=String(x??'');if(/^\s*[=+@-]/.test(value))value="'"+value;return '"'+value.replaceAll('"','""')+'"'}
+ const line=row=>row.map(quote).join(separator)
+ let selection
+ async function save(){
+  const current=selection
+  const valid=()=>button.isConnected&&selection===current
+  button.disabled=true
+  label.textContent=t('Exportando…','Exporting…')
+  try{
+   await prepareParents(current.rows)
+   const parts=['\uFEFF',line(columns)]
+   let batch=[]
+   for await(const row of scan(current.rows,null,valid)){
+    if(current.test&&!current.test(row))continue
+    batch.push('\r\n'+line(values(row)))
+    if(batch.length===1000){
+     parts.push(new Blob([batch.join('')]))
+     batch=[]
+    }
+   }
+   if(valid()&&!invalidDates()){
+    parts.push(batch.join(''))
+    download(filename,new Blob(parts),'text/csv;charset=utf-8')
+   }
+  }catch{
+   if(valid())pageError($('notice'),()=>{$('notice').replaceChildren();button.click()})
+  }finally{
+   if(valid()){button.disabled=invalidDates();label.textContent=title}
+  }
+ }
+ return (rows,test=null)=>{
+  selection={rows,test}
+  button.disabled=!rows.length||invalidDates()
+  label.textContent=title
+ }
+}
+// The same four stages stay visible even when empty. A status filter opens its result.
+const defaultLanes=new Set(['Pronto para Executar','Execução','Verificação','Concluído'])
+function arrangeLanes(target){
+ const lanes=[...target.children]
+ for(const lane of lanes){
+  const open=lane.dataset.open
+  const expanded=lanes.length===1||(open?open==='yes':defaultLanes.has(stages[lane.dataset.stage]))
+  lane.classList.toggle('folded',!expanded)
+  const toggle=lane.firstElementChild
+  toggle.setAttribute('aria-expanded',String(expanded))
+  toggle.disabled=lanes.length===1
+  toggle.title=(expanded?t('Recolher','Collapse'):t('Expandir','Expand'))+' · '+stage(stages[lane.dataset.stage])
+  lane.lastElementChild.hidden=!expanded
+ }
+}
+function board(traceOnly=false){
+ const toolbar=$('tools')
+ if(!traceOnly)seg(toolbar,{board:'Kanban',list:t('Lista','List')},state.list?'list':'board',x=>{state.list=x==='list';render()})
+ const panel=box(v,'card stack board')
+ const inputs=box(panel,'boardInputs')
+ const search=query(inputs,t('Buscar por nome, ID, área ou responsável','Search name, ID, department or owner'),draw)
+ search.title=t('Use #ID para abrir pelo identificador exato.','Use #ID for an exact identifier.')
+ const f=pick(inputs,{'':t('Todos os estados','All statuses'),...Object.fromEntries(stages.map(k=>[k,stage(k)]))},state.stage,x=>{state.stage=x;draw()},t('Estado','Status'))
+
+ const setExport=csvExport('ZAIP-AIOS.csv',
+  ['ID',t('Título','Title'),t('Tipo','Type'),t('Estado','Status'),'SPEC','PRD',t('Responsável','Owner'),t('Prazo','Deadline'),t('Arquivo','File')],
+  r=>[r.id,r.title,type(r),stage(r.coluna),r.spec,parentId(r),r.owner,r.due,r.arquivo])
+ if(!traceOnly)seg(panel,{'':t('Tudo','All'),task:t('Tarefas','Tasks'),single:t('Tarefa avulsa','Standalone'),prd:'PRDs',spec:'SPECs'},state.type,x=>{state.type=x;render()})
+ const target=box(panel,'')
+ function draw(){
+  target.replaceChildren();target.scrollTo(0,0)
+  const subset=matchRows(traceOnly?tasks:all).filter(x=>(traceOnly||!state.type||x.tipo===state.type||state.type==='single'&&x.tipo==='task'&&!x.spec)
+    &&(!f.value||x.coluna===f.value) )
+  setExport([])
+  target.className='listing'
+  filtered(target,subset,search.value,paint)
+ }
+ function paint(subset){
+  setExport(subset)
+  if(state.list||traceOnly){
+   target.className='listing'
+   if(archived(subset))return paged(target,subset,50,(host,page)=>{for(const x of page)taskLink(host,x)})
+   let offset=0
+   function more(){
+    for(const x of subset.slice(offset,offset+24))taskLink(target,x)
+    offset+=24
+    if(offset<subset.length){const b=btn(target,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
+   }
+   more();if(!subset.length)empty(target)
+   return
+  }
+  target.className='lanes'
+  if(!subset.length){empty(target);return}
+  for(const k of stages){
+   if(f.value&&k!==f.value)continue
+   const set=subset.filter(x=>x.coluna===k),lane=box(target,'lane')
+   lane.dataset.stage=stages.indexOf(k)
+   lane.style.setProperty('--tone',tone(k))
+   const h=btn(lane,'',()=>{
+    lane.dataset.open=lane.classList.contains('folded')?'yes':'no'
+    arrangeLanes(target)
+    if(!lane.classList.contains('folded')&&target.clientWidth>=600)h.scrollIntoView({block:'nearest',inline:'nearest'})
+   },'laneTitle')
+   el(h,'span','',stage(k));badge(h,compact(weight(set)),tone(k)).title=fmt(weight(set));icon(h,'down',15)
+   const list=box(lane,'listing')
+   if(!set.length)empty(list,t('Sem itens','No items'))
+   function job(host,r){
+     const b=btn(host,'',()=>detail(r),'job'),tags=box(b,'tags')
+     badge(tags,type(r),tone(k));if(r.priority)badge(tags,r.priority,'#ffb86b')
+     el(b,'b','',docName(r));el(b,'div','mono',r.id)
+     if(r.tipo!=='task'){small(b,r.tasks_concluidas+'/'+r.tasks+' '+t('tarefas','tasks'));progress(b,r.tasks?r.tasks_concluidas/r.tasks*100:0)}
+     if(r.aviso)small(b,r.aviso)
+     const info=box(b,'row sep spread');small(info,r.owner||r.area||r.prd||stage(k));small(info,dt(r.at))
+     if(r.due)badge(b,t('Prazo','Due')+' · '+dt(r.due),'#ffbe75')
+   }
+   if(archived(set)){
+    paged(list,set,20,(host,page)=>{for(const r of page)job(host,r)})
+    continue
+   }
+   let n=0
+   function more(){
+    for(const r of set.slice(n,n+20))job(list,r)
+    n+=20
+    if(n<set.length){const b=btn(list,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
+   }
+   more()
+  }
+  arrangeLanes(target)
+  target.scrollLeft=0
+ }
+ draw()
+}

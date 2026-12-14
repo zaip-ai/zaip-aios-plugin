@@ -1,0 +1,30 @@
+---
+name: criar-roteiro-comercial
+description: "Escreva uma conversa utilizável de prospecção, descoberta, demonstração ou retomada."
+---
+
+# Criar roteiro de conversa comercial
+
+Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+
+Consulte `.agents/context/growth/sales/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+
+Aplique o método desta edição em [Playbook de vendas](./references/zaip/vendas.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
+
+## Escolher o modo uma única vez
+
+Identifique finalidade, projeto, empresa e eventual período ou versão. Confira primeiro caminho indicado, memória empresarial e fontes locais, inclusive sob outros nomes. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
+
+Escolha a skill pelo estado verificado no mesmo chat. Preserve pedido, destino, evidência e restrições. Execute sem devolver o pedido. Antes de gravar, releia o destino, preserve e concilie mudanças concorrentes. Orientação é só leitura.
+
+Se localizar o mesmo material, aplique `atualizar-roteiro-comercial` no mesmo chat. Ao gravar, use criação exclusiva para um destino novo. Se o estado mudar, preserve a mudança concorrente. Uma nova variante pedida pode ter um destino próprio. Quando o material já atende ao pedido, reutilize-o sem regravar.
+
+## Método e entrega
+
+Defina a etapa, quem fala, o que já se sabe, a permissão para conversar e a decisão que se busca. Escreva uma abertura curta, perguntas, exemplos de escuta ativa e transições. Inclua ramificações para interesse, falta de contexto, objeção e pedido de não prosseguir.
+
+Entregue o roteiro com linguagem falada e dois exemplos de conversa plausíveis, encerrando com a ação combinada. Na atualização, compare com objeções observadas e troque apenas falas que perderam aderência.
+
+Aplique o roteiro configurável do guia de Vendas conforme a etapa e a evidência do nível de consciência. Percorra as saídas alternativas e o handoff com responsável, CRM e SLA.
+
+Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
