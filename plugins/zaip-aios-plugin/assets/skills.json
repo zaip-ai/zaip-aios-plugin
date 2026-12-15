@@ -1,6 +1,6 @@
 {
   "plugin": "zaip-aios-plugin",
-  "versao": "5.1.1",
+  "versao": "5.1.3",
   "skills": {
     "adaptar-conteudo-multicanal": {
       "guia": "skills/adaptar-conteudo-multicanal/SKILL.md",
@@ -690,7 +690,7 @@
     "coordenar-trabalho": {
       "guia": "skills/coordenar-trabalho/SKILL.md",
       "fonte": "catalog/skills/coordenar-trabalho/SKILL.md",
-      "sha256": "7a23cbbad3dfd9a275b0832ebc63a07ba2f60dfae63c90c41be7a86ca0f29270"
+      "sha256": "9a5ddd3cb8b9f1ad2f16d80ffa59ba9bfab33cc99397fd10b6d3c0dfd82df460"
     },
     "corrigir-codificacao-texto": {
       "guia": "skills/corrigir-codificacao-texto/SKILL.md",
@@ -1150,7 +1150,7 @@
     "entender-projeto": {
       "guia": "skills/entender-projeto/SKILL.md",
       "fonte": "catalog/skills/entender-projeto/SKILL.md",
-      "sha256": "dc4ee4b21ce104dda9167af3e46d57386782b5597c2c7736eda2ca1fc371b52b"
+      "sha256": "c00848deacb3c367a9bc5c54678c32051e9a45273800ed7df4472af031cf22cd"
     },
     "escalar-campanhas-rentaveis": {
       "guia": "skills/escalar-campanhas-rentaveis/SKILL.md",
@@ -2325,7 +2325,7 @@
     "validar-instalacao-zaip-aios": {
       "guia": "skills/validar-instalacao-zaip-aios/SKILL.md",
       "fonte": "catalog/skills/validar-instalacao-zaip-aios/SKILL.md",
-      "sha256": "f5f0e7c8867a674e573146fdd05c383218e74bd0d442c9834005f032ef1ff7d1"
+      "sha256": "54ef01cb182a3e5cfee9296e1bb618c20d4b83b1225b7e6a1c2b15328a93d361"
     },
     "validar-tracking-ponta-a-ponta": {
       "guia": "skills/validar-tracking-ponta-a-ponta/SKILL.md",

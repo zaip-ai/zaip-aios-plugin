@@ -22,6 +22,8 @@ Para investigações complexas ou projetos prolongados, consulte o [modo persist
 
 ## Aplicar no Codex
 
+Fast é uma preferência da sessão principal, herdada pelos especialistas. Mantenha o modelo e o esforço do perfil. Não passe `service_tier` em `spawn_agent` nem altere cada TOML de agente. Confira `service_tier_solicitado` na calibração. A velocidade efetiva depende da sessão, do modelo e das permissões. Se o cliente não confirmar a velocidade, informe somente a preferência configurada.
+
 Execute o [calibrador do plugin](../../entender-projeto/scripts/calibrar_esforco.py) a partir da instalação carregada. Passe a raiz do projeto, o identificador do papel e uma ocorrência de `--sinal` por efeito. Exemplo a partir de `skills/entender-projeto`:
 
 ```sh

@@ -311,31 +311,6 @@ def live_pages(cache, label):
     return keep
 
 
-def prune(cache, *, age=86400):
-    """Under writer lock, retain two generations and recent/foreign files."""
-    import re
-    base = local(cache/"pages",True)
-    cutoff = time.time()-age
-    keep = live_pages(cache,"revision.css")
-    if local(cache/"previous.css").exists():
-        keep.update(live_pages(cache,"previous.css"))
-    if any(not local(base/(key+".html")).is_file() for key in keep):
-        raise ValueError("Cache incompleto")
-    removed = 0
-    for file in base.glob("*.html"):
-        if file.stem in keep or not re.fullmatch("[a-f0-9]{64}",file.stem):
-            continue
-        if file.is_symlink() or not file.is_file() or local(file).stat().st_mtime>=cutoff:
-            continue
-        try:
-            read_blob(base,file.stem)
-        except (ValueError,OSError,EOFError,zlib.error):
-            continue
-        file.unlink()
-        removed += 1
-    return removed
-
-
 class Sources:
     """Only for the read model. Never used to execute or approve a task."""
     def __init__(self,root,force=False):

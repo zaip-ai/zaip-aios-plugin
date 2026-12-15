@@ -75,6 +75,9 @@ function setup(){
  const a=card(body,'ZAIP-AIOS',t('Revise as alterações antes de aplicar no projeto. As metas e as permissões permanecem protegidas.','Review changes before applying to the project. Goals and permissions remain protected.'))
  const f=box(a,'fields sep')
  const enabled=field(f,t('Framework ativo','Framework enabled'),d.projectEnabled,'checkbox')
+ const fast=field(f,t('Fast (maior consumo)','Fast (higher usage)'),cfg.fast===true,'checkbox')
+ const routeLabel=el(f,'label','',t('Orquestração','Orchestration'))
+ const route=pick(routeLabel,{Direct:'Direct',Executive:'Executive',Hierarchical:'Hierarchical'},cfg.orchestration||'Executive',()=>{},t('Orquestração','Orchestration'))
  const delegate=field(f,t('Delegação permitida','Allow delegation'),cfg.delegate,'checkbox')
  const label=el(f,'label','',t('Perfil','Profile'))
  const profile=pick(label,{Balanced:'Balanced',Economic:'Economic',Uniform:'Uniform'},cfg.profile,()=>{},t('Perfil','Profile'))
@@ -118,7 +121,7 @@ function setup(){
  const b=btn(saveBar,t('Salvar proposta de configuração','Save configuration proposal'),()=>{
   const rows=[...lines.children].map(x=>[...x.querySelectorAll('input')].map(i=>i.value.trim()))
   if(rows.length>32||rows.some(([k,v])=>!k||!v)){status.textContent=t('Preencha função e tecnologia em até 32 linhas.','Enter a role and technology for up to 32 rows.');return}
-  jsonFile('zaip-setup.json',{fingerprint:cfg.fingerprint,enabled:enabled.checked,delegate:delegate.checked,profile:profile.value,stack:rows})
+  jsonFile('zaip-setup.json',{fingerprint:cfg.fingerprint,enabled:enabled.checked,delegate:delegate.checked,fast:fast.checked,orchestration:route.value,profile:profile.value,stack:rows})
   status.textContent=t('Proposta gerada. Revise o arquivo e peça “Aplique o zaip-setup.json no projeto”. Nada foi alterado ainda.','Proposal generated. Review the file and ask “Apply zaip-setup.json to this project”. Nothing has changed yet.')
  },'primary','download')
  if(!cfg.profile||cfg.stack===null){b.disabled=true;status.textContent=t('Confira a configuração local antes de exportar.','Review local settings before exporting.')}

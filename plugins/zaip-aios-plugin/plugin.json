@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zaip-aios-plugin",
-  "version": "5.1.1",
-  "description": "Review project blockers and evidence locally with 466 skills in Portuguese, 42 agents across 20 squads and 5 tribes, and an HTML dashboard. Project setup needs Python 3.11+ and write access. Scheduling depends on the host. Optional support emails a confirmed report to Zaip. Codex CLI edition with commercial workflows requiring separate authorization and integrations.",
+  "version": "5.1.3",
+  "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 466 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
   "author": {
     "name": "Zaip Tecnologia Estratégica LTDA",
     "email": "contato@zaip.com.br",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "ZAIP-AIOS v5",
         "shortDescription": "Review project blockers",
-        "longDescription": "Review project blockers and evidence locally with 466 skills in Portuguese, 42 agents across 20 squads and 5 tribes, and an HTML dashboard. Project setup needs Python 3.11+ and write access. Scheduling depends on the host. Optional support emails a confirmed report to Zaip. Codex CLI edition with commercial workflows requiring separate authorization and integrations.",
+        "longDescription": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 466 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
         "developerName": "Zaip Tecnologia Estratégica LTDA",
         "category": "Productivity",
         "websiteURL": "https://zaip.com.br",
@@ -39,7 +39,7 @@
         "logoDark": "./assets/perfil_icone_final.png"
       },
       "publication": {
-        "release_notes": "5.1.1 adds a read-only local queue report alongside the HTML dashboard. The only remote tool emails a confirmed critical plugin report to Zaip. This local CLI build retains the full commercial catalog.",
+        "release_notes": "5.1.3 verifies all 42 roles and can run the full Codex check during installation. Optional project Fast mode is off by default and can increase usage. A separately confirmed clean install archives existing project instructions, .agents, .codex, dashboard and local ZAIP state before creating new ones. Updates preserve custom instructions and global preferences. This local CLI build retains the full commercial catalog.",
         "translations": {
           "pt-BR": {
             "subtitle": "Revise bloqueios do projeto",

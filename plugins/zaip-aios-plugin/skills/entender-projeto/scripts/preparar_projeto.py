@@ -7,14 +7,14 @@ import os
 import posixpath
 from pathlib import Path
 import re
-import shlex
+from instalacao import PRIVATE_RULES, prepare
 import sys
 
 sys.dont_write_bytecode = True
 from dashboard import ENTRY, SHORTCUT, BASE as PANEL, STACK, settings, validate_stack
 from configurar_squads import ASSETS, LEGACY, SQUADS, SQUADS_RENOMEADOS, TRIBOS, carregar_modelos, normalizar_squads, perfil_local
 from task_queue import CONTEXT_ROOTS, legacy_routes, resolve_reference, AREAS, BACKLOG, LOCK, OPTIONAL_AREAS, atomic, exclusive, local, now, paths, read_cards
-from project_config import ARQUIVO, MODOS, carregar, codificar, inicial
+from project_config import ARQUIVO, ROUTES, MODOS, carregar, codificar, inicial
 from calibrar_esforco import FIXOS, cabecalho_preferencias, preferencias_ativas
 from registro_instalacao import MARKER, package_version, read_record, render_record
 
@@ -51,7 +51,7 @@ PREVIOUS = {
 FLUXO = ASSETS / "fluxo"
 BLOCK = """<!-- zaip-aios:projeto:inicio -->
 ## ZAIP-AIOS
-O ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Abra diretamente a skill da entrega. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.
+O ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.
 No primeiro turno com registro permitido, rode uma vez `python -B .agents/tools/conversation.py --iniciar`. Antes de editar, confira AGENTS.md e `python .agents/tools/task_queue.py mapa` do repositório responsável. Para tasks, leia `.agents/requirements/zaip-queue.md`, confirme ID e escopo, registre o executor real, teste cada critério e confira `python .agents/tools/task_queue.py recibo ID`. Guias em `.agents/zaip-aios/guide/README.md`.
 <!-- zaip-aios:projeto:fim -->"""
 
@@ -98,55 +98,6 @@ def project_readme():
             return match[0]
         text = re.sub(r"\]\(([^)\s]+)\)", original, text)
     return re.sub(r"\]\(((?:\.agents|catalog|plugin|docs|dist)/[^)\s]*)\)", relocate, text).encode()
-
-
-def previous_chat_hook(script):
-    cmd_windows = f'python -B "{script}" --session-start'
-    if any(c in script for c in '"%`!$\r\n'):
-        # Proteja caracteres expandidos por cmd ou PowerShell antes de chegarem ao Python.
-        chars = ",".join(str(ord(c)) for c in script)
-        cmd_windows = ('python -I -B -c "import sys,subprocess; '
-                       f'sys.exit(subprocess.call([sys.executable,\'-B\',\'\'.join(map(chr,[{chars}])),\'--session-start\']))"')
-    label = "ZAIP-AIOS · registrar abertura do chat"
-    handler = {"type": "command", "command": f"python3 -B {shlex.quote(script)} --session-start",
-               "commandWindows": cmd_windows, "timeout": 20, "statusMessage": label}
-    return {"matcher": "^(startup|resume|clear|fork|compact)$", "hooks": [handler]}
-
-
-def retire_chat_hook(root, baseline):
-    name = ".codex/hooks.json"
-    if name not in baseline:
-        return False
-    path = local(root / name)
-    if not path.exists():
-        return False
-    original = path.read_bytes()
-    config = json.loads(original.decode("utf-8-sig"))
-    hooks = config.get("hooks", {})
-    groups = hooks.get("SessionStart", [])
-    keep = []
-    for group in groups:
-        handlers = group.get("hooks", []) if isinstance(group, dict) else []
-        command = handlers[0].get("command", "") if len(handlers) == 1 and isinstance(handlers[0], dict) else ""
-        if command.startswith("python3 -B ") and command.endswith(" --session-start"):
-            parts = shlex.split(command)
-            if (len(parts) == 4 and parts[2].endswith("/.agents/tools/conversation.py")
-                    and group == previous_chat_hook(parts[2])):
-                continue
-        keep.append(group)
-    if len(keep) == len(groups):
-        return False
-    if keep:
-        hooks["SessionStart"] = keep
-    else:
-        del hooks["SessionStart"]
-    if path.read_bytes() != original:
-        raise ValueError("Os hooks do projeto mudaram durante o setup.")
-    if config == {"hooks": {}}:
-        path.unlink()
-    else:
-        atomic(path, (json.dumps(config, ensure_ascii=False, indent=2) + "\n").encode())
-    return True
 
 
 def migrate_context(root, baseline, created):
@@ -242,7 +193,10 @@ def migrate_context(root, baseline, created):
         elif sha256(raw).hexdigest() != revision:
             raise ValueError(f"Fonte alterada durante a conversão: {path}")
     if journal.exists():
-        local(journal).unlink()
+        completed = local(journal.with_name("context-migration-complete.json"))
+        if completed.exists():
+            raise ValueError("Registro de migração já existente.")
+        local(journal).rename(completed)
 
 
 def rebase_context(text, original, dest):
@@ -323,7 +277,8 @@ def migrate_paths(root, layout, baseline, created):
             atomic(note, new)
 
 
-def setup(root, overrides, modo=None, changes=None):
+def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=None):
+    from velocidade import CONFIG, plan_speed, save_settings
     root = local(root.absolute(), True).resolve(strict=True)
     if not root.is_dir() or root == Path.home() or any(root.is_relative_to(p.resolve()) for p in
             [Path.home() / ".codex", Path(os.getenv("CODEX_HOME") or Path.home() / ".codex")]):
@@ -341,7 +296,7 @@ def setup(root, overrides, modo=None, changes=None):
     config = (carregar(config_original, migrate=True) if config_original is not None
               else inicial(modo_anterior or "Balanced", prior_prefs))
     if changes is not None:
-        if (not isinstance(changes,dict) or set(changes)!={"fingerprint","enabled","delegate","profile","stack"}
+        if (not isinstance(changes,dict) or set(changes)-{"fast","orchestration"}!={"fingerprint","enabled","delegate","profile","stack"}
                 or not all(type(changes[k]) is bool for k in ("enabled","delegate"))
                 or changes["profile"] not in MODOS or modo or overrides):
             raise ValueError("Revisão do painel inválida. Confira perfil, campos e permissões.")
@@ -349,7 +304,18 @@ def setup(root, overrides, modo=None, changes=None):
         if panel_settings["fingerprint"]!=changes["fingerprint"] or panel_settings["stack"] is None:
             raise ValueError("Projeto divergente ou alterado. Atualize o painel e revise a proposta.")
         stack_items=validate_stack(changes["stack"])
+        if fast is not None or orchestration is not None:
+            raise ValueError("Não combine a proposta com opções de velocidade ou orquestração.")
         modo=changes["profile"]
+        fast=changes.get("fast",config["fast"])
+        orchestration=changes.get("orchestration",config["orchestration"])
+        if orchestration not in ROUTES or type(fast) is not bool:
+            raise ValueError("Confira orchestration e fast na proposta.")
+    fast = config["fast"] if fast is None else fast
+    orchestration = config["orchestration"] if orchestration is None else orchestration
+    if orchestration not in ROUTES or type(fast) is not bool:
+        raise ValueError("Confira orchestration e fast no setup.")
+    speed = plan_speed(root, fast)
     modo = modo or config["perfil"]
     if modo not in MODOS:
         raise ValueError("Perfil de esforço desconhecido.")
@@ -364,9 +330,23 @@ def setup(root, overrides, modo=None, changes=None):
     elif local(agents / "records/tasks", True).is_dir():
         read_cards({**layout, "tasks": agents / "records/tasks"})
     updated = BLOCK.encode() + b"\n"
+    if existing is not None:
+        guide_text = existing.decode("utf-8-sig").replace("\r\n", "\n")
+        previous_block = BLOCK.replace('Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega.', 'Abra diretamente a skill da entrega.')
+        if previous_block in guide_text and guide_text.count("<!-- zaip-aios:projeto:") == 2:
+            existing_updated = existing.replace('Abra diretamente a skill da entrega.'.encode(), 'Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega.'.encode(), 1)
+            guide_text = existing_updated.decode("utf-8-sig").replace("\r\n", "\n")
+        else:
+            existing_updated = existing
+        if (BLOCK not in guide_text or guide_text.count("<!-- zaip-aios:projeto:") != 2
+                or "\x00" in guide_text):
+            raise ValueError("AGENTS.md personalizado. Preserve o arquivo e revise o bloco com a equipe.")
+        updated = existing_updated
     targets = {
         agents / "rules/zaip-workflow.md": (FLUXO / "regra.md").read_bytes(),
         agents / "requirements/zaip-queue.md": (FLUXO / "garantias.md").read_bytes(),
+        agents / "tools/orchestration.py": Path(__file__).with_name("orchestration.py").read_bytes(),
+        agents / "tools/velocidade.py": Path(__file__).with_name("velocidade.py").read_bytes(),
         agents / "tools/project_config.py": Path(__file__).with_name("project_config.py").read_bytes(),
         agents / "tools/conversation.py": Path(__file__).with_name("conversation.py").read_bytes(),
         agents / "tools/authority.py": Path(__file__).with_name("authority.py").read_bytes(),
@@ -451,7 +431,7 @@ def setup(root, overrides, modo=None, changes=None):
     profile_report = {"criados": [], "atualizados": [], "reutilizados": [], "pendentes": []}
     preserved = []
     preferences = {**config["preferencias"], **overrides}
-    desejada = {**config, "perfil": modo, "preferencias": preferences}
+    desejada = {**config, "fast": fast, "orchestration": orchestration, "perfil": modo, "preferencias": preferences}
     if changes is not None:
         desejada.update(ativo=changes["enabled"],delegar=changes["delegate"])
     if set().union(*FIXOS.values()) - {m["name"] for _, _, m in profiles}:
@@ -506,7 +486,7 @@ def setup(root, overrides, modo=None, changes=None):
         runtime.mkdir(exist_ok=True,parents=True)
         ignored=local(runtime.parent/".gitignore")
         if not ignored.exists():
-            atomic(ignored,b"*\n",create=True)
+            atomic(ignored,PRIVATE_RULES,create=True)
         for name in (LOCK, BACKLOG):
             lock = local(root / name)
             if not lock.exists():
@@ -543,8 +523,6 @@ def setup(root, overrides, modo=None, changes=None):
         for old_key in obsolete_keys:
             if not local(root / old_key).exists():
                 baseline.pop(old_key, None)
-        if retire_chat_hook(root, baseline):
-            created.append(".codex/hooks.json")
         baseline.pop(".codex/hooks.json", None)
         changed = {}
         expected = {}
@@ -621,10 +599,15 @@ def setup(root, overrides, modo=None, changes=None):
                 dest=local(root/STACK)
                 atomic(dest,(json.dumps(stack_items,ensure_ascii=False,indent=2)+"\n").encode(),create=not dest.exists())
                 created.append(STACK)
-        if config_original is None or desejada != config or "profile" not in json.loads(config_original):
+        rewrite = (config_original is None or desejada != config or
+                   not {"profile", "fast", "orchestration"} <= json.loads(config_original).keys())
+        if rewrite or speed[0] != speed[1]:
             configuracao.parent.mkdir(parents=True, exist_ok=True)
-            atomic(configuracao, codificar(desejada), create=config_original is None)
-            created.append(ARQUIVO)
+            save_settings(root, configuracao, config_original, codificar(desejada) if rewrite else config_original, speed)
+            if rewrite:
+                created.append(ARQUIVO)
+            if speed[0] != speed[1]:
+                created.append(CONFIG)
         if not (pending or conflicts):
             sys.path.insert(0, str(skills / "ativar-operacao-autonoma/scripts"))
             import admin
@@ -659,8 +642,8 @@ def setup(root, overrides, modo=None, changes=None):
                 admin.render(root, version=target_version)
             if not existed:
                 created.append(PANEL+"index.html")
-        hashes.pop("AGENTS.md#zaip-aios", None)
-        hashes["AGENTS.md"] = sha256(updated).hexdigest()
+        hashes.pop("AGENTS.md", None)
+        hashes["AGENTS.md#zaip-aios"] = sha256(BLOCK.encode()).hexdigest()
         version = previous if pending or conflicts else target_version
         record = render_record(version, target_version, hashes, squads, preferences, bool(pending or conflicts), modo)
         if raw_marker != record:
@@ -669,29 +652,30 @@ def setup(root, overrides, modo=None, changes=None):
                 raise ValueError(f"Registro alterado durante a verificação: {marker}")
             atomic(marker, record, create=raw_marker is None)
             created.append(MARKER)
-    if local(root / old_lock).exists() and (root / old_lock).read_bytes() == b"0":
-        (root / old_lock).unlink()
-    if not (pending or conflicts):
-        for old in (".agents/tools/queue.lock",".agents/tools/backlog.lock",".agents/dashboard/write.lock"):
-            retired=local(root/old)
-            if retired.exists() and retired.read_bytes()==b"0":
-                retired.unlink()
-    return {"painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
+    return {"painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "fast": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
             "preservados": preserved, "versao_anterior": previous, "versao_projeto": version, "versao_plugin": target_version}
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--projeto", type=Path, required=True)
-    parser.add_argument("--atualizar", action="store_true", help="Atualiza o projeto e completa todas as equipes.")
+    parser.add_argument("--aplicar", action="store_true", help="Aplicar a operação autorizada. Sem a opção, só mostrar a prévia.")
+    operation = parser.add_mutually_exclusive_group()
+    operation.add_argument("--limpa", metavar="CÓDIGO", help="Arquivar os itens confirmados e instalar do zero.")
+    operation.add_argument("--atualizar", action="store_true", help="Atualiza o projeto e completa todas as equipes.")
     parser.add_argument("--squad", action="append", default=[], help=argparse.SUPPRESS, choices=["todos", *SQUADS_RENOMEADOS, *(p.stem for d in (SQUADS, LEGACY) for p in d.glob("squad-*.md"))])
     parser.add_argument("--tribo", action="append", default=[], choices=TRIBOS, help=argparse.SUPPRESS)
     parser.add_argument("--area", action="append", default=[], choices=OPTIONAL_AREAS,
                         help=argparse.SUPPRESS)
     modos = parser.add_mutually_exclusive_group()
     modos.add_argument("--perfil", choices=MODOS, help="Esforço das delegações. Padrão inicial: Balanced.")
+    parser.add_argument("--orchestration", choices=ROUTES, help="Rota do projeto. Padrão inicial Executive.")
+    parser.add_argument("--fast", choices=("true", "false"),
+                        help="Velocidade da sessão e dos agentes. Fast pode consumir mais franquia.")
     parser.add_argument("--preferencias", default="{}", help="JSON de modelo e esforço por papel selecionado.")
     parser.add_argument("--painel", type=Path, help="Aplicar proposta revisada pelo titular, exportada nas configurações do painel.")
+    parser.add_argument("--checkup", choices=("local", "completo"),
+                        help="Verificar após instalar. Completo usa o Codex autenticado e consome franquia.")
     args = parser.parse_args()
     try:
         proposal=None
@@ -702,7 +686,13 @@ def main():
             proposal=json.loads(args.painel.read_text("utf-8-sig"),object_pairs_hook=sem_duplicatas)
             if not isinstance(proposal,dict):
                 raise ValueError("Proposta inválida.")
-        result = setup(args.projeto, json.loads(args.preferencias), args.perfil, proposal)
+        result = prepare(args, proposal, setup)
+        if args.checkup:
+            from instalacao import verify
+            verify(args, result)
+        if result.get("somente_leitura"):
+            print(json.dumps(result, ensure_ascii=True))
+            return 0
         print(json.dumps(result, ensure_ascii=True))
         return int(bool(result["perfis_pendentes"] or result["pendencias"]))
     except (OSError, ValueError) as exc:

@@ -14,12 +14,14 @@ Em investigações difíceis ou tarefas longas, siga o [guia de esforço máximo
 
 No projeto preparado, respeite `enabled` e `delegate` em `.agents/zaip-aios/setup.json`. Com o projeto desativado, atenda no chat normal; para consultar ou reativar, use o configurador local. Com delegação desativada, faça o trabalho no chat principal.
 
+Antes de selecionar a skill, aplique a [rota do projeto](./references/escolher-equipe.md) definida por `orchestration` (padrão Executive). Uma delegação recebida não reinicia a rota.
+
 Na abertura do plugin, aproveite a entrega já descrita. Se a pessoa só quer conhecer o ZAIP-AIOS, explique em uma frase que pode usar os métodos no chat ou preparar o projeto. Pergunte qual resultado ela quer alcançar. Use o pedido atual para escolher uma rota.
 
 | Situação | Próxima leitura ou ação |
 | --- | --- |
 | “Faça deploy” da entrega atual | Abra [Deploy no GitHub](../deploy-github/SKILL.md) e publique no destino definido pelo projeto. O pedido já autoriza o deploy. |
-| O pedido identifica a entrega | Abra diretamente a skill do objeto. Para uma revisão, localize o material vigente. Para criação, confirme o destino. |
+| O pedido identifica a entrega | Após definir a rota, abra a skill do objeto. Para uma revisão, localize o material vigente. Para criação, confirme o destino. |
 | Há etapas dependentes, várias áreas ou uma tarefa interrompida | Coordene aqui. Confira objetivo, responsável, dependências e critério de aceite. Para trabalho persistente, use a [fila](./references/queue.md) do repositório responsável. Na retomada, use ID, escopo, arquivos e evidências do card. |
 | Falta um dado para decidir | Consulte primeiro a fonte específica do projeto. Se restar uma dúvida pontual, pergunte só pelo dado ausente. |
 | O pedido é instalar ou atualizar o ZAIP-AIOS, configurar a empresa, equipes ou preferências do Codex, ou compreender o projeto como um todo | Use [Entender projeto](../entender-projeto/SKILL.md). Em um pedido composto, leve a lacuna específica e retome a etapa pendente com a informação obtida. |
@@ -27,7 +29,7 @@ Na abertura do plugin, aproveite a entrega já descrita. Se a pessoa só quer co
 
 Antes de qualquer efeito externo, confira autorização, destino e restrições pelo [verificador de limites](./scripts/limites.py). Preserve vetos e a preferência de somente leitura em cada repasse. Confirme o resultado no destino.
 
-Consulte o [guia de escolha da equipe](./references/escolher-equipe.md) quando precisar combinar papéis ou delegar. Em cada delegação, aplique a [calibração de esforço](./references/calibracao.md) ao trabalho do especialista. Registre participação somente após chamada e retorno observados. Para uma decisão de alçada, confira o mandato local e o [guia de decisões](../entender-projeto/assets/guide/decisions.md).
+Consulte o [guia de escolha da equipe](./references/escolher-equipe.md) quando precisar combinar papéis ou delegar. Fast é uma preferência da sessão principal, herdada pelos especialistas. Mantenha o modelo e o esforço do perfil. Não passe `service_tier` em `spawn_agent` nem altere cada TOML de agente. Confira `service_tier_solicitado` na calibração. A velocidade efetiva depende da sessão, do modelo e das permissões. Se o cliente não confirmar a velocidade, informe somente a preferência configurada. Em cada delegação, aplique a [calibração de esforço](./references/calibracao.md) ao trabalho do especialista. Registre participação somente após chamada e retorno observados. Para uma decisão de alçada, confira o mandato local e o [guia de decisões](../entender-projeto/assets/guide/decisions.md).
 
 Resolva as fontes pelo mapa da raiz. Para um documento pareado, aplique o [procedimento de pares](./references/manual/PARES.md). Use o registro incremental do fluxo para resultados duráveis fora da fila. Consulte o [guia de manutenção](../entender-projeto/references/conversations.md) apenas em diagnóstico ou recuperação.
 

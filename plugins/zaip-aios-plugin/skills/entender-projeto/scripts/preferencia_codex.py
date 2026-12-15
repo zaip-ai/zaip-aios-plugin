@@ -1,9 +1,8 @@
-"""Consulta, ativa ou remove a preferência ZAIP nas instruções do escopo escolhido."""
+"""Consulta a preferência ZAIP nas instruções do escopo escolhido."""
 import argparse
 import os
 from pathlib import Path
 import stat
-import tempfile
 
 
 MODELO = Path(__file__).resolve().parents[1] / "assets" / "preferencia-codex.md"
@@ -32,26 +31,6 @@ def ler(caminho):
         return None
 
 
-def salvar(caminho, original, novo):
-    # Prepare o conteúdo completo antes de publicá-lo no mesmo diretório.
-    with tempfile.NamedTemporaryFile(dir=caminho.parent, delete=False) as saida:
-        temporario = Path(saida.name)
-    try:
-        temporario.write_bytes(novo)
-        if ler(caminho) != original:
-            raise ValueError("As instruções mudaram durante a operação. Releia e repita.")
-        if original is None:
-            if os.name == "nt":
-                os.rename(temporario, caminho)
-            else:
-                os.link(temporario, caminho)
-        else:
-            temporario.chmod(stat.S_IMODE(caminho.stat().st_mode))
-            os.replace(temporario, caminho)
-    finally:
-        temporario.unlink(missing_ok=True)
-
-
 def configurar(pasta, acao, global_):
     normal = pasta / "AGENTS.md"
     override = pasta / "AGENTS.override.md"
@@ -78,37 +57,15 @@ def configurar(pasta, acao, global_):
         antes, encontrado, depois = dados.partition(bloco)
         if not encontrado or (antes and not antes.endswith(b"\n")):
             raise ValueError(f"O bloco foi editado. Confira o trecho delimitado em {caminho}.")
-        if acao == "remover":
-            # Uma quebra antes do bloco foi acrescentada durante a ativação.
-            separador = b"\r\n" if bloco.endswith(b"\r\n") else b"\n"
-            prefixo = antes.removesuffix(separador)
-            if depois and prefixo and not prefixo.endswith(b"\n") and not depois.startswith((b"\n", b"\r\n")):
-                prefixo = antes
-            if not antes and not depois:
-                # Somente um arquivo criado por esta ferramenta começa diretamente pelo bloco.
-                if ler(caminho) != original:
-                    raise ValueError("As instruções mudaram durante a remoção.")
-                caminho.unlink()
-            else:
-                salvar(caminho, original, prefixo + depois)
-            return caminho, "removida"
         if caminho != ativo:
-            if acao == "ativar":
-                raise ValueError(f"A preferência em {caminho} está encoberta por {ativo}. Remova-a antes de reativar.")
             return caminho, f"encoberta por {ativo}"
         return caminho, "configurada"
-    if acao != "ativar":
-        return caminho, "ausente"
-    quebra = b"\r\n" if b"\r\n" in dados else b"\n"
-    bloco = modelo.replace(b"\n", quebra)
-    separador = b"" if original is None else quebra
-    salvar(caminho, original, dados + separador + bloco)
-    return caminho, "ativada"
+    return caminho, "ausente"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("acao", choices=("ativar", "consultar", "remover"))
+    parser.add_argument("acao", choices=("consultar",))
     escopo = parser.add_mutually_exclusive_group(required=True)
     escopo.add_argument("--global", dest="todos", action="store_true")
     escopo.add_argument("--projeto", type=Path, metavar="RAIZ")

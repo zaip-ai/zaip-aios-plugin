@@ -125,24 +125,7 @@ def perfil_local(pasta, ficha, dados_esperados, hashes, modelo_original):
 
 
 def main():
-    disponiveis = sorted(p.stem for p in SQUADS.glob("squad-*.md"))
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--projeto", required=True, type=Path)
-    parser.add_argument("squads", nargs="+", choices=[*disponiveis, *SQUADS_RENOMEADOS, *(p.stem for p in LEGACY.glob("squad-*.md")), "todos"])
-    args = parser.parse_args()
-    # Compatibilidade com o comando anterior e o formato de seu relatório.
-    sys.dont_write_bytecode = True
-    from preparar_projeto import setup
-    try:
-        result = setup(args.projeto, {})
-    except (OSError, ValueError) as exc:
-        print(json.dumps({"erro": str(exc)}, ensure_ascii=True))
-        return 1
-    report = result["perfis"]
-    if result["pendencias"]:
-        report["erro"] = "; ".join(result["pendencias"])
-    print(json.dumps(report, ensure_ascii=True))
-    return int(bool(result["perfis_pendentes"] or result["pendencias"]))
+    sys.exit("Use a prévia de preparar_projeto.py para configurar os perfis.")
 
 
 if __name__ == "__main__":

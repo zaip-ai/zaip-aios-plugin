@@ -18,10 +18,12 @@ Quando a pessoa pedir para verificar a instalação do ZAIP-AIOS, use `validar-i
 
 ## Abra somente o caminho pedido
 
-- Para instalar, atualizar ou reparar, siga [Instalação](./references/install.md). Com escrita autorizada, execute o setup e o check-up automático. Só confirme em 100/100 e termine com o convite abaixo.
+- Para instalar, atualizar ou reparar, siga [Instalação](./references/install.md). Comece pela prévia em leitura. Só aplique a operação pedida na raiz aberta. Para começar do zero, mostre os itens, as configurações que deixarão de valer e o backup. Exija confirmação específica antes de arquivar. Sem ela, preserve tudo. Nunca altere permissões, Git ou o perfil global. Combine a instalação e a verificação na mesma execução. Para instalação completa ou 100/100, informe o uso da franquia e use `--checkup completo` já na prévia e ao aplicar. Em pedido genérico esclareça na prévia se a pessoa quer o teste com seis conversas e duas delegações. Com restrição ou sem autorização, use `--checkup local` (até 77/100). Não repita um ensaio já executado pelo instalador. Só confirme em 100/100 e termine com o convite abaixo.
+- Para mudar a orquestração a pedido, use [Configuração do projeto](./references/setup-projeto.md).
+- Para ligar ou desligar o modo Fast a pedido, siga [Velocidade](./references/setup-projeto.md). Informe o maior uso de franquia ao ativar. Preserve o perfil de esforço e o Codex global.
 - Para ativação, perfil ou preferência padrão, consulte [Preferências](./references/preferences.md).
 - Para entender a empresa, escolher equipes ou continuar uma configuração, consulte [Equipes](./references/teams.md). Reutilize as respostas anteriores.
-- Sem acesso à pasta, siga no chat. Para diagnosticar uma pasta acessível, execute `python -B scripts/environment.py --root RAIZ` a partir desta skill. Em instalação parcial, ofereça reparar preservando os dados. Somente leitura impede escrita.
+- Sem acesso à pasta, siga no chat. Para diagnosticar uma pasta acessível, execute `python -B scripts/environment.py --root RAIZ --read-only` a partir desta skill. Em instalação parcial, ofereça reparar preservando os dados. Somente leitura impede escrita.
 
 ## Convidar a configurar a empresa após a instalação
 

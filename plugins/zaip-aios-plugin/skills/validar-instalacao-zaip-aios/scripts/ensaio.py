@@ -69,8 +69,11 @@ def exercise(lab, state, legacy=None):
         guide.write_text("# Instruções da oficina\n",encoding="utf8")
         custom=root/"local.txt"
         custom.write_bytes(b"personalizado")
-        first=call(package/setup_path,"--projeto",root)
-        second=call(package/setup_path,"--projeto",root)
+        plan=call(package/setup_path,"--projeto",root,"--perfil","Uniform")
+        original=guide.read_bytes()
+        first=call(package/setup_path,"--projeto",root,"--perfil","Uniform","--limpa",plan["confirmacao"],"--aplicar")
+        require((Path(first["backup"])/"AGENTS.md").read_bytes()==original,"Backup divergente.")
+        second=call(package/setup_path,"--projeto",root,"--atualizar","--aplicar")
         require(first["versao_projeto"]==state["ambiente"]["versao_pacote"] and second["arquivos"]==[]
                 and guide.read_text("utf8").startswith("<!-- zaip-aios:projeto:inicio -->")
                 and guide.read_text("utf8").count("<!-- zaip-aios:projeto:inicio -->")==1
@@ -79,33 +82,39 @@ def exercise(lab, state, legacy=None):
         key="2c"
         conflict=lab/"conflito"
         conflict.mkdir()
-        call(package/setup_path,"--projeto",conflict)
+        call(package/setup_path,"--projeto",conflict,"--aplicar")
         changed=conflict/".agents/rules/zaip-workflow.md"
         changed.write_bytes(b"regra da equipe")
-        proc=subprocess.run([*prefix,str(package/setup_path),"--projeto",str(conflict),"--atualizar"],
+        proc=subprocess.run([*prefix,str(package/setup_path),"--projeto",str(conflict),"--atualizar","--aplicar"],
                             cwd=conflict,env=env,capture_output=True,timeout=45)
         result=json.loads(proc.stdout)
         log.append(result)
         require(".agents/rules/zaip-workflow.md" in result["pendencias"] and changed.read_bytes()==b"regra da equipe","Conflito ignorado.")
         passed("Conflito explícito na regra da equipe, com bytes preservados.")
+        key="2d"
+        mig=lab/"migracao"
+        mig.mkdir()
         if legacy:
-            key="2d"
             previous=legacy.resolve(strict=True)
             old_version=read(previous/"plugin.json")["version"]
-            new_version=state["ambiente"]["versao_pacote"]
-            require(tuple(map(int,old_version.split(".")))<tuple(map(int,new_version.split("."))),"Versão anterior necessária.")
-            mig=lab/"migracao"
-            mig.mkdir()
-            call(previous/setup_path,"--projeto",mig)
-            note=mig/".agents/memories/installation.md"
-            if not note.exists():
-                note=note.with_name("instalacao.md")
-            note.write_bytes(note.read_bytes()+b"\nNota local de QA.\n")
-            note = note.with_name("installation.md")
-            result=call(package/setup_path,"--projeto",mig,"--atualizar")
-            require(result["versao_anterior"]==old_version and result["versao_projeto"]==new_version and
-                    not result["pendencias"] and note.read_bytes().endswith(b"Nota local de QA.\n"),"Migração divergente.")
-            passed(f"Migração {old_version} para {new_version}. Inventário legado {digest((previous/'assets/inventory.json').read_bytes())}.")
+            origin="pacote local anterior, inventário " + digest((previous/"assets/inventory.json").read_bytes())
+            require(tuple(map(int,old_version.split(".")))<tuple(map(int,state["ambiente"]["versao_pacote"].split("."))),
+                    "Versão anterior necessária.")
+            extra = ["--aplicar"] if tuple(map(int,old_version.split("."))) >= (5,1,2) else []
+            call(previous/setup_path,"--projeto",mig,*extra)
+        else:
+            from cliente_codex import previous_installation
+            old_version,origin=previous_installation(package,mig)
+        note=mig/".agents/memories/installation.md"
+        if not note.exists():
+            note=note.with_name("instalacao.md")
+        custom_note=note.read_bytes()+b"\nNota local de QA.\n"
+        note.write_bytes(custom_note)
+        result=call(package/setup_path,"--projeto",mig,"--atualizar","--aplicar")
+        require(result["versao_anterior"]==old_version and result["versao_projeto"]==state["ambiente"]["versao_pacote"]
+                and not result["pendencias"] and (mig/".agents/memories/installation.md").read_bytes()==custom_note,
+                "Migração divergente.")
+        passed(f"Migração de {old_version} a partir de {origin}. Nota da equipe preservada.")
         key="5a"
         paths={k:root/v for k,v in queue("mapa").items()}
         draft("GOV")

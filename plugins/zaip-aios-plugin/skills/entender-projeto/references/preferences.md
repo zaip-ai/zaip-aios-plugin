@@ -1,14 +1,6 @@
-## Escolher o ponto de partida
+## Consultar a preferência do Codex
 
-Em um pedido por voz ou texto como **“Configure o ZAIP-AIOS como padrão”**, siga diretamente para a preferência abaixo. No preparo da empresa, ofereça também essa opção como escolha independente. Instalar o plugin, selecionar squads ou pedir uma entrega pontual mantém a preferência atual.
-
-### Usar o ZAIP-AIOS como padrão
-
-1. Identifique a ação pedida: ativar, consultar ou remover. Se faltar o escopo para uma alteração, pergunte **“Em todos os projetos deste perfil do Codex ou só neste projeto?”** e aguarde. Aproveite o escopo já indicado. Em uma consulta sem escopo, confira os dois e informe de onde vem a preferência.
-2. No escopo do projeto, identifique a raiz aberta pela pessoa (no Git, a raiz do checkout). No global, use o `CODEX_HOME` efetivo ou, por padrão, `~/.codex`. Confira as instruções em uso, inclusive overrides e, no projeto, nomes alternativos definidos em `project_doc_fallback_filenames`. Preserve arquivos gerenciados pelo instalador completo e instruções personalizadas equivalentes. Se um nome alternativo fornecer as instruções ativas, aplique a ação nesse arquivo pelas ferramentas da sessão conforme o passo 4.
-3. Com Python 3.9 ou posterior, execute o [configurador](../scripts/preferencia_codex.py) pelo caminho da skill instalada. Passe uma ação (`ativar`, `consultar` ou `remover`) e **um** destino (`--global` ou `--projeto "RAIZ"`). Exemplo: `python scripts/preferencia_codex.py ativar --projeto "RAIZ"`. O configurador usa o arquivo de instruções do escopo, reconhece o bloco já inserido e indica o caminho. Use a permissão normal do host quando o perfil estiver fora do espaço de trabalho.
-4. Para trabalhar com as ferramentas de arquivo, use o [bloco distribuído](../assets/preferencia-codex.md) e o arquivo efetivo do escopo. Esta opção também atende a sessões sem Python. Na ativação, confira o conteúdo antes de gravar, acrescente o bloco completo uma única vez e preserve os demais bytes. Na remoção, retire apenas o trecho delimitado. Se os marcadores estiverem incompletos, duplicados ou contiverem edições da equipe, preserve o arquivo e mostre o conflito. Uma consulta e uma repetição sem mudança são somente leitura.
-5. Releia o destino e informe o escopo, o caminho e o estado. Quando a remoção for local e houver uma preferência global, explique que o projeto ainda a herda. Para conferir a leitura pelo Codex, abra um novo chat no escopo escolhido e pergunte **“Qual skill você usaria para criar um roteiro SPIN e de onde vem essa preferência?”** A resposta esperada menciona `criar-roteiro-spin-selling` e as instruções do escopo. A preferência orienta a seleção das skills disponíveis e respeita o pedido de cada conversa.
+Use o [leitor](../scripts/preferencia_codex.py) com `consultar --projeto RAIZ`. Somente a pedido, consulte o perfil com `consultar --global`. Informe o escopo e o estado. A preferência nesta edição é somente leitura. Não altere instruções, overrides ou permissões por outros meios.
 
 ### Entender o projeto ou preparar a empresa
 

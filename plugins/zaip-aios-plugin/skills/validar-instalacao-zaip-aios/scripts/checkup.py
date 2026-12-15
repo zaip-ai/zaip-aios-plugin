@@ -1,4 +1,4 @@
-"""Check-up local da instalação. Python 3.11+. Nenhuma operação de rede."""
+"""Check-up local da instalação. Python 3.11+. O ensaio opcional no Codex usa conversas autenticadas."""
 import argparse
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -147,6 +147,14 @@ def inspect(project, package):
                               capture_output=True, timeout=20)
         require(proc.returncode == 0, proc.stderr.decode("utf8", "replace"))
         config = json.loads(proc.stdout)
+        context["orchestration"] = config["orchestration"]
+        speed = resource("skills/entender-projeto/scripts/velocidade.py")
+        sys.path.insert(0, str(speed.parent))
+        try:
+            from velocidade import check_speed
+            context["service_tier_solicitado"] = check_speed(root, config["fast"])
+        finally:
+            sys.path.pop(0)
         require(config["profile"] == marker_data.get("perfil_esforco") and
                 config["preferences"] == marker_data["preferencias"], "Reaplique as escolhas do setup nos perfis.")
         context["ativo"], context["delegar"] = config["enabled"], config["delegate"]
@@ -214,7 +222,9 @@ def inspect(project, package):
         tribes = {a["tribe"] for a in agents}
         require(len(roles)==len(agents) and squads=={a["squad"] for a in agents}, "Lotação ou papéis divergentes.")
         for n, word in [(len(roles),"agents"),(len(squads),"squads"),(len(tribes),"tribes")]:
-            require(f"{n} {word}" in description, f"Contagem de {word} divergente.")
+            label = r"(?:(?:specialized|AI)\s+)*agents" if word == "agents" else word
+            counts = re.findall(rf"\b(\d+)\s+{label}\b", description, re.I)
+            require(counts == [str(n)], f"Contagem de {word} divergente.")
         for a in agents:
             profile = tomllib.loads((root/".codex/agents"/a["file"]).read_text("utf8"))
             require(profile["name"]==a["role"] and profile["nickname_candidates"]==[a["nickname"]], f"Identidade divergente: {a['file']}")
@@ -325,7 +335,7 @@ def report(context, results, run=None, *, concise=False, panel=None):
         elif "legado" in layers:
             action = "Falta verificar a atualização a partir da versão anterior e concluir os testes pendentes no cliente."
         else:
-            action = "Falta testar no aplicativo as funções indicadas no relatório."
+            action = "Provas do cliente pendentes: " + ", ".join(c["id"] for c, _, _ in pending) + ". Retome com cliente LAB."
         return f"Verificação pendente — {total}/100. {action}"
     lines += ["",f"**Total {total}/100**","",
               "Cobertura automatizada do catálogo: inventário, hashes, links locais e identidades declaradas.",
@@ -352,6 +362,14 @@ def report(context, results, run=None, *, concise=False, panel=None):
     return "\n".join(lines)
 
 
+def check_client(lab, codex_perfis):
+    from cliente_codex import run_client
+    try:
+        run_client(lab, codex_perfis)
+    except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
+        print(f"Cliente pendente: {exc}", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="acao",required=True)
@@ -360,14 +378,18 @@ def main():
         cmd.add_argument("--projeto",required=True,type=Path)
         cmd.add_argument("--pacote",type=Path,default=SKILL.parents[1])
         if name=="automatico":
+            cmd.add_argument("--codex-perfis", type=Path, help="Caminho absoluto do CLI no PATH para descobrir perfis.")
+            cmd.add_argument("--cliente-codex", action="store_true", help="Autorizar conversas com dados fictícios e dois especialistas no Codex CLI conectado.")
             cmd.add_argument("--painel",action="store_true",help="Atualizar a nota no painel local.")
             cmd.add_argument("--pacote-legado", type=Path)
         if name=="iniciar":
             cmd.add_argument("--autorizar-fixture",action="store_true",required=True)
-    for name in ("ensaiar","registrar","relatorio","resumo"):
+    for name in ("ensaiar","registrar","relatorio","resumo","cliente"):
         cmd = sub.add_parser(name)
         cmd.add_argument("fixture",type=Path)
-        if name=="resumo":
+        if name=="cliente":
+            cmd.add_argument("--codex-perfis", type=Path, help="Caminho absoluto do CLI no PATH para descobrir perfis.")
+        if name in ("resumo","cliente"):
             cmd.add_argument("--painel",type=Path,metavar="RAIZ",help="Atualizar a nota no projeto verificado.")
         if name=="ensaiar":
             cmd.add_argument("--pacote-legado",type=Path,help="Distribuição anterior local extraída e autorizada.")
@@ -386,6 +408,9 @@ def main():
         state = session(lab)
         if all(state["estatico"][key]["status"] == PASS for key in ("1a", "1b")):
             exercise(lab, state, args.pacote_legado)
+        print(f"Retomada: {lab}", file=sys.stderr, flush=True)
+        if args.cliente_codex:
+            check_client(lab, args.codex_perfis)
         print(report(*load_run(lab), run=lab.name, concise=True, panel=args.projeto if args.painel else None))
         print(f"Ensaio: {lab}")
     elif args.acao=="iniciar":
@@ -393,6 +418,8 @@ def main():
     else:
         lab=args.fixture.resolve()
         state=session(lab)
+        if args.acao=="cliente":
+            check_client(lab, args.codex_perfis)
         if args.acao=="ensaiar":
             from ensaio import exercise
             exercise(lab,state,args.pacote_legado)
@@ -401,10 +428,10 @@ def main():
             require(proof.is_relative_to(lab) and proof.is_file(), "Use evidência sintética salva na fixture.")
             save(lab,record(args.criterio,args.camada,args.status,args.observado),proof.read_bytes())
         context, records = load_run(lab)
-        if args.acao in ("resumo", "relatorio"):
+        if args.acao in ("resumo", "relatorio", "cliente"):
             context, current = inspect(Path(context["projeto"]), Path(context["pacote"]))
             records.update(current)
-        print(report(context, records, run=lab.name, concise=args.acao=="resumo", panel=getattr(args,"painel",None)))
+        print(report(context, records, run=lab.name, concise=args.acao in ("resumo","cliente"), panel=getattr(args,"painel",None)))
 
 
 if __name__ == "__main__":

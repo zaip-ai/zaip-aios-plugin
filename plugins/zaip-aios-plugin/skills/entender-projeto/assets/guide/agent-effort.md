@@ -1,5 +1,7 @@
 # Qual perfil escolher
 
+Peça “Ative o modo Fast neste projeto” ou “Desative o modo Fast”. O padrão é desligado. Fast pode usar mais franquia. Fast é uma preferência da sessão principal, herdada pelos especialistas. Mantenha o modelo e o esforço do perfil. Não passe `service_tier` em `spawn_agent` nem altere cada TOML de agente. Confira `service_tier_solicitado` na calibração. A velocidade efetiva depende da sessão, do modelo e das permissões. Se o cliente não confirmar a velocidade, informe somente a preferência configurada.
+
 O perfil vale para os 42 especialistas deste projeto. Pergunte **“Qual perfil está ativo neste projeto?”** para conferir a escolha atual.
 
 | Perfil | Quando usar | Pedido no chat |

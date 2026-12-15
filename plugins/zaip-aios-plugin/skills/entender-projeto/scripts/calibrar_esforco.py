@@ -98,7 +98,10 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
     elif origem == "chat" and modelo_chat and esforco_chat:
         modelo, effort = modelo_chat, esforco_chat
         parametros = {"model": modelo, "reasoning_effort": effort}
-    resultado = {"perfil": modo, "papel": papel, "criticidade": risco, "sinais": sorted(set(sinais)),
+    from velocidade import check_speed
+    tier = check_speed(projeto, config["fast"])
+    resultado = {"orchestration": config["orchestration"], "fast": config["fast"], "service_tier_solicitado": tier,
+                 "origem_velocidade": "sessao_principal", "perfil": modo, "papel": papel, "criticidade": risco, "sinais": sorted(set(sinais)),
                  "origem": origem, "esforco_planejado": effort, "modelo_configurado": modelo,
                  "parametros_chamada": parametros}
     if not esforco_extra:

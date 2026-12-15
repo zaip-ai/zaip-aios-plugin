@@ -156,7 +156,9 @@ def settings(root):
         version=contents(root/".agents/zaip-aios/version.md",128).split("Versão: ")[1].splitlines()[0]
     except (OSError,ValueError,IndexError):
         version=None
-    return dict(**profile,delegate=json.loads(cfg).get("delegate"), stack=items,version=version,
+    setup = json.loads(cfg)
+    return dict(**profile,delegate=setup.get("delegate"),fast=setup.get("fast",False),
+                orchestration=setup.get("orchestration","Executive"), stack=items,version=version,
                 fingerprint=sha256(str(root).encode()+b"\0"+cfg+b"\0"+raw).hexdigest(),
                 versions=versions,python=sys.version.split()[0])
 
@@ -370,16 +372,6 @@ def publish(root, data=None, template=None, version=None, *, checkup=None):
             if original is not None and local(path).read_bytes() != original:
                 raise ValueError("Painel alterado durante a atualização.")
             atomic(path,html,create=original is None)
-        # A damaged old revision must never prevent a fresh publication.
-        if fresh:
-            try:
-                pages.prune(cache)
-            except (OSError, ValueError, KeyError, IndexError, TypeError, EOFError, pages.zlib.error):
-                pass
-        # Retire only the exact blanket rule created by 5.0.3, after replacing its private HTML.
-        ignore=local(path.parent/".gitignore")
-        if ignore.exists() and ignore.read_bytes() in (b"*\n",b"*\r\n"):
-            ignore.unlink()
 
 
 def valid_shell(shell):

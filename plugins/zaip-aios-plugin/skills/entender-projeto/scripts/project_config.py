@@ -4,11 +4,12 @@ import json
 from pathlib import Path
 
 ARQUIVO = ".agents/zaip-aios/setup.json"
+ROUTES = ("Direct", "Executive", "Hierarchical")
 MODOS = ("Balanced", "Economic", "Uniform")
 
 
 def inicial(perfil="Balanced", preferencias=None):
-    return {"versao": 1, "ativo": True, "delegar": True, "perfil": perfil,
+    return {"versao": 1, "ativo": True, "delegar": True, "perfil": perfil, "fast": False, "orchestration": "Executive",
             "preferencias": {} if preferencias is None else preferencias}
 
 
@@ -21,7 +22,7 @@ def sem_duplicatas(pares):
     return objeto
 
 
-FIELDS = dict(versao="version", ativo="enabled", delegar="delegate", perfil="profile", preferencias="preferences")
+FIELDS = dict(versao="version", ativo="enabled", delegar="delegate", perfil="profile", fast="fast", orchestration="orchestration", preferencias="preferences")
 OLD_PROFILES = {"equilibrado": "Balanced", "economico": "Economic", "uniforme": "Uniform"}
 
 
@@ -31,6 +32,11 @@ def external(data):
 
 def carregar(raw, migrate=False):
     dados = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=sem_duplicatas)
+    if isinstance(dados, dict):
+        dados.setdefault("fast", False)
+        dados.setdefault("orchestration", "Executive")
+        if dados["orchestration"] not in ROUTES:
+            raise ValueError("orchestration exige Direct, Executive ou Hierarchical.")
     if isinstance(dados, dict) and dados.keys() == set(FIELDS.values()):
         dados = {k: dados[v] for k, v in FIELDS.items()}
     elif migrate and isinstance(dados, dict) and dados.keys() == FIELDS.keys():
@@ -39,8 +45,8 @@ def carregar(raw, migrate=False):
         raise ValueError(f"Confira as chaves de {ARQUIVO}: {', '.join(FIELDS.values())}.")
     if type(dados["versao"]) is not int or dados["versao"] != 1:
         raise ValueError(f"Versão incompatível em {ARQUIVO}.")
-    if any(type(dados[campo]) is not bool for campo in ("ativo", "delegar")):
-        raise ValueError(f"enabled e delegate exigem true ou false em {ARQUIVO}.")
+    if any(type(dados[campo]) is not bool for campo in ("ativo", "delegar", "fast")):
+        raise ValueError(f"enabled, delegate e fast exigem true ou false em {ARQUIVO}.")
     if dados["perfil"] not in MODOS:
         raise ValueError(f"Perfil inválido em {ARQUIVO}. Opções: {', '.join(MODOS)}.")
     prefs = dados["preferencias"]
@@ -74,6 +80,23 @@ def configurar(raiz, acao):
         arquivo = local(raiz / ARQUIVO)
         original = arquivo.read_bytes()
         dados = carregar(original)
+        if acao in ("fast-on", "fast-off"):
+            from velocidade import plan_speed, save_settings
+            dados["fast"] = acao == "fast-on"
+            speed = plan_speed(raiz, dados["fast"])
+            save_settings(raiz, arquivo, original, codificar(dados), speed)
+            from dashboard import refresh_project
+            refresh_project(raiz)
+            return dados
+        if acao in ROUTES:
+            dados["orchestration"] = acao
+            if local(arquivo).read_bytes() != original:
+                raise ValueError("O setup mudou. Releia o arquivo.")
+            if original != codificar(dados):
+                atomic(arquivo, codificar(dados))
+                from dashboard import refresh_project
+                refresh_project(raiz)
+            return dados
         desejado = acao == "ativar"
         if dados["ativo"] != desejado:
             dados["ativo"] = desejado
@@ -87,7 +110,7 @@ def configurar(raiz, acao):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("acao", choices=("status", "ativar", "desativar"), default="status", nargs="?")
+    parser.add_argument("acao", choices=("status", "ativar", "desativar", "fast-on", "fast-off", *ROUTES), default="status", nargs="?")
     parser.add_argument("--projeto", type=Path, default=Path.cwd())
     args = parser.parse_args()
     try:
