@@ -2,7 +2,7 @@
 
 O ZAIP-AIOS reúne **466 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.2.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.2.0)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.2.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.2.0-docs.1)
 
 ## Instalar no Codex
 
@@ -43,7 +43,48 @@ Use Python 3.11 ou superior e permita a escrita na pasta. O instalador mostra um
 
 Sem uma pasta configurada, você pode usar os métodos disponíveis no chat. Para guardar memórias e contexto do projeto, é preciso abrir a pasta preparada e permitir a gravação.
 
-### Escolher um perfil
+## Modos de orquestração
+
+A orquestração define **quem recebe o pedido, quem executa e quem confere o resultado**. O modo padrão é **Executive**. A comparação abaixo vale quando você pede um resultado sem indicar um agente ou squad.
+
+### O mesmo pedido nos três modos
+
+> Use este CSV do Meta Ads para calcular o custo por lead de cada campanha. Ordene a tabela do menor para o maior.
+
+| Modo | Quando escolher | Como a equipe atende esse pedido |
+| --- | --- | --- |
+| **Direct** | Prefere resolver no chat e delegar só quando necessário. | **Chat principal**. O próprio chat calcula os valores e entrega a tabela. |
+| **Executive** (padrão) | Alterna entre tarefas simples e projetos complexos. | **Dave → Enzo → Dave**. Enzo, especialista em mídia paga, calcula os valores. Dave entrega a tabela. |
+| **Hierarchical** | Quer validação da diretoria até em execuções simples. | **Dave → Ana → Enzo → Ana → Dave**. Ana, diretora de Growth, orienta Enzo e confere os cálculos antes da entrega. |
+
+Em **Executive** e **Hierarchical**, o chat principal assume o papel de Dave, o CEO. Se você pedir uma investigação sobre por que o custo por lead dobrou, Dave envolve a diretoria responsável em ambos os modos. Uma dúvida como “O que é custo por lead?” pode ser respondida diretamente nos três modos.
+
+**E se o pedido envolver várias áreas?** Para avaliar se vale aumentar a verba sem perder margem, Dave pode consultar Ana sobre o desempenho da campanha e John, diretor financeiro, sobre o orçamento. Cada diretor valida os dados da sua área. Dave reúne as conclusões em uma recomendação. Alterar a verba exige autorização específica.
+
+### Como mudar de modo
+
+- **No chat**, pergunte “Qual é a orquestração deste projeto?” ou peça “Mude a orquestração para Direct”. Para voltar ao padrão, peça “Use a orquestração Executive neste projeto”.
+- **No painel**, abra `ZAIP-AIOS Dashboard.html` → **Configurar projeto** → **Orquestração**. Escolha o modo e clique em **Salvar proposta de configuração**. Revise o arquivo e peça ao Codex “Aplique o `zaip-setup.json` neste projeto”. Exportar a proposta ainda não altera o projeto.
+- **No terminal**, execute na raiz do projeto preparado. O primeiro comando consulta o estado atual. O segundo muda o modo para `Hierarchical`.
+
+```sh
+python -B .agents/tools/project_config.py status
+python -B .agents/tools/project_config.py Hierarchical
+```
+
+O campo `orchestration` em `.agents/zaip-aios/setup.json` guarda a escolha só para esse projeto. A atualização preserva o modo escolhido. Se o campo estiver ausente, vale `Executive`.
+
+### Quando a rota muda
+
+- **Agente ou squad indicado.** O pedido “Enzo, calcule o custo por lead deste CSV” vai direto a Enzo, mesmo em Hierarchical.
+- **Sem delegação.** Diga “Faça sem delegar” para manter esse pedido no chat. Com `delegate: false` ou sem suporte a subagentes, o chat aplica os métodos da equipe sem revisão independente.
+- **Projeto pausado.** Com `enabled: false`, o chat segue normalmente, sem acionar o fluxo do ZAIP-AIOS.
+
+[Guia de configuração do projeto](plugins/zaip-aios-plugin/skills/entender-projeto/references/setup-projeto.md) · [Como escolher a equipe](plugins/zaip-aios-plugin/skills/coordenar-trabalho/references/escolher-equipe.md)
+
+## Perfis e Fast
+
+**Orquestração, perfil e velocidade são independentes.** Na primeira instalação, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `fast: false` mantém a velocidade padrão.
 
 | Perfil | Como funciona |
 | --- | --- |
@@ -53,21 +94,20 @@ Sem uma pasta configurada, você pode usar os métodos disponíveis no chat. Par
 
 Para trocar, peça **“Use o perfil Economic neste projeto”** e abra uma conversa nova. As preferências ficam em `.agents/zaip-aios/setup.json`. [Guia dos perfis](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/agent-effort.md)
 
+Para mudar a velocidade, peça **“Ative o Fast neste projeto”** ou **“Desative o Fast”**. A preferência vale para a sessão principal e seus especialistas. Fast pode consumir mais franquia. Confira a seleção em uma nova conversa na pasta do projeto.
+
 ## Novidades da versão 5.2.0
 
 - **Check-up local automático.** Cada grupo vale 20 pontos. O instalador confere configuração, instruções e ferramentas, contexto e memória, 42 perfis e painel. A nota chega a **100/100** quando os cinco grupos passam.
 - **Atualização da v5.1.3.** Depois de atualizar o marketplace, peça a atualização do projeto na pasta aberta. O painel substitui a nota anterior pela nova verificação. Em caso de falha, confira o arquivo indicado antes de repetir a checagem.
-- **Orquestração.** Executive é o padrão. Dave atua no chat principal e envolve diretores nas entregas complexas. Direct deixa a escolha da rota com o chat. Hierarchical passa pela diretoria mesmo em execuções simples. Os limites de delegação e as aprovações da equipe continuam valendo.
-- **Fast.** A opção começa desligada. Para ativar, peça “Ative o Fast neste projeto”. O modelo e o esforço continuam definidos pelo perfil. A velocidade da sessão principal vale para especialistas e pode consumir mais franquia. Confira a seleção em nova conversa no projeto confiável.
-- **Painel.** Abra `ZAIP-AIOS Dashboard.html` e escolha **Configurar projeto** para exportar uma proposta. Revise as opções antes de pedir ao Codex que aplique o arquivo.
 
 [Guia da fila](plugins/zaip-aios-plugin/skills/coordenar-trabalho/references/queue.md) · [Contexto e memória](plugins/zaip-aios-plugin/skills/entender-projeto/references/conversations.md) · [Privacidade](https://zaip.com.br/zaip-aios/privacidade/)
 
 ## Conferir o pacote
 
-Na [release v5.2.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.2.0), escolha **`zaip-aios-5.2.0-codex.zip`** para o Codex CLI. Os arquivos **Source code** são cópias do repositório. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional do Codex CLI](plugins/zaip-aios-plugin/.codex-plugin/plugin.json).
+Na [revisão de documentação da v5.2.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.2.0-docs.1), escolha **`zaip-aios-5.2.0-codex.zip`** para o Codex CLI. Os arquivos **Source code** são cópias do repositório. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional do Codex CLI](plugins/zaip-aios-plugin/.codex-plugin/plugin.json).
 
-O SHA-256 do ZIP é `082335905678b99bca6b509fa6b21179aff3dd66f1174b1695a63d5e63513312`. O recibo da distribuição identifica a versão e os testes realizados. O executor protegido opcional requer o pacote Python `cryptography` para assinaturas Ed25519.
+A revisão `docs.1` mantém o plugin na versão `5.2.0` e atualiza o guia de orquestração. O SHA-256 do ZIP é `083d5330fc77778888f9e330322f59c5bc6ebafad7616a1abc34bbd43d980514`. O recibo da distribuição identifica a versão e os testes realizados. O executor protegido opcional requer o pacote Python `cryptography` para assinaturas Ed25519.
 
 Para conferir as assinaturas, use Python 3.11+ e OpenSSH. Confirme por um canal de confiança a impressão digital Ed25519 `SHA256:XlPnXbYzPHc0TAsKa5q1W/FDK1/aaTgpLjPMwFFdQzs` da [chave pública](tools/release.allowed_signers). Baixe o ZIP, o inventário `.components.json` e os dois arquivos `.sig` na mesma pasta, preservando os nomes originais. Na raiz de uma cópia deste repositório, substitua `CAMINHO` pela pasta dos anexos e execute o [verificador](tools/release_integrity.py).
 

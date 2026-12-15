@@ -6,11 +6,11 @@ Com **466 habilidades (skills)**, a equipe pode criar campanhas de marketing, ac
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
-[Baixar o plugin](https://github.com/zaip-ai/zaip-aios-plugin-mcp/releases/latest) · [Primeiros passos](#comece-pelo-projeto-aberto-no-codex) · [Retomar e conferir uma entrega](#fila-evidência-e-retomada) · [Perfis](#qual-perfil-usar) · [Guias do projeto](./guide/README.md) · [Catálogo de skills](manual/CATALOGO.md) · [Kanban](#acompanhar-o-trabalho) · [Painel administrativo](#painel-administrativo-e-governança) · [Plugins da equipe](#preparar-os-plugins-da-equipe)
+[Baixar o plugin](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) · [Primeiros passos](#comece-pelo-projeto-aberto-no-codex) · [Retomar e conferir uma entrega](#fila-evidência-e-retomada) · [Orquestração](#modos-de-orquestração) · [Perfis](#qual-perfil-usar) · [Guias do projeto](./guide/README.md) · [Catálogo de skills](manual/CATALOGO.md) · [Kanban](#acompanhar-o-trabalho) · [Painel administrativo](#painel-administrativo-e-governança) · [Plugins da equipe](#preparar-os-plugins-da-equipe)
 
 ## Comece pelo projeto aberto no Codex
 
-Se você ainda precisa do pacote, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-mcp/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, escolha **ZAIP-AIOS v5 - Codex CLI.zip** para instalação local no CLI. Os arquivos **Source code** contêm o código do repositório.
+Se você ainda precisa do pacote, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, escolha **ZAIP-AIOS.v5.-.Codex.CLI.zip** para instalação local no CLI. Os arquivos **Source code** contêm o código do repositório.
 
 Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar decisões e retomar o trabalho em outras conversas, abra a pasta do projeto no Codex e siga os passos abaixo.
 
@@ -22,19 +22,64 @@ Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar d
 3. Abra um novo chat na mesma pasta para carregar os perfis. Se o Codex solicitar, confirme a confiança na pasta que você reconhece.
 4. Faça o primeiro pedido com uma fonte. Por exemplo, **“Use esta exportação do CRM para listar as contas que renovam este mês, com data de renovação e responsável.”**
 
-**Orquestração.** Executive é o padrão. Dave atua no chat principal, responde dúvidas e encaminha tarefas simples ao especialista. Para tarefas complexas, envolve as diretorias. Direct deixa a escolha com o chat. Hierarchical passa pelo diretor e pelo especialista mesmo em execuções simples. Peça “Mude a orquestração para Direct” ou escolha no painel **Configurar projeto**. Os modos respeitam pedidos diretos, limites de delegação e aprovações da equipe.
-
-**Velocidade dos agentes.** O modo Fast começa desligado (`"fast": false`). Peça “Ative o Fast neste projeto” ou “Desative o Fast”. A seleção vale para a sessão principal e seus especialistas. O Balanced continua escolhendo o esforço por tarefa e papel. Confira o raio em uma nova conversa no projeto confiável. [Fast pode consumir mais franquia](https://learn.chatgpt.com/docs/agent-configuration/speed).
-
 **Pode personalizar os arquivos do projeto.** Edite os `README.md` e guarde decisões e fontes em `.agents/context/` e `.agents/memories/`. A atualização preserva esses textos. O check-up verifica as pastas e a integridade dos arquivos técnicos. Personalizar o conteúdo mantém a nota da instalação.
 
-**Já usa o ZAIP-AIOS?** Atualize o plugin no aplicativo e, em cada pasta que quiser atualizar, peça **“Atualize o ZAIP-AIOS neste projeto e confira a instalação.”** O instalador verifica os arquivos gerenciados e aponta conflitos. As preferências de perfil, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
+**Já usa o ZAIP-AIOS?** Atualize o plugin no aplicativo e, em cada pasta que quiser atualizar, peça **“Atualize o ZAIP-AIOS neste projeto e confira a instalação.”** O instalador verifica os arquivos gerenciados e aponta conflitos. As preferências de orquestração, perfil, velocidade, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
 
-[Guia de instalação](../SKILL.md) · [Configuração do projeto](../references/setup-projeto.md) · [Política de privacidade do ZAIP-AIOS](https://zaip.com.br/zaip-aios/privacidade/)
+[Guia de instalação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#check-up-de-instalação) · [Configuração do projeto](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#velocidade-e-orquestração) · [Política de privacidade do ZAIP-AIOS](https://zaip.com.br/zaip-aios/privacidade/)
 
 Sem uma pasta acessível, inclusive em chats no Dot, você pode continuar a conversa com os recursos disponíveis. A memória deste projeto exige uma pasta preparada e acesso de escrita. Para saber o que está disponível, peça **“Confira se posso guardar decisões neste projeto”**.
 
+## Modos de orquestração
+
+A orquestração define **quem recebe o pedido, quem executa e quem confere o resultado**. O modo padrão é **Executive**. A comparação abaixo vale quando você pede um resultado sem indicar um agente ou squad.
+
+### O mesmo pedido nos três modos
+
+> Use este CSV do Meta Ads para calcular o custo por lead de cada campanha. Ordene a tabela do menor para o maior.
+
+| Modo | Quando escolher | Como a equipe atende esse pedido |
+| --- | --- | --- |
+| **Direct** | Prefere resolver no chat e delegar só quando necessário. | **Chat principal**. O próprio chat calcula os valores e entrega a tabela. |
+| **Executive** (padrão) | Alterna entre tarefas simples e projetos complexos. | **Dave → Enzo → Dave**. Enzo, especialista em mídia paga, calcula os valores. Dave entrega a tabela. |
+| **Hierarchical** | Quer validação da diretoria até em execuções simples. | **Dave → Ana → Enzo → Ana → Dave**. Ana, diretora de Growth, orienta Enzo e confere os cálculos antes da entrega. |
+
+Em **Executive** e **Hierarchical**, o chat principal assume o papel de Dave, o CEO. Se você pedir uma investigação sobre por que o custo por lead dobrou, Dave envolve a diretoria responsável em ambos os modos. Uma dúvida como “O que é custo por lead?” pode ser respondida diretamente nos três modos.
+
+**E se o pedido envolver várias áreas?** Para avaliar se vale aumentar a verba sem perder margem, Dave pode consultar Ana sobre o desempenho da campanha e John, diretor financeiro, sobre o orçamento. Cada diretor valida os dados da sua área. Dave reúne as conclusões em uma recomendação. Alterar a verba exige autorização específica.
+
+### Como mudar de modo
+
+- **No chat**, pergunte “Qual é a orquestração deste projeto?” ou peça “Mude a orquestração para Direct”. Para voltar ao padrão, peça “Use a orquestração Executive neste projeto”.
+- **No painel**, abra `ZAIP-AIOS Dashboard.html` → **Configurar projeto** → **Orquestração**. Escolha o modo e clique em **Salvar proposta de configuração**. Revise o arquivo e peça ao Codex “Aplique o `zaip-setup.json` neste projeto”. Exportar a proposta ainda não altera o projeto.
+- **No terminal**, execute na raiz do projeto preparado. O primeiro comando consulta o estado atual. O segundo muda o modo para `Hierarchical`.
+
+```sh
+python -B .agents/tools/project_config.py status
+python -B .agents/tools/project_config.py Hierarchical
+```
+
+O campo `orchestration` em `.agents/zaip-aios/setup.json` guarda a escolha só para esse projeto. A atualização preserva o modo escolhido. Se o campo estiver ausente, vale `Executive`.
+
+### Quando a rota muda
+
+- **Agente ou squad indicado.** O pedido “Enzo, calcule o custo por lead deste CSV” vai direto a Enzo, mesmo em Hierarchical.
+- **Sem delegação.** Diga “Faça sem delegar” para manter esse pedido no chat. Com `delegate: false` ou sem suporte a subagentes, o chat aplica os métodos da equipe sem revisão independente.
+- **Projeto pausado.** Com `enabled: false`, o chat segue normalmente, sem acionar o fluxo do ZAIP-AIOS.
+
+### Opções do instalador e simulação
+
+Para escolher já na instalação, use `--orchestration Direct`, `--orchestration Executive` ou `--orchestration Hierarchical` na prévia e na aplicação. Para simular o exemplo de mídia paga com o modo ativo, use o planejador na raiz do projeto.
+
+```sh
+python -B .agents/tools/orchestration.py --tipo simples --papel Enzo --host sequencial
+```
+
+O planejador simula o pedido sem chamar agentes. Leia `rotas` junto com `execucao`. Em Direct, por exemplo, Enzo aparece como referência de mídia paga, mas `execucao` indica `chat` para esse cálculo simples. [Regras de orquestração](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/plugin/v5/orchestration.md) · [Quem decide](#quem-decide)
+
 ## Qual perfil usar
+
+**Orquestração, perfil e velocidade são independentes.** Na primeira instalação, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `fast: false` mantém a velocidade padrão.
 
 **Na dúvida, comece com o Balanced.** Ele já vem ativo na primeira instalação. O perfil define como o ZAIP-AIOS escolhe o modelo e o esforço de raciocínio dos agentes que recebem tarefas. Os mesmos 42 especialistas e suas skills continuam disponíveis nos três perfis.
 
@@ -47,6 +92,10 @@ Sem uma pasta acessível, inclusive em chats no Dot, você pode continuar a conv
 O Balanced e o Economic usam **GPT-6.3 Astra** por padrão e respeitam as preferências individuais dos agentes. O Uniform guarda essas preferências para quando você voltar a um dos outros dois perfis.
 
 Para conferir, pergunte **“Qual perfil está ativo neste projeto?”** A escolha fica salva na pasta e é mantida nas atualizações. Depois de trocar, abra um novo chat na mesma pasta para carregar a configuração. [Níveis de esforço e exemplos de tarefas](guide/agent-effort.md)
+
+### Velocidade dos agentes
+
+Peça “Ative o Fast neste projeto” ou “Desative o Fast”. A preferência de velocidade vale para a sessão principal e seus especialistas. Confira o raio em uma nova conversa no projeto confiável. [Fast pode consumir mais franquia](https://learn.chatgpt.com/docs/agent-configuration/speed).
 
 ### Quando usar o modo persistente
 
