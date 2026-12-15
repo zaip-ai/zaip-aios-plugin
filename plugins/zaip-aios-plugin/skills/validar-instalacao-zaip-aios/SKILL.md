@@ -1,16 +1,26 @@
 ---
 name: validar-instalacao-zaip-aios
-description: "Check-up de Instalação do ZAIP-AIOS. Verifique se o ZAIP-AIOS está instalado e funcionando. Use para checkup, check-up, checagem, auditoria da instalação, QA pós-instalação, teste da instalação ou validação do setup do ZAIP-AIOS. Checkout só significa check-up quando o pedido trata da instalação do ZAIP-AIOS."
+description: "Faça o check-up local da instalação do ZAIP-AIOS. Use para checkup, checagem, auditoria da instalação, QA pós-instalação ou validação do setup neste projeto."
 ---
 
-# Check-up de Instalação do ZAIP-AIOS
+# Verificar a instalação local do ZAIP-AIOS
 
-**Faça um check-up da instalação do ZAIP-AIOS** inicia a checagem automática e preserva os arquivos do projeto. Aceite variações como “confere se o ZAIP-AIOS está instalado e funcionando”. Se o objeto de “checagem” ou “checkout” for ambíguo, pergunte o que a pessoa quer verificar. Git checkout, checkout de pagamento, auditoria financeira e QA de código seguem seus próprios métodos.
+Se o [instalador](../entender-projeto/references/install.md) já retornou a nota nesta operação, use esse resultado e encerre. Não repita o teste. Em pedido ambíguo, confirme qual instalação a pessoa quer conferir.
 
-1. Identifique a raiz física do projeto aberto e o pacote efetivamente carregado. Se a origem ou a pasta for inacessível, explique o que falta. A partir de uma subpasta, use a raiz do projeto selecionado.
-2. Tanto depois do setup quanto ao receber um pedido manual de checagem, execute com Python 3.11+ `python -B SCRIPT automatico --projeto RAIZ --pacote PACOTE`, usando o [verificador](./scripts/checkup.py). Para comprovar a instalação completa no Codex, inclua `--cliente-codex` quando o pedido cobrir o teste no aplicativo. Explique que ele usa a sessão autenticada e pode consumir a franquia em seis conversas e duas delegações com dados fictícios. Em leitura local ou sem autorização para essas conversas, omita a opção e informe os critérios não comprovados. O comando inspeciona o projeto em leitura e testa o funcionamento com exemplos criados em uma pasta temporária separada. O pedido já cobre esse teste local. Após instalar ou atualizar, ou a pedido para salvar a nota, acrescente `--painel` ao automático e `--painel RAIZ` ao resumo final. Em consulta, omita essas opções. Para leitura sem ensaio, use `diagnostico`.
-3. Continue os critérios disponíveis do [roteiro de ensaio](./references/ensaio.md) no mesmo ID. Se houver pacote anterior local conhecido, passe `--pacote-legado DIRETORIO` ao comando automático. Evidência de descoberta, conversas e delegação deve vir da camada indicada nos [critérios](./references/criterios.json). Registre as observações reais antes de emitir o resultado. Se faltarem provas autorizadas do cliente, confira a causa e use `cliente LAB` no mesmo ensaio. Após instalar, inclua `--painel RAIZ`. Se somente a enumeração de papéis exigir outro cliente instalado, consulte a opção `--codex-perfis` no roteiro. Não repita a instalação. Se o cliente impedir um teste, mantenha-o pendente.
-4. Use `resumo LAB` para o resultado final. Informe no chat apenas o total, a pendência concreta e a próxima ação. Faça automaticamente as verificações locais disponíveis. Se a correção afetar arquivos personalizados, peça a decisão necessária, corrija quando autorizado e refaça a checagem. Guarde o caminho do ensaio para retomada. O relatório técnico está disponível com `relatorio LAB`.
-5. Em uma instalação, use a [mensagem correspondente ao resultado](../entender-projeto/references/mensagens-de-instalacao.md). Após sucesso, encerre com a pergunta de configuração. Na checagem manual, basta o resultado e, se houver, a próxima ação.
+Para uma checagem avulsa, use Python 3.11+ na pasta desta skill e execute o [verificador](./scripts/checkup.py) em leitura.
 
-Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+```sh
+python -B scripts/checkup.py automatico --projeto "RAIZ"
+```
+
+Acrescente `--painel` somente para registrar a nota no painel local. A verificação usa cinco grupos de 20 pontos cada.
+
+- Configuração do projeto, versão, preferências e Fast.
+- Bloco do ZAIP-AIOS em AGENTS.md, regras, requisitos e ferramentas gerenciadas.
+- Estrutura de contexto, memória e mandato.
+- Identidade e integridade dos 42 perfis.
+- Painel local e revisão de dados.
+
+Informe a nota observada. Com 100/100, confirme a instalação local e encerre. Se o projeto estiver desativado, respeite essa preferência. Se houver falha, mostre a causa e o arquivo afetado. Preserve personalizações e só repare a pedido. Confira novamente após a correção.
+
+Não enumere plugins, consulte marketplaces, inspecione rotinas ou agendamentos, altere o cliente, abra conversas ou faça delegações para obter a nota. A pontuação cobre apenas a instalação no projeto. Não afirme que o cliente carregou as skills ou que integrações estão ativas.

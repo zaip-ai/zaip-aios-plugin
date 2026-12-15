@@ -1,4 +1,4 @@
 interface:
   display_name: "Check-up de Instalação do ZAIP-AIOS"
-  short_description: "Confira a instalação e os fluxos da edição ativa."
+  short_description: "Verifique a instalação local do ZAIP-AIOS."
   default_prompt: "Faça um check-up da instalação do ZAIP-AIOS"

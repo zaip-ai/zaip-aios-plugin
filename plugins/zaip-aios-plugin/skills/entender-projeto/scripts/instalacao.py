@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import stat
-import subprocess
 import sys
 
 from dashboard import ENTRY
@@ -157,21 +156,21 @@ def clean(root, options, plan, token, install):
 
 def verify(args, result):
     if result.get("somente_leitura"):
-        result.update(checkup=args.checkup, conversas=6 if args.checkup == "completo" else 0,
-                      delegacoes=2 if args.checkup == "completo" else 0)
+        result.update(checkup="local", conversas=0, delegacoes=0)
         return
     if result["perfis_pendentes"] or result["pendencias"]:
-        result["checkup"] = "Resolva as pendências da instalação antes do ensaio."
+        result["checkup"] = "Resolva os conflitos indicados antes de verificar a instalação."
         return
-    script = Path(__file__).resolve().parents[2] / "validar-instalacao-zaip-aios/scripts/checkup.py"
-    cmd = [sys.executable, "-B", "-X", "utf8", str(script), "automatico",
-           "--projeto", str(args.projeto.resolve()), "--painel"]
-    if args.checkup == "completo":
-        cmd.append("--cliente-codex")
-    run = subprocess.run(cmd, stdout=subprocess.PIPE, encoding="utf8")
-    result["checkup"] = run.stdout.strip()
-    if run.returncode:
-        result["pendencias"].append("Instalação aplicada. Confira o erro do check-up antes de retomá-lo.")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "validar-instalacao-zaip-aios/scripts"))
+    try:
+        from checkup import inspect, message
+        score, errors = inspect(args.projeto, panel=True)
+        result["nota"] = score
+        result["checkup"] = message(score, errors)
+        result["pendencias"].extend(errors)
+    except (OSError, ValueError) as exc:
+        result["checkup"] = f"Instalação aplicada. Falha ao verificar ou registrar a nota local — {exc}"
+        result["pendencias"].append(result["checkup"])
 
 
 def prepare(args, proposal, setup):
@@ -180,7 +179,7 @@ def prepare(args, proposal, setup):
     from registro_instalacao import package_version
     fast = None if args.fast is None else args.fast == "true"
     route = args.orchestration
-    options = [args.perfil, prefs, package_version(), args.checkup, fast, route]
+    options = [args.perfil, prefs, package_version(), fast, route]
     if args.painel and not args.atualizar:
         raise ValueError("A proposta do painel exige atualização.")
     if args.atualizar:

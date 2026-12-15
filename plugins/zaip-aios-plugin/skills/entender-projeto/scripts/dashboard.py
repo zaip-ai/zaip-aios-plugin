@@ -339,6 +339,15 @@ def publish(root, data=None, template=None, version=None, *, checkup=None):
             if not previous:
                 raise ValueError("Reconstrua os dados pelo setup.")
             data = dict(previous)
+            if checkup is not None:
+                cfg = settings(root)
+                if cfg["version"] != checkup["version"]:
+                    raise ValueError("Versão do painel divergente. Atualize a instalação.")
+                data["checkup"] = dict(checkup, fingerprint=cfg["fingerprint"])
+                data["projectView"] = dict(previous["projectView"], settings=cfg)
+                data["projectEnabled"] = json.loads(local(root / ".agents/zaip-aios/setup.json").read_bytes())["enabled"]
+                pages.commit(cache, data, sha256(original).hexdigest())
+                return
         sources=pages.Sources(root,force=fresh)
         panel = project(root,sources)
         if any(not msg.startswith("Ensaio local") for msg in panel["warnings"]) and previous and not previous.get("projectView",{}).get("warnings"):

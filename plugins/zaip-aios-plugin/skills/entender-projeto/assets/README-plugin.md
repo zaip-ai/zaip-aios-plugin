@@ -14,9 +14,10 @@ Se você ainda precisa do pacote, abra a [release mais recente](https://github.c
 
 Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar decisões e retomar o trabalho em outras conversas, abra a pasta do projeto no Codex e siga os passos abaixo.
 
-**Na v5.1.3**, comece pela prévia em leitura. A atualização preserva instruções personalizadas. Para começar do zero, confirme os itens que sairão de uso. O instalador arquiva `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `.local/dashboard/` e `.local/zaip-aios/` em `.local/zaip-aios-backups/ID/anterior/` antes de recriá-los. A troca abrange também perfis e regras de terceiros dessas pastas. Preserve o backup privado. Só aplique com Python 3.11 ou superior e permissão de escrita.
+**Na v5.2.0**, comece pela prévia em leitura. A atualização preserva instruções personalizadas. Para começar do zero, confirme os itens que sairão de uso. O instalador arquiva `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `.local/dashboard/` e `.local/zaip-aios/` em `.local/zaip-aios-backups/ID/anterior/` antes de recriá-los. A troca abrange também perfis e regras de terceiros dessas pastas. Preserve o backup privado. Só aplique com Python 3.11 ou superior e permissão de escrita.
 
-1. Peça **“Instale o ZAIP-AIOS com verificação completa de 100/100”**. O teste usa a franquia do Codex CLI autenticado em seis conversas com dados fictícios e duas delegações. O painel mostra 100/100 quando os 29 critérios passam. Se preferir **“Instale com verificação apenas local”**, o limite é 77/100. Retome os critérios pendentes sem reinstalar.
+1. Peça **“Instale o ZAIP-AIOS neste projeto”**. A aplicação já confere a configuração, as instruções e ferramentas, o contexto e a memória, os 42 perfis e o painel. Cada grupo vale 20 pontos. O painel mostra **100/100** quando a instalação local está íntegra. A nota independe de plugins, rotinas e conversas de teste.
+
 2. Ao receber o convite para configurar a empresa, conte o que ela faz e quem atende. Você pode pular essa etapa e pedir **“Continue a configuração da empresa”** depois.
 3. Abra um novo chat na mesma pasta para carregar os perfis. Se o Codex solicitar, confirme a confiança na pasta que você reconhece.
 4. Faça o primeiro pedido com uma fonte. Por exemplo, **“Use esta exportação do CRM para listar as contas que renovam este mês, com data de renovação e responsável.”**
@@ -492,7 +493,7 @@ O botão abaixo do logo da Zaip recolhe ou expande o menu lateral. Com o menu re
 - **Busca global** (Ctrl+K) consulta o período atual. Digite `#T-2281` para buscar um ID exato, respeitando maiúsculas e minúsculas. Consultas por trecho podem ler muitas páginas. Reduza o período para acelerar.
 - **Desempenho** agrupa tarefas, tentativas, evidências, entregas e ações por agente, squad ou área. O tempo médio inclui somente tentativas com início e fim. O traço indica ausência de dados. Os cartões de tarefas, entregas e conversas comparam intervalos consecutivos de mesma duração quando há duas datas.
 - **Pendências** reúne bloqueios, falhas, verificações e recibos pendentes. Abra as seções para consultar atrasos, conclusões sem prova ou entregas sem tarefa. O **Mapa de vínculos** mostra a sequência de movimentações, tentativas e memórias da tarefa.
-- **Configurar projeto** mostra a revisão e permite verificar as páginas locais ou localizar resumos repetidos e arquivos antigos. A revisão de conteúdo é consultiva. O setup da v5.1.3 preserva as páginas antigas. Veja [método e limites do ensaio de escala](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/ensaio-v5.1.0.md).
+- **Configurar projeto** mostra a revisão e permite verificar as páginas locais ou localizar resumos repetidos e arquivos antigos. A revisão de conteúdo é consultiva. O setup da v5.2.0 preserva as páginas antigas. Veja [método e limites do ensaio de escala](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/ensaio-v5.1.0.md).
 
 Com a aba visível, o navegador procura mudanças a cada 10 segundos. A fila, os registros de memória e os comandos de operação atualizam os arquivos locais. Após editar documentos à mão, peça “Atualize o painel” ou execute `python -B .agents/tools/dashboard.py` na raiz para reler o quadro e as memórias. A leitura de saldo e pausas tem horário próprio.
 

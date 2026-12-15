@@ -675,7 +675,7 @@ def main():
     parser.add_argument("--preferencias", default="{}", help="JSON de modelo e esforço por papel selecionado.")
     parser.add_argument("--painel", type=Path, help="Aplicar proposta revisada pelo titular, exportada nas configurações do painel.")
     parser.add_argument("--checkup", choices=("local", "completo"),
-                        help="Verificar após instalar. Completo usa o Codex autenticado e consome franquia.")
+                        default="local", help="Compatibilidade. A verificação é sempre local e automática.")
     args = parser.parse_args()
     try:
         proposal=None
@@ -687,9 +687,8 @@ def main():
             if not isinstance(proposal,dict):
                 raise ValueError("Proposta inválida.")
         result = prepare(args, proposal, setup)
-        if args.checkup:
-            from instalacao import verify
-            verify(args, result)
+        from instalacao import verify
+        verify(args, result)
         if result.get("somente_leitura"):
             print(json.dumps(result, ensure_ascii=True))
             return 0
