@@ -23,4 +23,10 @@ Se localizar o mesmo material, aplique `atualizar-plataforma-de-marca` no mesmo 
 
 Use as perguntas do guia de Branding para as lacunas materiais. Extraia referências com fonte, localizador e classificação. Desenvolva cultura, propósito, posicionamento, proposta de valor, promessa, diferenciais, atributos, personalidade, arquitetura de marca e pontos de contato. Registre em `.agents/context/product/branding/brand-platform.md` apenas fatos, hipóteses ou decisões identificados. Preserve o Brandbook aprovado durante a descoberta. A plataforma tem a extensão que a evidência sustentar. A plataforma pode permanecer somente em Markdown; produza Word se for apropriado à entrega ou solicitado e sincronize um par existente. Só consolide o par oficial brandbook.md e brandbook.docx quando o pedido for de Brandbook completo e houver base suficiente.
 
+## Diagnóstico para o sumário
+
+Mapeie quem assina, quem usa e quais diferenças de identidade, oferta e voz exigem uma seção própria. Para marca simples, reúna as ofertas sob a mesma identidade. Em uma marca monolítica complexa, compare o que permanece e o que muda por frente. Em grupo ou portfólio, mostre endossos, marcas independentes e hierarquia. Em SaaS, distinga empresa, produto, plano e funcionalidade. Combine os casos quando necessário. Proponha seções, manuais, aplicações, ativos e limites de divulgação com justificativa. Evite impor públicos ou número de páginas.
+
+Para a roda dos arquétipos aplicados, associe dominante e apoios a evidências e contraevidências, comportamento, risco de exagero, voz e exemplo visual. Sem pesquisa, marque como hipótese. Use pesos somente com justificativa, fonte e soma de 100%. Mostre o impacto de mudanças sobre as edições vigentes. A descoberta não libera produção visual nem publicação.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

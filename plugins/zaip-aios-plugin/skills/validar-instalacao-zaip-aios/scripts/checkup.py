@@ -19,8 +19,8 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local, paths
 from velocidade import check_speed
 
-VERSION = "5.2.0"
-TOOLS = ("authority", "context_index", "conversation", "dashboard", "dashboard_pages",
+VERSION = "5.4.0"
+TOOLS = ("authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
          "recovery", "task_queue", "velocidade", "workspace")
 

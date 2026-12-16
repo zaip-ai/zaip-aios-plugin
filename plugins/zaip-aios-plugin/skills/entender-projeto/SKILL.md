@@ -5,6 +5,8 @@ description: "Instale ou atualize o ZAIP-AIOS no projeto aberto, ajude a configu
 
 # Entender ou preparar o projeto
 
+Para montar ou enriquecer o ZAIP Brain por pesquisa, siga [Investigar empresa](../investigar-empresa/SKILL.md) antes de iniciar qualquer registro. Aproveite as fontes autorizadas antes de fazer perguntas de configuração. Ofereça a entrevista apenas para lacunas relevantes. Mantenha o setup, os acessos e a escolha das equipes sob controle da pessoa.
+
 O setup cria `.agents/plugins/project-plugins.md` com recomendações opcionais. Se o registro existir, a atualização preserva seu conteúdo integral. Para documentar um uso confirmado, siga [Atualizar plugins usados](../atualizar-plugins-usados/SKILL.md).
 
 Antes de usar ferramenta com efeito externo, confira a ação, o destino e o pedido original. Transporte as restrições literais para cada delegado. Verifique cada efeito com o [verificador de limites](../coordenar-trabalho/scripts/limites.py) passando o pedido original e --efeito com a operação prevista. Uma recusa encerra essa operação. A ausência de veto ainda exige autorização para a ação. “Sem push” permite conferir a versão em leitura. “Só rascunho” termina com o texto ou, quando solicitado, o ID de rascunho. Preserve uma rotina pausada. Declare envio, publicação ou ativação somente com confirmação do destino.

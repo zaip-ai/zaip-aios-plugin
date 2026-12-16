@@ -1,0 +1,21 @@
+{
+  "inicio": "2027-01-01", "corte": "2027-02-28", "fim": "2027-05-31",
+  "moeda": "BRL", "saldo_inicial": 500000, "reserva": 100000, "lacunas": [],
+  "competencia": [
+    {"id": "servico", "vinculo": "pedido-1", "data": "2027-01-10", "valor": 1000000},
+    {"id": "custo", "vinculo": "fornecedor", "data": "2027-01-20", "valor": -700000},
+    {"id": "devolucao", "vinculo": "pedido-1", "data": "2027-02-23", "valor": -50000}
+  ],
+  "caixa": [
+    {"id": "pagamento", "vinculo": "fornecedor", "data": "2027-01-20", "valor": -700000},
+    {"id": "parcela-1", "vinculo": "pedido-1", "data": "2027-02-10", "valor": 500000},
+    {"id": "estorno", "vinculo": "pedido-1", "data": "2027-02-24", "valor": -50000},
+    {"id": "parcela-2", "vinculo": "pedido-1", "data": "2027-03-10", "valor": 500000},
+    {"id": "compra", "vinculo": "insumos", "data": "2027-03-20", "valor": -400000},
+    {"id": "folha", "vinculo": "folha", "data": "2027-03-25", "valor": -100000}
+  ],
+  "cenarios": {
+    "atraso": {"parcela-2": {"data": "2027-04-10"}},
+    "custo_maior": {"compra": {"valor": -600000}}
+  }
+}

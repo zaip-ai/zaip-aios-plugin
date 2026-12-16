@@ -23,6 +23,8 @@ Com ausência confirmada, aplique `criar-plano-de-marketing` para criar o materi
 
 ## Atualizar a versão vigente
 
+Para rever investimento em influenciadores, consulte `analisar-campanha-de-influenciadores` e compare resultados com a hipótese original na mesma janela. Registre o efeito no orçamento total e em outros canais. Para um novo piloto, use `planejar-estrategia-de-influenciadores`. Preserve a linha de base e aponte mudanças do Brandbook que afetam briefings ou direitos de uso.
+
 Compare a fonte vigente com o pedido. Verifique a campanha, o público ou o canal afetado e a métrica usada para decidir. Identifique as seções que dependem da decisão e atualize somente essas seções. Registre a origem da nova escolha e confira se exemplos, referências e critérios ainda concordam.
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.

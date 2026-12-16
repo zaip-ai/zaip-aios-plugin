@@ -23,6 +23,8 @@ Ao encontrar material existente para o mesmo objeto, aplique `atualizar-plano-de
 
 ## Criar a primeira versão
 
+Se influenciadores forem um canal proposto, use `planejar-estrategia-de-influenciadores`. Reserve orçamento, hipótese, público, entregas e indicador principal no plano. Vincule o briefing à versão externa aprovada do Brandbook. Distinga distribuição pelo criador de produção para canais próprios e defina a data para avaliar o piloto.
+
 Organize os insumos necessários. Considere objetivo, público, oferta, canais, mensagem, orçamento informado e conversão. Escreva um primeiro documento utilizável com as decisões conhecidas e suas fontes. Separe o método pré-configurado das escolhas da empresa. Inclua um exemplo aplicado ao pedido quando os fatos permitirem.
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.

@@ -30,7 +30,8 @@
         "analisar-midia-multicanal",
         "analisar-campanha-brevo",
         "revisar-apresentacao-canva",
-        "analisar-video-concorrente"
+        "analisar-video-concorrente",
+        "planejar-estrategia-de-influenciadores"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lucia.webp",
       "previous_profile_sha256": [
@@ -232,7 +233,8 @@
         "preparar-resposta-gmail",
         "extrair-acoes-reuniao-tactiq",
         "analisar-ligacao-comercial",
-        "avaliar-apresentacao-comercial"
+        "avaliar-apresentacao-comercial",
+        "mapear-jornada-do-cliente-no-crm"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/aaron.webp",
       "previous_profile_sha256": [
@@ -310,7 +312,8 @@
         "analisar-desempenho-vendedores",
         "ler-teste-ab",
         "investigar-qualidade-com-data",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "auditar-preenchimento-crm"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/gabi.webp",
       "previous_profile_sha256": [
@@ -358,7 +361,8 @@
         "analisar-midia-multicanal",
         "analisar-campanhas-google-ads",
         "analisar-campanhas-meta",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "analisar-campanha-de-influenciadores"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/sarah.webp",
       "previous_profile_sha256": [
@@ -488,7 +492,9 @@
         "criar-automacao",
         "encontrar-horarios-google-calendar",
         "preparar-resposta-gmail",
-        "documentar-processo-por-video"
+        "documentar-processo-por-video",
+        "investigar-empresa",
+        "revisar-propostas-de-memoria"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -530,7 +536,8 @@
         "preparar-reuniao",
         "preparar-notas-de-versao",
         "extrair-acoes-reuniao-tactiq",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "sintetizar-conhecimento-empresa"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
       "previous_profile_sha256": [
@@ -831,7 +838,8 @@
         "aplicar-identidade-de-marca",
         "criar-ensaio-fotografico",
         "revisar-apresentacao-canva",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "criar-ia-gestora-de-marca"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/robert.webp",
       "previous_profile_sha256": [
@@ -871,7 +879,9 @@
         "atualizar-brandbook",
         "criar-guia-de-design",
         "revisar-apresentacao-canva",
-        "revisar-video-publicitario"
+        "revisar-video-publicitario",
+        "diagramar-brandbook",
+        "criar-mockups-de-marca"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lara.webp",
       "previous_profile_sha256": [
@@ -1330,7 +1340,8 @@
         "checar-disponibilidade-kuma",
         "configurar-acesso-grafana",
         "consultar-metricas-grafana",
-        "testar-capacidade-servidor"
+        "testar-capacidade-servidor",
+        "integrar-aplicacao-infra-compartilhada"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dan.webp",
       "previous_profile_sha256": [
@@ -1513,7 +1524,8 @@
         "criar-previsao-receita",
         "analisar-dados",
         "conciliar-faturas-stripe",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "estimar-folego-e-necessidade-de-capital"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dave.webp",
       "previous_profile_sha256": [
@@ -1600,7 +1612,8 @@
       "methods": [
         "conciliar-faturas-stripe",
         "criar-relatorio",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "acompanhar-fluxo-de-caixa"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/ivo.webp",
       "previous_profile_sha256": [
@@ -1637,7 +1650,8 @@
       "methods": [
         "conciliar-faturas-stripe",
         "sincronizar-documentos",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "cruzar-vendas-competencia-e-caixa"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/cora.webp",
       "previous_profile_sha256": [

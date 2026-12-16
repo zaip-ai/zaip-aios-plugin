@@ -21,4 +21,6 @@ No job de aplicação, valide o Compose e entregue o digest testado ao projeto e
 
 Para GHCR, uma VPS e frontends em Pages, use o [workflow, receptor e roteiro de rollback](./references/release-vps.md). Os dois ambientes de GitHub têm chaves e configurações de destino independentes.
 
+Quando o produto e a infraestrutura têm origens distintas, use o [contrato de integração](../integrar-aplicacao-infra-compartilhada/SKILL.md). Vincule o commit do produto à revisão efetiva da configuração e ao hash recebido. Confira a compatibilidade antes da promoção. Se o proxy ou o receptor forem compartilhados, serialize a alteração no próprio destino entre repositórios. Uma trava local de workflow cobre apenas seu repositório. Exercite rejeição em beta, drenagem do worker, troca de rota e recuperação sem republicar os demais produtos.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

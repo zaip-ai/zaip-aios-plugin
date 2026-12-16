@@ -21,4 +21,10 @@ Para uma VPS compartilhada, compare a versão exposta pela API com o digest impl
 
 Confronte o SHA da release e o digest reportado pelo [receptor da VPS](../preparar-pipeline-github/references/release-vps.md) com a jornada pelo domínio. Em pré-release prove ainda que o mesmo deploy deixou o digest de produção intacto.
 
+## O que o teste comprova
+
+Relate separadamente versão no domínio, prontidão das dependências, sondas técnicas e jornada autenticada. Uma tela de login acessível ainda deixa a autenticação em aberto. Em um backend assíncrono, acompanhe o mesmo identificador na API, fila, worker, persistência e leitura pela conta correta. Confira o resultado após recarregar e a ausência de duplicação. Use evidências existentes em consulta de leitura. Para gerar um evento, confirme a autorização, a conta de teste e custos ou envios envolvidos.
+
+Informe se autenticação, banco ou provedor de IA foram simulados. Meça o tempo de aceite e o de conclusão separadamente. Se a última prova for histórica, dê sua data e revisão. Registre etapas sem evidência como pendentes e evite extrapolar capacidade de laboratório para produção.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

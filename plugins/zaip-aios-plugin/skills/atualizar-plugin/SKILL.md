@@ -25,6 +25,8 @@ Se confirmar que o material ainda não existe, aplique `criar-plugin` no mesmo c
 
 ## Método e entrega
 
+Para a [IA gestora de marca](../criar-ia-gestora-de-marca/SKILL.md), compare o pacote anterior e o perfil ativo. Preserve ID e vínculo com a empresa, avance a versão e gere outro ZIP com `--anterior`. Atualize as fontes externas aprovadas sem reativar permissões revogadas. Confira a descoberta, a revisão de uma peça e a negação de acesso cruzado. Mantenha a versão anterior disponível para reversão, sem recuperar fontes removidas.
+
 Escolha o formato do host, o nome estável, versão e componentes. Para um plugin portátil de skills, mantenha plugin.json na raiz, skills em pastas próprias e recursos necessários no pacote. Use extensões de apresentação do cliente quando pertinentes. Empacote somente arquivos distribuíveis. Confirme se o plugin realmente precisa de execução local ou de um MCP; mantenha credenciais e estado pessoal fora do ZIP.
 
 Valide manifesto e caminhos, extraia o ZIP em uma pasta limpa, confirme descoberta em perfil isolado quando suportado e percorra pelo menos um pedido real e um limítrofe. Em atualização, preserve o ID do pacote, verifique compatibilidade das entradas e gere nova versão segundo a decisão do mantenedor. Não confunda pacote local, upload e publicação.

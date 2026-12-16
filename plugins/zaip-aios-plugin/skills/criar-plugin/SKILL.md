@@ -25,6 +25,8 @@ Se localizar o mesmo material, aplique `atualizar-plugin` no mesmo chat. Ao grav
 
 ## Método e entrega
 
+Para uma assistente privada que orienta a equipe e revisa peças usando o brandbook, use o [gerador de IA gestora de marca](../criar-ia-gestora-de-marca/SKILL.md). Confira a autorização de uso do nome e avatar, o acesso por perfil e a revogação. Mantenha o conteúdo empresarial e os dados de acesso fora do ZIP. A modalidade privada dispensa o envio ao diretório público.
+
 Escolha o formato do host, o nome estável, versão e componentes. Para um plugin portátil de skills, mantenha plugin.json na raiz, skills em pastas próprias e recursos necessários no pacote. Use extensões de apresentação do cliente quando pertinentes. Empacote somente arquivos distribuíveis. Confirme se o plugin realmente precisa de execução local ou de um MCP; mantenha credenciais e estado pessoal fora do ZIP.
 
 Valide manifesto e caminhos, extraia o ZIP em uma pasta limpa, confirme descoberta em perfil isolado quando suportado e percorra pelo menos um pedido real e um limítrofe. Em atualização, preserve o ID do pacote, verifique compatibilidade das entradas e gere nova versão segundo a decisão do mantenedor. Não confunda pacote local, upload e publicação.

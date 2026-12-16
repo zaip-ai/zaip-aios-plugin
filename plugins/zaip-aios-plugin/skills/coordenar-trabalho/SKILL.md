@@ -20,6 +20,7 @@ Na abertura do plugin, aproveite a entrega já descrita. Se a pessoa só quer co
 
 | Situação | Próxima leitura ou ação |
 | --- | --- |
+| Aprender sobre a empresa em sites, documentos e chats ou montar o ZAIP Brain | Comece por [Investigar empresa](../investigar-empresa/SKILL.md). Separe fontes por empresa e área, distribua leituras sem duplicação e reúna uma única prévia. Até a aprovação de itens, mantenha a pesquisa no chat, inclusive nos repasses. Não abra registro, fila ou cache. |
 | “Faça deploy” da entrega atual | Abra [Deploy no GitHub](../deploy-github/SKILL.md) e publique no destino definido pelo projeto. O pedido já autoriza o deploy. |
 | O pedido identifica a entrega | Após definir a rota, abra a skill do objeto. Para uma revisão, localize o material vigente. Para criação, confirme o destino. |
 | Há etapas dependentes, várias áreas ou uma tarefa interrompida | Coordene aqui. Confira objetivo, responsável, dependências e critério de aceite. Para trabalho persistente, use a [fila](./references/queue.md) do repositório responsável. Na retomada, use ID, escopo, arquivos e evidências do card. |

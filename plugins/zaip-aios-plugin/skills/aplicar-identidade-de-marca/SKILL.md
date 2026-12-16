@@ -15,4 +15,6 @@ Identifique o canal, a peça e o público. Extraia do material recebido grafia, 
 
 Aplique as regras à peça e confira legibilidade no tamanho final, contraste do conteúdo e área de proteção do logo quando definida. Devolva a versão pedida com a lista curta de desvios corrigidos. Preserve o arquivo oficial do logo e use provas ou depoimentos somente quando fornecidos.
 
+Para uma aplicação do brandbook, vincule peça, frente, versão e edição permitida. Compare o logo real com o ativo oficial em tamanho de uso e ampliado. Confira grafia, assinatura, cores, contraste, respiro e hierarquia de parceiros. Compare a voz com o arquétipo e a situação. Mostre um uso adequado e o erro corrigido. Para uma simulação em suporte, aplique `criar-mockups-de-marca`.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

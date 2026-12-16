@@ -1,9 +1,12 @@
-# Catálogo de tarefas da edição 5.2.0
+# Catálogo de tarefas da edição 5.4.0
 
-São 466 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 480 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
-## Primeiro uso e coordenação · 7
+## Primeiro uso e coordenação · 10
 
+- Revisar propostas de memória — `revisar-propostas-de-memoria`
+- Sintetizar o conhecimento da empresa — `sintetizar-conhecimento-empresa`
+- Investigar a empresa para montar o ZAIP Brain — `investigar-empresa`
 - Atualizar memória da empresa — `atualizar-memoria-empresa`
 - Atualizar plugins usados — `atualizar-plugins-usados`
 - Coordenar um pedido com as perspectivas do ZAIP — `coordenar-trabalho`
@@ -12,8 +15,9 @@ São 466 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Instalar plugins do projeto — `instalar-plugins-do-projeto`
 - Sincronizar Markdown e Word — `sincronizar-documentos`
 
-## Arquitetura de software · 29
+## Arquitetura de software · 30
 
+- Integrar aplicação à infraestrutura compartilhada — `integrar-aplicacao-infra-compartilhada`
 - Instalar a stack em uma VPS — `instalar-stack-1-vps`
 - Proteger uma VPS e os seus painéis — `proteger-stack-1-vps`
 - Instalar a stack em duas VPS — `instalar-stack-2-vps`
@@ -80,8 +84,11 @@ São 466 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
 - Revisar uma entrega — `revisar-entrega`
 
-## Brandbook e processo de marca · 7
+## Brandbook e processo de marca · 10
 
+- Criar a IA gestora da marca — `criar-ia-gestora-de-marca`
+- Criar mockups de marca — `criar-mockups-de-marca`
+- Diagramar as edições do brandbook — `diagramar-brandbook`
 - Aplicar identidade de marca — `aplicar-identidade-de-marca`
 - Atualizar brandbook — `atualizar-brandbook`
 - Atualizar conteúdo fotográfico para uma marca — `atualizar-ensaio-fotografico`
@@ -111,8 +118,10 @@ São 466 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
 - Organizar e aplicar um design system — `organizar-design-system`
 
-## Estratégia e processo de marketing · 34
+## Estratégia e processo de marketing · 36
 
+- Analisar campanha de influenciadores — `analisar-campanha-de-influenciadores`
+- Planejar estratégia de influenciadores — `planejar-estrategia-de-influenciadores`
 - Adaptar uma fonte aprovada para vários canais — `adaptar-conteudo-multicanal`
 - Analisar concorrentes para uma decisão de oferta — `analisar-concorrencia`
 - Analisar campanhas de Google Ads — `analisar-campanhas-google-ads`
@@ -148,8 +157,10 @@ São 466 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Planejar uma campanha — `planejar-campanha`
 - Redigir e conferir um e-mail — `preparar-email`
 
-## Playbook de vendas · 17
+## Playbook de vendas · 19
 
+- Auditar o preenchimento do CRM — `auditar-preenchimento-crm`
+- Mapear a jornada do cliente no CRM — `mapear-jornada-do-cliente-no-crm`
 - Priorizar contas para prospecção — `priorizar-contas-prospeccao`
 - Analisar desempenho de vendedores — `analisar-desempenho-vendedores`
 - Analisar vendas e receita — `analisar-vendas`
@@ -517,8 +528,11 @@ São 466 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Gerenciar assinatura do cliente — `gerenciar-assinatura-cliente`
 - Processar reembolso autorizado — `processar-reembolso-autorizado`
 
-## Finanças e receita · 10
+## Finanças e receita · 13
 
+- Estimar fôlego e necessidade de capital — `estimar-folego-e-necessidade-de-capital`
+- Cruzar vendas, competência e caixa — `cruzar-vendas-competencia-e-caixa`
+- Acompanhar o fluxo de caixa — `acompanhar-fluxo-de-caixa`
 - Apurar receita diária — `apurar-receita-diaria`
 - Calcular margem de contribuição — `calcular-margem-contribuicao`
 - Calcular CAC e LTV — `calcular-cac-ltv`

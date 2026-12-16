@@ -9,7 +9,9 @@ Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice.
 
 Para encontrar informação, identifique a empresa e consulte as fontes existentes da área pertinente conforme o [mapa por assunto](./references/memoria.md). Arquivos genéricos antigos podem ser consultados quando pertinentes, mas não são obrigatórios. Em consulta, apenas leia.
 
-Para guardar, identifique se é um fato importante e duradouro necessário em outras tarefas ou se a pessoa pediu expressamente o registro. Busque primeiro uma fonte existente apropriada na pasta da área, como branding, design, marketing, growth ou operations. Atualize o trecho vigente, de forma concisa e com fonte, escopo e vigência conhecidos. Se nenhuma fonte servir e for necessário registrar, crie somente um arquivo específico na área responsável. Preserve conteúdo humano e trabalho concorrente. Se houver par vigente, reconcilie a alteração.
+Em pesquisa multiformato do ZAIP Brain, passe pela [revisão das propostas](../revisar-propostas-de-memoria/SKILL.md). Aplique só os itens liberados. Para uma correção direta e explícita, use a autorização já recebida. Se faltar uma fonte apropriada, consulte [Criar memória](../criar-memoria-empresa/SKILL.md).
+
+Compare empresa, área, versão, aprovação e vigência. Confira a revisão SHA-256 e o trecho único antes da troca. Se houver conflito, mostre o que mudou antes de reaplicar. Preserve exceções e histórico. Encerre a validade anterior somente com data confirmada. Releia a mudança, confira o recibo e reconcilie pares autorizados. Informe o que ficou pendente.
 
 Não crie índice geral, ficha genérica ou catálogo para cada entrega. Não duplique conversas, tentativas, planos pontuais ou conteúdos já acessíveis no original. Uma referência direta basta quando necessária. Preserve registros antigos e histórico; não apague nem migre automaticamente. Ao repetir pedido sem mudança, mantenha arquivos e datas. Informe onde foi registrado ou a fonte consultada.
 

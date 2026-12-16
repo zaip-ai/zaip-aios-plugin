@@ -1,147 +1,133 @@
 # Brandbook · modelo comentado
 
-Substitua cada orientação pelo conteúdo da marca e sua fonte. Registre lacunas e hipóteses expressamente. Este modelo não contém decisões de uma empresa.
+Substitua as orientações pelo texto da marca. Use este Word para aprovação antes da produção visual. Identifique o que pode ir ao PDF externo. Adapte temas, exemplos e quantidade de páginas ao diagnóstico.
 
-## 1. Fundação da marca
+## 01 Introdução e DNA da Marca
 
-Explique por que a organização existe e quais fatos sustentam a narrativa de marca.
+### Controle e sumário
 
-### Controle do documento
+Informe marca, edição, ano, versão, status, responsável, aprovador e mudanças. Apresente o sumário dos cinco capítulos, os públicos e as aplicações propostas. Explique como cada leitor usará o guia.
 
-Identifique marca, público interno, versão editorial, data, proprietário e aprovador efetivo. Registre o estado real da revisão, a confidencialidade e o que mudou. A primeira versão oficial é v1.0.
+### História e presença na mídia
 
-### Quem somos e história
+Conte quem somos, a origem, os marcos e a oferta. Indique data, fonte e página. Vincule cada afirmação a um fato, hipótese, decisão ou lacuna. Verifique permissão para fotos e citações.
 
-Apresente a organização, sua oferta e sua trajetória. Selecione marcos verificáveis e dê a fonte da data, do evento ou da declaração usada.
+### Resultados e metas
 
-### Cultura e DNA
+Distinga realizações verificáveis de ambições. Informe período e medida. Reserve metas internas para a equipe. Para terceiros, selecione somente resultados comprovados e autorizados.
 
-Descreva crenças, valores e comportamentos observáveis na empresa. Mostre em que decisão ou experiência cada um aparece.
+### Cultura, propósito e voz
 
-### Propósito, visão e manifesto
+Expresse propósito, visão, valores, DNA e manifesto. Mostre diversidade e comportamento em uma decisão real. Dê exemplos de vocabulário, grafia, tom e limites de promessa por situação.
 
-Escreva por que a marca existe, qual futuro busca e como expressa suas convicções. Distinga ambição futura de realização demonstrada.
+### Mercado e posicionamento
 
-### Base de evidências
+Delimite público ideal, categoria, alternativas, proposta de valor, promessa e razões para acreditar. Sustente diferenciais com provas. Reserve comparativos estratégicos para a edição interna.
 
-Identifique fonte, página ou trecho, data e classificação de cada afirmação material. Diferencie fato, hipótese, decisão aprovada e lacuna. Vincule decisões ao responsável, à aprovação e à versão.
+### Transformações e inovação
 
-## 2. Posicionamento e ecossistema
+Relacione um problema à experiência entregue. Planeje uma série de fotos, caso, demonstração de método ou telas que expliquem uma solução real. Identifique autoria e restrições de divulgação.
 
-Delimite a escolha estratégica e as pessoas, marcas e alternativas que ela afeta.
+## 02 Arquitetura da Marca
 
-### Mercado e concorrência
+### Modelo de marca e portfólio
 
-Delimite categoria, alternativas reais e marcas de inspiração. Separe a evidência observada da percepção interna sobre concorrentes.
+Mapeie marca-mãe, organizações, produtos, serviços e relações de endosso. Justifique marca única, casa de marcas ou modelo híbrido. Explique como nomear novas ofertas e quem assina cada uma.
 
-### Públicos, personas e stakeholders
+### Complexidade e módulos
 
-Descreva ICP, públicos, parceiros, influenciadores e expectativas. Indique evidências, relações, pontos de contato e quem responde por cada relacionamento.
+Na marca simples, reúna as ofertas. Na monolítica complexa, separe frentes com diferenças reais. Em grupo, documente a relação entre as marcas. Em SaaS, separe empresa, produto, planos e módulos. Combine os casos quando necessário.
 
-### Plataforma e posicionamento
+### Prisma de identidade e personalidade
 
-Redija a frase de definição com público, categoria, benefício e razão para acreditar. Explique a postura competitiva, a escolha de foco e as consequências dessa escolha.
+Descreva físico, personalidade, cultura, relação, reflexo e autoimagem. Para cada atributo, mostre um comportamento coerente e o limite em que ele descaracteriza a marca.
 
-### Proposta, promessa e diferenciais
+### Roda dos arquétipos aplicados
 
-Conecte necessidade, entrega e prova autorizada. Registre lema e experiência emocional desejada. Avalie se uma vantagem é valiosa, sustentável e difícil de replicar antes de afirmá-la.
+Registre dominante e apoios, motivação, sombra, evidência e contraevidência. Mostre como cada um muda uma fala, imagem ou experiência. Sem pesquisa, rotule a hipótese. Use pesos apenas quando justificados e totalizando 100%. Sem base para pesos, use destaque qualitativo.
 
-### Arquitetura e portfólio
+### Assinaturas, uniformes e kits
 
-Mapeie marca-mãe, produtos, serviços e relações de endosso. Explique a escolha entre casa com marca, casa de marcas, endossada ou híbrida. Indique como nomear uma nova oferta.
+Indique quais elementos permanecem e quais variam por frente ou organização. Relacione cada variante ao público e à ocasião. Defina coexistência, endosso e posição dos parceiros autorizados.
 
-## 3. Identidade e comportamento
+### Públicos e partes interessadas
 
-Traduza a estratégia em sinais reconhecíveis e escolhas que a equipe possa aplicar.
+Para cada público real, detalhe necessidade, mensagem, jornada, ponto de contato, responsável e prova. Inclua uma conversa ou decisão exemplificativa. Indique o manual visual correspondente.
 
-### Prisma de identidade
+## 03 Brand Design
 
-Descreva físico, personalidade, cultura, relação, reflexo e autoimagem. Explique com um exemplo o que o público vê e como deseja sentir-se.
+### Logotipo, versões e área de proteção
 
-### Atributos e personalidade
+Relacione assinatura principal, símbolo e variantes disponíveis. Especifique fundos, redução, respiro e unidade de medida. Planeje exemplos corretos e incorretos com o arquivo oficial.
 
-Defina os traços centrais e seus limites. Para cada traço, contraste um comportamento coerente com um que descaracteriza a marca.
+### Tipografia e hierarquia
 
-### Arquétipos
+Identifique famílias, licenças, pesos, tamanhos, espaçamento e alternativas. Mostre como título, argumento e próxima ação funcionam juntos em uma mensagem da marca.
 
-Registre dominante e apoios, motivação, sombra, comportamento, evidência e contraevidência. Se adotar pesos, a soma deve ser 100%. Sem pesquisa, identifique a leitura como hipótese.
+### Fotografia e ilustração
 
-### Identidade verbal
+Defina enquadramento, luz, pessoas, composição e tratamento. Selecione imagens autorizadas e identifique cenas geradas ou simuladas. Oriente o uso de legenda e crédito.
 
-Especifique voz, tom por contexto, vocabulário, mensagens e limites de promessa. Mostre a redação adequada e a revisão de um exemplo para o mesmo público.
+### Cores e grafismos
 
-### Identidade visual e manuais
+Documente funções das cores, códigos HEX e RGB validados e especificações de impressão quando disponíveis. Compare contrastes, combinações permitidas, padrões e limites de uso.
 
-Inventarie ativos autorizados e suas variantes, cor, tipografia, imagem e regras de uso. Identifique manual, versão, responsável e localização. Use apenas especificações verificáveis.
+### Camisas e uniformes
 
-## 4. Experiência e percepção
+Descreva a camisa oficial, função, variante, cor, frente, costas e posição da assinatura. Distinga referência visual de especificação de fabricação. Indique como apresentar a peça em uso.
 
-Mostre como a identidade chega ao público e como distinguir percepção observada de intenção.
+### Manuais visuais por frente
 
-### Pontos de contato
+Associe assinatura, paleta, voz e suportes às diferenças comprovadas entre públicos ou marcas. Mostre hierarquia com parceiros. Para produto digital, relacione ícone, componentes e estados ao sistema de design.
 
-Percorra os contatos prioritários da jornada. Para cada um, registre público, responsável, expectativa, regra de marca e evidência da experiência entregue.
+## 04 Aplicações da Marca
 
-### Diferencial semântico
+### Plano de peças
 
-Defina cada dimensão e dois polos opostos. Use escala de −3 a +3, com zero neutro. Separe perfil desejado, percepção interna, percepção externa e concorrentes. Ausência de amostra permanece em aberto.
+Escolha os pontos de contato que melhor demonstram a identidade. Para cada mockup, identifique objetivo, público, composição, arquivo real, responsável, edição permitida e regra que será mostrada.
 
-### Instrumento de pesquisa
+### Redes sociais e site
 
-Registre finalidade, versão, fonte, data, amostra, método e confiança. Descreva como comparar os perfis e como limitações da coleta afetam a leitura.
+Mostre como a mensagem se adapta a uma publicação e à primeira tela em celular ou computador. Defina recorte, hierarquia e áreas editáveis. Confira legibilidade no tamanho de uso.
 
-### Métricas e avaliações
+### Produto e atendimento
 
-Para cada indicador, declare definição, fonte, período, responsável e linha de base disponível. Registre como e quando revisar reconhecimento, preferência ou consistência.
+Planeje demonstrações da experiência nos canais reais. Para software, inclua telas, entrada no produto e mensagens de suporte. Use exemplos sem dados pessoais ou credenciais.
 
-### Brand equity
+### Papelaria e sinalização
 
-Explique quais ativos e evidências sustentam valor de marca e como serão acompanhados. Indique lacunas de mensuração. Uma percepção, estimativa ou ambição não comprova valuation.
+Escolha documentos, propostas, placas ou materiais físicos pertinentes. Mostre como reconhecer o emissor, encontrar a informação principal e entender o próximo passo.
 
-## 5. Gestão e operação
+### Uniformes em contexto
 
-Especifique quem mantém a marca e como uma decisão se transforma em aplicação consistente.
+Planeje o mockup da camisa aplicada à pessoa e a vista de detalhe da assinatura. Mostre as variantes necessárias por função. Preserve o desenho original do logotipo e a escala no suporte.
 
-### Modelo de gestão
+### Kits e demais aplicações
 
-Defina autoridade por tipo de decisão, cadência de revisão, canais de consulta e critério para exceções. Registre o proprietário da fonte estratégica.
+Inclua embalagens, conjuntos, materiais de parceiros ou outros suportes relevantes. Planeje uma galeria de imagens com cenas e detalhes. Remova aplicações sem função e explique as escolhas na minuta.
 
-### Equipe e RACI
+## 05 Regras de Gestão da Marca
 
-Para cada decisão relevante, identifique quem executa, responde pela aprovação, é consultado e precisa ser informado. Deixe funções ainda vagas como pendência.
+### IA gestora de marca
 
-### Procedimentos
+Defina função, limites, fontes e encaminhamento humano. Planeje o retrato com a camisa oficial, a instalação ou acesso, o link e o QR verificados e uma conversa de exemplo. Diferencie proposta de serviço disponível. Restrinja acessos de acordo com a edição.
 
-Descreva entrada, passos, revisão, registro e conclusão para criar uma peça, solicitar exceção e atualizar identidade. Informe destino, prazo e responsável conhecidos.
+### Diretório de ativos
 
-### Sistema de identidade
+Relacione arquivo, variante, versão, categoria, formato, localização, proprietário e direito de uso. Mostre aos parceiros apenas links autorizados ou um canal para solicitar os ativos.
 
-Ligue elementos verbais e visuais, manuais, canais e consumidores. Explique o que é central e o que uma aplicação pode adaptar. Encaminhe decisões digitais a Design.
+### Comunicação e gestão
 
-### Decisões e revisão
+Explique como apresentar a empresa, adaptar canais, revisar materiais e demonstrar resultados. Na matriz RACI, identifique quem executa, aprova, é consultado e informado. Descreva procedimento, prazo, registro, exceções e revisão periódica.
 
-Registre versão, data, origem, proprietário, aprovador e classificação de acesso. Revise os touchpoints, manuais e ativos afetados por uma mudança. Preserve revisões anteriores quando substituídas.
+### Teste de voz e percepção
 
-## 6. Edição interna e versão externa
+Defina polos e ficha de avaliação de diferencial semântico de −3 a +3 com zero neutro. Separe desejado, interno, externo e concorrentes. Informe método, versão, data, amostra e limites. Deixe em aberto o que não foi medido.
 
-Controle quais escolhas estão aprovadas para uso e o que pode circular fora da organização.
+### Indicadores e aprovação
 
-### Brandbook interno
+Para reconhecimento, preferência, consistência e valor de marca (brand equity), defina fonte, período, linha de base e responsável. Evite inferir valuation. Liste verificações antes de publicar e quem libera exceções e divulgação.
 
-Consolide os domínios aplicáveis, as fontes de decisão, as hipóteses e as limitações. Quando um item não se aplicar, justifique. Se faltar base material, mantenha a plataforma em desenvolvimento.
+### Edições, fontes e créditos
 
-### Versão externa
-
-Derive somente trechos com uso autorizado. Confira posicionamento, promessa, voz e aplicações. Exclua pesquisa bruta, dados pessoais, comparativos internos, risco, negociação, valuation e hipóteses ainda abertas.
-
-### Passagem às áreas
-
-Identifique o que Design deve aplicar, o que Marketing pode comunicar e o que Vendas pode usar como prova. Indique onde consultar o ativo vigente e quem resolve exceções.
-
-### Aprovação editorial
-
-Use v1.x para evolução aprovada da mesma plataforma e v2.0 para mudança material de propósito, posicionamento ou arquitetura. Uma minuta permanece marcada como tal.
-
-### Conferência de entrega
-
-Verifique paridade entre Markdown e Word de mesmo nome-base, incluindo versão, títulos, tabelas, evidências, imagens e restrições de uso. Abra o Word e verifique legibilidade e paginação.
+Registre aprovação do Word, versão e data. A primeira edição oficial é v1.0. Conserve decisões e fontes internas no PDF da equipe. Prepare o externo com conteúdo autorizado e créditos próprios. Verifique sumário, links e retorno ao sumário em ambos. A publicação exige autorização específica.

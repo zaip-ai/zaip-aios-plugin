@@ -355,7 +355,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         agents / "tools/dashboard.py": Path(__file__).with_name("dashboard.py").read_bytes(),
         agents / "tools/kanban.py": Path(__file__).with_name("kanban.py").read_bytes(),
     }
-    for module in ("evidence", "recovery", "context_index", "workspace", "environment"):
+    for module in ("evidence", "recovery", "context_index", "workspace", "environment", "brain"):
         name = module + ".py"
         targets[agents / "tools" / name] = Path(__file__).with_name(name).read_bytes()
     core = set(targets)

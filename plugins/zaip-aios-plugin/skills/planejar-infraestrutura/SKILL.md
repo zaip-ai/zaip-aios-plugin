@@ -17,6 +17,8 @@ Entregue configuração ou plano local, janela de mudança, observação de suce
 
 ## Implantar o backend na VPS Hostinger
 
+Se a VPS já atende outras aplicações, [integre o produto à infraestrutura compartilhada](../integrar-aplicacao-infra-compartilhada/SKILL.md). Meça picos simultâneos de CPU, memória, disco, conexões de banco e filas. Reserve folga para a versão temporária e o beta durante a troca. Compare pressão observada e limites por serviço antes de sugerir outra VPS. Identifique quais componentes permanecem em provedores externos.
+
 Para um pedido de deploy, identifique o repositório, a VPS, o ambiente e a revisão autorizados. Confira o vínculo de recursos existentes com o estado do Terraform. Se a VPS precisar passar à gestão do projeto, prepare a importação e confira o plano antes de aplicar. Configure estado remoto protegido com bloqueio e identidades de máquina por ambiente. Mantenha os valores de segredos fora do Git e restrinja também o acesso ao estado e aos planos.
 
 Separe mudanças de infraestrutura das versões de aplicação. Quando ambas mudarem, o [pipeline do GitHub Actions](../preparar-pipeline-github/SKILL.md) valida e aplica primeiro o plano salvo para o ambiente autorizado. Examine substituições, remoções e impacto em dados contra o escopo antes da aplicação. Mudanças exclusivas de imagem ou Compose seguem diretamente para a [entrega do projeto Compose](../preparar-container/SKILL.md). Em pedido de execução com acesso ao destino, acompanhe o workflow existente até a [conferência da versão em produção](../checar-deploy-producao/SKILL.md). Em pedido de planejamento, entregue os arquivos e os passos de verificação.

@@ -28,4 +28,6 @@ Para observar a perda completa da VPS, copie o [Worker de disponibilidade](./ass
 
 Para conferir a cobertura de todo o backend e investigar falhas sem sair dos painéis, use a [auditoria de cobertura no Grafana](../auditar-cobertura-grafana/SKILL.md).
 
+Na infraestrutura compartilhada, compare por ambiente, projeto e serviço a pressão antes, durante e depois da publicação. Relacione CPU consumida, espera pelo hipervisor (steal), limitação por cota, memória, reinícios, conexões e latência. Meça idade do job mais antigo, tentativas, falhas finais e resultados persistidos. Separe sondas do tráfego de clientes. Para logs externos, comprove uma entrega recente na origem e no destino. Um receptor saudável pode estar sem fluxo. Correlacione com os vizinhos antes de atribuir a causa ao provedor.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

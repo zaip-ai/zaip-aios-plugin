@@ -5,6 +5,8 @@ description: "Compare resultados de vendedores por carteira e coorte, consideran
 
 # Analisar desempenho de vendedores
 
+Antes de comparar resultados, use `auditar-preenchimento-crm` se houver dúvidas sobre o registro das etapas. Confira perdas sem motivo, responsáveis trocados e vínculos com pedidos ausentes. Mostre quantas oportunidades ficaram fora da comparação e por quê. Se o histórico não permitir identificar a carteira na data, reporte por equipe e mantenha o desempenho individual como desconhecido. Separe adesão ao processo, falhas técnicas e resultado comercial.
+
 Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
 
 Consulte `.agents/context/growth/sales/`, `.agents/context/growth/data/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.

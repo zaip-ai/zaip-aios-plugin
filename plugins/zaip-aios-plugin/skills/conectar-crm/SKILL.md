@@ -1,9 +1,13 @@
 ---
 name: conectar-crm
-description: "Vincule CRM como Kommo, HubSpot ou outro disponível e confira leitura e atualização de contatos, leads e oportunidades."
+description: "Avalie a conexão com Pipedrive, Kommo, ZAIP CRM, HubSpot ou outro CRM e verifique os acessos a contatos, leads e oportunidades."
 ---
 
 # Conectar CRM ao projeto
+
+Para uma escolha de CRM, use o mapa de `mapear-jornada-do-cliente-no-crm`. Por plataforma e plano contratado, compare campos e IDs externos, histórico de responsáveis, API ou exportação, atualização de eventos, permissões por equipe, custo e manutenção. Documente evidência e data. Separe capacidade anunciada, acesso disponível e leitura testada. Não presuma conector nativo.
+
+Na edição pública, restrinja o trabalho comercial ao diagnóstico e ao plano interno. Confira dados autorizados em leitura. Quando só houver exportação, informe o corte, as colunas ausentes e o que será preciso validar para ter visão atualizada.
 
 Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
 

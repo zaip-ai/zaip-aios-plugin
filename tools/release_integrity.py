@@ -32,6 +32,10 @@ def inventory(archive):
         runtime = {"python": ">=3.11", "modules": "stdlib"}
         if "skills/ativar-operacao-autonoma/scripts/owner.py" in files:
             runtime["optional"] = {"protected_executor": ["cryptography (Ed25519)"]}
+        if "skills/diagramar-brandbook/scripts/brandbook.py" in files:
+            runtime.setdefault("optional", {})["brandbook_pdf"] = [
+                "reportlab", "Pillow", "pypdf", "qrcode (somente links com QR)"
+            ]
         return {"plugin": manifest["name"], "version": manifest["version"],
                 "archive_sha256": sha256(archive.read_bytes()).hexdigest(), "files": files,
                 "runtime": runtime, "bundled_manifests": dependencies}

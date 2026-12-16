@@ -29,4 +29,6 @@ Entregue o material no idioma e formato pedidos, identifique a fonte e diga o qu
 
 Ao salvar a foto ou sua variante, use o acervo que a equipe adotou. Na falta de convenção, guarde a foto de campanha na pasta de marketing e o ativo oficial na de branding. Aponte para o arquivo nativo, com produto, finalidade e variante. Confirme na fonte o canal e o uso permitido. Uma foto aprovada visualmente pode ter uso restrito. Preserve o original e atualize a entrada correspondente a cada versão substituída.
 
+No brandbook completo, produza a cena após aprovação do Word. Para um mockup, prepare a superfície e use `criar-mockups-de-marca` para aplicar o logo oficial sem redesenhá-lo. Se já estiver produzindo a cena para essa skill, devolva a imagem sem repetir o fluxo. Para o retrato da IA gestora, use a camisa oficial e preserve a identidade visual definida. Identifique simulações, confirme direitos e verifique a edição permitida antes de incorporar a imagem.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

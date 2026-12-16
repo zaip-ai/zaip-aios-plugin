@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zaip-aios-plugin",
-  "version": "5.2.0",
-  "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 466 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
+  "version": "5.4.0",
+  "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 480 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
   "author": {
     "name": "Zaip Tecnologia Estratégica LTDA",
     "email": "contato@zaip.com.br",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "ZAIP-AIOS v5",
         "shortDescription": "Review project blockers",
-        "longDescription": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 466 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
+        "longDescription": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 480 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
         "developerName": "Zaip Tecnologia Estratégica LTDA",
         "category": "Productivity",
         "websiteURL": "https://zaip.com.br",
@@ -30,7 +30,7 @@
         "termsOfServiceURL": "https://zaip.com.br/termos-de-uso/",
         "defaultPrompt": [
           "Resuma os bloqueios da fila local sem alterar o projeto.",
-          "Find the included Word template for a brandbook.",
+          "Plan a brandbook in Word with internal and external PDFs after approval.",
           "Prepare um relato de falha para revisão, sem enviar."
         ],
         "composerIcon": "./assets/perfil_icone_final.png",
@@ -39,11 +39,11 @@
         "logoDark": "./assets/perfil_icone_final.png"
       },
       "publication": {
-        "release_notes": "5.2.0 checks the local installation and 42 agent profiles automatically, without test chats or external services. Optional project Fast mode is off by default and can increase usage. A separately confirmed clean install archives existing project instructions, .agents, .codex, dashboard and local ZAIP state before creating new ones. Updates preserve custom instructions and global preferences. This local CLI build retains the full commercial catalog.",
+        "release_notes": "5.4.0 keeps the dedicated support endpoint for Codex CLI. Includes 480 skills and 42 agent profiles with selective memory review and visual brandbooks.",
         "translations": {
           "pt-BR": {
             "subtitle": "Revise bloqueios do projeto",
-            "description": "Revise bloqueios e evidências com 466 skills em português, 42 agentes em 20 squads e 5 tribos e um painel HTML. A preparação local requer Python 3.11+ e permissão de escrita. Agendamentos dependem do cliente. O suporte opcional envia à Zaip apenas o relato confirmado. Edição Codex CLI com fluxos comerciais que exigem autorizações e integrações próprias."
+            "description": "Revise bloqueios e evidências com 480 skills em português, 42 agentes em 20 squads e 5 tribos e um painel HTML. A preparação local requer Python 3.11+ e permissão de escrita. Agendamentos dependem do cliente. O suporte opcional envia à Zaip apenas o relato confirmado. Edição Codex CLI com fluxos comerciais que exigem autorizações e integrações próprias."
           }
         }
       },

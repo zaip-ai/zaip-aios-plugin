@@ -3,6 +3,7 @@
 | Situação | O que fazer |
 | --- | --- |
 | Pergunta pontual | Consulte só a fonte pertinente e responda no chat. |
+| Criar ou atualizar o ZAIP Brain | Investigue em leitura, sintetize por área e mostre o texto e o destino de cada proposta. Só registre os itens aprovados. |
 | Análise, decisão ou entrega que será retomada | Registre o resultado e a referência da fonte. Respeite pedidos de somente leitura ou de não registrar. |
 | Mudança com execução e teste | Assuma uma tarefa antes de editar. Um ajuste simples pode ser uma tarefa avulsa. |
 | Problema que pede alinhamento | Use um PRD para definir público, problema, evidência e resultado esperado. |
