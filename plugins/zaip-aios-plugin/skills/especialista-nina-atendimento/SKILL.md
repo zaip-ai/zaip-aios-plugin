@@ -12,12 +12,24 @@ Consulte a [ficha de atuação de Nina](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Nina --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Nina` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Triar atendimento omnichannel — `triar-caixa-omnichannel`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Analisar atendimento gravado — `analisar-atendimento-gravado`
+- Atender cliente por e-mail — `atender-cliente-email`
+- Atender cliente no WhatsApp — `atender-cliente-whatsapp`
+- Conduzir um chamado até a resolução — `conduzir-chamado-ate-resolucao`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Consultar status de template WhatsApp — `consultar-status-template-whatsapp`
+- Criar template de WhatsApp — `criar-template-whatsapp`
+- Investigar pagamento confirmado e acesso bloqueado — `diagnosticar-cobranca-e-acesso`
+- Monitorar qualidade do WhatsApp — `monitorar-qualidade-whatsapp`
+- Enviar um relato de erro à ZAIP — `reportar-erro-zaip`
+- Responder dúvida sobre produto — `responder-duvida-produto`
+- Transferir atendimento humano — `transferir-atendimento-humano`
+- Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-customer-support` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

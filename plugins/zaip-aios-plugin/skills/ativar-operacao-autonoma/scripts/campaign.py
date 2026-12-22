@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 sys.dont_write_bytecode = True
 from operation import checked, exclusive, key, need, number, required, plan, POLICY
-from decision import screen
+from decision import screen, whatsapp_hold
 import ledger
 import continuity as store
 import sqlite3
@@ -106,7 +106,10 @@ def step(db, scope, now, records, config, rule, goal, pin, payload):
                  escalation=bool(payload.get("critical") or verdict=="escalate"),
                  routine=identifier,pin=pin,goal_version=store.stamp(goal),available=budget)
     revision = store.add(db,scope,now,rule,goal,"round",payload["event"],payload["event"],entry)
-    return {"escalation":entry["escalation"],"revision":revision,"verdict":verdict,"pending":pending[:3]}
+    result = {"escalation":entry["escalation"],"revision":revision,"verdict":verdict,"pending":pending[:3]}
+    if payload.get("action") and (notice := whatsapp_hold(rule, payload)):
+        result["aviso"] = notice
+    return result
 
 
 READ = {"show","history","integrity","summary"}

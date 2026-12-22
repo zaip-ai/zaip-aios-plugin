@@ -17,4 +17,6 @@ Para projeções assíncronas, defina identificador e ordem de eventos por entid
 
 No perfil ZAIP, a fronteira lógica é invariante, inclusive com armazenamento compartilhado. Consultas não modificam dados, não publicam eventos e não importam portas de escrita. Separe infraestrutura física somente quando o caso justificar.
 
+Aplique essa separação no módulo dono dos dados. Confira imports diretos, aliases e reexportações. Uma consulta de saldo acessa a porta de leitura sem disparar movimentações. Um comando de débito verifica conta, autorização e repetição. Teste que consultar duas vezes mantém o estado e não publica eventos, inclusive em erro.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

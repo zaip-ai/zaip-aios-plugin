@@ -18,6 +18,18 @@ Avalia como as decisões de operação e crescimento afetam o caixa e a margem. 
 - Analisar dados fornecidos — `analisar-dados`
 - Apurar faturas em aberto no Stripe — `conciliar-faturas-stripe`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Estimar fôlego e necessidade de capital — `estimar-folego-e-necessidade-de-capital`
+- Atualizar previsão de receita comercial — `atualizar-previsao-receita`
+- Avaliar rentabilidade da operação — `avaliar-rentabilidade-operacao`
+- Avaliar viabilidade de promoção — `avaliar-viabilidade-promocao`
+- Calcular lucro por canal — `calcular-lucro-por-canal`
+- Calcular margem de contribuição — `calcular-margem-contribuicao`
+- Calcular ROAS de equilíbrio — `calcular-roas-equilibrio`
+- Distribuir orçamento entre departamentos — `distribuir-orcamento-departamentos`
+- Elaborar DRE gerencial — `elaborar-dre-gerencial`
+- Identificar desvios financeiros — `identificar-desvios-financeiros`
+- Monitorar custo operacional de IA — `monitorar-custo-operacional-ia`
+- Projetar caixa por período — `projetar-caixa-e-cenarios`
 
 ## Plugins da especialidade
 

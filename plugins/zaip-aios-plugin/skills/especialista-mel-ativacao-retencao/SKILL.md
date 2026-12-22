@@ -13,7 +13,7 @@ Consulte a [ficha de atuação de Mel](../entender-projeto/assets/manual/agentes
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Mel --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Mel` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Definir a primeira ação que entrega valor ao cliente — `definir-marco-de-ativacao`
 - Comparar o retorno ao produto por grupo de entrada — `analisar-retencao-por-coorte`
@@ -21,6 +21,13 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Planejar métricas e conversões — `planejar-mensuracao`
 - Criar plano de testes A/B — `criar-plano-testes-ab`
 - Analisar o resultado de um teste A/B — `ler-teste-ab`
+- Consolidar aprendizado de experimento — `consolidar-aprendizado-experimento`
+- Criar automação de boas-vindas — `criar-automacao-boas-vindas`
+- Criar automação de carrinho abandonado — `criar-automacao-carrinho-abandonado`
+- Identificar oportunidade de produto — `identificar-oportunidade-produto`
+- Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
+- Personalizar jornada de conversão — `personalizar-jornada-conversao`
+- Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-product-retention` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -20,6 +20,13 @@ Simplifica código existente e prepara migrações mantendo os fluxos de uso com
 - Preparar uma migração de banco de dados — `migrar-banco`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Diagnosticar a saúde de um projeto Supabase — `diagnosticar-saude-supabase`
+- Mapear dependências e consumidores do código — `mapear-dependencias-codigo`
+- Modularizar uma funcionalidade existente por etapas — `modularizar-funcionalidade`
+- Auditar a arquitetura e as pastas do projeto — `auditar-arquitetura-projeto`
+- Criar um módulo de negócio com contratos e testes — `criar-modulo`
+- Preparar um projeto isolado para desenvolvimento externo com IA — `preparar-projeto-externo`
+- Separar comandos e consultas com CQRS — `separar-comandos-consultas`
+- Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 
 ## Plugins da especialidade
 

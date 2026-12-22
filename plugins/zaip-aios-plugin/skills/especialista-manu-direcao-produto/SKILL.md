@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Manu](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Manu --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Manu` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Coordenar um pedido com as perspectivas do ZAIP — `coordenar-trabalho`
 - Apoiar uma decisão — `apoiar-decisao`
@@ -20,6 +20,13 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Triar atendimento omnichannel — `triar-caixa-omnichannel`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Atualizar brief de produto — `atualizar-brief-de-produto`
+- Criar brief de produto — `criar-brief-de-produto`
+- Desenvolver alternativas de monetização — `desenvolver-alternativas-monetizacao`
+- Identificar oportunidade de produto — `identificar-oportunidade-produto`
+- Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
+- Recortar um piloto com jornada, métricas, custo e prazo — `montar-mvp-canvas`
+- Priorizar melhoria de produto — `priorizar-melhoria-produto`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-orchestrator` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

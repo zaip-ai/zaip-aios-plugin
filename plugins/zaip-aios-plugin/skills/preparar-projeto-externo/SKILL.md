@@ -1,0 +1,14 @@
+---
+name: preparar-projeto-externo
+description: "Prepare um recorte de código para desenvolvimento externo com IA. Exporte apenas arquivos autorizados em um repositório isolado, com histórico novo, simuladores e briefing."
+---
+
+# Preparar projeto externo
+
+Use quando a equipe precisar entregar uma cópia mínima a um colaborador ou a outra IA. Se a cópia já existe, avance para [validar a saída](../validar-projeto-externo/SKILL.md). Mantenha o repositório interno como fonte oficial.
+
+1. Confirme objetivo, revisão de origem, lista explícita de arquivos, quem pode editar cada um, prazo e critérios observáveis. Separe editáveis, apoio imutável e os caminhos exatos previamente autorizados para novos arquivos. Em um plano avulso, `novos` é um mapa opcional de destino externo para interno. Com `--modulo`, os mapas ficam no manifesto privado e o plano, se fornecido, indica somente o perfil autorizado. O limite conjunto do utilitário é 128 arquivos. Sem autorização para um caminho, deixe-o de fora. Não amplie a lista para resolver uma dependência.
+2. Para uma funcionalidade do produto, [mapeie dependências](../mapear-dependencias-codigo/SKILL.md) de frontend e backend juntos. Inclua apenas as partes necessárias. No modelo de `module.json`, prefira o perfil `frontend` com API simulada para trabalho de interface. Use `completo` somente se a autorização abranger a lógica de backend e domínio listada. O manifesto é interno. Entregue o escopo sanitizado em `ESCOPO.json`. Mantenha Core e serviços estratégicos isolados, representados por contratos e simuladores. Siga importações, chamadas, geração de código, recursos, configuração, versões e licenças. Para cada dependência registre internamente quem a usa e se vai junto, recebe contrato mínimo e simulador, ou bloqueia a tarefa. Substitua serviços internos por respostas locais de sucesso, erro e limite. Invente dados do zero.
+3. Prepare textos próprios para o recorte. No `BRIEFING.md` descreva problema, entradas e saídas, exemplos, aceite e como devolver. No `AGENTS.md` indique arquivos permitidos, comandos locais revisados, limites de rede e a quem reportar bloqueios. Não copie instruções, contexto, conversas ou memória do projeto original.
+4. Exporte somente os arquivos aprovados para pasta nova fora do projeto, em área privada. Crie histórico novo, autoria neutra e nenhum remoto. Não clone a origem nem copie seu diretório Git. Guarde internamente revisão original, correspondência de caminhos, base exportada e hashes. Para texto, use o [roteiro local](./references/fluxo.md) e o [utilitário](./scripts/externo.py).
+5. Entregue ao responsável interno a lista de editáveis, apoio e criações previstas, as substituições e os riscos pendentes. Mantenha a cópia em quarentena até a validação. Compartilhamento, publicação e convites exigem mandato próprio.

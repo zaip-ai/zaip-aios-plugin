@@ -5,6 +5,8 @@ description: "Crie ou retome um plugin privado do Kommo CRM para o ChatGPT Work 
 
 # Criar o plugin privado do Kommo CRM
 
+Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
+
 Para execução no computador pelo Codex, use o [MCP Kommo incluído no plugin](../criar-mcp-local/references/maker.md) ou gere a versão independente com o maker. Ele consulta a conta e o lead e permite renomear um lead após confirmação.
 
 Pergunte qual conta do Kommo e qual workspace usar somente se o pedido e a sessão deixarem dúvida. Se a pessoa pediu explicação, apresente os passos. Se pediu criação, execute as etapas autorizadas e valide o que ficou disponível. Para guiar os cliques ou retomar um cadastro interrompido, use `configurar-kommo-pelo-navegador`. Para diagnosticar um CRM que já funciona, use `conectar-crm`.

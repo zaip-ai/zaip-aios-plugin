@@ -21,6 +21,11 @@ Constrói páginas e jornadas públicas que ajudam o visitante a encontrar infor
 - Conferir um deploy em produção — `checar-deploy-producao`
 - Identificar o Worker que atende uma URL — `conferir-rota-worker-cloudflare`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
+- Atualizar landing page — `atualizar-landing-page`
+- Auditar SEO e visibilidade de busca — `auditar-seo`
+- Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
+- Otimizar conversão de uma página — `otimizar-conversao-lp`
+- Otimizar imagens para entrega web — `otimizar-imagens`
 
 ## Plugins da especialidade
 

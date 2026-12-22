@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Elisa](../entender-projeto/assets/manual/agent
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Elisa --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Elisa` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Reproduzir ou redesenhar uma interface — `redesenhar-interface`
 - Criar guia de design system — `criar-guia-de-design-system`
@@ -21,6 +21,8 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Organizar e aplicar um design system — `organizar-design-system`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Atualizar guia de design de produto — `atualizar-guia-de-design`
+- Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-designer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -1,0 +1,243 @@
+"""Consulta local dos guias finais da edição. Não executa as ações sugeridas."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sys
+
+from busca_motor import Catalog, SKILL_COUNT, PLUGIN_ID, limits, normalize, role_title, search_subject
+
+KEYWORDS = {
+    "Tech": r"backend|frontend|deploy|api|codigo|banco de dados|supabase|infraestrutura|repositorio|refator\w*|modulos?",
+    "Growth": r"crm|marketing|vendas?|anuncios?|ads|growth|campanhas?|trafego|leads?|instagram|seo",
+    "Finance": r"financ\w*|tesouraria|fiscal|pagamentos?|receita|gmv|cobrancas?|faturas?|contabil\w*|stripe",
+    "Ops": r"operac\w*|rh|pessoas|suporte|atendimento|implantacao|chamado|equipe|documentos?",
+    "Produto": r"produto|ux|interface|design|figma|usabilidade|prototipo|retencao|ativacao",
+    "Geral": r"contexto|decisoes|memoria|skills?|agentes?|orquestracao|zaip aios",
+}
+
+
+def setor(text):
+    aliases = {"tecnologia": "Tech", "operacoes": "Ops", "financas": "Finance", "financeiro": "Finance",
+               "crescimento": "Growth", "marketing": "Growth", "transversal": "Geral"}
+    aliases.update({normalize(team): team for team in KEYWORDS})
+    if normalize(text) not in aliases:
+        raise argparse.ArgumentTypeError("Use " + ", ".join(KEYWORDS))
+    return aliases[normalize(text)]
+
+
+def carregar():
+    raw = Path(__file__).with_name("busca.json").read_bytes()
+    if sha256(raw).hexdigest() != "e3f2c223afab551bd59ced1b7b3585eee0470d2d31defedebbf3c081ffa3a97c":
+        raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
+    data = json.loads(raw)
+    guides = data["guias"]
+    if (data["plugin"] != PLUGIN_ID or len(guides) != SKILL_COUNT or set(guides) != set(data["indice"])
+            or set(data["setores"]) != set(KEYWORDS)):
+        raise ValueError("Edição ou quantidade divergente. Reaplique o setup do pacote.")
+    return data
+
+
+def ler(data, slug):
+    offset, length, expected = data["guias"][slug]
+    path = Path(__file__).with_name("guias.jsonl")
+    if path.resolve() != path.absolute():
+        raise ValueError("Acervo redirecionado.")
+    with path.open("rb") as stream:
+        stream.seek(offset)
+        raw = stream.read(length)
+    if sha256(raw).hexdigest() != expected:
+        raise ValueError("Guia alterado. Atualize o projeto.")
+    return json.loads(raw)
+
+
+def equipe(data):
+    aliases, owners, fallback = {}, {}, {}
+    for agent in data["equipe"]["agents"]:
+        for key in (*agent.get("aliases", ()), agent["name"], agent["skill"], agent.get("role"),
+                    agent.get("task_name"), role_title(agent)):
+            if key:
+                aliases[normalize(key)] = agent
+        owners[agent["skill"]] = agent["name"]
+        for slug in agent.get("primary_methods", ()):
+            owners[slug] = agent["name"]
+        if "primary_methods" not in agent:
+            for slug in agent.get("methods", ()):
+                fallback.setdefault(slug, set()).add(agent["name"])
+    # Edições anteriores não informam quem lidera um método de apoio compartilhado.
+    for slug, names in fallback.items():
+        if len(names) == 1:
+            owners.setdefault(slug, next(iter(names)))
+    return aliases, owners
+
+
+def identificar(aliases, nome):
+    if nome is None:
+        return None
+    person = aliases.get(normalize(nome))
+    if not person:
+        raise ValueError("Agente desconhecido. Confira o nome ou papel da equipe.")
+    return person
+
+
+FICHA = (r"(?:(?:me )?(?:mostre|abra|consulte|ver|quero ver|exiba|qual e|qual|quais sao|quais) )?"
+         r"(?:(?:os|as|o|a) )?(?:(?:seus?|suas?) )?(?:perfil|ficha|papel|metodos|skills)")
+
+
+def intencao(aliases, pedido):
+    """Retire só o vocativo. A consulta preserva as condições do pedido original."""
+    clean, _ = limits(pedido)
+    phrase = normalize(clean)
+    if phrase in aliases:
+        return aliases[phrase], pedido, True
+    command = re.match(
+        r"^" + FICHA + r" (?:de |d[ao] )?|"
+        r"^(?:chame|chamar|acione|convide|convoque|quem e|quero trabalhar com|"
+        r"(?:peca|delegue) (?:a|ao|para)) (?:[ao] )?", phrase)
+    if command:
+        rest = phrase[command.end():]
+        # A função por si só identifica a ficha. Uma continuação pode descrever
+        # uma vaga ou outro objeto, sem chamar o perfil interno.
+        matches = [alias for alias, person in aliases.items()
+                   if rest == alias or (alias != role_title(person) and rest.startswith(alias + " "))]
+        if matches:
+            return aliases[max(matches, key=len)], pedido, True
+    # Uma menção no meio de uma auditoria ou no objeto da frase não é vocativo.
+    addressed = re.match(r"^\s*(?:(?:olá|ola|oi|ei)[, ]+\s*)?@?([^,:\n!?—–]{1,120}?)\s*[,:\n!?—–]+\s*(.+)$",
+                         pedido, re.I | re.S)
+    if not addressed or normalize(addressed[1]) not in aliases:
+        addressed = re.match(r"^\s*@?([\w-]+)\s+(?:-\s+)?(.+)$", pedido, re.S)
+    if addressed and (person := aliases.get(normalize(addressed[1]))):
+        body = addressed[2].strip()
+        if re.fullmatch(FICHA, normalize(limits(body)[0])):
+            return person, pedido, True
+        return person, body, False
+    return None, pedido, False
+
+
+def afinidades(data, person, teams):
+    levels = {slug: "setor" for team in teams for slug in data["setores"][team]}
+    weights = {}
+    if person:
+        for agent in data["equipe"]["agents"]:
+            if person.get("squad") and agent.get("squad") == person["squad"]:
+                for slug in agent.get("methods", ()):
+                    levels[slug] = "squad"
+                    weights[slug] = 1.25
+        for slug in person.get("methods", ()):
+            levels[slug] = "agente"
+            weights[slug] = 1.35
+        for slug in person.get("primary_methods", ()):
+            levels[slug] = "agente"
+            weights[slug] = 1.4
+        levels[person["skill"]] = "agente"
+    return levels, weights
+
+
+def opcao(data, slug, owners, levels=None):
+    item = dict(skill=slug, titulo=data["indice"][slug][0])
+    if slug in owners:
+        item["agente"] = owners[slug]
+    if levels is not None:
+        item["nivel"] = levels.get(slug, "catalogo")
+    return item
+
+
+def consultar(data, pedido, setores=(), agente=None):
+    aliases, owners = equipe(data)
+    called, query, profile = intencao(aliases, pedido)
+    person = identificar(aliases, agente) or called
+    profile_owner = called if profile else None
+    if person and re.fullmatch(FICHA, normalize(limits(query)[0])):
+        profile_owner = person
+    phrase = normalize(search_subject(limits(query)[0]))
+    teams = list(dict.fromkeys(setores))
+    if not teams and person and person.get("tribe") in data["setores"]:
+        teams = [person["tribe"]]
+    if not teams:
+        teams = [name for name, pattern in KEYWORDS.items() if re.search(r"\b(?:" + pattern + r")\b", phrase)]
+    levels, weights = afinidades(data, person, teams)
+    catalog = Catalog.from_snapshot(data["indice"], data["equipe"], levels, priorities=weights,
+                                    profile=profile_owner["skill"] if profile_owner else None)
+    result = catalog.consultar(consulta=query)
+    result["versao"] = data["versao"]
+    result["setores"] = teams
+    result["acervo"] = len(data["guias"])
+    if person:
+        result["agente"] = person["name"]
+    result["opcoes"] = [opcao(data, item["identificador"], owners, levels if person else None)
+                        for item in result.get("opcoes", [])[:3]]
+    return result
+
+
+def listar(data, setores, agente, pagina):
+    aliases, owners = equipe(data)
+    person = identificar(aliases, agente)
+    if pagina < 1 or not (person or setores):
+        raise ValueError("Informe o pedido ou liste com --agente ou --setor e uma página positiva.")
+    selected = {s for name in setores for s in data["setores"][name]}
+    if person:
+        methods = set(person.get("methods", ())) | set(person.get("primary_methods", ()))
+        methods.intersection_update(data["indice"])
+        if setores:
+            methods.intersection_update(selected)
+        main = set(person.get("primary_methods", ()))
+        slugs = sorted(methods, key=lambda s: (s not in main, s))
+    else:
+        slugs = sorted(selected)
+    start = 8 * (pagina - 1)
+    if start >= len(slugs):
+        raise ValueError("Página fora da seleção ou biblioteca indisponível nesta edição.")
+    result = dict(setores=list(setores), total=len(slugs), pagina=pagina,
+                  proxima=pagina + 1 if start + 8 < len(slugs) else None,
+                  opcoes=[opcao(data, s, owners) for s in slugs[start:start+8]])
+    if person:
+        result["agente"] = person["name"]
+    return result
+
+
+def main(load=carregar, read=ler, prefix="Guia do pacote · "):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("pedido", nargs="?", help="Pedido resumido, sem credenciais ou dados privados. Use - para stdin.")
+    parser.add_argument("--setor", type=setor, action="append", default=[], help="Priorize um setor. Pode repetir.")
+    parser.add_argument("--agente", help="Priorize os métodos deste agente ou liste sua biblioteca.")
+    parser.add_argument("--pagina", type=int, default=1, help="Liste oito títulos por página.")
+    parser.add_argument("--ler", action="store_true", help="Abrir também o primeiro guia encontrado.")
+    parser.add_argument("--trecho", type=int, help="Ler uma parte numerada do guia selecionado, a partir de 1.")
+    args = parser.parse_args()
+    if args.trecho is not None and (not args.ler or args.trecho < 1):
+        parser.error("Use --trecho com --ler e um número positivo.")
+    try:
+        data = load()
+        if args.pedido is None:
+            if args.ler:
+                parser.error("Informe o pedido para abrir um guia.")
+            print(json.dumps(listar(data, args.setor, args.agente, args.pagina), ensure_ascii=False))
+            return
+        if args.pagina != 1:
+            parser.error("Use --pagina apenas ao listar uma biblioteca.")
+        result = consultar(data, sys.stdin.read() if args.pedido == "-" else args.pedido, args.setor, args.agente)
+        guide = read(data, result["opcoes"][0]["skill"]) if args.ler and result["opcoes"] else None
+        if guide is not None:
+            slug = result["opcoes"][0]["skill"]
+            size = 1200
+            total = max(1, (len(guide) + size - 1) // size)
+            if args.trecho is not None:
+                if args.trecho > total:
+                    parser.error("Trecho fora do guia selecionado.")
+                start = (args.trecho - 1) * size
+                guide = guide[start:start + size]
+            result["leitura"] = {"skill": slug, "trecho": args.trecho, "total_trechos": total}
+        print(json.dumps(result, ensure_ascii=False))
+        if guide is not None:
+            print(f"{prefix}skills/{slug}/SKILL.md")
+            print(guide)
+            marker = f"trecho {args.trecho}/{total}" if args.trecho else "guia completo"
+            print(f"Fim da leitura · {slug} · {marker}")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        parser.exit(1, f"Busca local interrompida — {exc}\n")
+
+
+if __name__ == "__main__":
+    main()

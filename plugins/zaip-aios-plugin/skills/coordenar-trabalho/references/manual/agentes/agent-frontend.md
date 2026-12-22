@@ -20,6 +20,10 @@ Transforma especificações de produto em interfaces que funcionam no navegador.
 - Otimizar desempenho da web — `otimizar-performance-web`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
+- Criar uma landing page — `criar-landing-page`
+- Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
+- Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
+- Otimizar imagens para entrega web — `otimizar-imagens`
 
 ## Plugins da especialidade
 

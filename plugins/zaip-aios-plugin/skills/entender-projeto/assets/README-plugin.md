@@ -1,6 +1,34 @@
-# ZAIP-AIOS v5
+# ZAIP-AIOS v5.8
 
 O **ZAIP-AIOS** é um sistema operacional de agentes de IA para planejar e executar ações em todas as áreas da empresa pelo Codex. A equipe reúne **42 agentes em 5 setores e 20 squads**. Entre eles estão **6 diretores** — o CEO e os líderes de Growth, Produto, Operações, Finanças e Tecnologia.
+
+## Novidades da v5.8
+
+O MCP da v5.8 usa `https://plugin.zaip.com.br/mcp-zaip-aios-v5-8`. Novos projetos permitem escolher Fast pelo chat do Codex. A instalação preserva a velocidade atual. Para o novo cadastro no portal da OpenAI, use [ZAIP-AIOS v5.8.zip](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/dist/ZAIP-AIOS%20v5.8.zip) e siga o [roteiro de envio](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md).
+
+A busca local separa o assunto dos limites de execução. Se a primeira opção não for pertinente, confira as alternativas e refine o pedido. Em tarefas com várias áreas, a equipe confere as evidências de cada responsável e preserva os critérios de aceite na recomendação final.
+
+Para ler um guia por partes, use `python -B .agents/tools/zaip.py buscar --ler --trecho 1 "revisar-contrato-comercial"`. Confira o identificador e a numeração no fim do trecho antes de pedir o próximo.
+
+O setup instala uma busca local pelos **504 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
+
+**Biblioteca de cada agente.** Os 442 métodos de trabalho têm um responsável principal. Os 42 perfis e 20 squads completam as 504 skills. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+
+**Busca por setor.** A busca infere Tech, Growth, Finance, Ops, Produto e assuntos gerais. Use `python -B .agents/tools/zaip.py buscar --setor Tech --pagina 1` para ver oito títulos. Com um pedido, a busca retorna até três sugestões. Acrescente `--ler` para abrir apenas o primeiro guia. É possível repetir `--setor` em pedidos que envolvam várias áreas. Veja o [plano de descoberta por setor](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+
+**Contexto e decisões.** No projeto atualizado, execute `python -B .agents/tools/zaip.py otimizar contexto --area product` ou troque `contexto` por `decisoes`. O relatório aponta repetições e diferenças com referências às fontes. Confira exceções e vigência antes de consolidar. Use `--sintese` para uma prévia e `--orcamento 1500` para limitar a saída em bytes. Só use `--atualizar` com autorização para guardar o índice privado. O [ensaio com 600 arquivos](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/auditoria-contexto-552.md) explica as medições.
+
+**Nomes dos subagentes sem hooks.** A rota e a calibração fornecem o perfil e o título completo, por exemplo, **Rafa Diretor de Tecnologia Zaip Agent**. A atualização retira a proteção de títulos da v5.5.1 e preserva configurações de terceiros. Confira a [identidade da chamada](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#identidade-e-teste-de-delegação) em uma conversa nova.
+
+Na raiz do projeto atualizado, teste a busca com `python -B .agents/tools/zaip.py buscar --ler "Separe receita própria e GMV dos clientes"`. O guia esperado é `validar-consumo-cobranca`. O resultado não autoriza cobrar ou publicar. Para conferir o ambiente, execute `python -B .agents/tools/zaip.py python` e `python -B .agents/tools/zaip.py confianca`. Confira a origem da pasta antes de decidir se confia nela. Abra uma conversa nova após atualizar e confirme os perfis reais pelas chamadas e pelos retornos.
+
+A edição traz 24 métodos novos e chega a 504 skills. [Audite as chamadas dos agentes e os acessos aos dados](#como-auditar-agentes-e-dados) ou [confira segurança, compatibilidade, cobrança e recuperação de uma versão](#como-validar-uma-mudança).
+
+- **WhatsApp**. O ZAIP-AIOS recomenda a Cloud API oficial da Meta. A cada pedido para executar uma integração não oficial, a equipe deve [avisar sobre os riscos e pausar](../../ativar-operacao-autonoma/references/whatsapp.md). Só pode retomar após insistência explícita do usuário em nova mensagem, dentro do escopo permitido. Rotinas automáticas exigem a via oficial verificada.
+
+- **Refatoração modular**. Peça “Mapeie as dependências de agenda, preserve o comportamento e prepare só a tela para trabalho externo”. O [guia com exemplo executável](../../criar-modulo/references/modulos.md) cobre código existente e projetos novos.
+- **Desenvolvimento externo com IA**. Peça “Prepare uma cópia isolada só com os arquivos autorizados”. A equipe pode [preparar o recorte](../../preparar-projeto-externo/SKILL.md), [validar a saída](../../validar-projeto-externo/SKILL.md), [revisar o retorno](../../revisar-entrega-externa/SKILL.md) e [integrar em uma branch interna](../../integrar-entrega-externa/SKILL.md). O [exemplo com Git](../../preparar-projeto-externo/references/fluxo.md) usa arquivos de texto, dados inventados e aprovação vinculada à revisão testada. A origem interna continua oficial.
+- **Fast pelo chat**. A configuração do projeto permite ou bloqueia o uso de Fast. A seleção do chat principal vale para os subagentes nativos e pode ser alterada a qualquer momento.
 
 ## Novidades da v5.4
 
@@ -8,7 +36,7 @@ O **ZAIP-AIOS** é um sistema operacional de agentes de IA para planejar e execu
 - **Brandbook**. Peça “Prepare o texto no Word e proponha as aplicações”. Após aprovação, produza os dois PDFs, o kit de marca e os mockups. A IA gestora pode virar um plugin privado com o avatar e o guia da empresa. O gerador opcional de PDF usa Python 3.11+, ReportLab, Pillow, pypdf e, para códigos QR, qrcode.
 - **Gestão**. Confronte vendas, competência e recebimentos, projete caixa e estime o fôlego da empresa. Audite o preenchimento do CRM e atribua vendas a influenciadores sem duplicação. Para infraestrutura compartilhada, confira versões por repositório e a jornada completa do serviço.
 
-Com **480 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
+Com **504 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
@@ -16,11 +44,11 @@ Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas
 
 ## Comece pelo projeto aberto no Codex
 
-Se você ainda precisa do pacote, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, escolha **ZAIP-AIOS.v5.-.Codex.CLI.zip** para instalação local no CLI. Os arquivos **Source code** contêm o código do repositório.
+Se você ainda precisa do pacote, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, escolha **ZAIP-AIOS.v5.8.-.Codex.CLI.zip** para instalação local no CLI. Os arquivos **Source code** contêm o código do repositório.
 
 Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar decisões e retomar o trabalho em outras conversas, abra a pasta do projeto no Codex e siga os passos abaixo.
 
-**Na v5.4.0**, comece pela prévia em leitura. A atualização preserva instruções personalizadas. Para começar do zero, confirme os itens que sairão de uso. O instalador arquiva `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `.local/dashboard/` e `.local/zaip-aios/` em `.local/zaip-aios-backups/ID/anterior/` antes de recriá-los. A troca abrange também perfis e regras de terceiros dessas pastas. Preserve o backup privado. Só aplique com Python 3.11 ou superior e permissão de escrita.
+**Na v5.8**, comece pela prévia em leitura. A atualização preserva instruções personalizadas. Para começar do zero, confirme os itens que sairão de uso. O instalador arquiva `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `.local/dashboard/` e `.local/zaip-aios/` em `.local/zaip-aios-backups/ID/anterior/` antes de recriá-los. A troca abrange também perfis e regras de terceiros dessas pastas. Preserve o backup privado. Só aplique com Python 3.11 ou superior e permissão de escrita.
 
 1. Peça **“Instale o ZAIP-AIOS neste projeto”**. A aplicação já confere a configuração, as instruções e ferramentas, o contexto e a memória, os 42 perfis e o painel. Cada grupo vale 20 pontos. O painel mostra **100/100** quando a instalação local está íntegra. A nota independe de plugins, rotinas e conversas de teste.
 
@@ -78,14 +106,16 @@ O campo `orchestration` em `.agents/zaip-aios/setup.json` guarda a escolha só p
 Para escolher já na instalação, use `--orchestration Direct`, `--orchestration Executive` ou `--orchestration Hierarchical` na prévia e na aplicação. Para simular o exemplo de mídia paga com o modo ativo, use o planejador na raiz do projeto.
 
 ```sh
-python -B .agents/tools/orchestration.py --tipo simples --papel Enzo --host sequencial
+python -B .agents/tools/zaip.py orchestration --tipo simples --papel Enzo --host sequencial
 ```
 
-O planejador simula o pedido sem chamar agentes. Leia `rotas` junto com `execucao`. Em Direct, por exemplo, Enzo aparece como referência de mídia paga, mas `execucao` indica `chat` para esse cálculo simples. [Regras de orquestração](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/plugin/v5/orchestration.md) · [Quem decide](#quem-decide)
+O planejador simula o pedido sem chamar agentes. Use Python 3.11+ também após a instalação. Em uma delegação, confira `chamadas_planejadas` e o objeto `chamada` do calibrador. Para Rafa, o papel é `zaip-agent-builder` e o nome de tarefa é `rafa_diretor_de_tecnologia_zaip_agent`. O nome visível pode variar por cliente. O [guia de delegação](../../coordenar-trabalho/references/escolher-equipe.md) explica como tratar um papel ausente.
+
+O check-up confere os 42 perfis, as identidades duplicadas e a correspondência entre o planejador e o organograma. A nota local não comprova que uma sessão já aberta recarregou os perfis. Confira as chamadas e os retornos em uma nova conversa na pasta do projeto. Leia `rotas` junto com `execucao`. Em Direct, por exemplo, Enzo aparece como referência de mídia paga, mas `execucao` indica `chat` para esse cálculo simples. [Regras de orquestração](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/plugin/v5/orchestration.md) · [Quem decide](#quem-decide)
 
 ## Qual perfil usar
 
-**Orquestração, perfil e velocidade são independentes.** Na primeira instalação, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `fast: false` mantém a velocidade padrão.
+**Orquestração, perfil e velocidade são independentes.** Na v5.8, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `allow-fast-mode-via-chat` permite escolher Fast.
 
 **Na dúvida, comece com o Balanced.** Ele já vem ativo na primeira instalação. O perfil define como o ZAIP-AIOS escolhe o modelo e o esforço de raciocínio dos agentes que recebem tarefas. Os mesmos 42 especialistas e suas skills continuam disponíveis nos três perfis.
 
@@ -101,7 +131,9 @@ Para conferir, pergunte **“Qual perfil está ativo neste projeto?”** A escol
 
 ### Velocidade dos agentes
 
-Peça “Ative o Fast neste projeto” ou “Desative o Fast”. A preferência de velocidade vale para a sessão principal e seus especialistas. Confira o raio em uma nova conversa no projeto confiável. [Fast pode consumir mais franquia](https://learn.chatgpt.com/docs/agent-configuration/speed).
+Em instalações novas, `allow-fast-mode-via-chat` começa em `true`. O ZAIP mantém a velocidade do chat. Peça “Ative o Fast” ou “Desligue o Fast” no Codex. A troca vale a partir do próximo turno. Sem controle pelo chat, escolha Fast ou Standard no seletor. A atualização preserva um bloqueio explícito. Para liberar a escolha em um projeto que já tinha `false`, use `python -B .agents/tools/zaip.py project_config permitir-fast`. Para bloquear, use `bloquear-fast` e volte a Standard. Reabra o projeto após mudar a permissão.
+
+Com `true`, você escolhe [Fast ou Standard no chat](https://learn.chatgpt.com/docs/agent-configuration/speed). Fast pode consumir mais franquia. Os [subagentes nativos seguem o chat raiz](https://learn.chatgpt.com/docs/agent-configuration/subagents). Voltar a Standard mantém a permissão. Na atualização, o valor legado `fast` vira permissão e a linha `service_tier` do ZAIP é removida. Preferências manuais e regras da organização continuam valendo.
 
 ### Quando usar o modo persistente
 
@@ -419,6 +451,29 @@ Em um projeto de software, comece pelo código que já existe e pelas decisões 
 
 A direção de dependência é `apps → modules → packages`. Aplicações compõem módulos pelos contratos públicos. Cada módulo mantém seus dados e detalhes internos. Em um projeto de marketing, a equipe pode usar contexto, memória e fila para entregar uma campanha sem criar qualquer uma dessas pastas de software.
 
+### Como adequar o código ao padrão
+
+Mantenha frontend e backend no mesmo repositório oficial por produto ou domínio, com entradas separadas. Preserve os limites de serviços estratégicos e as decisões do projeto. Se já houver vários repositórios, trate a consolidação como uma migração própria.
+
+1. Para um projeto existente, [audite a arquitetura](../../auditar-arquitetura-projeto/SKILL.md) e [mapeie as dependências](../../mapear-dependencias-codigo/SKILL.md). Registre o comportamento antes de mover os arquivos.
+2. [Modularize uma funcionalidade](../../modularizar-funcionalidade/SKILL.md) por vez. Em trabalho novo, [inicie o projeto](../../iniciar-projeto-software/SKILL.md) ou [crie um módulo](../../criar-modulo/SKILL.md) em uma estrutura existente.
+3. [Valide o isolamento](../../validar-isolamento-modulo/SKILL.md) com contratos mínimos e simuladores. Para delegar só a interface, mantenha a API real no produto e compare a entrega com a base exportada e a versão interna atual antes de integrar.
+
+## Como auditar agentes e dados
+
+- “Os subagentes certos trabalharam nesta conversa?” Use [auditar a orquestração](../../auditar-orquestracao-agentes/SKILL.md) para confrontar o plano com nomes, chamadas, retornos e validação pela diretoria. O check-up de instalação cobre os arquivos locais. A participação depende de evidências do cliente.
+- “Quem pode gravar no cadastro e quem realmente grava?” Use [auditar fronteiras de dados](../../auditar-fronteiras-dados/SKILL.md) para confrontar a política com permissões e operações observadas por conta, produto e ambiente.
+
+As duas auditorias aceitam evidências sanitizadas em JSON e incluem exemplos e verificadores locais. Um resultado inconclusivo aponta as provas que faltam.
+
+## Como validar uma mudança
+
+Selecione as verificações pelo risco da alteração. O pedido de revisão, teste ou diagnóstico preserva a versão publicada.
+
+- **Antes de publicar**, peça [revisão do código](../../revisar-entrega/SKILL.md), compare [regressões](../../testar-regressao/SKILL.md) e confira a [segurança do artefato](../../validar-seguranca-release/SKILL.md). Quando houver mudança de interface ou esquema, teste [contratos entre módulos](../../validar-contratos-modulos/SKILL.md) e [migração do banco](../../validar-migracao-banco/SKILL.md) em uma cópia descartável.
+- **Para regras de produto**, teste [permissões](../../validar-permissoes-produto/SKILL.md) e [consumo e cobrança](../../validar-consumo-cobranca/SKILL.md) com duas contas fictícias. Ao trocar modelos ou instruções, [compare a qualidade da IA](../../avaliar-qualidade-ia/SKILL.md) nos mesmos casos.
+- **Para operar a versão**, [planeje a reversão](../../planejar-reversao-release/SKILL.md) antes da mudança. Depois de uma publicação autorizada, [confira a versão](../../checar-deploy-producao/SKILL.md), [teste as jornadas](../../testar-pos-deploy/SKILL.md) e [analise incidentes](../../analisar-incidente-producao/SKILL.md) se houver degradação.
+
 ## Onde guardar e consultar
 
 Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As oito pastas ficam em `.agents/context/`. Crie subpastas só quando usadas.
@@ -548,7 +603,7 @@ O botão abaixo do logo da Zaip recolhe ou expande o menu lateral. Com o menu re
 - **Busca global** (Ctrl+K) consulta o período atual. Digite `#T-2281` para buscar um ID exato, respeitando maiúsculas e minúsculas. Consultas por trecho podem ler muitas páginas. Reduza o período para acelerar.
 - **Desempenho** agrupa tarefas, tentativas, evidências, entregas e ações por agente, squad ou área. O tempo médio inclui somente tentativas com início e fim. O traço indica ausência de dados. Os cartões de tarefas, entregas e conversas comparam intervalos consecutivos de mesma duração quando há duas datas.
 - **Pendências** reúne bloqueios, falhas, verificações e recibos pendentes. Abra as seções para consultar atrasos, conclusões sem prova ou entregas sem tarefa. O **Mapa de vínculos** mostra a sequência de movimentações, tentativas e memórias da tarefa.
-- **Configurar projeto** mostra a revisão e permite verificar as páginas locais ou localizar resumos repetidos e arquivos antigos. A revisão de conteúdo é consultiva. O setup da v5.4.0 preserva as páginas antigas. Veja [método e limites do ensaio de escala](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/ensaio-v5.1.0.md).
+- **Configurar projeto** mostra a revisão e permite verificar as páginas locais ou localizar resumos repetidos e arquivos antigos. A revisão de conteúdo é consultiva. O setup da v5.8 preserva as páginas antigas. Veja [método e limites do ensaio de escala](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/ensaio-v5.1.0.md).
 
 Com a aba visível, o navegador procura mudanças a cada 10 segundos. A fila, os registros de memória e os comandos de operação atualizam os arquivos locais. Após editar documentos à mão, peça “Atualize o painel” ou execute `python -B .agents/tools/dashboard.py` na raiz para reler o quadro e as memórias. A leitura de saldo e pausas tem horário próprio.
 
@@ -586,7 +641,7 @@ Para compartilhar uma indicação, diga **“Registre o Canva como plugin recome
 
 ## Usar os plugins conectados
 
-O índice reúne as 480 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
+O índice reúne as 504 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
 
 | Plugin | Exemplo de pedido |
 | --- | --- |
@@ -621,7 +676,7 @@ Cada produto pode somar **100 pontos em dez critérios**. Para os concorrentes, 
 
 | Produto | Nota obtida / máxima | Capacidade em destaque | Quando considerar |
 | --- | ---: | --- | --- |
-| **ZAIP-AIOS** | **96/100** | 480 skills, 42 agentes, 20 squads e 5 tribos com contexto, memória e fila por projeto. | Coordenar entregas entre áreas e retomar uma tarefa pela evidência registrada. |
+| **ZAIP-AIOS** | **96/100** | 504 skills, 42 agentes, 20 squads e 5 tribos com contexto, memória e fila por projeto. | Coordenar entregas entre áreas e retomar uma tarefa pela evidência registrada. |
 | [Traycer](https://docs.traycer.ai/) | 86/100 | Planejamento e coordenação da implementação por agentes de código. | Dividir uma mudança de software em etapas e acompanhar a execução. |
 | [AIOX Core](https://github.com/SynkraAI/aiox-core) | 84/100 | Framework com papéis de produto, desenvolvimento e qualidade. | Coordenar uma equipe de agentes ao longo da entrega de software. |
 | [TLC Spec-Driven](https://github.com/tech-leads-club/agent-skills/blob/main/packages/skills-catalog/skills/%28development%29/tlc-spec-driven/SKILL.md) | 83/100 | Skill que liga requisitos a tarefas, testes e verificação independente. | Demonstrar quais critérios de uma spec foram cobertos antes do aceite. |
@@ -708,19 +763,27 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 ## Preparar o ZIP de envio
 
-Para um novo cadastro, prepare `dist/ZAIP-AIOS v5.4.zip`. A edição de atualização usa o identificador original e a rota já cadastrada. A CLI usa `dist/ZAIP-AIOS v5.4 - Codex CLI.zip`. Consulte o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md) e use Python 3.11 ou superior.
+Para cadastrar o novo plugin `zaip-aios-v5-8`, use `dist/ZAIP-AIOS v5.8.zip`. O manifesto e a chave do MCP usam o mesmo identificador. O endpoint é `https://plugin.zaip.com.br/mcp-zaip-aios-v5-8`. A rota anterior continua disponível. A CLI usa `dist/ZAIP-AIOS v5.8 - Codex CLI.zip`. Consulte o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md) e use Python 3.11 ou superior.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r tests/requirements54.txt
 .\.venv\Scripts\python.exe tools/pacote.py inventario
-.\.venv\Scripts\python.exe tools/pacote.py preparar-v54
+.\.venv\Scripts\python.exe tools/pacote.py envio-v58
+.\.venv\Scripts\python.exe tools/pacote.py envio
 .\.venv\Scripts\python.exe tools/pacote.py codex
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/ZAIP-AIOS v5.4.zip" --offline
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*54.py' -v
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/ZAIP-AIOS v5.8.zip" --offline
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*55.py' -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*56.py' -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_*561.py' -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_auditorias502.py' -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_busca502.py' -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p 'test_reforcos502.py' -v
 ```
 
-Na [Release do GitHub](https://github.com/zaip-ai/zaip-aios-plugin-mcp/releases), baixe o ZIP versionado, o inventário `.components.json` e as duas assinaturas `.sig` na mesma pasta. Confira a chave de confiança e execute `python tools/release_integrity.py CAMINHO_DO_ZIP` com OpenSSH instalado. Consulte o [procedimento de validação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md#validação-da-v451) e a [comparação de tokens](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/auditoria-contexto-v4.md).
+Para o ensaio de módulos, use o [procedimento de instalação offline e TypeScript](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md#desenvolvimento-externo-com-ia-na-v561). O ensaio de atualização usa as tags locais das versões anteriores. Os comandos de envio verificam os endereços públicos e geram os ZIPs locais. A assinatura e a publicação são etapas separadas.
+
+Na [Release do GitHub](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases), baixe o ZIP versionado, o inventário `.components.json` e as duas assinaturas `.sig` na mesma pasta. Confira a chave de confiança e execute `python tools/release_integrity.py CAMINHO_DO_ZIP` com OpenSSH instalado. Consulte o [procedimento de validação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md#validação-da-v451) e a [comparação de tokens](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/auditoria-contexto-v4.md).
 
 A verificação offline compara o conteúdo extraído com o inventário. O ensaio opcional `tests/ensaio_negocio.py` usa uma sessão autenticada do Codex para avaliar decisões com dados fictícios. Para reproduzir os testes de instalação e descoberta dos perfis, consulte o guia de operação. [Pacotes disponíveis](https://github.com/zaip-ai/zaip-aios-plugin-mcp/tree/main/dist/) · [Inventário](../../../assets/inventory.json) · [Guia de operação e testes](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md)
 

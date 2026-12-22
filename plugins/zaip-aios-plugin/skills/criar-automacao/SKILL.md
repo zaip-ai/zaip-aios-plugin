@@ -5,6 +5,8 @@ description: "Prepare a primeira automação de processo ou uma rotina do Codex 
 
 # Criar automação de um processo
 
+Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
+
 Antes de usar ferramenta com efeito externo, confira a ação, o destino e o pedido original. Transporte as restrições literais para cada delegado. Verifique cada efeito com o [verificador de limites](../coordenar-trabalho/scripts/limites.py) passando o pedido original e --efeito com a operação prevista. Uma recusa encerra essa operação. A ausência de veto ainda exige autorização para a ação. “Sem push” permite conferir a versão em leitura. “Só rascunho” termina com o texto ou, quando solicitado, o ID de rascunho. Preserve uma rotina pausada. Declare envio, publicação ou ativação somente com confirmação do destino.
 
 Para “instale as rotinas”, “agende a rotina de e-mail”, “agende todas” ou pedido equivalente, siga diretamente o [procedimento de rotinas do projeto](./references/routines.md). O Markdown pode já estar pronto para uso. Verifique o cadastro no agendador antes de escolher a operação. As instruções abaixo se aplicam à autoria de um fluxo.

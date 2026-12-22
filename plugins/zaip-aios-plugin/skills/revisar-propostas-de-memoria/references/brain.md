@@ -1,6 +1,18 @@
 # ZAIP Brain em projeto preparado
 
-Na raiz com o setup ativo, execute `python -B .agents/tools/brain.py ACAO`. O [programa](../../entender-projeto/scripts/brain.py) recebe um objeto JSON pela entrada padrão. Use dados autorizados em memória. Não grave propostas em arquivos temporários. Confirme a empresa e a raiz antes de ler. As três primeiras ações são consultas.
+Na raiz com o setup ativo, execute `python -B .agents/tools/zaip.py brain ACAO`. O [programa](../../entender-projeto/scripts/brain.py) recebe um objeto JSON pela entrada padrão. Use dados autorizados em memória. Não grave propostas em arquivos temporários. Confirme a empresa e a raiz antes de ler. A seleção só grava com autorização para atualizar a base local.
+
+### Leitura compacta de muitas fontes
+
+Prefira `compacto` para a leitura incremental. Monte a lista explicitamente autorizada no processo local. Não envie a lista, o cache ou a saída integral ao modelo. Exemplo de consulta sem escrita.
+
+```json
+{"empresa":"Lume","fontes":["docs/ata.md",".agents/context/product/README.md"],"compacto":true,"orcamento":2048}
+```
+
+O orçamento limita a resposta completa em bytes, com mínimo de 512. Use o valor de `proxima_pagina` como `pagina` no pedido seguinte até receber `null`. Concatene os fragmentos de cada fonte na ordem. Se o recorte ou a revisão mudar, reinicie. Com autorização para gravar metadados privados, use `gravar_base:true` desde a primeira página. A base completa só é confirmada na última. Nunca reaproveite recortes entre empresas. Para revisar duplicações, use [otimizar contexto](../../otimizar-contexto-projeto/SKILL.md) ou [otimizar decisões](../../otimizar-decisoes-projeto/SKILL.md).
+
+Antes de aprovar um registro, confira `duplicado_de` na prévia. Na gravação, confira `duplicados` e os recibos. O sistema compara conclusões com qualificadores equivalentes no lote e nos registros reconhecidos. Preserve qualificadores de decisão em `escopo` e `vigencia`. Revise separadamente paráfrases, documentos antigos e cruzamentos entre áreas. Um alerta de similaridade não revoga uma regra.
 
 ## Selecionar e sintetizar
 

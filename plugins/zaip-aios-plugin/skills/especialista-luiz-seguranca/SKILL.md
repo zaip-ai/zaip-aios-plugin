@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Luiz](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Luiz --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Luiz` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Analisar a segurança de um repositório — `auditar-seguranca-repositorio`
 - Revisar controles da aplicação — `revisar-seguranca-aplicacao`
@@ -20,6 +20,14 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Organizar segredos e configuração de ambiente — `gerir-segredos`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Diagnosticar a saúde de um projeto Supabase — `diagnosticar-saude-supabase`
+- Validar a cópia antes de compartilhar o projeto externo — `validar-projeto-externo`
+- Validar a segurança da versão candidata — `validar-seguranca-release`
+- Validar permissões por produto e funcionalidade — `validar-permissoes-produto`
+- Auditar automações em operação — `auditar-automacoes`
+- Configurar autonomia dos agentes — `configurar-autonomia-agentes`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Revogar acesso ao produto — `revogar-acesso-produto`
+- Priorizar achados existentes do Daybreak — `triar-achados-daybreak`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-security-auditor` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Robert](../entender-projeto/assets/manual/agen
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Robert --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Robert` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar plataforma de marca — `criar-plataforma-de-marca`
 - Criar brandbook — `criar-brandbook`
@@ -21,6 +21,11 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Criar conteúdo fotográfico para uma marca — `criar-ensaio-fotografico`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Criar a IA gestora da marca — `criar-ia-gestora-de-marca`
+- Atualizar conteúdo fotográfico para uma marca — `atualizar-ensaio-fotografico`
+- Atualizar imagem ou foto — `atualizar-imagem`
+- Atualizar plataforma de marca — `atualizar-plataforma-de-marca`
+- Criar imagem ou foto — `criar-imagem`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-brand-strategist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

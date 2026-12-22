@@ -3,7 +3,12 @@ import argparse
 import json
 from hashlib import sha256
 from pathlib import Path
+import sys
 
+if sys.version_info < (3, 11):
+    sys.exit("A calibração requer Python 3.11 ou superior. Use o mesmo Python da instalação.")
+
+from identidades import check_selected
 from project_config import consultar
 from registro_instalacao import MARKER, package_version, read_record
 
@@ -59,7 +64,7 @@ def cabecalho_preferencias(ativas):
 
 
 def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
-          esforco_extra=None, disponiveis=(), objetivo="", aceite="", limite_minutos=None):
+          velocidade_chat=None, esforco_extra=None, disponiveis=(), objetivo="", aceite="", limite_minutos=None):
     if bool(modelo_chat) != bool(esforco_chat):
         raise ValueError("Informe juntos o modelo e o esforço observados no chat.")
     config = consultar(projeto)
@@ -67,12 +72,16 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
         raise ValueError("Delegação desativada no setup do projeto. Continue no chat principal.")
     registro = projeto / MARKER
     raw = registro.read_bytes() if registro.is_file() else None
-    _, hashes, _, _, _ = read_record(raw, package_version(), exigir_perfil=True)
+    target = package_version()
+    version, hashes, _, saved, profile = read_record(raw, target, exigir_perfil=True)
+    if version != target or (profile, saved) != (config["perfil"], config["preferencias"]):
+        raise ValueError("Atualize o setup e confira o perfil antes de delegar.")
     catalogo = Path(__file__).resolve().parents[1] / "assets/organograma.json"
     fichas = json.loads(catalogo.read_bytes())["agents"]
     ficha = next((item for item in fichas if item["role"] == papel), None)
     if not ficha:
         raise ValueError("Papel desconhecido: " + papel)
+    check_selected(projeto, fichas, {papel}, hashes)
     # Detecta um perfil personalizado ou parcial antes de recomendar o despacho.
     caminho = ".codex/agents/" + ficha["file"]
     perfil_local = (projeto / caminho).read_bytes()
@@ -98,12 +107,15 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
     elif origem == "chat" and modelo_chat and esforco_chat:
         modelo, effort = modelo_chat, esforco_chat
         parametros = {"model": modelo, "reasoning_effort": effort}
-    from velocidade import check_speed
-    tier = check_speed(projeto, config["fast"])
-    resultado = {"orchestration": config["orchestration"], "fast": config["fast"], "service_tier_solicitado": tier,
-                 "origem_velocidade": "sessao_principal", "perfil": modo, "papel": papel, "criticidade": risco, "sinais": sorted(set(sinais)),
+    from velocidade import chat_policy, check_speed
+    check_speed(projeto, config["allow_fast"])
+    resultado = {**chat_policy(config["allow_fast"], velocidade_chat),
+                 "orchestration": config["orchestration"], "perfil": modo, "papel": papel, "criticidade": risco, "sinais": sorted(set(sinais)),
                  "origem": origem, "esforco_planejado": effort, "modelo_configurado": modelo,
                  "parametros_chamada": parametros}
+    # Preserve o campo legado, limitado a opções de esforço e modelo.
+    resultado["chamada"] = {"agent_type": papel, "task_name": ficha["task_name"], **parametros}
+    resultado["nickname"] = ficha["nickname"]
     if not esforco_extra:
         return resultado
     if esforco_extra not in {"max", "persistent"}:
@@ -122,6 +134,7 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
     else:
         resultado.update(origem="sob-demanda", esforco_planejado=esforco_extra)
         parametros["reasoning_effort"] = esforco_extra
+        resultado["chamada"]["reasoning_effort"] = esforco_extra
     return resultado
 
 
@@ -138,10 +151,11 @@ if __name__ == "__main__":
     cli.add_argument("--objetivo", default="")
     cli.add_argument("--aceite", default="")
     cli.add_argument("--limite-minutos", type=int)
+    cli.add_argument("--velocidade-chat", choices=("standard", "fast", "ultrafast"))
     args = cli.parse_args()
     try:
         resultado = plano(args.projeto, args.papel, args.sinal, args.modelo_chat, args.esforco_chat,
-                          esforco_extra=args.esforco_extra, disponiveis=args.disponivel,
+                          velocidade_chat=args.velocidade_chat, esforco_extra=args.esforco_extra, disponiveis=args.disponivel,
                           objetivo=args.objetivo, aceite=args.aceite, limite_minutos=args.limite_minutos)
         print(json.dumps(resultado, ensure_ascii=True))
     except (OSError, ValueError) as erro:

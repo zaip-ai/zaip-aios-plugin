@@ -17,4 +17,6 @@ Monte uma matriz de papéis, recursos e operações com usuários sintéticos. V
 
 Use o [setup de ambientes Supabase](../configurar-supabase-por-ambiente/SKILL.md) e exercite duas organizações com usuários distintos; uma credencial privilegiada de backend não deve participar do teste RLS em nome de usuário.
 
+Use duas contas fictícias A e B e usuários distintos. Exercite leitura autorizada em A, alteração por um editor de A, recusa de escrita para um leitor de A e recusa de acesso aos dados de B para ambos. Confirme que as listas e totais de A excluem B e que uma operação negada preserva os registros e a fila. Repita com a conta ativa trocada quando um usuário pertencer às duas organizações. Se a ação também depender do plano ou da habilitação da funcionalidade, [valide as permissões do produto](../validar-permissoes-produto/SKILL.md).
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

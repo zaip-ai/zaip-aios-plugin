@@ -21,6 +21,23 @@ Traduz os dados de marketing, vendas e faturamento em indicadores de receita. Co
 - Analisar o resultado de um teste A/B — `ler-teste-ab`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Auditar o preenchimento do CRM — `auditar-preenchimento-crm`
+- Analisar dados fornecidos — `analisar-dados`
+- Apurar receita diária — `apurar-receita-diaria`
+- Atualizar plano de análise de dados — `atualizar-plano-de-analise`
+- Avaliar viabilidade de promoção — `avaliar-viabilidade-promocao`
+- Calcular CAC e LTV — `calcular-cac-ltv`
+- Calcular lucro por canal — `calcular-lucro-por-canal`
+- Calcular ROAS de equilíbrio — `calcular-roas-equilibrio`
+- Criar plano de análise de dados — `criar-plano-de-analise`
+- Detectar fadiga de criativos — `detectar-fadiga-criativos`
+- Identificar oportunidades de receita — `identificar-oportunidades-receita`
+- Monitorar custo de aquisição — `monitorar-custo-aquisicao`
+- Monitorar integridade do funil — `monitorar-integridade-funil`
+- Projetar meta semanal — `projetar-meta-semanal`
+- Redistribuir verba de mídia — `redistribuir-verba-midia`
+- Produzir um relatório de indicadores — `relatar-indicadores`
+- Segmentar base de contatos — `segmentar-base-contatos`
 
 ## Plugins da especialidade
 

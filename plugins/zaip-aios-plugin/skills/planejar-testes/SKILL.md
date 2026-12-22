@@ -15,4 +15,10 @@ Vincule cada risco de produto ao menor nível que consegue detectá-lo. Use test
 
 Produza casos em termos de estado inicial, ação e resultado observável. Gere dados fictícios determinísticos com chaves e relações coerentes. Conte quais testes foram executados, quais só foram desenhados e quais dependências foram substituídas. Ao corrigir uma regressão, verifique se o teste falharia antes da correção e passa no comportamento solicitado.
 
+Em uma migração modular, use os mesmos dados sintéticos antes e depois da mudança. Planeje a regra junto do código, os contratos com consumidores antigos e novos, a execução com simuladores e a jornada de frontend a backend em `tests/e2e`. Inclua ao menos uma falha que revele dependência oculta e a verificação do retorno ao comportamento anterior.
+
+Classifique a criticidade pelo impacto da falha, probabilidade, alcance e dificuldade de reversão. Diferencie os cenários obrigatórios para aceitar a mudança daqueles que podem ser acompanhados depois. Para cada risco crítico, identifique o teste que o detecta, o limite de aceitação acordado, a evidência esperada e o que impede o avanço.
+
+Em uma alteração de texto, verifique a apresentação e a ação vinculada. Em cobrança, inclua repetição do evento e [conciliação do consumo por funcionalidade](../validar-consumo-cobranca/SKILL.md). Para mudanças em modelos ou prompts, [avalie a qualidade da IA](../avaliar-qualidade-ia/SKILL.md) sobre casos de referência. Planejar testes não autoriza publicar, gastar créditos ou usar contas reais.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

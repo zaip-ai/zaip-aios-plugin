@@ -12,13 +12,29 @@ Consulte a [ficha de atuação de Iris](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Iris --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Iris` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar plano de otimização de conversão — `criar-plano-cro`
 - Criar plano de testes A/B — `criar-plano-testes-ab`
 - Analisar o resultado de um teste A/B — `ler-teste-ab`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Atualizar plano de otimização de conversão — `atualizar-plano-cro`
+- Atualizar plano de testes A/B — `atualizar-plano-testes-ab`
+- Consolidar aprendizado de experimento — `consolidar-aprendizado-experimento`
+- Criar promoção comercial — `criar-promocao-comercial`
+- Criar variação de oferta — `criar-variacao-oferta`
+- Detectar fadiga de criativos — `detectar-fadiga-criativos`
+- Executar teste A/B de anúncios — `executar-teste-ab-anuncios`
+- Executar teste A/B de atendimento — `executar-teste-ab-atendimento`
+- Executar teste A/B de e-mail — `executar-teste-ab-email`
+- Executar teste A/B de landing page — `executar-teste-ab-landing-page`
+- Executar teste A/B de oferta — `executar-teste-ab-oferta`
+- Executar teste A/B de templates WhatsApp — `executar-teste-ab-template-whatsapp`
+- Melhorar formulários de landing page — `melhorar-formulario-lp`
+- Otimizar conversão de uma página — `otimizar-conversao-lp`
+- Personalizar jornada de conversão — `personalizar-jornada-conversao`
+- Promover variante vencedora — `promover-variante-vencedora`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-cro-experimentation` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

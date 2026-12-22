@@ -1,6 +1,6 @@
 # Qual perfil escolher
 
-Peça “Ative o modo Fast neste projeto” ou “Desative o modo Fast”. O padrão é desligado. Fast pode usar mais franquia. Fast é uma preferência da sessão principal, herdada pelos especialistas. Mantenha o modelo e o esforço do perfil. Não passe `service_tier` em `spawn_agent` nem altere cada TOML de agente. Confira `service_tier_solicitado` na calibração. A velocidade efetiva depende da sessão, do modelo e das permissões. Se o cliente não confirmar a velocidade, informe somente a preferência configurada.
+Releia `allow-fast-mode-via-chat` no setup a cada pedido e antes de delegar. O padrão é `true`. Com `false`, recuse a ativação de Fast. Se o chat já estiver em Fast, peça Standard antes de delegar. Com `true`, respeite o seletor atual do chat raiz. Só mude a velocidade a pedido explícito, pelo controle do chat raiz, para o próximo turno. Use `set_thread_speed` com `fast` para ligar e `standard` para desligar. Confira a resposta antes de confirmar a troca. Se indisponível, indique o seletor. Desligar Fast é sempre permitido. Subagentes nativos herdam a velocidade do chat raiz. Ao voltar a Standard, não reative Fast. Não grave a velocidade no setup, não passe `service_tier` em `spawn_agent` nem altere os TOMLs dos agentes. Preserve modelo e esforço. Se não observar a velocidade, informe que é desconhecida.
 
 O perfil vale para os 42 especialistas deste projeto. Pergunte **“Qual perfil está ativo neste projeto?”** para conferir a escolha atual.
 

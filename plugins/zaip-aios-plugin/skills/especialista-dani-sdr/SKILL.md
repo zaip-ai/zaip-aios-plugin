@@ -13,7 +13,7 @@ Consulte a [ficha de atuação de Dani](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Dani --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Dani` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Estruturar qualificação e passagem para vendas — `estruturar-vendas-crm`
 - Criar roteiro de conversa comercial — `criar-roteiro-comercial`
@@ -21,7 +21,15 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
-- Identificar objeções comerciais recorrentes — `identificar-objecoes-comerciais`
+- Identificar objeções comerciais — `identificar-objecoes-comerciais`
+- Conectar CRM ao projeto — `conectar-crm`
+- Controlar frequência de contato — `controlar-frequencia-contato`
+- Executar follow-up comercial — `executar-followup-comercial`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Priorizar contas para prospecção — `priorizar-contas-prospeccao`
+- Qualificar lead automaticamente — `qualificar-lead-automaticamente`
+- Segmentar base de contatos — `segmentar-base-contatos`
+- Registrar uma interação no CRM — `sincronizar-lead-crm`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-sdr` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

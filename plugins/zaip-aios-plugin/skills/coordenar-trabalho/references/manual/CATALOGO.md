@@ -1,9 +1,11 @@
-# Catálogo de tarefas da edição 5.4.0
+# Catálogo de tarefas da edição 5.8.0
 
-São 480 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 504 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
-## Primeiro uso e coordenação · 10
+## Primeiro uso e coordenação · 12
 
+- Otimizar o contexto do projeto — `otimizar-contexto-projeto`
+- Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
 - Revisar propostas de memória — `revisar-propostas-de-memoria`
 - Sintetizar o conhecimento da empresa — `sintetizar-conhecimento-empresa`
 - Investigar a empresa para montar o ZAIP Brain — `investigar-empresa`
@@ -83,6 +85,37 @@ São 480 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Preparar a execução em contêiner — `preparar-container`
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
 - Revisar uma entrega — `revisar-entrega`
+
+## Engenharia de software modular · 6
+
+- Auditar a arquitetura e as pastas do projeto — `auditar-arquitetura-projeto`
+- Iniciar um projeto de software na stack da equipe — `iniciar-projeto-software`
+- Criar um módulo de negócio com contratos e testes — `criar-modulo`
+- Mapear dependências e consumidores do código — `mapear-dependencias-codigo`
+- Modularizar uma funcionalidade existente por etapas — `modularizar-funcionalidade`
+- Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
+
+## Qualidade, segurança e operação de software · 12
+
+- Testar regressão entre versões — `testar-regressao`
+- Validar a segurança da versão candidata — `validar-seguranca-release`
+- Testar jornadas após o deploy — `testar-pos-deploy`
+- Planejar reversão de uma versão — `planejar-reversao-release`
+- Validar contratos entre módulos — `validar-contratos-modulos`
+- Validar a migração de banco em cópia isolada — `validar-migracao-banco`
+- Analisar um incidente em produção — `analisar-incidente-producao`
+- Validar consumo e cobrança por funcionalidade — `validar-consumo-cobranca`
+- Validar permissões por produto e funcionalidade — `validar-permissoes-produto`
+- Avaliar qualidade, custo e latência de IA — `avaliar-qualidade-ia`
+- Auditar a orquestração dos agentes — `auditar-orquestracao-agentes`
+- Auditar fronteiras de dados entre produtos — `auditar-fronteiras-dados`
+
+## Desenvolvimento externo com IA · 4
+
+- Preparar um projeto isolado para desenvolvimento externo com IA — `preparar-projeto-externo`
+- Validar a cópia antes de compartilhar o projeto externo — `validar-projeto-externo`
+- Revisar a entrega externa em relação à base fornecida — `revisar-entrega-externa`
+- Integrar uma entrega externa em uma branch interna — `integrar-entrega-externa`
 
 ## Brandbook e processo de marca · 10
 

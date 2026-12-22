@@ -97,7 +97,7 @@ def memory(root, path, kind):
         elif meta.get("registrada_em"):
             status = "Registrado"
     else:
-        prefix = re.match(r"^# [^\n]+\n+Chat: ([\w-]+)\nMarco: ([\w-]+)\n+",text)
+        prefix = re.match(r"^# [^\n]+\n+Chat: ([\w-]+)\nMarco: ([\w-]+)(?:\nArea: [\w-]+)?\n+",text)
         if prefix:
             chat = prefix[1]
             status = "Registrado"
@@ -156,8 +156,9 @@ def settings(root):
         version=contents(root/".agents/zaip-aios/version.md",128).split("Versão: ")[1].splitlines()[0]
     except (OSError,ValueError,IndexError):
         version=None
+    from velocidade import KEY, permission
     setup = json.loads(cfg)
-    return dict(**profile,delegate=setup.get("delegate"),fast=setup.get("fast",False),
+    return dict(**profile,delegate=setup.get("delegate"),**{KEY: permission(setup)},
                 orchestration=setup.get("orchestration","Executive"), stack=items,version=version,
                 fingerprint=sha256(str(root).encode()+b"\0"+cfg+b"\0"+raw).hexdigest(),
                 versions=versions,python=sys.version.split()[0])

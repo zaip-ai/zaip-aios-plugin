@@ -5,6 +5,8 @@ description: "Avalie a conexão com Pipedrive, Kommo, ZAIP CRM, HubSpot ou outro
 
 # Conectar CRM ao projeto
 
+Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
+
 Para uma escolha de CRM, use o mapa de `mapear-jornada-do-cliente-no-crm`. Por plataforma e plano contratado, compare campos e IDs externos, histórico de responsáveis, API ou exportação, atualização de eventos, permissões por equipe, custo e manutenção. Documente evidência e data. Separe capacidade anunciada, acesso disponível e leitura testada. Não presuma conector nativo.
 
 Na edição pública, restrinja o trabalho comercial ao diagnóstico e ao plano interno. Confira dados autorizados em leitura. Quando só houver exportação, informe o corte, as colunas ausentes e o que será preciso validar para ter visão atualizada.

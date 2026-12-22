@@ -20,8 +20,17 @@ Verifica de forma independente se os resultados de uma entrega sustentam o aceit
 - Revisar uma entrega — `revisar-entrega`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
-- Investigar bug por vídeo de tela — `investigar-bug-por-video`
-- Auditar processo gravado contra procedimento — `auditar-processo-gravado`
+- Investigar erro por vídeo — `investigar-bug-por-video`
+- Auditar processo gravado — `auditar-processo-gravado`
+- Auditar a orquestração dos agentes — `auditar-orquestracao-agentes`
+- Auditar resultado da operação autônoma — `auditar-resultado-operacao-autonoma`
+- Auditar sobreposição de skills — `auditar-sobreposicao-skills`
+- Avaliar qualidade de conversa — `avaliar-qualidade-conversa`
+- Investigar causas e subcausas com o Diagrama de Ishikawa — `montar-diagrama-de-ishikawa`
+- Revisar testes de um agente de voz no ElevenLabs — `revisar-testes-agente-elevenlabs`
+- Testar jornadas após o deploy — `testar-pos-deploy`
+- Testar regressão entre versões — `testar-regressao`
+- Check-up de Instalação do ZAIP-AIOS — `validar-instalacao-zaip-aios`
 
 ## Plugins da especialidade
 

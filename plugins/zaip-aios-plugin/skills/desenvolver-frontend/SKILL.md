@@ -15,4 +15,6 @@ Encontre a entrada usada pela aplicação, o componente responsável e a origem 
 
 Confira o fluxo em largura estreita, por teclado e com dados ausentes. Em operações concorrentes, teste se uma resposta antiga pode substituir a seleção atual. Entregue a mudança pedida e identifique os fluxos que efetivamente exercitou. Quando a entrada é apenas um desenho, documente os estados em aberto.
 
+No perfil modular, use `apps/frontend` para navegação e composição. Mantenha a tela e o estado da funcionalidade em `modules/<nome>/frontend`. Consuma o contrato público do módulo. Verifique se o bundle do navegador exclui adaptadores de servidor, segredos e simuladores de `testing`. Teste a tela com respostas fictícias e depois com a API em ambiente controlado. Confira os [limites de cada pasta](../criar-modulo/references/modulos.md).
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

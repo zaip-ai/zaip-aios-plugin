@@ -76,13 +76,15 @@ FOLDERS = {"decisoes": "decisions", "entregas": "deliveries", "analises": "analy
 KINDS = {"decisoes": "Decisão", "entregas": "Entrega", "analises": "Análise"}
 
 
-def milestone(state, kind, key, timestamp, text, task=None):
+def milestone(state, kind, key, timestamp, text, task=None, *, area):
     identifier(key)
     items = state.setdefault("marcos", {}).setdefault(kind, {})
     # O arquivo é um recibo do primeiro registro. O estado vigente fica na fonte da entrega.
     if key not in items and any(existing.casefold() == key.casefold() for existing in items):
         raise ValueError(f"ID de marco com grafia ambígua: {key}")
-    entry = items.setdefault(key, {"dia": timestamp[:10], "texto": brief(text, 600)})
+    # A área é a do marco, mesmo quando o chat abrange vários assuntos.
+    # Marcos antigos mantêm o formato original, sem inferir uma área atual.
+    entry = items.setdefault(key, {"dia": timestamp[:10], "texto": brief(text, 600), "area": area})
     if task is not None:
         entry.setdefault("task", identifier(task))
     return kind, key, entry
@@ -95,7 +97,8 @@ def milestone_file(chat, kind, key, entry):
         ids.append(identifier(entry["task"]))
     ids.append(identifier(key))
     path = dated_path(folder.parent / FOLDERS[kind], entry["dia"], ".".join(ids))
-    body = f"# {KINDS[kind]}\n\nChat: {owner}\nMarco: {key}\n\n{entry['texto']}\n"
+    area = f"\nArea: {entry['area']}" if "area" in entry else ""
+    body = f"# {KINDS[kind]}\n\nChat: {owner}\nMarco: {key}{area}\n\n{entry['texto']}\n"
     return path, body.encode()
 
 
@@ -309,7 +312,8 @@ def prepare_queue_event(folder, key, event_id, event, first_request):
     remember_request(state, first_request)
     add_event(state, event_id, event)
     kind = "entregas" if event["tipo"] == "Entrega" else "decisoes"
-    item = milestone(state, kind, event_id, timestamp, event["task"] + " · " + event["texto"], task=event["task"])
+    item = milestone(state, kind, event_id, timestamp, event["task"] + " · " + event["texto"],
+                     task=event["task"], area=event["area"])
     return (*prepare(path, old, state, slot), [item])
 
 
@@ -328,13 +332,13 @@ def summarize(root, state, record):
     for item in record.get("decisoes", []):
         lines.append("Decisão — " + checked(item["texto"], 320, "decisão") + " (" + checked(item["por"], 160, "aprovação") + ")")
         key = item.get("id", digest(encoded([item["texto"], item["por"]]))[:24])
-        items.append(milestone(state, "decisoes", key, timestamp, lines[-1]))
+        items.append(milestone(state, "decisoes", key, timestamp, lines[-1], area=area))
     for item in record.get("analises", []):
         conclusion = checked(item["conclusao"], 400, "conclusão")
         source = checked(item["fonte"], 200, "fonte")
         line = f"Análise — {conclusion} ({source})"
         lines.append(line)
-        items.append(milestone(state, "analises", item["id"], timestamp, line))
+        items.append(milestone(state, "analises", item["id"], timestamp, line, area=area))
     for item in record.get("insights", []):
         if item["tipo"] not in ("observado", "inferido", "proposto"):
             raise ValueError("Classifique o insight.")
@@ -356,7 +360,7 @@ def summarize(root, state, record):
         else:
             state["fontes"].pop(key, None)
         lines.append(entry)
-        items.append(milestone(state, "entregas", key, timestamp, entry))
+        items.append(milestone(state, "entregas", key, timestamp, entry, area=area))
     if nonempty(record.get("retomada")):
         lines.append("## Retomada\n\n" + checked(record["retomada"], 400, "retomada"))
     if len({(kind, key) for kind, key, _ in items}) != len(items):
@@ -560,7 +564,7 @@ def increment(root, args):
                     text += " · vigência " + checked(args.vigencia, 60, "vigencia")
                 if len(text.encode()) > 600:
                     raise ValueError("Condense o marco para até 600 bytes, incluindo a fonte.")
-                milestone(state, kind, event, stamp, text)
+                milestone(state, kind, event, stamp, text, area=area)
                 if args.tipo == "entrega":
                     if event in state["entregaveis"]:
                         raise ValueError("Entrega já existente. Confira o ID.")

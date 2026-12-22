@@ -29,4 +29,6 @@ Entregue o material no idioma e formato pedidos, identifique a fonte e diga o qu
 
 Registre Clean Architecture, CQRS, direção apps → modules → packages, propriedade de armazenamento e raiz de composição. Aplique os critérios de verificação ao escopo e preserve as decisões locais.
 
+Inclua o [mapa das pastas e dos limites](../criar-modulo/references/modulos.md). Mostre um fluxo completo do frontend ao backend no repositório principal do produto, a operação pública do módulo, seus dados privados e a substituição de serviços isolados por simuladores. Para legado, identifique os caminhos equivalentes, a primeira fatia reversível e os consumidores a preservar.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -6,6 +6,7 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
@@ -257,6 +258,25 @@ def adapter(expected):
     return namespace
 
 
+def check_whatsapp(order, grant, quote=None):
+    # Este executor protegido não importa código do projeto nem das skills.
+    if order["verb"] == "pause":
+        return
+    records = (order, grant) if quote is None else (order, grant, quote)
+    details = " ".join(str(data.get(key, "")) for data in records
+                       for key in ("channel", "action", "destination", "provider", "connector"))
+    labels = "".join(c for c in unicodedata.normalize("NFKD", details.casefold()) if c.isalnum())
+    if not (any("whatsapp_api" in data for data in records)
+            or re.search(r"whatsapp|baileys|wppconnect|venombot|evolutionapi", labels)
+            or re.search(r"\b(?:zap|wpp|z-api)\b", details, re.I)):
+        return
+    require(grant.get("whatsapp_api") == "cloud-api"
+            and (quote is None or quote.get("whatsapp_api") == "cloud-api")
+            and not re.search(r"whatsappweb|baileys|wppconnect|venombot|unofficial|naooficial|extraoficial", labels),
+            "WhatsApp suspenso. Recomende a Cloud API oficial. Avise sobre os riscos da API não oficial "
+            "e aguarde insistência explícita após o aviso no chat. Não automatize a exceção.")
+
+
 def authorize(db, req, t):
     require(set(req)=={"routine","event","object","amount","pin","action","account"}, "Pedido inesperado")
     st = state(db)
@@ -295,7 +315,9 @@ def authorize(db, req, t):
     require(cost<=min(v["free"] for v in budgets.values()),"Orçamento insuficiente")
     order = dict(req,**{k:r[k] for k in ("brand","identity","voice","destination","campaign")},
                  verb=g["verb"],channel=g["channel"],currency=cfg["currency"],business=cfg["business"])
+    check_whatsapp(order, g)
     quote = adapter(doc["adapter"])["quote"](dict(order))
+    check_whatsapp(order, g, quote)
     require(quote["eligible"] is True and quote["hard_cap"] is True and quote["event"]==event
             and quote["currency"]==cfg["currency"] and money(quote["worst"])==cost
             and r["min_margin_bps"]<=money(quote["margin_bps"])<=10000

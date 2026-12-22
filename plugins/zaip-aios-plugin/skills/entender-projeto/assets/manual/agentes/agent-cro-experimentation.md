@@ -19,6 +19,22 @@ Investiga pontos de abandono e desenha experimentos para testar uma hipótese po
 - Analisar o resultado de um teste A/B — `ler-teste-ab`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Atualizar plano de otimização de conversão — `atualizar-plano-cro`
+- Atualizar plano de testes A/B — `atualizar-plano-testes-ab`
+- Consolidar aprendizado de experimento — `consolidar-aprendizado-experimento`
+- Criar promoção comercial — `criar-promocao-comercial`
+- Criar variação de oferta — `criar-variacao-oferta`
+- Detectar fadiga de criativos — `detectar-fadiga-criativos`
+- Executar teste A/B de anúncios — `executar-teste-ab-anuncios`
+- Executar teste A/B de atendimento — `executar-teste-ab-atendimento`
+- Executar teste A/B de e-mail — `executar-teste-ab-email`
+- Executar teste A/B de landing page — `executar-teste-ab-landing-page`
+- Executar teste A/B de oferta — `executar-teste-ab-oferta`
+- Executar teste A/B de templates WhatsApp — `executar-teste-ab-template-whatsapp`
+- Melhorar formulários de landing page — `melhorar-formulario-lp`
+- Otimizar conversão de uma página — `otimizar-conversao-lp`
+- Personalizar jornada de conversão — `personalizar-jornada-conversao`
+- Promover variante vencedora — `promover-variante-vencedora`
 
 ## Plugins da especialidade
 

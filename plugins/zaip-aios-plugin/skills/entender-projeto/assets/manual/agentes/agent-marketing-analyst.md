@@ -23,6 +23,29 @@ Transforma a oferta em campanhas que conectam uma necessidade do público a uma 
 - Medir o resultado de um disparo no Brevo — `analisar-campanha-brevo`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
 - Analisar vídeo de concorrente — `analisar-video-concorrente`
+- Planejar estratégia de influenciadores — `planejar-estrategia-de-influenciadores`
+- Adaptar uma fonte aprovada para vários canais — `adaptar-conteudo-multicanal`
+- Atualizar conteúdo orgânico para Instagram — `atualizar-conteudo-instagram`
+- Atualizar conteúdo para LinkedIn — `atualizar-conteudo-linkedin`
+- Atualizar copy de anúncio para Meta Ads — `atualizar-copy-anuncio-meta`
+- Atualizar copy de conteúdo em texto — `atualizar-copy-conteudo`
+- Atualizar copy para site ou landing page — `atualizar-copy-site`
+- Atualizar plano de marketing — `atualizar-plano-de-marketing`
+- Criar campanha de e-mail marketing — `criar-campanha-email-marketing`
+- Criar conteúdo para TikTok — `criar-conteudo-tiktok`
+- Criar conteúdo para YouTube — `criar-conteudo-youtube`
+- Criar copy de conteúdo em texto — `criar-copy-conteudo`
+- Criar plano de marketing — `criar-plano-de-marketing`
+- Criar roteiro de vídeo curto — `criar-roteiro-video-curto`
+- Criar roteiro de vídeo longo — `criar-roteiro-video-longo`
+- Criar sequência de nutrição — `criar-sequencia-nutricao`
+- Criar variação de oferta — `criar-variacao-oferta`
+- Escrever ou adaptar copy comercial entre canais — `escrever-copy`
+- Gerar um vídeo com apresentador no HeyGen — `gerar-video-avatar-heygen`
+- Monitorar entregabilidade de e-mail — `monitorar-entregabilidade-email`
+- Planejar conteúdo para cinco níveis de consciência — `planejar-conteudo-cinco-niveis-consciencia`
+- Produzir locução com o ElevenCreative — `produzir-locucao-elevencreative`
+- Produzir vídeo de marketing — `produzir-video-marketing`
 
 ## Plugins da especialidade
 

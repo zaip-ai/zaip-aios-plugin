@@ -5,6 +5,8 @@ description: "Projete e implemente um endpoint ou API REST na stack do projeto, 
 
 # Criar uma API HTTP
 
+Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
+
 Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
 
 Consulte `.agents/context/technology/development/`, `.agents/context/technology/architecture/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
@@ -24,5 +26,7 @@ Se o pedido for criar a API, implemente rota, validação e operação real no p
 Para uma API nova no perfil ZAIP, reutilize o middleware de autenticação da aplicação, valide conta e permissão antes do acesso aos dados e inclua testes de isolamento. Entregue a documentação interativa com [documentar API com Swagger UI](../documentar-api-swagger/SKILL.md) quando solicitada.
 
 No perfil VPS, inclua o contrato no [Swagger da API](../documentar-api-swagger/SKILL.md). Use credenciais de teste de contas diferentes para provar o escopo do endpoint de beta antes da promoção.
+
+Em um produto modular, componha a rota em `apps/backend` e delegue a operação ao módulo responsável. Exponha o contrato mínimo em `modules/<nome>/contracts` sem publicar tipos privados do banco. Confira o cliente com uma resposta simulada e compare o mesmo caso com o handler real, inclusive autorização negada.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

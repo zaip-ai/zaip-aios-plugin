@@ -1,17 +1,37 @@
-"""Preferência da sessão principal, compartilhada pelos especialistas do projeto."""
+"""Permissão de Fast no projeto. A velocidade efetiva pertence ao chat raiz."""
 import os
 from pathlib import Path
+import re
 import tomllib
 
 from task_queue import atomic, local
 
 CONFIG = ".codex/config.toml"
-HEADERS = {flag: f'service_tier = "{tier}" # ZAIP-AIOS\n'.encode()
-           for flag, tier in ((False, "default"), (True, "fast"))}
+KEY = "allow-fast-mode-via-chat"
+BLOCK = b"fast_mode = false # ZAIP-AIOS"
+LEGACY = {b'service_tier = "default" # ZAIP-AIOS', b'service_tier = "fast" # ZAIP-AIOS'}
 
 
-def plan_speed(root, fast):
-    """Altere somente a linha gerenciada, mantendo o restante byte a byte."""
+def permission(data, fallback=True):
+    if KEY in data and "fast" in data:
+        raise ValueError(f"Use apenas {KEY}. Remova a chave antiga fast.")
+    value = data.get(KEY, data.get("fast", fallback))
+    if type(value) is not bool:
+        raise ValueError(f"{KEY} exige true ou false.")
+    return value
+
+
+def chat_policy(allowed, observed=None):
+    """Avalie a observação desta chamada. Nunca memorize a seleção do chat."""
+    if observed not in (None, "standard", "fast", "ultrafast"):
+        raise ValueError("Velocidade do chat desconhecida.")
+    if not allowed and observed == "fast":
+        raise ValueError("Fast bloqueado no projeto. Volte a Standard no chat raiz antes de delegar.")
+    return {KEY: allowed, "origem_velocidade": "chat_raiz", "velocidade_observada": observed}
+
+
+def plan_speed(root, allowed):
+    """Gerencie apenas o bloqueio. Preserve opções da equipe e remova o tier antigo."""
     home = Path.home().resolve()
     global_dir = Path(os.environ.get("CODEX_HOME") or home / ".codex").resolve()
     if root.resolve() == home or (root / ".codex").resolve() == global_dir:
@@ -20,18 +40,42 @@ def plan_speed(root, fast):
     original = path.read_bytes() if path.exists() else None
     data = original or b""
     settings = tomllib.loads(data.decode("utf8"))
-    tier = "fast" if fast else "default"
-    if settings.get("service_tier") == tier:
-        return original, original
-    line, _, rest = data.partition(b"\n")
-    if "service_tier" in settings:
-        if line.rstrip(b"\r") != HEADERS[not fast].rstrip():
-            raise ValueError(f"service_tier personalizado em {CONFIG}. Preserve a escolha da equipe e revise o conflito.")
-        data = rest
-    updated = HEADERS[fast] + data
-    if tomllib.loads(updated.decode("utf8")) != {**settings, "service_tier": tier}:
-        raise ValueError(f"Confira a configuração de velocidade em {CONFIG}.")
-    return original, updated
+    lines = data.splitlines(keepends=True)
+    newline = b"\r\n" if b"\r\n" in data else b"\n"
+    if lines and lines[0].rstrip(b"\r\n") in LEGACY:
+        lines.pop(0)
+        settings.pop("service_tier")
+    features = settings.get("features", {})
+    if not isinstance(features, dict):
+        raise ValueError(f"Confira features em {CONFIG}.")
+    current = features.get("fast_mode")
+    if current is not None and type(current) is not bool:
+        raise ValueError(f"features.fast_mode inválido em {CONFIG}.")
+    if allowed and current is False:
+        for pos, line in enumerate(lines):
+            if line.rstrip(b"\r\n") in (BLOCK, b"features." + BLOCK):
+                lines.pop(pos)
+                del features["fast_mode"]
+                if not features and line.startswith(b"features."):
+                    del settings["features"]
+                break
+    elif not allowed:
+        if current is True or settings.get("service_tier") in ("fast", "priority"):
+            raise ValueError(f"Fast personalizado em {CONFIG}. Preserve e revise o conflito antes de bloquear.")
+        if current is None:
+            header = next((i for i, line in enumerate(lines)
+                           if re.fullmatch(rb"\s*\[\s*features\s*\]\s*(?:#.*)?", line.strip())), None)
+            if header is None:
+                lines.insert(0, b"features." + BLOCK + newline)
+            else:
+                if not lines[header].endswith(b"\n"):
+                    lines[header] += newline
+                lines.insert(header + 1, BLOCK + newline)
+            settings.setdefault("features", {})["fast_mode"] = False
+    updated = b"".join(lines)
+    if tomllib.loads(updated.decode("utf8")) != settings:
+        raise ValueError(f"Confira o bloqueio de Fast em {CONFIG}.")
+    return original, updated if updated or original is not None else None
 
 
 def save_settings(root, path, original, updated, speed):
@@ -55,8 +99,7 @@ def save_settings(root, path, original, updated, speed):
             raise
 
 
-def check_speed(root, fast):
-    before, after = plan_speed(root, fast)
+def check_speed(root, allowed):
+    before, after = plan_speed(root, allowed)
     if before != after:
-        raise ValueError("Velocidade divergente em setup.json e config.toml. Reaplique a escolha de Fast.")
-    return "fast" if fast else "default"
+        raise ValueError("Reaplique a permissão de Fast para sincronizar o bloqueio do projeto.")

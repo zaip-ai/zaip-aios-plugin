@@ -20,6 +20,24 @@ Transforma decisões e conhecimento disperso em documentos que a equipe consegue
 - Preparar notas de versão — `preparar-notas-de-versao`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Sintetizar o conhecimento da empresa — `sintetizar-conhecimento-empresa`
+- Otimizar o contexto do projeto — `otimizar-contexto-projeto`
+- Atualizar apresentação executiva (PowerPoint por exemplo ou design system) — `atualizar-apresentacao-executiva`
+- Atualizar documento — `atualizar-documento`
+- Atualizar manual de operações — `atualizar-manual-de-operacoes`
+- Atualizar skill portátil — `atualizar-skill`
+- Auditar tokens de instruções — `auditar-tokens-instrucoes`
+- Corrigir codificação de texto — `corrigir-codificacao-texto`
+- Criar apresentação executiva (PowerPoint por exemplo ou design system) — `criar-apresentacao-executiva`
+- Criar manual de operações — `criar-manual-de-operacoes`
+- Criar memória da empresa — `criar-memoria-empresa`
+- Criar relatório — `criar-relatorio`
+- Criar uma skill portátil — `criar-skill`
+- Documentar processo por vídeo — `documentar-processo-por-video`
+- Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
+- Otimizar instruções em português — `otimizar-instrucoes-pt-br`
+- Redigir e conferir um e-mail — `preparar-email`
+- Revisar propostas de memória — `revisar-propostas-de-memoria`
 
 ## Plugins da especialidade
 

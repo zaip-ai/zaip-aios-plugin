@@ -13,7 +13,7 @@ Consulte a [ficha de atuação de Will](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Will --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Will` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar uma API HTTP — `criar-api-http`
 - Atualizar API HTTP — `atualizar-api-http`
@@ -24,6 +24,10 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Modelar entidades e relações — `modelar-dados`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Validar a migração de banco em cópia isolada — `validar-migracao-banco`
+- Auditar fronteiras de dados entre produtos — `auditar-fronteiras-dados`
+- Configurar Supabase por ambiente — `configurar-supabase-por-ambiente`
+- Definir uma estratégia de cache — `definir-cache`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-backend` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

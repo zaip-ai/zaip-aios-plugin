@@ -29,4 +29,6 @@ Entregue o material no idioma e formato pedidos, identifique a fonte e diga o qu
 
 Use o perfil completo e suas versões no guia de desenvolvimento. Registre a stack proposta, a escolhida, o que foi observado e os desvios em relação ao perfil na fonte de desenvolvimento. Os três invariantes acompanham adaptações.
 
+Vincule cada ferramenta à pasta onde é usada, à versão resolvida e aos comandos locais de build, tipos e teste. Registre o que o repositório principal do produto contém, como frontend e backend consomem os módulos e quais serviços permanecem isolados. Confira as adaptações de legado com um exemplo real e o [guia modular](../criar-modulo/references/modulos.md).
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -17,4 +17,8 @@ Entregue correções defensivas, como reduzir privilégios, validar no servidor 
 
 Para endurecimento do sistema operacional de uma VPS, encaminhe à [segurança do host](../proteger-stack-1-vps/SKILL.md). Na aplicação, confira sessão, autorização no backend, escopo por conta, minimização dos logs e negação de acesso entre ambientes.
 
+Siga uma operação sensível da autenticação à persistência. Confira validade e revogação da sessão, conta ativa, permissão para a operação e propriedade do recurso. No servidor, valide tipos, limites e campos permitidos antes de gravar ou enfileirar. Calcule privilégios e valores protegidos a partir de fontes confiáveis.
+
+Nos testes locais, compare a resposta esperada com os casos de sessão expirada, permissão ausente e entrada inválida. Confirme que a recusa não grava nem emite eventos de negócio. Confira exposição de dados em respostas, erros, logs e telemetria. Para separar organizações, [revise o isolamento por conta](../isolar-acesso-por-conta/SKILL.md).
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

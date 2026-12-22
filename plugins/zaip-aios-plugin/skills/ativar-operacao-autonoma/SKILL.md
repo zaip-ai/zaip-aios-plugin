@@ -5,6 +5,8 @@ description: "Use exclusivamente para configurar a operação autônoma recorren
 
 # Ativar operação autônoma
 
+Para executar uma API não oficial do WhatsApp, avise a cada pedido antes de agir. Desaconselhe o uso pelos riscos de restrição da conta, interrupção e exposição de dados. Recomende a Cloud API oficial. Pare e só prossiga se o usuário insistir explicitamente em nova mensagem após o aviso, para a mesma conta, integração e ação, e as regras permitirem. Sem prova do canal, verifique primeiro. Repasse a pausa ao delegar. [Confira as condições](./references/whatsapp.md).
+
 Use somente em resposta a um pedido de gestão recorrente. Em consulta ou planejamento, entregue a proposta no chat. Instalar o plugin, configurar a empresa, selecionar um perfil e listar exemplos nunca ativam esta skill nem autorizam agendar.
 
 1. Consulte o mapa, metas, oferta, fontes, [alçadas e limites](./references/controls.md) existentes. Pergunte só o que faltar. Use `definir-metas-empresariais` para consultar a meta por ID em `.agents/goals/goals.json`. Comece com uma meta mensurável, prazo, margem, teto de gasto, conta e quem recebe exceções. Ofereça análise sem gastos como primeira opção.

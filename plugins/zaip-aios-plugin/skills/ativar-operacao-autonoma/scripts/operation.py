@@ -163,7 +163,7 @@ def plan(root, config, identifier, command, pin=None, *, archive=False, now=None
 def transact(root, config, args, payload):
     import ledger
     import continuity as store
-    from decision import screen
+    from decision import screen, whatsapp_hold
     identifier = args.id
     action = key(payload["action"])
     required(payload, "account", "event")
@@ -174,6 +174,8 @@ def transact(root, config, args, payload):
             return ledger.settle(db,identifier,identity,payload)
         current = plan(root,config,identifier,"check",args.pin)
         rule = next(r for r in config["routines"] if r["id"]==identifier)
+        if notice := whatsapp_hold(rule, payload):
+            raise ValueError(notice)
         need(action in rule["actions"] and all(rule[k]==payload.get(k) for k in
              ("account","destination","brand","voice","identity")),"Fora da alçada.")
         need(not ledger.row(db,identity),"Evento já reservado.")

@@ -20,6 +20,13 @@ Define as prioridades do portfólio a partir dos problemas dos clientes e dos ob
 - Triar atendimento omnichannel — `triar-caixa-omnichannel`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Atualizar brief de produto — `atualizar-brief-de-produto`
+- Criar brief de produto — `criar-brief-de-produto`
+- Desenvolver alternativas de monetização — `desenvolver-alternativas-monetizacao`
+- Identificar oportunidade de produto — `identificar-oportunidade-produto`
+- Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
+- Recortar um piloto com jornada, métricas, custo e prazo — `montar-mvp-canvas`
+- Priorizar melhoria de produto — `priorizar-melhoria-produto`
 
 ## Plugins da especialidade
 

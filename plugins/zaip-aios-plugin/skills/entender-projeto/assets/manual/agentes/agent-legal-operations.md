@@ -17,6 +17,9 @@ Organiza contratos e obrigações para que cada área saiba o que precisa cumpri
 - Documentar um processo — `documentar-processo`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
+- Gerenciar consentimento de comunicação — `gerenciar-consentimento-comunicacao`
+- Revisar contrato contra a proposta aprovada — `revisar-contrato-comercial`
+- Validar elegibilidade de contato — `validar-elegibilidade-contato`
 
 ## Plugins da especialidade
 

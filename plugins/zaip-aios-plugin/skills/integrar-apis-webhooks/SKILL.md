@@ -5,6 +5,8 @@ description: "Implemente um adaptador de API ou receptor de webhook com contrato
 
 # Integrar APIs e webhooks
 
+Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
+
 Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
 
 Consulte `.agents/context/technology/development/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
@@ -20,5 +22,7 @@ Use exemplos fictícios para exercitar sucesso, repetição, resposta atrasada e
 No [mapa de domínios](../configurar-dominios-da-stack/SKILL.md), adote o receiver por caminho. Registre o produtor e o destino anteriores, verifique assinatura e deduplicação com fixture e preserve os callbacks que ainda usam a origem antiga.
 
 O [produtor de exemplo para beta](assets/callback-beta.mjs) aceita uma fila BullMQ injetada e o corpo original em bytes. Ele verifica o HMAC e a janela de cinco minutos antes de gravar um canário, reconhece o evento após a confirmação do Redis e reutiliza o ID nas reentregas. A retenção do exemplo é de 24 horas. Na integração com o provedor real, use o algoritmo e a janela de reentrega dele e proteja cada efeito de negócio com idempotência persistente.
+
+Mantenha o recebimento HTTP na aplicação e a regra de processamento no módulo dono do evento. Para Core e serviços estratégicos isolados, registre o contrato mínimo e injete o adaptador de produção na composição. Exercite falhas e repetições com simuladores, sem copiar credenciais ou implementações privadas para o módulo.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

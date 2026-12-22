@@ -12,11 +12,18 @@ Consulte a [ficha de atuação de Theo](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Theo --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Theo` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Estruturar qualificação e passagem para vendas — `estruturar-vendas-crm`
+- Criar, avaliar e reescrever uma oferta pela equação de valor de Hormozi — `criar-oferta-irresistivel`
+- Criar programa de indicação — `criar-programa-indicacao`
+- Gerenciar programa de indicação — `gerenciar-programa-indicacao`
+- Identificar oportunidades de receita — `identificar-oportunidades-receita`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Priorizar contas para prospecção — `priorizar-contas-prospeccao`
+- Qualificar uma parceria comercial — `qualificar-parceria-comercial`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-business-development` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -43,7 +43,8 @@ def database(root):
 
 
 def screen_id(payload):
-    fields = {k:payload[k] for k in ("marketing","experiment","experiment_id","proof") if k in payload}
+    fields = {k:payload[k] for k in ("marketing","experiment","experiment_id","proof",
+                                    "channel","provider","connector","whatsapp_api") if k in payload}
     return stamp(fields) if fields else None
 
 

@@ -1,0 +1,27 @@
+{
+  "name": "module-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && vite build --outDir web",
+    "test": "tsc && node --test dist/modules/__FEATURE__/testing/scenario.test.js"
+  },
+  "dependencies": {
+    "hono": "4.13.26",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.15",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "8.1.6"
+  }
+}

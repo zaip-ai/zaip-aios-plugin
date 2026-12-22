@@ -1,5 +1,7 @@
 # Limites da operação
 
+Em ações de WhatsApp, inclusive multicanal, siga o [aviso sobre integrações](./whatsapp.md). Identifique o canal real com `channel: "whatsapp"`. Na triagem, rodada e reserva, informe `whatsapp_api: "cloud-api"` só após verificar a conexão oficial, direta ou por provedor. Repita os campos de canal e provedor em cada etapa. A marcação é uma declaração do operador. Confira o conector na origem antes de qualquer efeito. Se faltar prova ou a via for não oficial, suspenda a ação e mostre o aviso no chat. A autorização de campanha não dispensa o aviso. Não grave uma exceção no agendamento.
+
 Uma skill pode ser usada avulsa sem instalar rotinas ou criar política. Confira finalidade, pedido original, conta, ambiente, ferramenta e destino. Separe leitura, rascunho, simulação, aprovação e execução. Em caso de veto, mantenha a restrição nas etapas seguintes. Aplique o [verificador de limites](../../coordenar-trabalho/scripts/limites.py) com o pedido original e o efeito quando aplicável. Ausência de veto não concede permissão.
 
 - Em rotinas use o [procedimento de conferência e reserva](./runbook.md). Leia a definição validada e a autorização do responsável no contexto de governança. Política local só restringe. Não conceda ou amplie a própria alçada. A aprovação original deve corresponder a ação, objeto, valor, conta, limite acumulado e vigência. Quando o canal exigir confirmação individual, deixe para o responsável.

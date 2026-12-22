@@ -20,7 +20,18 @@ Traduz o posicionamento definido com Robert em um sistema visual que as equipes 
 - Atualizar brandbook — `atualizar-brandbook`
 - Criar guia de design de produto — `criar-guia-de-design`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
-- Revisar acabamento de vídeo publicitário — `revisar-video-publicitario`
+- Revisar vídeo publicitário — `revisar-video-publicitario`
+- Diagramar as edições do brandbook — `diagramar-brandbook`
+- Criar mockups de marca — `criar-mockups-de-marca`
+- Atualizar criativo visual de anúncio para Instagram — `atualizar-criativo-anuncio-instagram`
+- Atualizar conteúdo fotográfico para uma marca — `atualizar-ensaio-fotografico`
+- Atualizar imagem ou foto — `atualizar-imagem`
+- Atualizar plataforma de marca — `atualizar-plataforma-de-marca`
+- Criar criativo visual de anúncio para Instagram — `criar-criativo-anuncio-instagram`
+- Criar conteúdo fotográfico para uma marca — `criar-ensaio-fotografico`
+- Criar imagem ou foto — `criar-imagem`
+- Criar uma imagem de produto no Higgsfield — `criar-imagem-produto-higgsfield`
+- Criar storyboard de vídeo — `criar-storyboard-video`
 
 ## Plugins da especialidade
 

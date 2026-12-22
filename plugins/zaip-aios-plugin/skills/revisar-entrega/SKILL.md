@@ -1,6 +1,6 @@
 ---
 name: revisar-entrega
-description: Revise uma entrega comparando o pedido com um diff, duas versões ou um artefato fornecido. Localize riscos concretos e identifique a cobertura realmente verificada.
+description: "Faça code review do código local ou revise uma entrega comparando o pedido com um diff, duas versões ou um artefato. Localize riscos e informe a cobertura verificada."
 ---
 
 # Revisar uma entrega
@@ -18,5 +18,11 @@ Siga o caminho de uso afetado, incluindo uma entrada válida, uma falha prováve
 Informe separadamente os testes **lidos**, os **executados** com seu resultado e os cenários **sem cobertura observada**. Se o escopo permitir executar uma verificação local, registre o cenário e o que de fato ocorreu. A presença de uma asserção ou o relato de outra pessoa não comprova a execução nesta revisão.
 
 Apresente primeiro os achados que precisam de decisão. Se a revisão não revelar problema concreto, informe o alcance da inspeção e a lacuna relevante que restar. Use o idioma e o formato solicitados.
+
+Em código modular, compare o diff com o perfil local e os contratos públicos. Confira importações privadas, ciclos, consultas com escrita, acesso a dados de outro módulo e mudanças nos caminhos de build e CI. Exija evidência de compatibilidade do consumidor e reversão do legado afetado. Para avaliar a árvore inteira, use [auditar arquitetura](../auditar-arquitetura-projeto/SKILL.md). Para material de terceiros, siga a [revisão isolada](../revisar-entrega-externa/SKILL.md).
+
+Em revisão de código (code review), identifique a revisão de referência e a candidata. Forme um parecer próprio a partir do diff e dos critérios antes de confrontá-lo com o relato do autor. Se a mesma pessoa ou o mesmo agente implementou e revisou, declare a autorrevisão. Só atribua revisão independente a quem examinou essa versão e devolveu evidências.
+
+Se uma interface mudou, [valide a compatibilidade dos contratos entre módulos](../validar-contratos-modulos/SKILL.md) com os consumidores ainda ativos. Para distinguir defeito anterior de regressão, [compare as versões no mesmo cenário](../testar-regressao/SKILL.md). Registre qual comportamento mudou e o caso mínimo para repetir a verificação após a correção.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -1,7 +1,13 @@
 """Cálculos e triagens locais sobre JSON de entrada. Não faz envios ou alterações."""
 import json
+import re
+import runpy
+from pathlib import Path
 from math import sqrt
 import sys
+
+_guard = Path(__file__).resolve().parents[2] / "coordenar-trabalho/scripts/limites.py"
+whatsapp_kind = runpy.run_path(str(_guard))["whatsapp_kind"]
 
 
 def integer(n):
@@ -48,7 +54,25 @@ def guarded(skill):
     return skill in OUTBOUND or skill == PROMOTE
 
 
+def whatsapp_hold(rule, data):
+    """Uma rotina sem interação não pode obter nem presumir a insistência do usuário."""
+    form = data.get("marketing")
+    sources = (rule, data, form if isinstance(form, dict) else {})
+    labels = " ".join(str(src.get(key, "")).casefold() for src in sources for key in
+                      ("action", "skill", "channel", "destination", "provider", "connector"))
+    modes = [src["whatsapp_api"] for src in sources if "whatsapp_api" in src]
+    kind = whatsapp_kind(("whatsapp " if modes else "") + labels)
+    if not (kind or modes or re.search(r"whats[ _-]?app|\b(?:wpp|zap)\b", labels)):
+        return None
+    if kind == "unofficial" or not modes or any(mode != "cloud-api" for mode in modes):
+        return ("WhatsApp suspenso. Confirme a Cloud API oficial da Meta. Desaconselho API não oficial "
+                "pelo risco de restrição da conta, interrupção e exposição de dados. Avise o usuário. "
+                "Uma exceção exige insistência explícita após o aviso no chat e respeito às demais regras.")
+
+
 def screen(rule, data):
+    if whatsapp_hold(rule, data):
+        return "blocked"
     action = data.get("action")
     if action in OUTBOUND or rule.get("requires_marketing") is True or "marketing" in data:
         form = data.get("marketing")
@@ -68,6 +92,8 @@ def marketing(d):
     # Parâmetros internos conservadores. Sempre reconsultar o provedor.
     missing = [k for k in ("opt_in", "purpose", "template_approved", "quality_ok", "history_complete",
                            "business_hours", "owner_approved") if d.get(k) is not True]
+    if notice := whatsapp_hold({}, d):
+        return {"candidate": False, "blocks": missing + ["whatsapp_api"], "aviso": notice}
     if "purchased_products" in d or "offered_product" in d:
         products = d.get("purchased_products")
         product = d.get("offered_product")

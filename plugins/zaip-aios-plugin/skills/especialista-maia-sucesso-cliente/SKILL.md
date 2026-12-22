@@ -12,11 +12,21 @@ Consulte a [ficha de atuação de Maia](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Maia --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Maia` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Priorizar carteira e próximos contatos — `priorizar-carteira`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
+- Avaliar saúde de uma conta e risco de renovação — `avaliar-saude-da-conta`
+- Criar automação pós-compra — `criar-automacao-pos-compra`
+- Criar automação de reativação — `criar-automacao-reativacao`
+- Criar programa de indicação — `criar-programa-indicacao`
+- Gerenciar expansão de receita — `gerenciar-expansao-receita`
+- Gerenciar programa de indicação — `gerenciar-programa-indicacao`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Resolver solicitação pós-venda — `resolver-solicitacao-pos-venda`
+- Responder dúvida sobre produto — `responder-duvida-produto`
+- Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-customer-success` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

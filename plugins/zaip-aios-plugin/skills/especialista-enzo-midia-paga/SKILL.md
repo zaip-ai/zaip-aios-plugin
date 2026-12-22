@@ -12,13 +12,34 @@ Consulte a [ficha de atuação de Enzo](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Enzo --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Enzo` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Analisar campanhas de Google Ads — `analisar-campanhas-google-ads`
 - Analisar campanhas de Meta Ads — `analisar-campanhas-meta`
 - Medir conversões do Google Ads — `medir-conversoes-google-ads`
 - Otimizar investimento em mídia — `otimizar-midia-paga`
-- Analisar criativo de anúncio em vídeo — `analisar-criativo-video`
+- Analisar criativo em vídeo — `analisar-criativo-video`
+- Atualizar copy de anúncio para Meta Ads — `atualizar-copy-anuncio-meta`
+- Atualizar criativo visual de anúncio para Instagram — `atualizar-criativo-anuncio-instagram`
+- Comparar campanhas no ChatGPT Ads Manager — `comparar-campanhas-chatgpt-ads`
+- Conectar Google Ads por MCP ou API — `conectar-google-ads`
+- Conectar Meta Ads por MCP ou API — `conectar-meta-ads`
+- Configurar leitura e edição de campanhas do Google Ads no ChatGPT — `configurar-google-ads-mcp-no-chatgpt`
+- Cadastrar o Meta Ads MCP – Gestão ZAIP-AIOS no ChatGPT pelo navegador — `configurar-meta-ads-mcp-no-chatgpt`
+- Criar campanha ChatGPT Ads — `criar-campanha-chatgpt-ads`
+- Criar campanha Google Ads — `criar-campanha-google-ads`
+- Criar campanha Meta Ads — `criar-campanha-meta-ads`
+- Criar criativo visual de anúncio para Instagram — `criar-criativo-anuncio-instagram`
+- Detectar fadiga de criativos — `detectar-fadiga-criativos`
+- Escalar campanhas rentáveis — `escalar-campanhas-rentaveis`
+- Executar teste A/B de anúncios — `executar-teste-ab-anuncios`
+- Gerenciar campanha autônoma — `gerenciar-campanha-autonoma`
+- Planejar e revisar Google Ads — `google-ads`
+- Conferir Pixel e Conversions API — `medir-conversoes-meta`
+- Planejar e revisar Meta Ads — `meta-ads`
+- Pausar anúncios deficitários — `pausar-anuncios-deficitarios`
+- Publicar campanha autorizada — `publicar-campanha-autorizada`
+- Redistribuir verba de mídia — `redistribuir-verba-midia`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-paid-media` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

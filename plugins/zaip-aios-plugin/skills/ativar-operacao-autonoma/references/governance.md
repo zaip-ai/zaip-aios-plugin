@@ -1,5 +1,7 @@
 # Supervisão da operação
 
+Se o executor protegido puder atuar no WhatsApp, identifique o canal na autorização assinada. O titular declara `whatsapp_api: "cloud-api"` na concessão do canal após conferir a via oficial. O adaptador deve confirmar o mesmo campo na cotação a partir da conexão efetiva, sem copiar a declaração. Uma conexão desconhecida ou não oficial deve suspender a ação e gerar o [aviso no chat](./whatsapp.md). Preserve a possibilidade de pausar a rotina e de conciliar eventos anteriores.
+
 Para consultar, use [admin.py](../scripts/admin.py) com Python 3.11+ na pasta de scripts da skill. Os comandos abaixo usam RAIZ para a pasta da empresa. O setup e o onboarding não cadastram rotinas, não habilitam escrita e nunca criam chaves. Nada fica rodando após o comando.
 
 ```sh

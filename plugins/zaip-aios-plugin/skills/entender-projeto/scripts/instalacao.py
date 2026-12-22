@@ -8,12 +8,90 @@ import stat
 import sys
 
 from dashboard import ENTRY
-from task_queue import BACKLOG, LOCK, exclusive, local
+from task_queue import BACKLOG, LOCK, atomic, exclusive, local
 
 ITEMS = {"AGENTS.md": False, ".agents": True, ".codex": True, ENTRY: False,
          ".local/dashboard": True, ".local/zaip-aios": True}
 ARCHIVES = ".local/zaip-aios-backups"
 PRIVATE_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"
+
+
+def retirar_controle_551(root, baseline, created, preserved):
+    """Remova só o controle conhecido da 5.5.1. Nunca carregue o script antigo."""
+    from project_config import sem_duplicatas
+    script = ".agents/tools/nome_agente.py"
+    cfg = ".codex/hooks.json"
+    digest = "e7da9796f65a4a49e8c3eef83d6c58846df8317443413e666711096273f3a0ef"
+    if baseline.get(script) != digest:
+        return
+    commands = {"debf53ac9949f4f71e046eef66580c4a16b5a5ffd3ad6d941bb15e571f5f4cd0",
+                "579af2447ad8a9b8a744d6cc853a544d0242646230309679410b7e3b2a05ff6b"}
+
+    def official(item):
+        if not isinstance(item, dict) or not isinstance(item.get("command"), str):
+            return False
+        cmd = item["command"]
+        return (item == {"type": "command", "command": cmd, "timeout": 10}
+                and sha256(cmd.encode()).hexdigest() in commands)
+
+    path, tool = local(root / cfg), local(root / script)
+    raw = path.read_bytes() if path.exists() else None
+    remaining = raw
+    if raw is not None:
+        try:
+            document = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=sem_duplicatas)
+            events = document.get("hooks", {})
+            groups = events.get("PreToolUse", [])
+            if not isinstance(groups, list):
+                raise ValueError
+            changed = False
+            for group in groups[:]:
+                if (not isinstance(group, dict) or set(group) != {"matcher", "hooks"}
+                        or group["matcher"] != "^(collaboration|multi_agent_v[12])?[.:]*spawn_agent$"
+                        or not isinstance(group["hooks"], list)):
+                    continue
+                keep = [item for item in group["hooks"] if not official(item)]
+                if len(keep) == len(group["hooks"]):
+                    continue
+                changed = True
+                if keep:
+                    group["hooks"] = keep
+                else:
+                    groups.remove(group)
+        except (ValueError, AttributeError):
+            return "Configuração personalizada ilegível. Revise .codex/hooks.json e o script da 5.5.1."
+        if changed:
+            if not groups:
+                del events["PreToolUse"]
+            if not events:
+                del document["hooks"]
+            remaining = (json.dumps(document, ensure_ascii=False, indent=2) + "\n").encode() if document else None
+            if local(path).read_bytes() != raw:
+                raise ValueError("Configuração alterada durante a atualização.")
+            if remaining is None:
+                path.unlink()
+            else:
+                atomic(path, remaining)
+            created.append(cfg)
+    baseline.pop(cfg, None)
+    baseline.pop(script, None)
+    config = local(root / ".codex/config.toml")
+    if tool.exists():
+        if (sha256(tool.read_bytes()).hexdigest() != digest or b"nome_agente" in (remaining or b"")
+                or (config.exists() and b"nome_agente" in config.read_bytes())):
+            preserved.append(script)
+            return "Script da 5.5.1 personalizado ou referenciado. Confira as regras locais preservadas."
+        tool.unlink()
+        created.append(script)
+
+
+def search_targets(agents):
+    directory = Path(__file__).parent
+    names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py",
+             "organograma.json", "calibrar_esforco.py", "otimizar.py", "guias.jsonl")
+    return {agents / "tools" / name:
+            (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()
+            for name in names}
 
 
 def project(path):
@@ -155,6 +233,10 @@ def clean(root, options, plan, token, install):
 
 
 def verify(args, result):
+    from confianca import diagnosticar
+    result["confianca"] = diagnosticar(args.projeto)
+    result["python"] = ".".join(map(str, sys.version_info[:3]))
+    result["nomes_agentes"] = "Use a chamada calibrada sem hooks. Confira o perfil e o título retornados."
     if result.get("somente_leitura"):
         result.update(checkup="local", conversas=0, delegacoes=0)
         return
@@ -177,7 +259,8 @@ def prepare(args, proposal, setup):
     root = project(args.projeto)
     prefs = json.loads(args.preferencias)
     from registro_instalacao import package_version
-    fast = None if args.fast is None else args.fast == "true"
+    from velocidade import KEY, permission, plan_speed
+    fast = None if args.allow_fast is None else args.allow_fast == "true"
     route = args.orchestration
     options = [args.perfil, prefs, package_version(), fast, route]
     if args.painel and not args.atualizar:
@@ -185,18 +268,19 @@ def prepare(args, proposal, setup):
     if args.atualizar:
         if not args.aplicar:
             from project_config import ARQUIVO, ROUTES, carregar, inicial
-            from velocidade import plan_speed
             config = local(root / ARQUIVO)
             current = carregar(config.read_bytes(), migrate=True) if config.exists() else inicial()
-            desired = current["fast"] if fast is None else fast
+            desired = current["allow_fast"] if fast is None else fast
             route = route or current["orchestration"]
             if proposal is not None:
-                desired = proposal.get("fast", desired)
+                if fast is not None or args.orchestration is not None:
+                    raise ValueError("Não combine proposta e opções de velocidade ou orquestração.")
+                desired = permission(proposal, desired)
                 route = proposal.get("orchestration", route)
                 if route not in ROUTES or type(desired) is not bool:
-                    raise ValueError("Confira orchestration e fast na proposta.")
+                    raise ValueError("Confira orchestration e allow-fast-mode-via-chat na proposta.")
             plan_speed(root, desired)
-            return dict(somente_leitura=True, projeto=str(root), destinos=list(ITEMS), fast=desired, orchestration=route,
+            return dict(somente_leitura=True, projeto=str(root), destinos=list(ITEMS), **{KEY: desired}, orchestration=route,
                         criar_se_ausente=".local/.gitignore",
                         operacao="Atualizar componentes do ZAIP-AIOS sem arquivar pastas.")
         if not local(root / ".agents/zaip-aios/version.md").exists():
@@ -204,7 +288,7 @@ def prepare(args, proposal, setup):
         return setup(root, prefs, args.perfil, proposal, fast=fast, orchestration=route)
     plan = preview(root, options)
     if not args.aplicar:
-        return dict(plan, fast=bool(fast), orchestration=route or "Executive")
+        return dict(plan, **{KEY: permission({}) if fast is None else fast}, orchestration=route or "Executive")
     if args.limpa:
         return clean(root, options, plan, args.limpa, lambda path: setup(path, prefs, args.perfil, fast=fast, orchestration=route))
     if plan["existentes"]:

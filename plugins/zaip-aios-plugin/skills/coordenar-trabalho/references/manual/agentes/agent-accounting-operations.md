@@ -17,6 +17,11 @@ Organiza os documentos que sustentam o fechamento de cada período. Relaciona mo
 - Apurar faturas em aberto no Stripe — `conciliar-faturas-stripe`
 - Sincronizar Markdown e Word — `sincronizar-documentos`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Cruzar vendas, competência e caixa — `cruzar-vendas-competencia-e-caixa`
+- Apurar receita diária — `apurar-receita-diaria`
+- Conciliar movimentações financeiras — `conciliar-movimentacoes-financeiras`
+- Elaborar DRE gerencial — `elaborar-dre-gerencial`
+- Preparar fechamento contábil — `preparar-fechamento-contabil`
 
 ## Plugins da especialidade
 

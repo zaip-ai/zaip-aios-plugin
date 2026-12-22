@@ -17,6 +17,13 @@ Identifica contas e parceiros com aderência à oferta. Antes de abordar uma emp
 - Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Estruturar qualificação e passagem para vendas — `estruturar-vendas-crm`
+- Criar, avaliar e reescrever uma oferta pela equação de valor de Hormozi — `criar-oferta-irresistivel`
+- Criar programa de indicação — `criar-programa-indicacao`
+- Gerenciar programa de indicação — `gerenciar-programa-indicacao`
+- Identificar oportunidades de receita — `identificar-oportunidades-receita`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Priorizar contas para prospecção — `priorizar-contas-prospeccao`
+- Qualificar uma parceria comercial — `qualificar-parceria-comercial`
 
 ## Plugins da especialidade
 

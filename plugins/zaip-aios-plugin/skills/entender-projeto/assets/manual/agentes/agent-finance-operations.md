@@ -17,6 +17,15 @@ Transforma marcos de serviço e ciclos de assinatura em cobranças conciliáveis
 - Apurar faturas em aberto no Stripe — `conciliar-faturas-stripe`
 - Criar relatório — `criar-relatorio`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Acompanhar o fluxo de caixa — `acompanhar-fluxo-de-caixa`
+- Apurar receita diária — `apurar-receita-diaria`
+- Conciliar movimentações financeiras — `conciliar-movimentacoes-financeiras`
+- Confirmar pagamento — `confirmar-pagamento`
+- Elaborar DRE gerencial — `elaborar-dre-gerencial`
+- Preparar faturamento por marco aceito — `preparar-faturamento-de-servicos`
+- Processar reembolso autorizado — `processar-reembolso-autorizado`
+- Projetar caixa por período — `projetar-caixa-e-cenarios`
+- Recuperar pagamento pendente — `recuperar-pagamento-pendente`
 
 ## Plugins da especialidade
 

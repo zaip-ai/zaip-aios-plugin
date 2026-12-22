@@ -18,6 +18,18 @@ Recebe chamados e investiga o que impede o cliente de usar o produto. Organiza o
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Analisar atendimento gravado — `analisar-atendimento-gravado`
+- Atender cliente por e-mail — `atender-cliente-email`
+- Atender cliente no WhatsApp — `atender-cliente-whatsapp`
+- Conduzir um chamado até a resolução — `conduzir-chamado-ate-resolucao`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Consultar status de template WhatsApp — `consultar-status-template-whatsapp`
+- Criar template de WhatsApp — `criar-template-whatsapp`
+- Investigar pagamento confirmado e acesso bloqueado — `diagnosticar-cobranca-e-acesso`
+- Monitorar qualidade do WhatsApp — `monitorar-qualidade-whatsapp`
+- Enviar um relato de erro à ZAIP — `reportar-erro-zaip`
+- Responder dúvida sobre produto — `responder-duvida-produto`
+- Transferir atendimento humano — `transferir-atendimento-humano`
+- Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
 
 ## Plugins da especialidade
 

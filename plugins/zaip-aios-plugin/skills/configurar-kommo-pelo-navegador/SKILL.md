@@ -5,6 +5,8 @@ description: "Use Computer Use nas abas autenticadas para configurar ou retomar 
 
 # Configurar o Kommo pelo navegador
 
+Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
+
 **Para executar**, use Computer Use na aba do Kommo da pessoa e na aba do workspace escolhido. Confira o subdomínio da empresa antes de alterar a configuração. Se faltar uma sessão, peça **“Abra o Kommo da empresa, faça login como administrador e me avise quando estiver pronto.”** Aguarde e retome a partir da tela visível. A pessoa assume login, verificação em duas etapas, concessão de acesso e telas que exibem segredos. **Para explicar**, apresente o mesmo roteiro em passos manuais. Se o navegador estiver indisponível ou tiver acesso recusado, indique a próxima tela e aguarde o retorno da pessoa.
 
 1. **Confirme o destino.** No ChatGPT Work, confira o workspace e a ficha do plugin Kommo já instalado ou criado pela organização. No Kommo, confirme a conta. Se faltar o plugin e houver Sites disponível, use `criar-plugin-kommo-crm`. Se a pessoa precisar só da integração no CRM, complete a parte do Kommo e identifique a conexão ao ChatGPT como pendente.

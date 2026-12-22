@@ -14,6 +14,7 @@ Responde pela operação de TI e pelos ambientes em nuvem. Mantém a infraestrut
 
 ## Tarefas que este perfil orienta
 
+- Monitorar infraestrutura — `monitorar-infraestrutura`
 - Planejar infraestrutura e hospedagem — `planejar-infraestrutura`
 - Preparar a execução em contêiner — `preparar-container`
 - Preparar configuração Cloudflare — `preparar-cloudflare`
@@ -21,6 +22,28 @@ Responde pela operação de TI e pelos ambientes em nuvem. Mantém a infraestrut
 - Planejar backup e recuperação — `planejar-recuperacao`
 - Identificar o Worker que atende uma URL — `conferir-rota-worker-cloudflare`
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
+- Reconciliar infraestrutura no Terraform — `reconciliar-infra-terraform`
+- Verificar a infraestrutura — `checkup-infra`
+- Checar disponibilidade no Kuma — `checar-disponibilidade-kuma`
+- Configurar acesso ao Grafana — `configurar-acesso-grafana`
+- Consultar métricas no Grafana — `consultar-metricas-grafana`
+- Testar capacidade do servidor — `testar-capacidade-servidor`
+- Integrar aplicação à infraestrutura compartilhada — `integrar-aplicacao-infra-compartilhada`
+- Planejar reversão de uma versão — `planejar-reversao-release`
+- Analisar um incidente em produção — `analisar-incidente-producao`
+- Auditar a cobertura do backend no Grafana — `auditar-cobertura-grafana`
+- Configurar o painel de filas Bull Board — `configurar-bull-board`
+- Configurar domínios e rotas da stack — `configurar-dominios-da-stack`
+- Diagnosticar desempenho de serviços — `diagnosticar-performance-aplicacao`
+- Ensaiar a restauração da stack — `ensaiar-restauracao-da-stack`
+- Instalar a stack em uma VPS — `instalar-stack-1-vps`
+- Instalar a stack em duas VPS — `instalar-stack-2-vps`
+- Instrumentar uma aplicação — `instrumentar-aplicacao`
+- Monitorar custo operacional de IA — `monitorar-custo-operacional-ia`
+- Promover uma VPS de contingência — `promover-vps-de-contingencia`
+- Proteger uma VPS e os seus painéis — `proteger-stack-1-vps`
+- Proteger a comunicação entre duas VPS — `proteger-stack-2-vps`
+- Resumir consumo do servidor — `resumir-consumo-servidor`
 
 ## Plugins da especialidade
 

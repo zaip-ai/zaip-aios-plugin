@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Clara](../entender-projeto/assets/manual/agent
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Clara --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Clara` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Documentar um processo — `documentar-processo`
 - Criar documento — `criar-documento`
@@ -22,7 +22,23 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Criar automação de um processo — `criar-automacao`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
-- Documentar processo a partir de vídeo — `documentar-processo-por-video`
+- Documentar processo por vídeo — `documentar-processo-por-video`
+- Investigar a empresa para montar o ZAIP Brain — `investigar-empresa`
+- Revisar propostas de memória — `revisar-propostas-de-memoria`
+- Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
+- Ativar operação autônoma — `ativar-operacao-autonoma`
+- Atualizar automação de um processo — `atualizar-automacao`
+- Atualizar manual de operações — `atualizar-manual-de-operacoes`
+- Atualizar memória da empresa — `atualizar-memoria-empresa`
+- Conduzir implantação e aceite de serviços — `conduzir-implantacao-de-servico`
+- Configurar autonomia dos agentes — `configurar-autonomia-agentes`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Criar manual de operações — `criar-manual-de-operacoes`
+- Criar memória da empresa — `criar-memoria-empresa`
+- Executar ciclo de gestão diário — `executar-ciclo-gestao-diario`
+- Organizar o dia de trabalho no Dot ou Codex — `organizar-dia-de-trabalho`
+- Otimizar o contexto do projeto — `otimizar-contexto-projeto`
+- Resumir tarefas por status e período — `resumir-tarefas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-general-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

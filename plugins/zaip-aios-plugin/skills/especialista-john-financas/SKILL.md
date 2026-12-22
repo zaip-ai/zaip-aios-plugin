@@ -12,12 +12,24 @@ Consulte a [ficha de atuação de John](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente John --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente John` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar previsão de receita comercial — `criar-previsao-receita`
 - Analisar dados fornecidos — `analisar-dados`
 - Apurar faturas em aberto no Stripe — `conciliar-faturas-stripe`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Estimar fôlego e necessidade de capital — `estimar-folego-e-necessidade-de-capital`
+- Atualizar previsão de receita comercial — `atualizar-previsao-receita`
+- Avaliar rentabilidade da operação — `avaliar-rentabilidade-operacao`
+- Avaliar viabilidade de promoção — `avaliar-viabilidade-promocao`
+- Calcular lucro por canal — `calcular-lucro-por-canal`
+- Calcular margem de contribuição — `calcular-margem-contribuicao`
+- Calcular ROAS de equilíbrio — `calcular-roas-equilibrio`
+- Distribuir orçamento entre departamentos — `distribuir-orcamento-departamentos`
+- Elaborar DRE gerencial — `elaborar-dre-gerencial`
+- Identificar desvios financeiros — `identificar-desvios-financeiros`
+- Monitorar custo operacional de IA — `monitorar-custo-operacional-ia`
+- Projetar caixa por período — `projetar-caixa-e-cenarios`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-financial-strategist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

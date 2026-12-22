@@ -21,6 +21,11 @@ Define como a marca se apresenta e como deve soar em diferentes canais. Dá à e
 - Criar conteúdo fotográfico para uma marca — `criar-ensaio-fotografico`
 - Revisar uma apresentação no Canva — `revisar-apresentacao-canva`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Criar a IA gestora da marca — `criar-ia-gestora-de-marca`
+- Atualizar conteúdo fotográfico para uma marca — `atualizar-ensaio-fotografico`
+- Atualizar imagem ou foto — `atualizar-imagem`
+- Atualizar plataforma de marca — `atualizar-plataforma-de-marca`
+- Criar imagem ou foto — `criar-imagem`
 
 ## Plugins da especialidade
 

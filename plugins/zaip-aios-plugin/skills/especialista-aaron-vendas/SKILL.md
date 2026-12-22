@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Aaron](../entender-projeto/assets/manual/agent
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Aaron --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Aaron` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar plano de vendas — `criar-plano-de-vendas`
 - Criar roteiro de conversa comercial — `criar-roteiro-comercial`
@@ -22,8 +22,21 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Analisar desempenho de vendedores — `analisar-desempenho-vendedores`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
-- Analisar ligação comercial gravada — `analisar-ligacao-comercial`
-- Avaliar apresentação comercial gravada — `avaliar-apresentacao-comercial`
+- Analisar ligação comercial — `analisar-ligacao-comercial`
+- Avaliar apresentação comercial — `avaliar-apresentacao-comercial`
+- Mapear a jornada do cliente no CRM — `mapear-jornada-do-cliente-no-crm`
+- Atualizar plano de vendas — `atualizar-plano-de-vendas`
+- Atualizar playbook de vendas — `atualizar-playbook-de-vendas`
+- Atualizar processo comercial de receita previsível — `atualizar-processo-receita-previsivel`
+- Atualizar roteiro de conversa comercial — `atualizar-roteiro-comercial`
+- Atualizar roteiro de descoberta SPIN Selling — `atualizar-roteiro-spin-selling`
+- Conduzir venda consultiva — `conduzir-venda-consultiva`
+- Criar playbook de vendas — `criar-playbook-de-vendas`
+- Estruturar qualificação e passagem para vendas — `estruturar-vendas-crm`
+- Executar follow-up comercial — `executar-followup-comercial`
+- Otimizar script comercial — `otimizar-script-comercial`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Priorizar contas para prospecção — `priorizar-contas-prospeccao`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-sales-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -21,4 +21,10 @@ Entregue uma matriz de caso, esperado, observado, status e evidência. Para defe
 
 Escolha uma ação crítica alterada e descreva o estado final esperado em cada sistema. Em ambiente de teste autorizado, acompanhe o mesmo identificador do clique até a confirmação, a gravação no destino e a atribuição da origem. Em formulário integrado ao CRM, teste envio único, duplo clique e nova tentativa após falha. Compare número de leads, origem e confirmação exibida. Registre por cenário o esperado, o observado e a etapa inacessível. Use dados de teste e identifique o ponto exato onde termina a evidência.
 
+Em uma refatoração, repita a mesma jornada na referência e no candidato. Compare resposta, permissões, estado persistido e efeitos emitidos. Se o módulo precisa ser extraível, [teste o isolamento](../validar-isolamento-modulo/SKILL.md) e depois execute a integração com o produto. Registre falhas do simulador separadamente de falhas nos serviços reais.
+
+Para cada critério objetivo, vincule a asserção ao comando ou à execução de CI, à revisão exata e ao resultado observado. Confira se a automação realmente selecionou os testes afetados. Registre quantos passaram, falharam ou foram ignorados e retenha apenas evidências sem segredos ou dados pessoais. Separe as observações manuais dos resultados automatizados.
+
+Se uma verificação obrigatória falhar, ficar bloqueada ou não rodar, deixe o aceite pendente. Se uma repetição passar após falha, registre ambas as tentativas e investigue a instabilidade. Para [testar regressão](../testar-regressao/SKILL.md), identifique o primeiro resultado divergente nas duas versões.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

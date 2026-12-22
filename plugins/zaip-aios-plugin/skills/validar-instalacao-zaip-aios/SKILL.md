@@ -18,7 +18,7 @@ Acrescente `--painel` somente para registrar a nota no painel local. A verifica�
 - Configuração do projeto, versão, preferências e Fast.
 - Bloco do ZAIP-AIOS em AGENTS.md, regras, requisitos e ferramentas gerenciadas.
 - Estrutura de contexto, memória e mandato.
-- Identidade e integridade dos 42 perfis.
+- Identidade e integridade dos 42 perfis, possíveis colisões no projeto e correspondência do planejador com o organograma.
 - Painel local e revisão de dados.
 
 Informe a nota observada. Com 100/100, confirme a instalação local e encerre. Se o projeto estiver desativado, respeite essa preferência. Se houver falha, mostre a causa e o arquivo afetado. Preserve personalizações e só repare a pedido. Confira novamente após a correção.

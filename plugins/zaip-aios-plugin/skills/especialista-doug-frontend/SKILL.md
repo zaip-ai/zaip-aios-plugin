@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Doug](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Doug --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Doug` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Implementar interfaces e fluxos de frontend — `desenvolver-frontend`
 - Organizar e aplicar um design system — `organizar-design-system`
@@ -20,6 +20,10 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Otimizar desempenho da web — `otimizar-performance-web`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
+- Criar uma landing page — `criar-landing-page`
+- Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
+- Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
+- Otimizar imagens para entrega web — `otimizar-imagens`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-frontend` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

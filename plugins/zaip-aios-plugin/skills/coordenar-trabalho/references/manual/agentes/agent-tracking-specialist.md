@@ -18,6 +18,14 @@ Cuida da medição da jornada de uso do produto. Com Mel, define eventos para ca
 - Checar o tagueamento do Google Analytics — `checar-tagueamento-ga4`
 - Medir conversões do Google Ads — `medir-conversoes-google-ads`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Checar Pixel do Facebook e Conversions API — `checar-pixel-meta`
+- Conectar uma propriedade GA4 — `conectar-ga4`
+- Conectar Google Ads por MCP ou API — `conectar-google-ads`
+- Conectar Meta Ads por MCP ou API — `conectar-meta-ads`
+- Instrumentar eventos no GA4 — `configurar-ga4`
+- Revisar e preparar um contêiner GTM — `configurar-gtm`
+- Conferir Pixel e Conversions API — `medir-conversoes-meta`
+- Validar tracking do evento de origem ao destino — `validar-tracking-ponta-a-ponta`
 
 ## Plugins da especialidade
 

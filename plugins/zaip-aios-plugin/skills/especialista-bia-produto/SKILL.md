@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Bia](../entender-projeto/assets/manual/agentes
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Bia --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Bia` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Apoiar uma decisão — `apoiar-decisao`
 - Criar brief de produto — `criar-brief-de-produto`
@@ -21,6 +21,16 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
 - Analisar demonstração de produto — `analisar-demonstracao-produto`
+- Analisar feedback de clientes — `analisar-feedback-clientes`
+- Atualizar brief de produto — `atualizar-brief-de-produto`
+- Identificar oportunidade de produto — `identificar-oportunidade-produto`
+- Testar uma hipótese e registrar o aprendizado no Canvas da Validação — `montar-canvas-da-validacao`
+- Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
+- Priorizar as hipóteses de uma startup e o primeiro teste — `montar-lean-canvas`
+- Recortar um piloto com jornada, métricas, custo e prazo — `montar-mvp-canvas`
+- Montar ou retomar o Project Model Canvas em cinco etapas — `montar-pm-canvas`
+- Priorizar melhoria de produto — `priorizar-melhoria-produto`
+- Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-analyst` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

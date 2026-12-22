@@ -15,4 +15,6 @@ Mapeie uma jornada de ponta a ponta e o código que hoje detém cada responsabil
 
 Entregue o desenho com limites, direção das chamadas, propriedade dos dados e primeiro incremento verificável. Registre decisões importantes com contexto, opção escolhida e condição que justificaria revê-la. Use restrições fornecidas pela equipe e marque volumes, custos e requisitos ainda desconhecidos.
 
+No padrão ZAIP-AIOS, mantenha um repositório principal por produto ou domínio com frontend e backend juntos. Projete [módulos extraíveis](../criar-modulo/references/modulos.md) com dados próprios, contratos públicos e simuladores. Core e serviços estratégicos permanecem isolados. Mostre onde a aplicação compõe cada módulo e como testá-lo sozinho. Para legado, entregue um mapa de origem → destino, migração por fatias, compatibilidade dos consumidores e plano de retorno. Preserve a topologia local fora do escopo aprovado.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

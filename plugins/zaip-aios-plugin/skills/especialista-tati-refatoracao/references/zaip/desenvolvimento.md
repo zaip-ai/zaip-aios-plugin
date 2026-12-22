@@ -4,7 +4,7 @@ Consulte o perfil escolhido em `.agents/context/technology/development/stack.md`
 
 ## Perfil para projetos novos
 
-A tabela reproduz o perfil técnico declarado pelo ZAIP-AIOS 7.10.0 na revisão que originou esta edição. As versões são referências do mantenedor. Escolha apenas as superfícies pertinentes. Pergunte pelas restrições que mudam a escolha, ambientes, hospedagem, dados, capacidade e responsáveis. Um projeto existente conserva sua stack e documenta diferenças. A edição Free apenas orienta as decisões e dispensa instalar esses componentes para usar as skills.
+A tabela reproduz o perfil técnico declarado pelo ZAIP-AIOS 7.10.0 na revisão que originou esta edição. As versões são referências do mantenedor. Escolha apenas as superfícies pertinentes. Pergunte pelas restrições que mudam a escolha, ambientes, hospedagem, dados, capacidade e responsáveis. Um projeto existente conserva sua stack e documenta diferenças. As skills podem orientar a escolha sem instalar os componentes. Confira as versões do projeto antes de executar código ou propor qualquer atualização.
 
 
 | Responsabilidade | Tecnologia | Versão atual / referência | Pacote / imagem / serviço |
@@ -97,4 +97,11 @@ A tabela reproduz o perfil técnico declarado pelo ZAIP-AIOS 7.10.0 na revisão 
 
 ## Organização e entrega
 
-Separe `apps/frontend`, `apps/backend`, `apps/site`, `modules`, `packages` e `tests/e2e` conforme as superfícies existentes. A direção é `apps → modules → packages`. Preserve Clean Architecture, CQRS e armazenamento privado por módulo mesmo em uma stack adaptada. Registre exceções fundamentadas, extensões, contratos e testes positivos e negativos. A SPEC técnica identifica perfil, adaptações, componentes, versões e fontes locais. O PRD descreve resultados e restrições de negócio. Consulte os comandos de teste e typecheck do projeto e registre o que foi efetivamente verificado. Rafa delimita o contrato, o especialista da superfície implementa e Nanda revisa a mudança.
+Mantenha frontend e backend juntos no repositório principal de cada produto ou domínio. Core e serviços estratégicos permanecem isolados. Integre-os por contratos mínimos e use simuladores nos testes locais. Uma entrega externa recebe apenas a cópia autorizada da funcionalidade.
+
+- Em `apps/frontend`, componha a aplicação React com TypeScript e Vite. Em `apps/backend`, ligue as rotas Hono e os workers ao módulo. Reserve `apps/site` para o site independente. Use apenas as superfícies pertinentes.
+- Organize a funcionalidade em `modules/<nome>/`. Agrupe interface em `frontend/`, casos de uso em `backend/`, regras em `domain/`, contratos em `contracts/` e simuladores em `testing/`. Defina a entrada pública em `index.ts` e o manifesto em `module.json`. Não envie adaptadores privados ou segredos ao cliente.
+- Respeite `apps → modules → packages`. Use `packages` para bibliotecas reutilizáveis. Preserve Clean Architecture, CQRS e armazenamento privado por módulo mesmo em uma stack adaptada. Confira dependências por aliases e a direção dos imports. Teste unidades junto do código e jornadas entre apps em `tests/e2e`.
+- No legado, mapeie origem → destino, consumidores e testes antes de mover arquivos. Migre uma fatia por vez e mantenha a versão anterior recuperável até demonstrar compatibilidade. Se frontend e backend já vivem em repositórios distintos, documente a equivalência e os contratos. Não reúna repositórios nem troque tecnologias sem autorização.
+
+Registre exceções fundamentadas, extensões, contratos e testes positivos e negativos. A SPEC técnica identifica perfil, adaptações, componentes, versões e fontes locais. O PRD descreve resultados e restrições de negócio. Consulte os comandos de build, teste e typecheck do projeto e registre o que foi efetivamente verificado. Rafa delimita o contrato, o especialista da superfície implementa e Nanda revisa a mudança.

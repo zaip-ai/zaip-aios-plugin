@@ -21,6 +21,13 @@ Investiga o que leva uma pessoa do cadastro ao primeiro resultado e o que a faz 
 - Planejar métricas e conversões — `planejar-mensuracao`
 - Criar plano de testes A/B — `criar-plano-testes-ab`
 - Analisar o resultado de um teste A/B — `ler-teste-ab`
+- Consolidar aprendizado de experimento — `consolidar-aprendizado-experimento`
+- Criar automação de boas-vindas — `criar-automacao-boas-vindas`
+- Criar automação de carrinho abandonado — `criar-automacao-carrinho-abandonado`
+- Identificar oportunidade de produto — `identificar-oportunidade-produto`
+- Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
+- Personalizar jornada de conversão — `personalizar-jornada-conversao`
+- Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
 
 ## Plugins da especialidade
 

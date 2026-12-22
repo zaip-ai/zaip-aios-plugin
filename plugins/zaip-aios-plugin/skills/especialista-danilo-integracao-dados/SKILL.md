@@ -13,7 +13,7 @@ Consulte a [ficha de atuação de Danilo](../entender-projeto/assets/manual/agen
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Danilo --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Danilo` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Integrar APIs e webhooks — `integrar-apis-webhooks`
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
@@ -23,6 +23,26 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
 - Projetar filas e tarefas assíncronas — `processar-filas`
+- Auditar automações em operação — `auditar-automacoes`
+- Conectar CRM ao projeto — `conectar-crm`
+- Conectar uma caixa de e-mail — `conectar-email`
+- Conectar Messenger de uma Página — `conectar-facebook-messenger`
+- Conectar Hotmart — `conectar-hotmart`
+- Conectar Instagram profissional — `conectar-instagram`
+- Conectar um serviço por API, MCP ou plugin — `conectar-servico-api-mcp`
+- Conectar WhatsApp Cloud API — `conectar-whatsapp-cloud-api`
+- Conectar um canal do YouTube — `conectar-youtube`
+- Configurar o Kommo passo a passo com Computer Use — `configurar-kommo-pelo-navegador`
+- Consultar status de template WhatsApp — `consultar-status-template-whatsapp`
+- Criar automação de comentário para conversão — `criar-automacao-comentario-conversao`
+- Criar template de WhatsApp — `criar-template-whatsapp`
+- Gerenciar assinatura do cliente — `gerenciar-assinatura-cliente`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Monitorar qualidade do WhatsApp — `monitorar-qualidade-whatsapp`
+- Preparar conexão com ferramentas — `planejar-integracao-ferramentas`
+- Revisar uma integração da plataforma Meta — `revisar-integracao-meta`
+- Registrar uma interação no CRM — `sincronizar-lead-crm`
+- Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-integrator` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -12,11 +12,17 @@ Consulte a [ficha de atuação de Caio](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Caio --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Caio` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Documentar um processo — `documentar-processo`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Conduzir implantação e aceite de serviços — `conduzir-implantacao-de-servico`
+- Conectar CRM ao projeto — `conectar-crm`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Preparar conexão com ferramentas — `planejar-integracao-ferramentas`
+- Revogar acesso ao produto — `revogar-acesso-produto`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-service-delivery` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -1,6 +1,6 @@
 ---
 name: checar-deploy-producao
-description: "Confira em leitura qual versão atende a URL de produção e teste a jornada indicada. Use para conferir se a versão já está no ar. Informe URL, versão observada e limite do teste."
+description: "Confira em leitura se a versão publicada já está no ar em produção ou no beta. Informe URL, versão, sinal funcional e limites da verificação pós-deploy, sem publicar novamente."
 ---
 
 # Conferir um deploy em produção
@@ -26,5 +26,9 @@ Confronte o SHA da release e o digest reportado pelo [receptor da VPS](../prepar
 Relate separadamente versão no domínio, prontidão das dependências, sondas técnicas e jornada autenticada. Uma tela de login acessível ainda deixa a autenticação em aberto. Em um backend assíncrono, acompanhe o mesmo identificador na API, fila, worker, persistência e leitura pela conta correta. Confira o resultado após recarregar e a ausência de duplicação. Use evidências existentes em consulta de leitura. Para gerar um evento, confirme a autorização, a conta de teste e custos ou envios envolvidos.
 
 Informe se autenticação, banco ou provedor de IA foram simulados. Meça o tempo de aceite e o de conclusão separadamente. Se a última prova for histórica, dê sua data e revisão. Registre etapas sem evidência como pendentes e evite extrapolar capacidade de laboratório para produção.
+
+Compare o comportamento, a taxa de erros e a latência antes e depois da publicação. Use a mesma jornada, ambiente, janela de duração equivalente e volume de tráfego comparável. Registre horários, versão, número de requisições, erros por total e percentil de latência disponível. Separe versões durante a implantação gradual. Com amostra insuficiente ou sem referência, declare o limite da comparação.
+
+Para executar uma bateria de verificações no destino, [teste após a publicação](../testar-pos-deploy/SKILL.md) dentro da autorização recebida. Se houver degradação relevante, preserve os sinais e [analise o incidente](../analisar-incidente-producao/SKILL.md). A checagem em leitura não autoriza gerar carga, alterar tráfego ou reverter a versão.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

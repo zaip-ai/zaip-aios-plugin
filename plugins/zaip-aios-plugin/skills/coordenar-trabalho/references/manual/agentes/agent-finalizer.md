@@ -20,6 +20,16 @@ Confere se o que foi entregue atende aos critérios acordados. Reúne resultados
 - Preparar notas de versão — `preparar-notas-de-versao`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Testar regressão entre versões — `testar-regressao`
+- Testar jornadas após o deploy — `testar-pos-deploy`
+- Avaliar qualidade, custo e latência de IA — `avaliar-qualidade-ia`
+- Auditar a orquestração dos agentes — `auditar-orquestracao-agentes`
+- Auditar resultado da operação autônoma — `auditar-resultado-operacao-autonoma`
+- Auditar sobreposição de skills — `auditar-sobreposicao-skills`
+- Avaliar qualidade de conversa — `avaliar-qualidade-conversa`
+- Planejar testes e dados de teste — `planejar-testes`
+- Revisar testes de um agente de voz no ElevenLabs — `revisar-testes-agente-elevenlabs`
+- Check-up de Instalação do ZAIP-AIOS — `validar-instalacao-zaip-aios`
 
 ## Plugins da especialidade
 

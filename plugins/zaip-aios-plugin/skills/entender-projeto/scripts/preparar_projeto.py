@@ -51,8 +51,8 @@ PREVIOUS = {
 FLUXO = ASSETS / "fluxo"
 BLOCK = """<!-- zaip-aios:projeto:inicio -->
 ## ZAIP-AIOS
-O ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.
-No primeiro turno com registro permitido, rode uma vez `python -B .agents/tools/conversation.py --iniciar`. Antes de editar, confira AGENTS.md e `python .agents/tools/task_queue.py mapa` do repositório responsável. Para tasks, leia `.agents/requirements/zaip-queue.md`, confirme ID e escopo, registre o executor real, teste cada critério e confira `python .agents/tools/task_queue.py recibo ID`. Guias em `.agents/zaip-aios/guide/README.md`.
+O ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega. Ao delegar, use o `agent_type` e, se suportado, o `task_name` exatos da rota. Em toda chamada de `spawn_agent`, copie o par da `chamada` calibrada. Mantenha nome, função e `_zaip_agent`. Coloque o assunto só em `message`. Para continuar, retome o mesmo agente. Depois de definir a rota e antes de resolver a tarefa, execute sempre `python -B .agents/tools/zaip.py buscar --ler 'pedido'` na raiz. Com agente escolhido, use `buscar --agente NOME --ler 'tarefa'` no mesmo lançador, sem repetir o nome na tarefa. Para conhecer a biblioteca, use `buscar --agente NOME`. Substitua pedido por um resumo fiel sem dados privados, preservando objeto, verbos e vetos. No PowerShell execute o lançador sozinho, sem pipes ou redirecionamentos. Se a leitura falhar, repita o comando isolado. Mesmo com a lista do chat truncada, use o guia retornado se pertinente. Em caso de ambiguidade, refine a busca. A busca não autoriza ações. Use esse mesmo lançador com `orchestration`, `calibrar`, `conversation` ou `task_queue` no lugar dos scripts diretos para detectar Python 3.11+. Verifique a confiança com `python -B .agents/tools/zaip.py confianca` antes de delegar. Não altere a confiança. Sem perfis nativos confirmados, informe a limitação. Confirme o identificador do guia no início e no fim da leitura. Se não vir o fim, use `buscar --ler --trecho 1 ID`, avançando até o último trecho. Mantenha os vetos da consulta original. Se o método não corresponder à ação e ao objeto, refine pela finalidade e confira as alternativas. Em tarefas com várias áreas, preserve na síntese cada critério, cálculo e teste indicado nos retornos. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.
+No primeiro turno com registro permitido, rode uma vez `python -B .agents/tools/zaip.py conversation --iniciar`. Antes de editar, confira AGENTS.md e `python -B .agents/tools/zaip.py task_queue mapa` do repositório responsável. Para tasks, leia `.agents/requirements/zaip-queue.md`, confirme ID e escopo, registre o executor real, teste cada critério e confira `python -B .agents/tools/zaip.py task_queue recibo ID`. Guias em `.agents/zaip-aios/guide/README.md`.
 <!-- zaip-aios:projeto:fim -->"""
 
 
@@ -278,7 +278,7 @@ def migrate_paths(root, layout, baseline, created):
 
 
 def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=None):
-    from velocidade import CONFIG, plan_speed, save_settings
+    from velocidade import CONFIG, permission, plan_speed, save_settings
     root = local(root.absolute(), True).resolve(strict=True)
     if not root.is_dir() or root == Path.home() or any(root.is_relative_to(p.resolve()) for p in
             [Path.home() / ".codex", Path(os.getenv("CODEX_HOME") or Path.home() / ".codex")]):
@@ -296,7 +296,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     config = (carregar(config_original, migrate=True) if config_original is not None
               else inicial(modo_anterior or "Balanced", prior_prefs))
     if changes is not None:
-        if (not isinstance(changes,dict) or set(changes)-{"fast","orchestration"}!={"fingerprint","enabled","delegate","profile","stack"}
+        if (not isinstance(changes,dict) or set(changes)-{"fast","allow-fast-mode-via-chat","orchestration"}!={"fingerprint","enabled","delegate","profile","stack"}
                 or not all(type(changes[k]) is bool for k in ("enabled","delegate"))
                 or changes["profile"] not in MODOS or modo or overrides):
             raise ValueError("Revisão do painel inválida. Confira perfil, campos e permissões.")
@@ -307,14 +307,14 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         if fast is not None or orchestration is not None:
             raise ValueError("Não combine a proposta com opções de velocidade ou orquestração.")
         modo=changes["profile"]
-        fast=changes.get("fast",config["fast"])
+        fast=permission(changes, config["allow_fast"])
         orchestration=changes.get("orchestration",config["orchestration"])
         if orchestration not in ROUTES or type(fast) is not bool:
-            raise ValueError("Confira orchestration e fast na proposta.")
-    fast = config["fast"] if fast is None else fast
+            raise ValueError("Confira orchestration e allow-fast-mode-via-chat na proposta.")
+    fast = config["allow_fast"] if fast is None else fast
     orchestration = config["orchestration"] if orchestration is None else orchestration
     if orchestration not in ROUTES or type(fast) is not bool:
-        raise ValueError("Confira orchestration e fast no setup.")
+        raise ValueError("Confira orchestration e allow-fast-mode-via-chat no setup.")
     speed = plan_speed(root, fast)
     modo = modo or config["perfil"]
     if modo not in MODOS:
@@ -332,12 +332,16 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     updated = BLOCK.encode() + b"\n"
     if existing is not None:
         guide_text = existing.decode("utf-8-sig").replace("\r\n", "\n")
-        previous_block = BLOCK.replace('Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega.', 'Abra diretamente a skill da entrega.')
-        if previous_block in guide_text and guide_text.count("<!-- zaip-aios:projeto:") == 2:
-            existing_updated = existing.replace('Abra diretamente a skill da entrega.'.encode(), 'Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega.'.encode(), 1)
+        existing_updated = existing
+        previous_block = '<!-- zaip-aios:projeto:inicio -->\n## ZAIP-AIOS\nO ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Abra diretamente a skill da entrega. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.\nNo primeiro turno com registro permitido, rode uma vez `python -B .agents/tools/conversation.py --iniciar`. Antes de editar, confira AGENTS.md e `python .agents/tools/task_queue.py mapa` do repositório responsável. Para tasks, leia `.agents/requirements/zaip-queue.md`, confirme ID e escopo, registre o executor real, teste cada critério e confira `python .agents/tools/task_queue.py recibo ID`. Guias em `.agents/zaip-aios/guide/README.md`.\n<!-- zaip-aios:projeto:fim -->'
+        previous_503 = previous_block.replace("O ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. ", "")
+        managed = ("<!-- zaip-aios:projeto:inicio -->\n## ZAIP-AIOS\nO ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega. Ao delegar, use o `agent_type` e, se suportado, o `task_name` exatos da rota. Em toda chamada de `spawn_agent`, copie o par da `chamada` calibrada. Mantenha nome, função e `_zaip_agent`. Coloque o assunto só em `message`. Para continuar, retome o mesmo agente. Depois de definir a rota e antes de resolver a tarefa, execute sempre `python -B .agents/tools/zaip.py buscar --ler 'pedido'` na raiz. Com agente escolhido, use `buscar --agente NOME --ler 'tarefa'` no mesmo lançador, sem repetir o nome na tarefa. Para conhecer a biblioteca, use `buscar --agente NOME`. Substitua pedido por um resumo fiel sem dados privados, preservando objeto, verbos e vetos. No PowerShell execute o lançador sozinho, sem pipes ou redirecionamentos. Se a leitura falhar, repita o comando isolado. Mesmo com a lista do chat truncada, use o guia retornado se pertinente. Em caso de ambiguidade, refine a busca. A busca não autoriza ações. Use esse mesmo lançador com `orchestration`, `calibrar`, `conversation` ou `task_queue` no lugar dos scripts diretos para detectar Python 3.11+. Verifique a confiança com `python -B .agents/tools/zaip.py confianca` antes de delegar. Não altere a confiança. Sem perfis nativos confirmados, informe a limitação. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.\nNo primeiro turno com registro permitido, rode uma vez `python -B .agents/tools/zaip.py conversation --iniciar`. Antes de editar, confira AGENTS.md e `python -B .agents/tools/zaip.py task_queue mapa` do repositório responsável. Para tasks, leia `.agents/requirements/zaip-queue.md`, confirme ID e escopo, registre o executor real, teste cada critério e confira `python -B .agents/tools/zaip.py task_queue recibo ID`. Guias em `.agents/zaip-aios/guide/README.md`.\n<!-- zaip-aios:projeto:fim -->", "<!-- zaip-aios:projeto:inicio -->\n## ZAIP-AIOS\nO ZAIP-AIOS mantém arquivos fora do Git em `.local/`. Preserve dados privados e controles. Leia `.agents/zaip-aios/setup.json`. Ausente, dê a dica de `entender-projeto` uma vez por chat. Com `enabled: false`, use chat normal. Se ativo, leia `.agents/rules/zaip-workflow.md`. Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega. Ao delegar, use o `agent_type` e, se suportado, o `task_name` exatos da rota. Em toda chamada de `spawn_agent`, copie o par da `chamada` calibrada. Mantenha nome, função e `_zaip_agent`. Coloque o assunto só em `message`. Para continuar, retome o mesmo agente. Depois de definir a rota e antes de resolver a tarefa, execute sempre `python -B .agents/tools/zaip.py buscar --ler 'pedido'` na raiz. Substitua pedido por um resumo fiel sem dados privados, preservando objeto, verbos e vetos. No PowerShell execute o lançador sozinho, sem pipes ou redirecionamentos. Se a leitura falhar, repita o comando isolado. Mesmo com a lista do chat truncada, use o guia retornado se pertinente. Em caso de ambiguidade, refine a busca. A busca não autoriza ações. Use esse mesmo lançador com `orchestration`, `calibrar`, `conversation` ou `task_queue` no lugar dos scripts diretos para detectar Python 3.11+. Verifique a confiança com `python -B .agents/tools/zaip.py confianca` antes de delegar. Não altere a confiança. Sem perfis nativos confirmados, informe a limitação. Para coordenar ou calibrar uma delegação, use `coordenar-trabalho`.\nNo primeiro turno com registro permitido, rode uma vez `python -B .agents/tools/zaip.py conversation --iniciar`. Antes de editar, confira AGENTS.md e `python -B .agents/tools/zaip.py task_queue mapa` do repositório responsável. Para tasks, leia `.agents/requirements/zaip-queue.md`, confirme ID e escopo, registre o executor real, teste cada critério e confira `python -B .agents/tools/zaip.py task_queue recibo ID`. Guias em `.agents/zaip-aios/guide/README.md`.\n<!-- zaip-aios:projeto:fim -->", previous_503, previous_block, previous_block.replace('Abra diretamente a skill da entrega.', 'Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega.'), previous_block.replace('Abra diretamente a skill da entrega.', 'Aplique a rota de `orchestration` (padrão Executive) antes de escolher a skill da entrega. Ao delegar, use o `agent_type` e, se suportado, o `task_name` exatos da rota.'))
+        if guide_text.count("<!-- zaip-aios:projeto:") == 2 and any(block in guide_text for block in managed):
+            start = existing.index(b"<!-- zaip-aios:projeto:inicio -->")
+            end = existing.index(b"<!-- zaip-aios:projeto:fim -->", start) + len(b"<!-- zaip-aios:projeto:fim -->")
+            newline = b"\r\n" if b"\r\n" in existing[start:end] else b"\n"
+            existing_updated = existing[:start] + BLOCK.encode().replace(b"\n", newline) + existing[end:]
             guide_text = existing_updated.decode("utf-8-sig").replace("\r\n", "\n")
-        else:
-            existing_updated = existing
         if (BLOCK not in guide_text or guide_text.count("<!-- zaip-aios:projeto:") != 2
                 or "\x00" in guide_text):
             raise ValueError("AGENTS.md personalizado. Preserve o arquivo e revise o bloco com a equipe.")
@@ -346,6 +350,8 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         agents / "rules/zaip-workflow.md": (FLUXO / "regra.md").read_bytes(),
         agents / "requirements/zaip-queue.md": (FLUXO / "garantias.md").read_bytes(),
         agents / "tools/orchestration.py": Path(__file__).with_name("orchestration.py").read_bytes(),
+        agents / "tools/identidades.py": Path(__file__).with_name("identidades.py").read_bytes(),
+        agents / "tools/registro_instalacao.py": Path(__file__).with_name("registro_instalacao.py").read_bytes(),
         agents / "tools/velocidade.py": Path(__file__).with_name("velocidade.py").read_bytes(),
         agents / "tools/project_config.py": Path(__file__).with_name("project_config.py").read_bytes(),
         agents / "tools/conversation.py": Path(__file__).with_name("conversation.py").read_bytes(),
@@ -358,6 +364,8 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     for module in ("evidence", "recovery", "context_index", "workspace", "environment", "brain"):
         name = module + ".py"
         targets[agents / "tools" / name] = Path(__file__).with_name(name).read_bytes()
+    from instalacao import search_targets
+    targets.update(search_targets(agents))
     core = set(targets)
     targets[root / ENTRY] = SHORTCUT
     # As referências de outras skills ficam lado a lado no projeto instalado.
@@ -405,7 +413,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         f"- Mandato e decisões de governança: `{layout['policies'].relative_to(root).as_posix()}/`.\n"
         f"- Memória de trabalho: `{memory_root.relative_to(root).as_posix()}/`.\n"
         "- Definições de rotina: `.agents/routines/`.\n\n"
-        "Para localizar as demais áreas, execute `python .agents/tools/task_queue.py mapa` na raiz.\n"
+        "Para localizar as demais áreas, execute `python -B .agents/tools/zaip.py task_queue mapa` na raiz.\n"
     ).encode()
     for area in CONTEXT_ROOTS:
         folder = layout[area]
@@ -431,7 +439,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     profile_report = {"criados": [], "atualizados": [], "reutilizados": [], "pendentes": []}
     preserved = []
     preferences = {**config["preferencias"], **overrides}
-    desejada = {**config, "fast": fast, "orchestration": orchestration, "perfil": modo, "preferencias": preferences}
+    desejada = {**config, "allow_fast": fast, "orchestration": orchestration, "perfil": modo, "preferencias": preferences}
     if changes is not None:
         desejada.update(ativo=changes["enabled"],delegar=changes["delegate"])
     if set().union(*FIXOS.values()) - {m["name"] for _, _, m in profiles}:
@@ -523,7 +531,12 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         for old_key in obsolete_keys:
             if not local(root / old_key).exists():
                 baseline.pop(old_key, None)
-        baseline.pop(".codex/hooks.json", None)
+        from instalacao import retirar_controle_551
+        alerta = retirar_controle_551(root, baseline, created, preserved)
+        if alerta:
+            conflicts_551 = [alerta]
+        else:
+            conflicts_551 = []
         changed = {}
         expected = {}
         editable = tuple(p.relative_to(root).as_posix() + "/" for p in
@@ -531,20 +544,21 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         registry_key = registry.relative_to(root).as_posix()
         hashes = {key: value for key, value in baseline.items()
                   if key != registry_key and not key.startswith(editable)}
-        conflicts = []
+        conflicts = conflicts_551
         for path, data in targets.items():
             original = path.read_bytes() if local(path).exists() else None
             relative = path.relative_to(root).as_posix()
             digest = sha256(data).hexdigest()
             old_hash = sha256(original).hexdigest() if original is not None else None
-            known_legacy = relative not in baseline and (old_hash in PREVIOUS.get(relative, ())
-                                                         or (path in legacy_profiles and old_hash == legacy_profiles[path]))
+            # perfil_local já confirmou identidade e conteúdo, inclusive LF/CRLF.
+            known_legacy = ((relative not in baseline and old_hash in PREVIOUS.get(relative, ()))
+                            or (path in legacy_profiles and old_hash == legacy_profiles[path]))
             if (original is not None and original != data and old_hash != baseline.get(relative)
                     and not known_legacy):
                 preserved.append(relative)
                 if path == root / ENTRY:
                     hashes.pop(relative, None)
-                if path in core:
+                if path in core or path.parent == destination:
                     conflicts.append(relative)
                 continue
             hashes[relative] = digest
@@ -600,7 +614,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 atomic(dest,(json.dumps(stack_items,ensure_ascii=False,indent=2)+"\n").encode(),create=not dest.exists())
                 created.append(STACK)
         rewrite = (config_original is None or desejada != config or
-                   not {"profile", "fast", "orchestration"} <= json.loads(config_original).keys())
+                   not {"profile", "allow-fast-mode-via-chat", "orchestration"} <= json.loads(config_original).keys())
         if rewrite or speed[0] != speed[1]:
             configuracao.parent.mkdir(parents=True, exist_ok=True)
             save_settings(root, configuracao, config_original, codificar(desejada) if rewrite else config_original, speed)
@@ -652,7 +666,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 raise ValueError(f"Registro alterado durante a verificação: {marker}")
             atomic(marker, record, create=raw_marker is None)
             created.append(MARKER)
-    return {"painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "fast": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
+    return {"painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "allow-fast-mode-via-chat": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
             "preservados": preserved, "versao_anterior": previous, "versao_projeto": version, "versao_plugin": target_version}
 
 
@@ -670,8 +684,8 @@ def main():
     modos = parser.add_mutually_exclusive_group()
     modos.add_argument("--perfil", choices=MODOS, help="Esforço das delegações. Padrão inicial: Balanced.")
     parser.add_argument("--orchestration", choices=ROUTES, help="Rota do projeto. Padrão inicial Executive.")
-    parser.add_argument("--fast", choices=("true", "false"),
-                        help="Velocidade da sessão e dos agentes. Fast pode consumir mais franquia.")
+    parser.add_argument("--allow-fast-mode-via-chat", dest="allow_fast", choices=("true", "false"),
+                        help="Permitir a escolha de Fast no chat sem ativá-lo. Padrão true.")
     parser.add_argument("--preferencias", default="{}", help="JSON de modelo e esforço por papel selecionado.")
     parser.add_argument("--painel", type=Path, help="Aplicar proposta revisada pelo titular, exportada nas configurações do painel.")
     parser.add_argument("--checkup", choices=("local", "completo"),

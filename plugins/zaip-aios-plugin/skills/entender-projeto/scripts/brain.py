@@ -1,5 +1,6 @@
-"""ZAIP Brain. Recebe JSON por stdin. Somente registrar com seleção explícita escreve."""
+"""ZAIP Brain. Escritas autorizadas em registrar ou na seleção com gravar_base."""
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import sys
@@ -7,7 +8,7 @@ import sys
 sys.dont_write_bytecode = True
 from conversation import chat_id, checked, digest, increment
 from project_config import consultar
-from task_queue import AREAS, context_change, emit, identifier, local, paths
+from task_queue import AREAS, BACKLOG, atomic, context_change, emit, exclusive, identifier, local, paths
 
 
 def unique(pairs):
@@ -30,9 +31,125 @@ def source(root, name):
     return local(root / path)
 
 
+def _hash(value):
+    return digest(json.dumps(value, separators=(",", ":"), sort_keys=True).encode())
+
+
+def _stamp(path):
+    try:
+        stat = path.stat()
+    except FileNotFoundError:
+        return None
+    return [stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino]
+
+
+def _save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    atomic(local(path), json.dumps(value, separators=(",", ":")).encode(), create=not path.exists())
+
+
+def _compact(root, data, company, save):
+    budget = data.get("orcamento", 12000)
+    page = data.get("pagina", 1)
+    names = data["fontes"]
+    if (type(budget) is not int or budget < 512 or "base" in data
+            or not isinstance(names, list) or not names or not all(isinstance(n, str) for n in names)):
+        raise ValueError("Indique fontes explícitas e orçamento de pelo menos 512 bytes, sem base no pedido.")
+    names = list(dict.fromkeys(names))
+    files = [source(root, name) for name in names]
+    stamps = [_stamp(path) for path in files]
+    scope = _hash([str(root.resolve()), company, names])
+    path = local(root / ".local/zaip-aios/brain" / (scope + ".json"))
+    state = json.loads(path.read_bytes(), object_pairs_hook=unique) if path.exists() else {}
+    if state and state.get("recorte") != scope:
+        raise ValueError("Base incompatível com a seleção.")
+    baseline = state.get("base", {})
+    revision = _hash([scope, stamps, baseline, budget, save, data.get("integral", False)])
+    start = offset = 0
+    number = 1
+    current = {}
+    if not (type(page) is int and page == 1):
+        try:
+            n, i, j, signature = page.split(".")
+            number, start, offset = int(n), int(i), int(j)
+        except (AttributeError, ValueError):
+            raise ValueError("Use proxima_pagina ou reinicie a seleção na página 1.") from None
+        if (signature != _hash([revision, number, start, offset]) or number < 2
+                or not 0 <= start < len(files) or offset < 0 or (save and page != state.get("proxima"))):
+            raise ValueError("Página ou revisão divergente. Reinicie a seleção na página 1.")
+        if save:
+            current = state["parcial"]
+    result = dict(ler={}, ausentes=[], bytes_lidos=0, pagina=number, proxima_pagina="0" * 96,
+                  total_fontes=len(names), base_gravada=False)
+
+    def fits():
+        # emit usa JSON ASCII com espaços e pode terminar com CRLF.
+        return len(json.dumps(result)) + 2 <= budget
+
+    for index in range(start, len(names)):
+        name, stamp, key = names[index], stamps[index], str(index)
+        if stamp is None:
+            result["ausentes"].append(name)
+            if not fits():
+                result["ausentes"].pop()
+                break
+            continue
+        previous = baseline.get(key, {})
+        if not data.get("integral") and previous.get("marca") == stamp:
+            current[key] = previous
+            continue
+        raw = files[index].read_bytes()
+        result["bytes_lidos"] += len(raw)
+        current[key] = {"marca": stamp, "sha256": digest(raw)}
+        if not data.get("integral") and current[key]["sha256"] == previous.get("sha256"):
+            continue
+        text = raw.decode("utf-8-sig")[offset:]
+        result["ler"][name] = text
+        if not fits():
+            lo, hi = 0, min(len(text), budget)
+            while lo < hi:
+                mid = (lo + hi + 1) // 2
+                result["ler"][name] = text[:mid]
+                if fits():
+                    lo = mid
+                else:
+                    hi = mid - 1
+            if lo:
+                result["ler"][name] = text[:lo]
+                offset += lo
+            else:
+                del result["ler"][name]
+            break
+        offset = 0
+    else:
+        result.update(proxima_pagina=None, base_gravada=save)
+    if result["proxima_pagina"]:
+        if not result["ler"] and not result["ausentes"]:
+            raise ValueError("Aumente o orçamento para incluir o caminho da fonte.")
+        token = _hash([revision, number + 1, index, offset])
+        result["proxima_pagina"] = f"{number+1}.{index}.{offset}.{token}"
+    if not fits():
+        raise ValueError("Aumente o orçamento da página.")
+    if stamps != [_stamp(file) for file in files]:
+        raise ValueError("Fontes alteradas. Reinicie a seleção na página 1.")
+    if save:
+        if result["proxima_pagina"]:
+            state = dict(recorte=scope, base=baseline, parcial=current, proxima=result["proxima_pagina"])
+        else:
+            state = dict(recorte=scope, base=current)
+        _save(path, state)
+    return result
+
+
 def select(root, data):
     """A base anterior só orienta a triagem. A aprovação confere os bytes novamente."""
     company = checked(data["empresa"], 120, "empresa")
+    if data.get("compacto"):
+        save = data.get("gravar_base", False)
+        if type(save) is not bool or data["compacto"] is not True:
+            raise ValueError("Use booleanos para compacto e gravar_base.")
+        with exclusive(root, BACKLOG) if save else nullcontext():
+            return _compact(root, data, company, save)
     base = data.get("base", {})
     if base and base["empresa"] != company:
         raise ValueError("A síntese pertence a outra empresa.")
@@ -90,6 +207,11 @@ def prepare(root, layout, data, item):
         raise ValueError("Confira o tipo e a área da proposta.")
     key = identifier(item["id"])
     summary = checked(item["texto"], 320, "texto")
+    if kind != "analise" and "escopo" in item:
+        summary += " · escopo " + checked(item["escopo"], 120, "escopo")
+    if kind == "decisao" and "vigencia" in item:
+        summary += " · vigência " + checked(item["vigencia"], 60, "vigencia")
+    summary = checked(summary, 320, "texto")
     ref = checked(item["fonte"], 200, "fonte")
     current = {"id": key, "empresa": checked(data["empresa"], 120, "empresa"),
                "chat": chat_id(data["chat"]), "tipo": kind, "area": item["area"],
@@ -105,13 +227,55 @@ def prepare(root, layout, data, item):
         if Path(filename).name != filename or any(c in filename for c in "/\\:") or filename.startswith("."):
             raise ValueError("Use um Markdown direto da área.")
         target = local(layout[item["area"]] / filename)
-        revision = digest(target.read_bytes())
+        raw = target.read_bytes()
+        revision = digest(raw)
         change = {"arquivo": filename, "anterior": item["anterior"], "revisao": revision,
                   "vigente": f"{summary} (Fonte: {ref}. Vigência: {valid}.)"}
-        context_change(layout, current, change)
         current.update(change, vigencia=valid)
+        for line in raw.decode("utf-8-sig").splitlines():
+            if (line.strip().startswith(summary + " (Fonte: ")
+                    and line.strip().endswith(f". Vigência: {valid}.)")):
+                current["duplicado_de"] = target.relative_to(root).as_posix()
+                break
+        else:
+            context_change(layout, current, change)
     canonical = json.dumps([str(root), current], sort_keys=True, ensure_ascii=False).encode()
     return dict(current, assinatura=digest(canonical))
+
+
+def _identity(plan):
+    return _hash([plan.get(k) for k in ("empresa", "area", "tipo", "texto", "vigencia", "arquivo")])[:32]
+
+
+def _event(layout, plan):
+    old = "B-" + plan["assinatura"][:32]
+    if plan["tipo"] != "decisao":
+        return old
+    # Preserve o ID de uma aprovação anterior à introdução da chave de equivalência.
+    if any(layout["decisions"].glob(f"*/*/*/*.{old}.md")):
+        return old
+    return "B-" + _identity(plan) + "-" + plan["assinatura"][:32]
+
+
+def _duplicates(root, layout, plans):
+    seen = {}
+    for plan in plans:
+        if plan["tipo"] == "analise":
+            continue
+        identity = _identity(plan)
+        if identity in seen:
+            plan["duplicado_de"] = seen[identity]
+        elif plan["tipo"] == "decisao":
+            event = _event(layout, plan)
+            for path in layout["decisions"].glob(f"*/*/*/*.B-{identity}-*.md"):
+                if path.stem.endswith("." + event):
+                    continue  # increment confirma o recibo de uma repetição idempotente.
+                lines = local(path).read_text("utf8").splitlines()
+                if (lines and lines[-1].startswith(plan["texto"] + " · aprovação de ")
+                        and "Marco: " + path.stem.rsplit(".", 1)[1] in lines):
+                    plan["duplicado_de"] = path.relative_to(root).as_posix()
+                    break
+        seen[identity] = plan.get("duplicado_de", plan["id"])
 
 
 def review(root, data, apply):
@@ -129,26 +293,42 @@ def review(root, data, apply):
     layout = paths(root)
     plans = [prepare(root, layout, data, entries[k]) for k in choices]
     if not apply:
+        _duplicates(root, layout, plans)
         return {"previa": plans}
     author = checked(data["por"], 100, "por")
+    for plan in plans:
+        if choices[plan["id"]] != plan["assinatura"]:
+            raise ValueError("Fonte, destino ou proposta mudou. Refaça a prévia e confirme a alteração.")
+    # A trava da fila cobre a consulta e a emissão. increment usa a trava de memória.
+    with exclusive(root):
+        _duplicates(root, layout, plans)
+        return _register(root, layout, plans, author)
+
+
+def _register(root, layout, plans, author):
     targets = set()
     calls = []
+    duplicates = {}
     for plan in plans:
         key, kind = plan["id"], plan["tipo"]
-        if choices[key] != plan["assinatura"]:
-            raise ValueError("Fonte, destino ou proposta mudou. Refaça a prévia e confirme a alteração.")
+        if "duplicado_de" in plan:
+            duplicates[key] = plan["duplicado_de"]
+            continue
         if kind == "contexto":
             target = (plan["area"], plan["arquivo"].casefold())
             if target in targets:
                 raise ValueError("Revise uma mudança por documento em cada rodada.")
             targets.add(target)
-        args = argparse.Namespace(id=plan["chat"], marco="B-" + plan["assinatura"][:32],
+        args = argparse.Namespace(id=plan["chat"], marco=_event(layout, plan),
             area=plan["area"], tipo="analise" if kind == "analise" else "decisao",
             resumo=plan["texto"], fonte=plan["fonte"], aprovado_por=None if kind == "analise" else author,
             contexto=plan.get("arquivo"), anterior=plan.get("anterior"), vigencia=plan.get("vigencia"),
             revisao_contexto=plan.get("revisao"), arquivo=None, revisao=None, encerrar_retomada=False)
         calls.append((key, args))
     receipts = []
+    result = {"recibos": receipts}
+    if duplicates:
+        result["duplicados"] = duplicates
     for key, args in calls:
         try:
             receipt = increment(root, args)
@@ -156,8 +336,8 @@ def review(root, data, apply):
                 raise ValueError("Sem recibo. Verifique o status da conversa.")
             receipts.append(dict(receipt, proposta=key))
         except (ValueError, OSError, RuntimeError) as error:
-            return {"recibos": receipts, "pendente": key, "erro": str(error)}
-    return {"recibos": receipts}
+            return dict(result, pendente=key, erro=str(error))
+    return result
 
 
 def main():

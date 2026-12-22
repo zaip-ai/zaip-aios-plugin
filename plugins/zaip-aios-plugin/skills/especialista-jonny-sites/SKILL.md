@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Jonny](../entender-projeto/assets/manual/agent
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Jonny --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Jonny` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar uma landing page — `criar-landing-page`
 - Otimizar um site de ponta a ponta — `otimizar-site`
@@ -21,6 +21,11 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Conferir um deploy em produção — `checar-deploy-producao`
 - Identificar o Worker que atende uma URL — `conferir-rota-worker-cloudflare`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
+- Atualizar landing page — `atualizar-landing-page`
+- Auditar SEO e visibilidade de busca — `auditar-seo`
+- Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
+- Otimizar conversão de uma página — `otimizar-conversao-lp`
+- Otimizar imagens para entrega web — `otimizar-imagens`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-website-developer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -18,16 +18,34 @@ from project_config import ARQUIVO, carregar
 from registro_instalacao import MARKER, read_record
 from task_queue import local, paths
 from velocidade import check_speed
+from identidades import check_duplicates
 
-VERSION = "5.4.0"
-TOOLS = ("authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
+VERSION = "5.8.0"
+TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
+         "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
-         "recovery", "task_queue", "velocidade", "workspace")
+         "identidades", "registro_instalacao", "recovery", "task_queue", "velocidade", "workspace")
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def check_routes(source, agents):
+    # O instalador copia o roteador da edição. Nunca importe código do projeto.
+    bundled = (SETUP / "scripts/orchestration.py").read_bytes()
+    require(source == bundled, "O roteador .agents/tools/orchestration.py diverge desta edição.")
+    text = bundled.decode("utf8")
+    header = re.search(r"^CATALOG = ", text, re.M)
+    require(header, "Falta CATALOG em orchestration.py.")
+    catalog, _ = json.JSONDecoder().raw_decode(text, header.end())
+    keys = ("name", "skill", "tribe", "squad", "task_name", "nickname", "file", "aliases")
+    require(set(catalog) == {a["role"] for a in agents}, "Confira os papéis de CATALOG em orchestration.py.")
+    for agent in agents:
+        row = catalog[agent["role"]]
+        require(isinstance(row, dict) and all(row.get(key) == agent[key] for key in keys),
+                f"Rota de {agent['role']} divergente do organograma em orchestration.py.")
 
 
 def inspect(root, *, panel=False):
@@ -55,7 +73,7 @@ def inspect(root, *, panel=False):
             raise ValueError(f"{ARQUIVO} — {exc}") from exc
         require((settings["perfil"], settings["preferencias"]) == (profile, preferences),
                 "Reaplique o perfil e as preferências do projeto.")
-        check_speed(root, settings["fast"])
+        check_speed(root, settings["allow_fast"])
 
     def instructions():
         guide = read("AGENTS.md").decode("utf-8-sig").replace("\r\n", "\n")
@@ -65,8 +83,13 @@ def inspect(root, *, panel=False):
                 "Confira o bloco ZAIP-AIOS em AGENTS.md.")
         for name in (".agents/rules/zaip-workflow.md", ".agents/requirements/zaip-queue.md"):
             require(name in block[0] and verified(name).strip(), f"Instruções ausentes em {name}.")
+        for name in ("busca.json", "organograma.json", "guias.jsonl"):
+            require(verified(f".agents/tools/{name}") == (SETUP / "scripts" / name).read_bytes(),
+                    f"Reinstale o componente de busca {name}.")
         for tool in TOOLS:
-            verified(f".agents/tools/{tool}.py")
+            data = verified(f".agents/tools/{tool}.py")
+            if tool == "orchestration":
+                check_routes(data, json.loads((SETUP / "assets/organograma.json").read_bytes())["agents"])
 
     def memory():
         layout = paths(root)
@@ -79,7 +102,8 @@ def inspect(root, *, panel=False):
     def profiles():
         roster = json.loads((SETUP / "assets/organograma.json").read_bytes())
         agents = roster["agents"]
-        require(len(agents) == len({a["role"] for a in agents}) == 42 and
+        require(len(agents) == 42 and all(len({a[key].casefold() for a in agents}) == 42
+                for key in ("name", "role", "nickname", "task_name", "file")) and
                 {a["squad"] for a in agents} == {s["id"] for s in roster["squads"]},
                 "Confira os papéis do organograma.")
         for agent in agents:
@@ -87,6 +111,10 @@ def inspect(root, *, panel=False):
             profile = tomllib.loads(verified(name).decode("utf8"))
             require(profile.get("name") == agent["role"] and
                     profile.get("nickname_candidates") == [agent["nickname"]], f"Confira a identidade em {name}.")
+            expected = tomllib.loads((SETUP / "assets/subagentes" / agent["file"]).read_text("utf8"))
+            require(profile.get("developer_instructions") == expected.get("developer_instructions"),
+                    f"Reaplique as instruções do perfil em {name}.")
+        check_duplicates(root, agents)
 
     def dashboard_files():
         require(dashboard.valid_shell(read(dashboard.BASE + "index.html").decode("utf8")),
@@ -131,5 +159,7 @@ if __name__ == "__main__":
         score, errors = inspect(args.projeto, panel=args.painel)
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Check-up local interrompido — {exc}\n")
+    from confianca import diagnosticar
     print(message(score, errors))
+    print(diagnosticar(args.projeto)["orientacao"])
     sys.exit(int(bool(errors)))

@@ -20,6 +20,13 @@ Traduz políticas internas em controles que podem ser acompanhados e revisados. 
 - Documentar um processo — `documentar-processo`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
+- Ativar operação autônoma — `ativar-operacao-autonoma`
+- Controlar frequência de contato — `controlar-frequencia-contato`
+- Executar campanha de WhatsApp — `executar-campanha-whatsapp`
+- Gerenciar consentimento de comunicação — `gerenciar-consentimento-comunicacao`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
+- Validar elegibilidade de contato — `validar-elegibilidade-contato`
 
 ## Plugins da especialidade
 

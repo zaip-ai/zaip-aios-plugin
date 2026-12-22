@@ -17,6 +17,17 @@ Investiga situações em que o checkout, a fatura, o recebimento e o acesso ao p
 - Apurar faturas em aberto no Stripe — `conciliar-faturas-stripe`
 - Integrar APIs e webhooks — `integrar-apis-webhooks`
 - Diagnosticar a saúde de um projeto Supabase — `diagnosticar-saude-supabase`
+- Validar consumo e cobrança por funcionalidade — `validar-consumo-cobranca`
+- Conectar Asaas — `conectar-asaas`
+- Conectar Stripe — `conectar-stripe`
+- Confirmar pagamento — `confirmar-pagamento`
+- Investigar pagamento confirmado e acesso bloqueado — `diagnosticar-cobranca-e-acesso`
+- Gerar checkout personalizado — `gerar-checkout-personalizado`
+- Gerenciar assinatura do cliente — `gerenciar-assinatura-cliente`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Processar reembolso autorizado — `processar-reembolso-autorizado`
+- Recuperar pagamento pendente — `recuperar-pagamento-pendente`
+- Revogar acesso ao produto — `revogar-acesso-produto`
 
 ## Plugins da especialidade
 

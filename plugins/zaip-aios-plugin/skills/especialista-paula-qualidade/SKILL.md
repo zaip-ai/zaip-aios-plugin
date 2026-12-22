@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Paula](../entender-projeto/assets/manual/agent
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Paula --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Paula` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Executar testes de qualidade da entrega — `executar-qa-entrega`
 - Analisar dados fornecidos — `analisar-dados`
@@ -20,8 +20,17 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Revisar uma entrega — `revisar-entrega`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
-- Investigar bug por vídeo de tela — `investigar-bug-por-video`
-- Auditar processo gravado contra procedimento — `auditar-processo-gravado`
+- Investigar erro por vídeo — `investigar-bug-por-video`
+- Auditar processo gravado — `auditar-processo-gravado`
+- Auditar a orquestração dos agentes — `auditar-orquestracao-agentes`
+- Auditar resultado da operação autônoma — `auditar-resultado-operacao-autonoma`
+- Auditar sobreposição de skills — `auditar-sobreposicao-skills`
+- Avaliar qualidade de conversa — `avaliar-qualidade-conversa`
+- Investigar causas e subcausas com o Diagrama de Ishikawa — `montar-diagrama-de-ishikawa`
+- Revisar testes de um agente de voz no ElevenLabs — `revisar-testes-agente-elevenlabs`
+- Testar jornadas após o deploy — `testar-pos-deploy`
+- Testar regressão entre versões — `testar-regressao`
+- Check-up de Instalação do ZAIP-AIOS — `validar-instalacao-zaip-aios`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-auditor` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

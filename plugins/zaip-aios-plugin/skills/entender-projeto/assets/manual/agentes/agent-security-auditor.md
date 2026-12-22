@@ -20,6 +20,14 @@ Audita quem pode acessar os sistemas e os dados corporativos. Trabalha com TI e 
 - Organizar segredos e configuração de ambiente — `gerir-segredos`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Diagnosticar a saúde de um projeto Supabase — `diagnosticar-saude-supabase`
+- Validar a cópia antes de compartilhar o projeto externo — `validar-projeto-externo`
+- Validar a segurança da versão candidata — `validar-seguranca-release`
+- Validar permissões por produto e funcionalidade — `validar-permissoes-produto`
+- Auditar automações em operação — `auditar-automacoes`
+- Configurar autonomia dos agentes — `configurar-autonomia-agentes`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Revogar acesso ao produto — `revogar-acesso-produto`
+- Priorizar achados existentes do Daybreak — `triar-achados-daybreak`
 
 ## Plugins da especialidade
 

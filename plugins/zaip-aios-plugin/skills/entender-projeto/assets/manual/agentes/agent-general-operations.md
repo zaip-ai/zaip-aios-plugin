@@ -22,7 +22,23 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Criar automação de um processo — `criar-automacao`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
-- Documentar processo a partir de vídeo — `documentar-processo-por-video`
+- Documentar processo por vídeo — `documentar-processo-por-video`
+- Investigar a empresa para montar o ZAIP Brain — `investigar-empresa`
+- Revisar propostas de memória — `revisar-propostas-de-memoria`
+- Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
+- Ativar operação autônoma — `ativar-operacao-autonoma`
+- Atualizar automação de um processo — `atualizar-automacao`
+- Atualizar manual de operações — `atualizar-manual-de-operacoes`
+- Atualizar memória da empresa — `atualizar-memoria-empresa`
+- Conduzir implantação e aceite de serviços — `conduzir-implantacao-de-servico`
+- Configurar autonomia dos agentes — `configurar-autonomia-agentes`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Criar manual de operações — `criar-manual-de-operacoes`
+- Criar memória da empresa — `criar-memoria-empresa`
+- Executar ciclo de gestão diário — `executar-ciclo-gestao-diario`
+- Organizar o dia de trabalho no Dot ou Codex — `organizar-dia-de-trabalho`
+- Otimizar o contexto do projeto — `otimizar-contexto-projeto`
+- Resumir tarefas por status e período — `resumir-tarefas`
 
 ## Plugins da especialidade
 

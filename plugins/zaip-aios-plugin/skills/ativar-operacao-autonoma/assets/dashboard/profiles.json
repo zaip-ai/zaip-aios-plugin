@@ -26,7 +26,30 @@
         "analisar-midia-multicanal",
         "analisar-campanha-brevo",
         "revisar-apresentacao-canva",
-        "analisar-video-concorrente"
+        "analisar-video-concorrente",
+        "planejar-estrategia-de-influenciadores",
+        "adaptar-conteudo-multicanal",
+        "atualizar-conteudo-instagram",
+        "atualizar-conteudo-linkedin",
+        "atualizar-copy-anuncio-meta",
+        "atualizar-copy-conteudo",
+        "atualizar-copy-site",
+        "atualizar-plano-de-marketing",
+        "criar-campanha-email-marketing",
+        "criar-conteudo-tiktok",
+        "criar-conteudo-youtube",
+        "criar-copy-conteudo",
+        "criar-plano-de-marketing",
+        "criar-roteiro-video-curto",
+        "criar-roteiro-video-longo",
+        "criar-sequencia-nutricao",
+        "criar-variacao-oferta",
+        "escrever-copy",
+        "gerar-video-avatar-heygen",
+        "monitorar-entregabilidade-email",
+        "planejar-conteudo-cinco-niveis-consciencia",
+        "produzir-locucao-elevencreative",
+        "produzir-video-marketing"
       ],
       "plugins": [
         "brevo",
@@ -46,6 +69,30 @@
         "notion",
         "chatgpt-ads-manager",
         "asana"
+      ],
+      "primary_methods": [
+        "planejar-campanha",
+        "criar-copy-anuncio-meta",
+        "criar-copy-site",
+        "criar-conteudo-linkedin",
+        "criar-conteudo-instagram",
+        "analisar-midia-multicanal",
+        "analisar-campanha-brevo",
+        "analisar-video-concorrente",
+        "planejar-estrategia-de-influenciadores",
+        "adaptar-conteudo-multicanal",
+        "atualizar-copy-anuncio-meta",
+        "atualizar-copy-conteudo",
+        "atualizar-copy-site",
+        "atualizar-plano-de-marketing",
+        "criar-campanha-email-marketing",
+        "criar-copy-conteudo",
+        "criar-plano-de-marketing",
+        "criar-sequencia-nutricao",
+        "escrever-copy",
+        "monitorar-entregabilidade-email",
+        "planejar-conteudo-cinco-niveis-consciencia",
+        "produzir-video-marketing"
       ]
     },
     "Sol": {
@@ -71,7 +118,42 @@
         "responder-interacao-canal",
         "revisar-apresentacao-canva",
         "localizar-briefing-google-drive",
-        "extrair-cortes-video"
+        "extrair-cortes-video",
+        "adaptar-conteudo-multicanal",
+        "adaptar-video-para-plataformas",
+        "analisar-retencao-video",
+        "atualizar-calendario-editorial",
+        "atualizar-conteudo-instagram",
+        "atualizar-conteudo-linkedin",
+        "compor-musica-suno",
+        "criar-automacao-comentario-conversao",
+        "criar-conteudo-facebook",
+        "criar-conteudo-instagram",
+        "criar-conteudo-linkedin",
+        "criar-conteudo-tiktok",
+        "criar-conteudo-youtube",
+        "criar-roteiro-video-curto",
+        "criar-roteiro-video-longo",
+        "criar-thumbnail-youtube",
+        "editar-video-automaticamente",
+        "gerar-legendas-dinamicas",
+        "gerar-video-avatar-heygen",
+        "gerenciar-calendario-multicanal",
+        "gerenciar-comunidade-clientes",
+        "monitorar-comentarios-youtube",
+        "monitorar-directs-instagram",
+        "monitorar-messenger-facebook",
+        "otimizar-conteudo-por-desempenho",
+        "otimizar-video-publicado",
+        "produzir-locucao-elevencreative",
+        "produzir-video-marketing",
+        "publicar-em-comunidades",
+        "publicar-facebook",
+        "publicar-instagram",
+        "publicar-linkedin",
+        "publicar-tiktok",
+        "publicar-youtube",
+        "transformar-video-longo-em-shorts"
       ],
       "plugins": [
         "canva",
@@ -91,6 +173,42 @@
         "notion",
         "higgsfield",
         "asana"
+      ],
+      "primary_methods": [
+        "criar-calendario-editorial",
+        "monitorar-comentarios-instagram",
+        "responder-interacao-canal",
+        "extrair-cortes-video",
+        "adaptar-video-para-plataformas",
+        "analisar-retencao-video",
+        "atualizar-calendario-editorial",
+        "atualizar-conteudo-instagram",
+        "atualizar-conteudo-linkedin",
+        "compor-musica-suno",
+        "criar-conteudo-facebook",
+        "criar-conteudo-tiktok",
+        "criar-conteudo-youtube",
+        "criar-roteiro-video-curto",
+        "criar-roteiro-video-longo",
+        "criar-thumbnail-youtube",
+        "editar-video-automaticamente",
+        "gerar-legendas-dinamicas",
+        "gerar-video-avatar-heygen",
+        "gerenciar-calendario-multicanal",
+        "gerenciar-comunidade-clientes",
+        "monitorar-comentarios-youtube",
+        "monitorar-directs-instagram",
+        "monitorar-messenger-facebook",
+        "otimizar-conteudo-por-desempenho",
+        "otimizar-video-publicado",
+        "produzir-locucao-elevencreative",
+        "publicar-em-comunidades",
+        "publicar-facebook",
+        "publicar-instagram",
+        "publicar-linkedin",
+        "publicar-tiktok",
+        "publicar-youtube",
+        "transformar-video-longo-em-shorts"
       ]
     },
     "Enzo": {
@@ -115,7 +233,28 @@
         "analisar-campanhas-meta",
         "medir-conversoes-google-ads",
         "otimizar-midia-paga",
-        "analisar-criativo-video"
+        "analisar-criativo-video",
+        "atualizar-copy-anuncio-meta",
+        "atualizar-criativo-anuncio-instagram",
+        "comparar-campanhas-chatgpt-ads",
+        "conectar-google-ads",
+        "conectar-meta-ads",
+        "configurar-google-ads-mcp-no-chatgpt",
+        "configurar-meta-ads-mcp-no-chatgpt",
+        "criar-campanha-chatgpt-ads",
+        "criar-campanha-google-ads",
+        "criar-campanha-meta-ads",
+        "criar-criativo-anuncio-instagram",
+        "detectar-fadiga-criativos",
+        "escalar-campanhas-rentaveis",
+        "executar-teste-ab-anuncios",
+        "gerenciar-campanha-autonoma",
+        "google-ads",
+        "medir-conversoes-meta",
+        "meta-ads",
+        "pausar-anuncios-deficitarios",
+        "publicar-campanha-autorizada",
+        "redistribuir-verba-midia"
       ],
       "plugins": [
         "google-ads",
@@ -132,6 +271,28 @@
         "bigquery",
         "chatgpt-ads-manager",
         "higgsfield"
+      ],
+      "primary_methods": [
+        "analisar-campanhas-google-ads",
+        "analisar-campanhas-meta",
+        "otimizar-midia-paga",
+        "analisar-criativo-video",
+        "comparar-campanhas-chatgpt-ads",
+        "conectar-google-ads",
+        "conectar-meta-ads",
+        "configurar-google-ads-mcp-no-chatgpt",
+        "configurar-meta-ads-mcp-no-chatgpt",
+        "criar-campanha-chatgpt-ads",
+        "criar-campanha-google-ads",
+        "criar-campanha-meta-ads",
+        "detectar-fadiga-criativos",
+        "escalar-campanhas-rentaveis",
+        "gerenciar-campanha-autonoma",
+        "google-ads",
+        "meta-ads",
+        "pausar-anuncios-deficitarios",
+        "publicar-campanha-autorizada",
+        "redistribuir-verba-midia"
       ]
     },
     "Iris": {
@@ -156,7 +317,23 @@
         "criar-plano-testes-ab",
         "ler-teste-ab",
         "investigar-qualidade-com-data",
-        "especificar-tela-figma"
+        "especificar-tela-figma",
+        "atualizar-plano-cro",
+        "atualizar-plano-testes-ab",
+        "consolidar-aprendizado-experimento",
+        "criar-promocao-comercial",
+        "criar-variacao-oferta",
+        "detectar-fadiga-criativos",
+        "executar-teste-ab-anuncios",
+        "executar-teste-ab-atendimento",
+        "executar-teste-ab-email",
+        "executar-teste-ab-landing-page",
+        "executar-teste-ab-oferta",
+        "executar-teste-ab-template-whatsapp",
+        "melhorar-formulario-lp",
+        "otimizar-conversao-lp",
+        "personalizar-jornada-conversao",
+        "promover-variante-vencedora"
       ],
       "plugins": [
         "data",
@@ -171,6 +348,23 @@
         "amplitude",
         "supermetrics",
         "shopify"
+      ],
+      "primary_methods": [
+        "criar-plano-cro",
+        "criar-plano-testes-ab",
+        "ler-teste-ab",
+        "atualizar-plano-cro",
+        "atualizar-plano-testes-ab",
+        "consolidar-aprendizado-experimento",
+        "criar-variacao-oferta",
+        "executar-teste-ab-anuncios",
+        "executar-teste-ab-atendimento",
+        "executar-teste-ab-email",
+        "executar-teste-ab-landing-page",
+        "executar-teste-ab-oferta",
+        "executar-teste-ab-template-whatsapp",
+        "otimizar-conversao-lp",
+        "promover-variante-vencedora"
       ]
     },
     "Dani": {
@@ -201,7 +395,15 @@
         "localizar-contato-google-contacts",
         "preparar-resposta-gmail",
         "encontrar-horarios-google-calendar",
-        "identificar-objecoes-comerciais"
+        "identificar-objecoes-comerciais",
+        "conectar-crm",
+        "controlar-frequencia-contato",
+        "executar-followup-comercial",
+        "planejar-outbound-whatsapp",
+        "priorizar-contas-prospeccao",
+        "qualificar-lead-automaticamente",
+        "segmentar-base-contatos",
+        "sincronizar-lead-crm"
       ],
       "plugins": [
         "contacts",
@@ -218,6 +420,15 @@
         "pipedrive",
         "apollo",
         "hubspot"
+      ],
+      "primary_methods": [
+        "criar-roteiro-comercial",
+        "localizar-contato-google-contacts",
+        "identificar-objecoes-comerciais",
+        "controlar-frequencia-contato",
+        "executar-followup-comercial",
+        "planejar-outbound-whatsapp",
+        "qualificar-lead-automaticamente"
       ]
     },
     "Aaron": {
@@ -247,7 +458,20 @@
         "preparar-resposta-gmail",
         "extrair-acoes-reuniao-tactiq",
         "analisar-ligacao-comercial",
-        "avaliar-apresentacao-comercial"
+        "avaliar-apresentacao-comercial",
+        "mapear-jornada-do-cliente-no-crm",
+        "atualizar-plano-de-vendas",
+        "atualizar-playbook-de-vendas",
+        "atualizar-processo-receita-previsivel",
+        "atualizar-roteiro-comercial",
+        "atualizar-roteiro-spin-selling",
+        "conduzir-venda-consultiva",
+        "criar-playbook-de-vendas",
+        "estruturar-vendas-crm",
+        "executar-followup-comercial",
+        "otimizar-script-comercial",
+        "planejar-outbound-whatsapp",
+        "priorizar-contas-prospeccao"
       ],
       "plugins": [
         "gmail",
@@ -263,6 +487,25 @@
         "docusign",
         "hubspot",
         "todoist"
+      ],
+      "primary_methods": [
+        "criar-plano-de-vendas",
+        "criar-processo-receita-previsivel",
+        "criar-roteiro-spin-selling",
+        "analisar-vendas",
+        "analisar-desempenho-vendedores",
+        "analisar-ligacao-comercial",
+        "avaliar-apresentacao-comercial",
+        "mapear-jornada-do-cliente-no-crm",
+        "atualizar-plano-de-vendas",
+        "atualizar-playbook-de-vendas",
+        "atualizar-processo-receita-previsivel",
+        "atualizar-roteiro-comercial",
+        "atualizar-roteiro-spin-selling",
+        "conduzir-venda-consultiva",
+        "criar-playbook-de-vendas",
+        "estruturar-vendas-crm",
+        "otimizar-script-comercial"
       ]
     },
     "Theo": {
@@ -285,7 +528,14 @@
       "methods": [
         "localizar-contato-google-contacts",
         "preparar-resposta-gmail",
-        "estruturar-vendas-crm"
+        "estruturar-vendas-crm",
+        "criar-oferta-irresistivel",
+        "criar-programa-indicacao",
+        "gerenciar-programa-indicacao",
+        "identificar-oportunidades-receita",
+        "planejar-outbound-whatsapp",
+        "priorizar-contas-prospeccao",
+        "qualificar-parceria-comercial"
       ],
       "plugins": [
         "contacts",
@@ -301,6 +551,12 @@
         "pipedrive",
         "docusign",
         "apollo"
+      ],
+      "primary_methods": [
+        "criar-programa-indicacao",
+        "gerenciar-programa-indicacao",
+        "priorizar-contas-prospeccao",
+        "qualificar-parceria-comercial"
       ]
     },
     "Gabi": {
@@ -327,7 +583,24 @@
         "analisar-desempenho-vendedores",
         "ler-teste-ab",
         "investigar-qualidade-com-data",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "auditar-preenchimento-crm",
+        "analisar-dados",
+        "apurar-receita-diaria",
+        "atualizar-plano-de-analise",
+        "avaliar-viabilidade-promocao",
+        "calcular-cac-ltv",
+        "calcular-lucro-por-canal",
+        "calcular-roas-equilibrio",
+        "criar-plano-de-analise",
+        "detectar-fadiga-criativos",
+        "identificar-oportunidades-receita",
+        "monitorar-custo-aquisicao",
+        "monitorar-integridade-funil",
+        "projetar-meta-semanal",
+        "redistribuir-verba-midia",
+        "relatar-indicadores",
+        "segmentar-base-contatos"
       ],
       "plugins": [
         "data",
@@ -343,6 +616,21 @@
         "supermetrics",
         "hubspot",
         "shopify"
+      ],
+      "primary_methods": [
+        "analisar-dados-ga4",
+        "analisar-funil",
+        "calcular-cpl-cpo-cpv",
+        "investigar-qualidade-com-data",
+        "auditar-preenchimento-crm",
+        "analisar-dados",
+        "atualizar-plano-de-analise",
+        "calcular-cac-ltv",
+        "criar-plano-de-analise",
+        "monitorar-custo-aquisicao",
+        "monitorar-integridade-funil",
+        "relatar-indicadores",
+        "segmentar-base-contatos"
       ]
     },
     "Ana": {
@@ -371,7 +659,25 @@
         "analisar-midia-multicanal",
         "analisar-campanhas-google-ads",
         "analisar-campanhas-meta",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "analisar-campanha-de-influenciadores",
+        "analisar-concorrencia",
+        "atualizar-estrategia-de-growth",
+        "atualizar-plano-anual-growth",
+        "atualizar-plano-cro",
+        "atualizar-plano-de-marketing",
+        "atualizar-plano-de-vendas",
+        "calcular-cac-ltv",
+        "calcular-roas-equilibrio",
+        "criar-estrategia-de-growth",
+        "criar-oferta-irresistivel",
+        "criar-promocao-comercial",
+        "escalar-campanhas-rentaveis",
+        "executar-campanha-whatsapp",
+        "identificar-oportunidades-receita",
+        "planejar-growth-revops",
+        "projetar-meta-semanal",
+        "redistribuir-verba-midia"
       ],
       "plugins": [
         "google-ads",
@@ -394,6 +700,20 @@
         "supermetrics",
         "chatgpt-ads-manager",
         "hubspot"
+      ],
+      "primary_methods": [
+        "criar-plano-anual-growth",
+        "analisar-campanha-de-influenciadores",
+        "analisar-concorrencia",
+        "atualizar-estrategia-de-growth",
+        "atualizar-plano-anual-growth",
+        "criar-estrategia-de-growth",
+        "criar-oferta-irresistivel",
+        "criar-promocao-comercial",
+        "executar-campanha-whatsapp",
+        "identificar-oportunidades-receita",
+        "planejar-growth-revops",
+        "projetar-meta-semanal"
       ]
     },
     "Marina": {
@@ -417,7 +737,14 @@
         "documentar-processo",
         "encontrar-horarios-google-calendar",
         "preparar-resposta-gmail",
-        "analisar-treinamento-gravado"
+        "analisar-treinamento-gravado",
+        "coordenar-movimentacao-de-pessoas",
+        "montar-avaliacao-nine-box",
+        "montar-pdi-de-lideranca",
+        "pesquisar-perfis-disc-mbti",
+        "preparar-feedback-qoica",
+        "preparar-reuniao",
+        "replanejar-meta-em-risco"
       ],
       "plugins": [
         "calendar",
@@ -431,6 +758,14 @@
         "docusign",
         "outlook-calendar",
         "teams"
+      ],
+      "primary_methods": [
+        "analisar-treinamento-gravado",
+        "coordenar-movimentacao-de-pessoas",
+        "montar-avaliacao-nine-box",
+        "montar-pdi-de-lideranca",
+        "pesquisar-perfis-disc-mbti",
+        "preparar-feedback-qoica"
       ]
     },
     "Caio": {
@@ -453,7 +788,13 @@
       "methods": [
         "documentar-processo",
         "extrair-acoes-reuniao-tactiq",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "conduzir-implantacao-de-servico",
+        "conectar-crm",
+        "configurar-central-omnichannel",
+        "liberar-acesso-produto",
+        "planejar-integracao-ferramentas",
+        "revogar-acesso-produto"
       ],
       "plugins": [
         "tactiq",
@@ -468,6 +809,11 @@
         "jira-sm",
         "notion",
         "teams"
+      ],
+      "primary_methods": [
+        "conduzir-implantacao-de-servico",
+        "liberar-acesso-produto",
+        "revogar-acesso-produto"
       ]
     },
     "Clara": {
@@ -496,7 +842,23 @@
         "criar-automacao",
         "encontrar-horarios-google-calendar",
         "preparar-resposta-gmail",
-        "documentar-processo-por-video"
+        "documentar-processo-por-video",
+        "investigar-empresa",
+        "revisar-propostas-de-memoria",
+        "otimizar-decisoes-projeto",
+        "ativar-operacao-autonoma",
+        "atualizar-automacao",
+        "atualizar-manual-de-operacoes",
+        "atualizar-memoria-empresa",
+        "conduzir-implantacao-de-servico",
+        "configurar-autonomia-agentes",
+        "configurar-central-omnichannel",
+        "criar-manual-de-operacoes",
+        "criar-memoria-empresa",
+        "executar-ciclo-gestao-diario",
+        "organizar-dia-de-trabalho",
+        "otimizar-contexto-projeto",
+        "resumir-tarefas"
       ],
       "plugins": [
         "calendar",
@@ -513,6 +875,27 @@
         "notion",
         "asana",
         "slack"
+      ],
+      "primary_methods": [
+        "documentar-processo",
+        "preparar-reuniao",
+        "criar-automacao",
+        "encontrar-horarios-google-calendar",
+        "documentar-processo-por-video",
+        "investigar-empresa",
+        "revisar-propostas-de-memoria",
+        "otimizar-decisoes-projeto",
+        "ativar-operacao-autonoma",
+        "atualizar-automacao",
+        "atualizar-manual-de-operacoes",
+        "atualizar-memoria-empresa",
+        "configurar-autonomia-agentes",
+        "configurar-central-omnichannel",
+        "criar-manual-de-operacoes",
+        "criar-memoria-empresa",
+        "executar-ciclo-gestao-diario",
+        "organizar-dia-de-trabalho",
+        "resumir-tarefas"
       ]
     },
     "Lia": {
@@ -538,7 +921,25 @@
         "preparar-reuniao",
         "preparar-notas-de-versao",
         "extrair-acoes-reuniao-tactiq",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "sintetizar-conhecimento-empresa",
+        "otimizar-contexto-projeto",
+        "atualizar-apresentacao-executiva",
+        "atualizar-documento",
+        "atualizar-manual-de-operacoes",
+        "atualizar-skill",
+        "auditar-tokens-instrucoes",
+        "corrigir-codificacao-texto",
+        "criar-apresentacao-executiva",
+        "criar-manual-de-operacoes",
+        "criar-memoria-empresa",
+        "criar-relatorio",
+        "criar-skill",
+        "documentar-processo-por-video",
+        "otimizar-decisoes-projeto",
+        "otimizar-instrucoes-pt-br",
+        "preparar-email",
+        "revisar-propostas-de-memoria"
       ],
       "plugins": [
         "tactiq",
@@ -552,6 +953,25 @@
         "notion",
         "atlassian",
         "dropbox"
+      ],
+      "primary_methods": [
+        "criar-documento",
+        "atualizar-relatorio",
+        "preparar-notas-de-versao",
+        "extrair-acoes-reuniao-tactiq",
+        "localizar-briefing-google-drive",
+        "sintetizar-conhecimento-empresa",
+        "otimizar-contexto-projeto",
+        "atualizar-apresentacao-executiva",
+        "atualizar-documento",
+        "atualizar-skill",
+        "auditar-tokens-instrucoes",
+        "corrigir-codificacao-texto",
+        "criar-apresentacao-executiva",
+        "criar-relatorio",
+        "criar-skill",
+        "otimizar-instrucoes-pt-br",
+        "preparar-email"
       ]
     },
     "Maia": {
@@ -574,7 +994,17 @@
       "methods": [
         "priorizar-carteira",
         "preparar-resposta-gmail",
-        "encontrar-horarios-google-calendar"
+        "encontrar-horarios-google-calendar",
+        "avaliar-saude-da-conta",
+        "criar-automacao-pos-compra",
+        "criar-automacao-reativacao",
+        "criar-programa-indicacao",
+        "gerenciar-expansao-receita",
+        "gerenciar-programa-indicacao",
+        "liberar-acesso-produto",
+        "resolver-solicitacao-pos-venda",
+        "responder-duvida-produto",
+        "transformar-conversas-em-melhorias"
       ],
       "plugins": [
         "gmail",
@@ -589,6 +1019,15 @@
         "jira-sm",
         "hubspot",
         "outlook-calendar"
+      ],
+      "primary_methods": [
+        "priorizar-carteira",
+        "avaliar-saude-da-conta",
+        "criar-automacao-pos-compra",
+        "criar-automacao-reativacao",
+        "gerenciar-expansao-receita",
+        "resolver-solicitacao-pos-venda",
+        "transformar-conversas-em-melhorias"
       ]
     },
     "Nina": {
@@ -612,7 +1051,19 @@
         "triar-caixa-omnichannel",
         "preparar-resposta-gmail",
         "localizar-briefing-google-drive",
-        "analisar-atendimento-gravado"
+        "analisar-atendimento-gravado",
+        "atender-cliente-email",
+        "atender-cliente-whatsapp",
+        "conduzir-chamado-ate-resolucao",
+        "configurar-central-omnichannel",
+        "consultar-status-template-whatsapp",
+        "criar-template-whatsapp",
+        "diagnosticar-cobranca-e-acesso",
+        "monitorar-qualidade-whatsapp",
+        "reportar-erro-zaip",
+        "responder-duvida-produto",
+        "transferir-atendimento-humano",
+        "transformar-conversas-em-melhorias"
       ],
       "plugins": [
         "gmail",
@@ -627,6 +1078,20 @@
         "notion",
         "icloud-mail",
         "slack"
+      ],
+      "primary_methods": [
+        "triar-caixa-omnichannel",
+        "preparar-resposta-gmail",
+        "analisar-atendimento-gravado",
+        "atender-cliente-email",
+        "atender-cliente-whatsapp",
+        "conduzir-chamado-ate-resolucao",
+        "consultar-status-template-whatsapp",
+        "criar-template-whatsapp",
+        "monitorar-qualidade-whatsapp",
+        "reportar-erro-zaip",
+        "responder-duvida-produto",
+        "transferir-atendimento-humano"
       ]
     },
     "Gui": {
@@ -652,7 +1117,17 @@
         "checar-deploy-producao",
         "preparar-notas-de-versao",
         "revisar-pr-github",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "testar-regressao",
+        "testar-pos-deploy",
+        "avaliar-qualidade-ia",
+        "auditar-orquestracao-agentes",
+        "auditar-resultado-operacao-autonoma",
+        "auditar-sobreposicao-skills",
+        "avaliar-qualidade-conversa",
+        "planejar-testes",
+        "revisar-testes-agente-elevenlabs",
+        "validar-instalacao-zaip-aios"
       ],
       "plugins": [
         "github",
@@ -666,6 +1141,15 @@
         "linear",
         "jira-sm",
         "atlassian"
+      ],
+      "primary_methods": [
+        "executar-qa-entrega",
+        "testar-regressao",
+        "testar-pos-deploy",
+        "avaliar-qualidade-ia",
+        "auditar-orquestracao-agentes",
+        "auditar-sobreposicao-skills",
+        "validar-instalacao-zaip-aios"
       ]
     },
     "Paula": {
@@ -693,7 +1177,16 @@
         "revisar-pr-github",
         "investigar-qualidade-com-data",
         "investigar-bug-por-video",
-        "auditar-processo-gravado"
+        "auditar-processo-gravado",
+        "auditar-orquestracao-agentes",
+        "auditar-resultado-operacao-autonoma",
+        "auditar-sobreposicao-skills",
+        "avaliar-qualidade-conversa",
+        "montar-diagrama-de-ishikawa",
+        "revisar-testes-agente-elevenlabs",
+        "testar-pos-deploy",
+        "testar-regressao",
+        "validar-instalacao-zaip-aios"
       ],
       "plugins": [
         "github",
@@ -707,6 +1200,14 @@
         "notion",
         "dropbox",
         "clickup"
+      ],
+      "primary_methods": [
+        "investigar-bug-por-video",
+        "auditar-processo-gravado",
+        "auditar-resultado-operacao-autonoma",
+        "avaliar-qualidade-conversa",
+        "montar-diagrama-de-ishikawa",
+        "revisar-testes-agente-elevenlabs"
       ]
     },
     "Manu": {
@@ -732,7 +1233,14 @@
         "planejar-mudanca",
         "triar-caixa-omnichannel",
         "localizar-briefing-google-drive",
-        "especificar-tela-figma"
+        "especificar-tela-figma",
+        "atualizar-brief-de-produto",
+        "criar-brief-de-produto",
+        "desenvolver-alternativas-monetizacao",
+        "identificar-oportunidade-produto",
+        "montar-canvas-proposta-de-valor",
+        "montar-mvp-canvas",
+        "priorizar-melhoria-produto"
       ],
       "plugins": [
         "drive",
@@ -755,6 +1263,12 @@
         "amplitude",
         "asana",
         "atlassian"
+      ],
+      "primary_methods": [
+        "planejar-mudanca",
+        "desenvolver-alternativas-monetizacao",
+        "identificar-oportunidade-produto",
+        "priorizar-melhoria-produto"
       ]
     },
     "Bia": {
@@ -781,7 +1295,17 @@
         "preparar-reuniao",
         "extrair-acoes-reuniao-tactiq",
         "especificar-tela-figma",
-        "analisar-demonstracao-produto"
+        "analisar-demonstracao-produto",
+        "analisar-feedback-clientes",
+        "atualizar-brief-de-produto",
+        "identificar-oportunidade-produto",
+        "montar-canvas-da-validacao",
+        "montar-canvas-proposta-de-valor",
+        "montar-lean-canvas",
+        "montar-mvp-canvas",
+        "montar-pm-canvas",
+        "priorizar-melhoria-produto",
+        "transformar-conversas-em-melhorias"
       ],
       "plugins": [
         "tactiq",
@@ -796,6 +1320,16 @@
         "linear",
         "amplitude",
         "atlassian"
+      ],
+      "primary_methods": [
+        "criar-brief-de-produto",
+        "analisar-demonstracao-produto",
+        "atualizar-brief-de-produto",
+        "montar-canvas-da-validacao",
+        "montar-canvas-proposta-de-valor",
+        "montar-lean-canvas",
+        "montar-mvp-canvas",
+        "montar-pm-canvas"
       ]
     },
     "Robert": {
@@ -822,7 +1356,12 @@
         "aplicar-identidade-de-marca",
         "criar-ensaio-fotografico",
         "revisar-apresentacao-canva",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "criar-ia-gestora-de-marca",
+        "atualizar-ensaio-fotografico",
+        "atualizar-imagem",
+        "atualizar-plataforma-de-marca",
+        "criar-imagem"
       ],
       "plugins": [
         "canva",
@@ -836,6 +1375,14 @@
         "notion",
         "dropbox",
         "higgsfield"
+      ],
+      "primary_methods": [
+        "criar-plataforma-de-marca",
+        "criar-brandbook",
+        "atualizar-brandbook",
+        "criar-ensaio-fotografico",
+        "criar-ia-gestora-de-marca",
+        "atualizar-plataforma-de-marca"
       ]
     },
     "Lara": {
@@ -865,7 +1412,18 @@
         "atualizar-brandbook",
         "criar-guia-de-design",
         "revisar-apresentacao-canva",
-        "revisar-video-publicitario"
+        "revisar-video-publicitario",
+        "diagramar-brandbook",
+        "criar-mockups-de-marca",
+        "atualizar-criativo-anuncio-instagram",
+        "atualizar-ensaio-fotografico",
+        "atualizar-imagem",
+        "atualizar-plataforma-de-marca",
+        "criar-criativo-anuncio-instagram",
+        "criar-ensaio-fotografico",
+        "criar-imagem",
+        "criar-imagem-produto-higgsfield",
+        "criar-storyboard-video"
       ],
       "plugins": [
         "canva"
@@ -876,6 +1434,21 @@
       ],
       "suggestions": [
         "dropbox"
+      ],
+      "primary_methods": [
+        "criar-kit-de-marca",
+        "aplicar-identidade-de-marca",
+        "revisar-apresentacao-canva",
+        "revisar-video-publicitario",
+        "diagramar-brandbook",
+        "criar-mockups-de-marca",
+        "atualizar-criativo-anuncio-instagram",
+        "atualizar-ensaio-fotografico",
+        "atualizar-imagem",
+        "criar-criativo-anuncio-instagram",
+        "criar-imagem",
+        "criar-imagem-produto-higgsfield",
+        "criar-storyboard-video"
       ]
     },
     "Elisa": {
@@ -902,7 +1475,9 @@
         "criar-guia-de-design",
         "organizar-design-system",
         "especificar-tela-figma",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "atualizar-guia-de-design",
+        "design-system-maker"
       ],
       "plugins": [
         "figma",
@@ -917,6 +1492,16 @@
         "amplitude",
         "notion",
         "dropbox"
+      ],
+      "primary_methods": [
+        "redesenhar-interface",
+        "criar-guia-de-design-system",
+        "atualizar-guia-de-design-system",
+        "criar-guia-de-design",
+        "organizar-design-system",
+        "especificar-tela-figma",
+        "atualizar-guia-de-design",
+        "design-system-maker"
       ]
     },
     "Ravi": {
@@ -946,7 +1531,11 @@
         "sintetizar-entrevistas",
         "criar-brief-de-produto",
         "criar-relatorio",
-        "analisar-jornada-gravada"
+        "analisar-jornada-gravada",
+        "analisar-feedback-clientes",
+        "identificar-oportunidade-produto",
+        "montar-mapa-da-empatia",
+        "priorizar-melhoria-produto"
       ],
       "plugins": [
         "figma",
@@ -958,6 +1547,14 @@
       ],
       "suggestions": [
         "atlassian"
+      ],
+      "primary_methods": [
+        "planejar-entrevista-de-produto",
+        "testar-usabilidade-prototipo",
+        "sintetizar-entrevistas",
+        "analisar-jornada-gravada",
+        "analisar-feedback-clientes",
+        "montar-mapa-da-empatia"
       ]
     },
     "Hugo": {
@@ -981,7 +1578,15 @@
         "planejar-mensuracao",
         "checar-tagueamento-ga4",
         "medir-conversoes-google-ads",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "checar-pixel-meta",
+        "conectar-ga4",
+        "conectar-google-ads",
+        "conectar-meta-ads",
+        "configurar-ga4",
+        "configurar-gtm",
+        "medir-conversoes-meta",
+        "validar-tracking-ponta-a-ponta"
       ],
       "plugins": [
         "google-ads",
@@ -995,6 +1600,16 @@
         "amplitude",
         "bigquery",
         "shopify"
+      ],
+      "primary_methods": [
+        "planejar-mensuracao",
+        "checar-tagueamento-ga4",
+        "medir-conversoes-google-ads",
+        "conectar-ga4",
+        "configurar-ga4",
+        "configurar-gtm",
+        "medir-conversoes-meta",
+        "validar-tracking-ponta-a-ponta"
       ]
     },
     "Mel": {
@@ -1024,7 +1639,14 @@
         "analisar-funil",
         "planejar-mensuracao",
         "criar-plano-testes-ab",
-        "ler-teste-ab"
+        "ler-teste-ab",
+        "consolidar-aprendizado-experimento",
+        "criar-automacao-boas-vindas",
+        "criar-automacao-carrinho-abandonado",
+        "identificar-oportunidade-produto",
+        "montar-canvas-proposta-de-valor",
+        "personalizar-jornada-conversao",
+        "transformar-conversas-em-melhorias"
       ],
       "plugins": [
         "data"
@@ -1034,6 +1656,13 @@
       ],
       "suggestions": [
         "amplitude"
+      ],
+      "primary_methods": [
+        "definir-marco-de-ativacao",
+        "analisar-retencao-por-coorte",
+        "criar-automacao-boas-vindas",
+        "criar-automacao-carrinho-abandonado",
+        "personalizar-jornada-conversao"
       ]
     },
     "Rafa": {
@@ -1064,7 +1693,21 @@
         "conferir-rota-worker-cloudflare",
         "documentar-api-swagger",
         "criar-mcp-remoto",
-        "criar-mcp-plugin-openai"
+        "criar-mcp-plugin-openai",
+        "atualizar-guia-de-arquitetura",
+        "atualizar-guia-de-stack",
+        "atualizar-mcp-local",
+        "atualizar-plugin",
+        "auditar-arquitetura-projeto",
+        "consultar-documentacao-tecnica",
+        "criar-guia-de-arquitetura",
+        "criar-modulo",
+        "criar-plugin-zaip",
+        "entender-projeto",
+        "integrar-entrega-externa",
+        "preparar-projeto-externo",
+        "validar-contratos-modulos",
+        "validar-isolamento-modulo"
       ],
       "plugins": [
         "github",
@@ -1085,6 +1728,23 @@
         "linear",
         "atlassian",
         "slack"
+      ],
+      "primary_methods": [
+        "desenhar-arquitetura",
+        "criar-guia-de-stack",
+        "criar-mcp-local",
+        "criar-plugin",
+        "documentar-api-swagger",
+        "criar-mcp-remoto",
+        "criar-mcp-plugin-openai",
+        "atualizar-guia-de-arquitetura",
+        "atualizar-guia-de-stack",
+        "atualizar-mcp-local",
+        "atualizar-plugin",
+        "consultar-documentacao-tecnica",
+        "criar-guia-de-arquitetura",
+        "criar-plugin-zaip",
+        "entender-projeto"
       ]
     },
     "Nanda": {
@@ -1110,7 +1770,17 @@
         "revisar-prontidao-site",
         "planejar-testes",
         "revisar-pr-github",
-        "especificar-tela-figma"
+        "especificar-tela-figma",
+        "revisar-entrega-externa",
+        "auditar-arquitetura-projeto",
+        "validar-isolamento-modulo",
+        "validar-contratos-modulos",
+        "diagnosticar-performance-aplicacao",
+        "instrumentar-aplicacao",
+        "investigar-problema",
+        "refatorar-projeto",
+        "separar-comandos-consultas",
+        "validar-seguranca-release"
       ],
       "plugins": [
         "github",
@@ -1123,6 +1793,18 @@
         "sentry",
         "linear",
         "atlassian"
+      ],
+      "primary_methods": [
+        "revisar-entrega",
+        "revisar-prontidao-site",
+        "planejar-testes",
+        "revisar-pr-github",
+        "revisar-entrega-externa",
+        "auditar-arquitetura-projeto",
+        "validar-isolamento-modulo",
+        "validar-contratos-modulos",
+        "diagnosticar-performance-aplicacao",
+        "investigar-problema"
       ]
     },
     "Doug": {
@@ -1148,7 +1830,11 @@
         "melhorar-formulario-lp",
         "otimizar-performance-web",
         "especificar-tela-figma",
-        "revisar-pr-github"
+        "revisar-pr-github",
+        "criar-landing-page",
+        "criar-lp-com-template-padrao",
+        "design-system-maker",
+        "otimizar-imagens"
       ],
       "plugins": [
         "figma",
@@ -1162,6 +1848,12 @@
         "sentry",
         "linear",
         "clickup"
+      ],
+      "primary_methods": [
+        "desenvolver-frontend",
+        "melhorar-formulario-lp",
+        "otimizar-performance-web",
+        "otimizar-imagens"
       ]
     },
     "Jonny": {
@@ -1188,7 +1880,12 @@
         "checar-pixel-meta",
         "checar-deploy-producao",
         "conferir-rota-worker-cloudflare",
-        "revisar-pr-github"
+        "revisar-pr-github",
+        "atualizar-landing-page",
+        "auditar-seo",
+        "criar-lp-com-template-padrao",
+        "otimizar-conversao-lp",
+        "otimizar-imagens"
       ],
       "plugins": [
         "cloudflare",
@@ -1203,6 +1900,14 @@
         "sentry",
         "amplitude",
         "shopify"
+      ],
+      "primary_methods": [
+        "criar-landing-page",
+        "otimizar-site",
+        "checar-pixel-meta",
+        "atualizar-landing-page",
+        "auditar-seo",
+        "criar-lp-com-template-padrao"
       ]
     },
     "Leo": {
@@ -1228,7 +1933,23 @@
         "refatorar-projeto",
         "executar-qa-entrega",
         "revisar-pr-github",
-        "diagnosticar-saude-supabase"
+        "diagnosticar-saude-supabase",
+        "preparar-projeto-externo",
+        "integrar-entrega-externa",
+        "iniciar-projeto-software",
+        "criar-modulo",
+        "atualizar-api-http",
+        "atualizar-plugins-usados",
+        "configurar-github",
+        "criar-api-http",
+        "criar-plugin-kommo-crm",
+        "definir-cache",
+        "deploy-github",
+        "implementar-uploads",
+        "instalar-plugins-do-projeto",
+        "operar-com-dot",
+        "preparar-ambiente-dev",
+        "preparar-pipeline-github"
       ],
       "plugins": [
         "github",
@@ -1243,6 +1964,21 @@
         "sentry",
         "linear",
         "atlassian"
+      ],
+      "primary_methods": [
+        "implementar-backend",
+        "preparar-projeto-externo",
+        "integrar-entrega-externa",
+        "iniciar-projeto-software",
+        "criar-modulo",
+        "atualizar-plugins-usados",
+        "configurar-github",
+        "criar-plugin-kommo-crm",
+        "deploy-github",
+        "implementar-uploads",
+        "instalar-plugins-do-projeto",
+        "operar-com-dot",
+        "preparar-ambiente-dev"
       ]
     },
     "Tati": {
@@ -1268,7 +2004,14 @@
         "atualizar-dependencias",
         "migrar-banco",
         "revisar-pr-github",
-        "diagnosticar-saude-supabase"
+        "diagnosticar-saude-supabase",
+        "mapear-dependencias-codigo",
+        "modularizar-funcionalidade",
+        "auditar-arquitetura-projeto",
+        "criar-modulo",
+        "preparar-projeto-externo",
+        "separar-comandos-consultas",
+        "validar-isolamento-modulo"
       ],
       "plugins": [
         "github",
@@ -1281,6 +2024,14 @@
         "linear",
         "sentry",
         "atlassian"
+      ],
+      "primary_methods": [
+        "refatorar-projeto",
+        "atualizar-dependencias",
+        "migrar-banco",
+        "mapear-dependencias-codigo",
+        "modularizar-funcionalidade",
+        "separar-comandos-consultas"
       ]
     },
     "Dan": {
@@ -1314,7 +2065,23 @@
         "checar-disponibilidade-kuma",
         "configurar-acesso-grafana",
         "consultar-metricas-grafana",
-        "testar-capacidade-servidor"
+        "testar-capacidade-servidor",
+        "integrar-aplicacao-infra-compartilhada",
+        "planejar-reversao-release",
+        "analisar-incidente-producao",
+        "auditar-cobertura-grafana",
+        "configurar-bull-board",
+        "configurar-dominios-da-stack",
+        "diagnosticar-performance-aplicacao",
+        "ensaiar-restauracao-da-stack",
+        "instalar-stack-1-vps",
+        "instalar-stack-2-vps",
+        "instrumentar-aplicacao",
+        "monitorar-custo-operacional-ia",
+        "promover-vps-de-contingencia",
+        "proteger-stack-1-vps",
+        "proteger-stack-2-vps",
+        "resumir-consumo-servidor"
       ],
       "plugins": [
         "cloudflare",
@@ -1327,6 +2094,36 @@
         "jira-sm",
         "sentry",
         "slack"
+      ],
+      "primary_methods": [
+        "monitorar-infraestrutura",
+        "planejar-infraestrutura",
+        "preparar-container",
+        "preparar-cloudflare",
+        "checar-deploy-producao",
+        "planejar-recuperacao",
+        "conferir-rota-worker-cloudflare",
+        "preparar-pipeline-github",
+        "reconciliar-infra-terraform",
+        "checkup-infra",
+        "checar-disponibilidade-kuma",
+        "configurar-acesso-grafana",
+        "consultar-metricas-grafana",
+        "testar-capacidade-servidor",
+        "integrar-aplicacao-infra-compartilhada",
+        "planejar-reversao-release",
+        "analisar-incidente-producao",
+        "auditar-cobertura-grafana",
+        "configurar-bull-board",
+        "configurar-dominios-da-stack",
+        "ensaiar-restauracao-da-stack",
+        "instalar-stack-1-vps",
+        "instalar-stack-2-vps",
+        "instrumentar-aplicacao",
+        "promover-vps-de-contingencia",
+        "proteger-stack-1-vps",
+        "proteger-stack-2-vps",
+        "resumir-consumo-servidor"
       ]
     },
     "Luiz": {
@@ -1352,7 +2149,15 @@
         "isolar-acesso-por-conta",
         "gerir-segredos",
         "revisar-pr-github",
-        "diagnosticar-saude-supabase"
+        "diagnosticar-saude-supabase",
+        "validar-projeto-externo",
+        "validar-seguranca-release",
+        "validar-permissoes-produto",
+        "auditar-automacoes",
+        "configurar-autonomia-agentes",
+        "liberar-acesso-produto",
+        "revogar-acesso-produto",
+        "triar-achados-daybreak"
       ],
       "plugins": [
         "github",
@@ -1365,6 +2170,16 @@
         "jira-sm",
         "notion",
         "teams"
+      ],
+      "primary_methods": [
+        "auditar-seguranca-repositorio",
+        "revisar-seguranca-aplicacao",
+        "isolar-acesso-por-conta",
+        "gerir-segredos",
+        "validar-projeto-externo",
+        "validar-seguranca-release",
+        "validar-permissoes-produto",
+        "triar-achados-daybreak"
       ]
     },
     "Danilo": {
@@ -1396,7 +2211,27 @@
         "diagnosticar-saude-supabase",
         "revisar-pr-github",
         "investigar-qualidade-com-data",
-        "processar-filas"
+        "processar-filas",
+        "auditar-automacoes",
+        "conectar-crm",
+        "conectar-email",
+        "conectar-facebook-messenger",
+        "conectar-hotmart",
+        "conectar-instagram",
+        "conectar-servico-api-mcp",
+        "conectar-whatsapp-cloud-api",
+        "conectar-youtube",
+        "configurar-kommo-pelo-navegador",
+        "consultar-status-template-whatsapp",
+        "criar-automacao-comentario-conversao",
+        "criar-template-whatsapp",
+        "gerenciar-assinatura-cliente",
+        "liberar-acesso-produto",
+        "monitorar-qualidade-whatsapp",
+        "planejar-integracao-ferramentas",
+        "revisar-integracao-meta",
+        "sincronizar-lead-crm",
+        "submeter-template-aprovacao-meta"
       ],
       "plugins": [
         "github",
@@ -1412,6 +2247,26 @@
         "supermetrics",
         "hubspot",
         "shopify"
+      ],
+      "primary_methods": [
+        "integrar-apis-webhooks",
+        "avaliar-prontidao-aplicacao",
+        "processar-filas",
+        "auditar-automacoes",
+        "conectar-crm",
+        "conectar-email",
+        "conectar-facebook-messenger",
+        "conectar-hotmart",
+        "conectar-instagram",
+        "conectar-servico-api-mcp",
+        "conectar-whatsapp-cloud-api",
+        "conectar-youtube",
+        "configurar-kommo-pelo-navegador",
+        "criar-automacao-comentario-conversao",
+        "planejar-integracao-ferramentas",
+        "revisar-integracao-meta",
+        "sincronizar-lead-crm",
+        "submeter-template-aprovacao-meta"
       ]
     },
     "Will": {
@@ -1444,7 +2299,11 @@
         "diagnosticar-saude-supabase",
         "revisar-pr-github",
         "modelar-dados",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "validar-migracao-banco",
+        "auditar-fronteiras-dados",
+        "configurar-supabase-por-ambiente",
+        "definir-cache"
       ],
       "plugins": [
         "supabase",
@@ -1459,6 +2318,16 @@
         "bigquery",
         "linear",
         "atlassian"
+      ],
+      "primary_methods": [
+        "criar-api-http",
+        "atualizar-api-http",
+        "diagnosticar-saude-supabase",
+        "modelar-dados",
+        "validar-migracao-banco",
+        "auditar-fronteiras-dados",
+        "configurar-supabase-por-ambiente",
+        "definir-cache"
       ]
     },
     "John": {
@@ -1482,7 +2351,19 @@
         "criar-previsao-receita",
         "analisar-dados",
         "conciliar-faturas-stripe",
-        "investigar-qualidade-com-data"
+        "investigar-qualidade-com-data",
+        "estimar-folego-e-necessidade-de-capital",
+        "atualizar-previsao-receita",
+        "avaliar-rentabilidade-operacao",
+        "avaliar-viabilidade-promocao",
+        "calcular-lucro-por-canal",
+        "calcular-margem-contribuicao",
+        "calcular-roas-equilibrio",
+        "distribuir-orcamento-departamentos",
+        "elaborar-dre-gerencial",
+        "identificar-desvios-financeiros",
+        "monitorar-custo-operacional-ia",
+        "projetar-caixa-e-cenarios"
       ],
       "plugins": [
         "stripe",
@@ -1498,6 +2379,21 @@
         "asaas",
         "shopify",
         "teams"
+      ],
+      "primary_methods": [
+        "criar-previsao-receita",
+        "estimar-folego-e-necessidade-de-capital",
+        "atualizar-previsao-receita",
+        "avaliar-rentabilidade-operacao",
+        "avaliar-viabilidade-promocao",
+        "calcular-lucro-por-canal",
+        "calcular-margem-contribuicao",
+        "calcular-roas-equilibrio",
+        "distribuir-orcamento-departamentos",
+        "elaborar-dre-gerencial",
+        "identificar-desvios-financeiros",
+        "monitorar-custo-operacional-ia",
+        "projetar-caixa-e-cenarios"
       ]
     },
     "Dave": {
@@ -1523,7 +2419,20 @@
         "extrair-acoes-reuniao-tactiq",
         "localizar-briefing-google-drive",
         "encontrar-horarios-google-calendar",
-        "analisar-pitch-gravado"
+        "analisar-pitch-gravado",
+        "analisar-swot",
+        "aplicar-effectuation",
+        "ativar-operacao-autonoma",
+        "atualizar-estrategia-de-growth",
+        "criar-estrategia-de-growth",
+        "definir-metas-empresariais",
+        "desdobrar-metas-semanais",
+        "distribuir-orcamento-departamentos",
+        "executar-reuniao-semanal-diretoria",
+        "identificar-gargalo-negocio",
+        "montar-alpa-canvas",
+        "montar-business-model-canvas",
+        "replanejar-meta-em-risco"
       ],
       "plugins": [
         "tactiq",
@@ -1541,6 +2450,20 @@
         "pipedrive",
         "teams",
         "icloud-calendar"
+      ],
+      "primary_methods": [
+        "apoiar-decisao",
+        "coordenar-trabalho",
+        "analisar-pitch-gravado",
+        "analisar-swot",
+        "aplicar-effectuation",
+        "definir-metas-empresariais",
+        "desdobrar-metas-semanais",
+        "executar-reuniao-semanal-diretoria",
+        "identificar-gargalo-negocio",
+        "montar-alpa-canvas",
+        "montar-business-model-canvas",
+        "replanejar-meta-em-risco"
       ]
     },
     "Ivo": {
@@ -1563,7 +2486,16 @@
       "methods": [
         "conciliar-faturas-stripe",
         "criar-relatorio",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "acompanhar-fluxo-de-caixa",
+        "apurar-receita-diaria",
+        "conciliar-movimentacoes-financeiras",
+        "confirmar-pagamento",
+        "elaborar-dre-gerencial",
+        "preparar-faturamento-de-servicos",
+        "processar-reembolso-autorizado",
+        "projetar-caixa-e-cenarios",
+        "recuperar-pagamento-pendente"
       ],
       "plugins": [
         "stripe",
@@ -1578,6 +2510,16 @@
         "asaas",
         "shopify",
         "todoist"
+      ],
+      "primary_methods": [
+        "conciliar-faturas-stripe",
+        "acompanhar-fluxo-de-caixa",
+        "apurar-receita-diaria",
+        "conciliar-movimentacoes-financeiras",
+        "confirmar-pagamento",
+        "preparar-faturamento-de-servicos",
+        "processar-reembolso-autorizado",
+        "recuperar-pagamento-pendente"
       ]
     },
     "Cora": {
@@ -1600,7 +2542,12 @@
       "methods": [
         "conciliar-faturas-stripe",
         "sincronizar-documentos",
-        "localizar-briefing-google-drive"
+        "localizar-briefing-google-drive",
+        "cruzar-vendas-competencia-e-caixa",
+        "apurar-receita-diaria",
+        "conciliar-movimentacoes-financeiras",
+        "elaborar-dre-gerencial",
+        "preparar-fechamento-contabil"
       ],
       "plugins": [
         "stripe",
@@ -1612,6 +2559,11 @@
       "suggestions": [
         "omie",
         "dropbox"
+      ],
+      "primary_methods": [
+        "sincronizar-documentos",
+        "cruzar-vendas-competencia-e-caixa",
+        "preparar-fechamento-contabil"
       ]
     },
     "Helena": {
@@ -1634,7 +2586,10 @@
       "methods": [
         "documentar-processo",
         "localizar-briefing-google-drive",
-        "preparar-resposta-gmail"
+        "preparar-resposta-gmail",
+        "gerenciar-consentimento-comunicacao",
+        "revisar-contrato-comercial",
+        "validar-elegibilidade-contato"
       ],
       "plugins": [
         "drive",
@@ -1649,6 +2604,9 @@
         "notion",
         "dropbox",
         "icloud-mail"
+      ],
+      "primary_methods": [
+        "revisar-contrato-comercial"
       ]
     },
     "Renata": {
@@ -1674,7 +2632,14 @@
         "revisar-seguranca-aplicacao",
         "documentar-processo",
         "localizar-briefing-google-drive",
-        "extrair-acoes-reuniao-tactiq"
+        "extrair-acoes-reuniao-tactiq",
+        "ativar-operacao-autonoma",
+        "controlar-frequencia-contato",
+        "executar-campanha-whatsapp",
+        "gerenciar-consentimento-comunicacao",
+        "planejar-outbound-whatsapp",
+        "submeter-template-aprovacao-meta",
+        "validar-elegibilidade-contato"
       ],
       "plugins": [
         "drive",
@@ -1689,6 +2654,12 @@
         "notion",
         "asana",
         "dropbox"
+      ],
+      "primary_methods": [
+        "criar-matriz-de-governanca",
+        "atualizar-matriz-de-governanca",
+        "gerenciar-consentimento-comunicacao",
+        "validar-elegibilidade-contato"
       ]
     },
     "Vera": {
@@ -1711,7 +2682,18 @@
       "methods": [
         "conciliar-faturas-stripe",
         "integrar-apis-webhooks",
-        "diagnosticar-saude-supabase"
+        "diagnosticar-saude-supabase",
+        "validar-consumo-cobranca",
+        "conectar-asaas",
+        "conectar-stripe",
+        "confirmar-pagamento",
+        "diagnosticar-cobranca-e-acesso",
+        "gerar-checkout-personalizado",
+        "gerenciar-assinatura-cliente",
+        "liberar-acesso-produto",
+        "processar-reembolso-autorizado",
+        "recuperar-pagamento-pendente",
+        "revogar-acesso-produto"
       ],
       "plugins": [
         "stripe",
@@ -1725,6 +2707,14 @@
         "asaas",
         "omie",
         "shopify"
+      ],
+      "primary_methods": [
+        "validar-consumo-cobranca",
+        "conectar-asaas",
+        "conectar-stripe",
+        "diagnosticar-cobranca-e-acesso",
+        "gerar-checkout-personalizado",
+        "gerenciar-assinatura-cliente"
       ]
     }
   },
@@ -1751,6 +2741,30 @@
     "squad-gestao-payments-billing": "Payments and billing"
   },
   "methods": {
+    "auditar-arquitetura-projeto": [
+      "Auditar a arquitetura e as pastas do projeto",
+      "Audit project architecture and folders"
+    ],
+    "iniciar-projeto-software": [
+      "Iniciar um projeto de software na stack da equipe",
+      "Start a software project with the team's stack"
+    ],
+    "criar-modulo": [
+      "Criar um módulo de negócio com contratos e testes",
+      "Create a business module with contracts and tests"
+    ],
+    "mapear-dependencias-codigo": [
+      "Mapear dependências e consumidores do código",
+      "Map code dependencies and consumers"
+    ],
+    "modularizar-funcionalidade": [
+      "Modularizar uma funcionalidade existente por etapas",
+      "Modularize an existing feature in stages"
+    ],
+    "validar-isolamento-modulo": [
+      "Validar o funcionamento isolado de um módulo",
+      "Validate a module in isolation"
+    ],
     "analisar-atendimento-gravado": [
       "Analisar atendimento gravado",
       "Review a recorded service interaction"
@@ -2290,6 +3304,1210 @@
     "triar-caixa-omnichannel": [
       "Triar atendimento omnichannel",
       "Triage support requests across channels"
+    ],
+    "preparar-projeto-externo": [
+      "Preparar um projeto isolado para desenvolvimento externo com IA",
+      "Prepare an isolated project for external AI development"
+    ],
+    "validar-projeto-externo": [
+      "Validar a cópia antes de compartilhar o projeto externo",
+      "Validate the project before external sharing"
+    ],
+    "revisar-entrega-externa": [
+      "Revisar a entrega externa em relação à base fornecida",
+      "Review an external delivery against its baseline"
+    ],
+    "integrar-entrega-externa": [
+      "Integrar uma entrega externa em uma branch interna",
+      "Integrate an external delivery on an internal branch"
+    ],
+    "integrar-aplicacao-infra-compartilhada": [
+      "Integrar aplicação à infraestrutura compartilhada",
+      "Integrate an application with shared infrastructure"
+    ],
+    "testar-regressao": [
+      "Testar regressão entre versões",
+      "Test for regressions across versions"
+    ],
+    "validar-seguranca-release": [
+      "Validar a segurança da versão candidata",
+      "Check release security"
+    ],
+    "testar-pos-deploy": [
+      "Testar jornadas após o deploy",
+      "Test journeys after deployment"
+    ],
+    "planejar-reversao-release": [
+      "Planejar reversão de uma versão",
+      "Plan a release rollback"
+    ],
+    "validar-contratos-modulos": [
+      "Validar contratos entre módulos",
+      "Check cross-module contracts"
+    ],
+    "validar-migracao-banco": [
+      "Validar a migração de banco em cópia isolada",
+      "Validate a database migration in isolation"
+    ],
+    "analisar-incidente-producao": [
+      "Analisar um incidente em produção",
+      "Analyze a production incident"
+    ],
+    "validar-consumo-cobranca": [
+      "Validar consumo e cobrança por funcionalidade",
+      "Verify metering and billing per feature"
+    ],
+    "validar-permissoes-produto": [
+      "Validar permissões por produto e funcionalidade",
+      "Test permissions by product and feature"
+    ],
+    "avaliar-qualidade-ia": [
+      "Avaliar qualidade, custo e latência de IA",
+      "Evaluate AI quality, cost and latency"
+    ],
+    "auditar-orquestracao-agentes": [
+      "Auditar a orquestração dos agentes",
+      "Audit agent orchestration"
+    ],
+    "auditar-fronteiras-dados": [
+      "Auditar fronteiras de dados entre produtos",
+      "Audit data boundaries across products"
+    ],
+    "otimizar-contexto-projeto": [
+      "Otimizar o contexto do projeto",
+      "Optimize project context"
+    ],
+    "otimizar-decisoes-projeto": [
+      "Otimizar as decisões do projeto",
+      "Optimize project decisions"
+    ],
+    "acompanhar-fluxo-de-caixa": [
+      "Acompanhar o fluxo de caixa",
+      "Track cash flow"
+    ],
+    "adaptar-conteudo-multicanal": [
+      "Adaptar uma fonte aprovada para vários canais",
+      "Adapt content across channels"
+    ],
+    "adaptar-video-para-plataformas": [
+      "Adaptar vídeo para plataformas",
+      "Adapt a video for multiple platforms"
+    ],
+    "analisar-campanha-de-influenciadores": [
+      "Analisar campanha de influenciadores",
+      "Analyze an influencer campaign"
+    ],
+    "analisar-concorrencia": [
+      "Analisar concorrentes para uma decisão de oferta",
+      "Analyze competitors"
+    ],
+    "analisar-feedback-clientes": [
+      "Analisar feedback de clientes",
+      "Analyze customer feedback"
+    ],
+    "analisar-retencao-video": [
+      "Analisar retenção de vídeo",
+      "Analyze video retention"
+    ],
+    "analisar-swot": [
+      "Preencher e revisar a matriz SWOT (FOFA) para orientar uma decisão",
+      "Run a SWOT analysis"
+    ],
+    "aplicar-effectuation": [
+      "Criar um negócio a partir dos meios disponíveis com Effectuation",
+      "Apply effectuation"
+    ],
+    "apurar-receita-diaria": [
+      "Apurar receita diária",
+      "Calculate daily revenue"
+    ],
+    "atender-cliente-email": [
+      "Atender cliente por e-mail",
+      "Handle a customer email"
+    ],
+    "atender-cliente-whatsapp": [
+      "Atender cliente no WhatsApp",
+      "Support a customer on WhatsApp"
+    ],
+    "ativar-operacao-autonoma": [
+      "Ativar operação autônoma",
+      "Enable autonomous operations"
+    ],
+    "atualizar-apresentacao-executiva": [
+      "Atualizar apresentação executiva (PowerPoint por exemplo ou design system)",
+      "Update an executive presentation"
+    ],
+    "atualizar-automacao": [
+      "Atualizar automação de um processo",
+      "Update an automation"
+    ],
+    "atualizar-brief-de-produto": [
+      "Atualizar brief de produto",
+      "Update a product brief"
+    ],
+    "atualizar-calendario-editorial": [
+      "Atualizar calendário editorial multicanal",
+      "Update the editorial calendar"
+    ],
+    "atualizar-conteudo-instagram": [
+      "Atualizar conteúdo orgânico para Instagram",
+      "Update Instagram content"
+    ],
+    "atualizar-conteudo-linkedin": [
+      "Atualizar conteúdo para LinkedIn",
+      "Update LinkedIn content"
+    ],
+    "atualizar-copy-anuncio-meta": [
+      "Atualizar copy de anúncio para Meta Ads",
+      "Update Meta ad copy"
+    ],
+    "atualizar-copy-conteudo": [
+      "Atualizar copy de conteúdo em texto",
+      "Update content copy"
+    ],
+    "atualizar-copy-site": [
+      "Atualizar copy para site ou landing page",
+      "Update website copy"
+    ],
+    "atualizar-criativo-anuncio-instagram": [
+      "Atualizar criativo visual de anúncio para Instagram",
+      "Update an Instagram ad creative"
+    ],
+    "atualizar-documento": [
+      "Atualizar documento",
+      "Update a document"
+    ],
+    "atualizar-ensaio-fotografico": [
+      "Atualizar conteúdo fotográfico para uma marca",
+      "Update a photo shoot"
+    ],
+    "atualizar-estrategia-de-growth": [
+      "Atualizar estratégia de growth",
+      "Update the growth strategy"
+    ],
+    "atualizar-guia-de-arquitetura": [
+      "Atualizar guia de arquitetura",
+      "Update the architecture guide"
+    ],
+    "atualizar-guia-de-design": [
+      "Atualizar guia de design de produto",
+      "Update the design guide"
+    ],
+    "atualizar-guia-de-stack": [
+      "Atualizar guia de stack",
+      "Update the technology stack guide"
+    ],
+    "atualizar-imagem": [
+      "Atualizar imagem ou foto",
+      "Update an image"
+    ],
+    "atualizar-landing-page": [
+      "Atualizar landing page",
+      "Update a landing page"
+    ],
+    "atualizar-manual-de-operacoes": [
+      "Atualizar manual de operações",
+      "Update the operations manual"
+    ],
+    "atualizar-mcp-local": [
+      "Atualizar MCP local",
+      "Update a local MCP server"
+    ],
+    "atualizar-memoria-empresa": [
+      "Atualizar memória da empresa",
+      "Update company knowledge"
+    ],
+    "atualizar-plano-anual-growth": [
+      "Atualizar plano anual de growth",
+      "Update the annual growth plan"
+    ],
+    "atualizar-plano-cro": [
+      "Atualizar plano de otimização de conversão",
+      "Update the CRO plan"
+    ],
+    "atualizar-plano-de-analise": [
+      "Atualizar plano de análise de dados",
+      "Update the analysis plan"
+    ],
+    "atualizar-plano-de-marketing": [
+      "Atualizar plano de marketing",
+      "Update the marketing plan"
+    ],
+    "atualizar-plano-de-vendas": [
+      "Atualizar plano de vendas",
+      "Update the sales plan"
+    ],
+    "atualizar-plano-testes-ab": [
+      "Atualizar plano de testes A/B",
+      "Update the A/B test plan"
+    ],
+    "atualizar-plataforma-de-marca": [
+      "Atualizar plataforma de marca",
+      "Update the brand platform"
+    ],
+    "atualizar-playbook-de-vendas": [
+      "Atualizar playbook de vendas",
+      "Update the sales playbook"
+    ],
+    "atualizar-plugin": [
+      "Atualizar plugin portátil",
+      "Update a plugin"
+    ],
+    "atualizar-plugins-usados": [
+      "Atualizar plugins usados",
+      "Update the plugins in use"
+    ],
+    "atualizar-previsao-receita": [
+      "Atualizar previsão de receita comercial",
+      "Update the revenue forecast"
+    ],
+    "atualizar-processo-receita-previsivel": [
+      "Atualizar processo comercial de receita previsível",
+      "Update the predictable revenue process"
+    ],
+    "atualizar-roteiro-comercial": [
+      "Atualizar roteiro de conversa comercial",
+      "Update a sales script"
+    ],
+    "atualizar-roteiro-spin-selling": [
+      "Atualizar roteiro de descoberta SPIN Selling",
+      "Update a SPIN selling script"
+    ],
+    "atualizar-skill": [
+      "Atualizar skill portátil",
+      "Update a skill"
+    ],
+    "auditar-automacoes": [
+      "Auditar automações em operação",
+      "Audit automations"
+    ],
+    "auditar-cobertura-grafana": [
+      "Auditar a cobertura do backend no Grafana",
+      "Audit Grafana coverage"
+    ],
+    "auditar-preenchimento-crm": [
+      "Auditar o preenchimento do CRM",
+      "Audit CRM data completeness"
+    ],
+    "auditar-resultado-operacao-autonoma": [
+      "Auditar resultado da operação autônoma",
+      "Audit autonomous operation results"
+    ],
+    "auditar-seo": [
+      "Auditar SEO e visibilidade de busca",
+      "Audit SEO"
+    ],
+    "auditar-sobreposicao-skills": [
+      "Auditar sobreposição de skills",
+      "Audit overlapping skills"
+    ],
+    "auditar-tokens-instrucoes": [
+      "Auditar tokens de instruções",
+      "Audit token usage in instructions"
+    ],
+    "avaliar-qualidade-conversa": [
+      "Avaliar qualidade de conversa",
+      "Assess conversation quality"
+    ],
+    "avaliar-rentabilidade-operacao": [
+      "Avaliar rentabilidade da operação",
+      "Assess operating profitability"
+    ],
+    "avaliar-saude-da-conta": [
+      "Avaliar saúde de uma conta e risco de renovação",
+      "Assess account health"
+    ],
+    "avaliar-viabilidade-promocao": [
+      "Avaliar viabilidade de promoção",
+      "Assess the viability of a promotion"
+    ],
+    "calcular-cac-ltv": [
+      "Calcular CAC e LTV",
+      "Calculate CAC and LTV"
+    ],
+    "calcular-lucro-por-canal": [
+      "Calcular lucro por canal",
+      "Calculate profit by channel"
+    ],
+    "calcular-margem-contribuicao": [
+      "Calcular margem de contribuição",
+      "Calculate contribution margin"
+    ],
+    "calcular-roas-equilibrio": [
+      "Calcular ROAS de equilíbrio",
+      "Calculate break-even ROAS"
+    ],
+    "comparar-campanhas-chatgpt-ads": [
+      "Comparar campanhas no ChatGPT Ads Manager",
+      "Compare ChatGPT Ads campaigns"
+    ],
+    "compor-musica-suno": [
+      "Compor uma música de campanha no Suno",
+      "Compose music with Suno"
+    ],
+    "conciliar-movimentacoes-financeiras": [
+      "Conciliar movimentações financeiras",
+      "Reconcile financial transactions"
+    ],
+    "conduzir-chamado-ate-resolucao": [
+      "Conduzir um chamado até a resolução",
+      "Manage a ticket through resolution"
+    ],
+    "conduzir-implantacao-de-servico": [
+      "Conduzir implantação e aceite de serviços",
+      "Manage service implementation"
+    ],
+    "conduzir-venda-consultiva": [
+      "Conduzir venda consultiva",
+      "Conduct a consultative sale"
+    ],
+    "conectar-asaas": [
+      "Conectar Asaas",
+      "Connect Asaas"
+    ],
+    "conectar-crm": [
+      "Conectar CRM ao projeto",
+      "Connect a CRM"
+    ],
+    "conectar-email": [
+      "Conectar uma caixa de e-mail",
+      "Connect email"
+    ],
+    "conectar-facebook-messenger": [
+      "Conectar Messenger de uma Página",
+      "Connect Facebook Messenger"
+    ],
+    "conectar-ga4": [
+      "Conectar uma propriedade GA4",
+      "Connect GA4"
+    ],
+    "conectar-google-ads": [
+      "Conectar Google Ads por MCP ou API",
+      "Connect Google Ads"
+    ],
+    "conectar-hotmart": [
+      "Conectar Hotmart",
+      "Connect Hotmart"
+    ],
+    "conectar-instagram": [
+      "Conectar Instagram profissional",
+      "Connect Instagram"
+    ],
+    "conectar-meta-ads": [
+      "Conectar Meta Ads por MCP ou API",
+      "Connect Meta Ads"
+    ],
+    "conectar-servico-api-mcp": [
+      "Conectar um serviço por API, MCP ou plugin",
+      "Connect a service via API or MCP"
+    ],
+    "conectar-stripe": [
+      "Conectar Stripe",
+      "Connect Stripe"
+    ],
+    "conectar-whatsapp-cloud-api": [
+      "Conectar WhatsApp Cloud API",
+      "Connect the WhatsApp Cloud API"
+    ],
+    "conectar-youtube": [
+      "Conectar um canal do YouTube",
+      "Connect YouTube"
+    ],
+    "configurar-autonomia-agentes": [
+      "Configurar autonomia dos agentes",
+      "Configure agent autonomy"
+    ],
+    "configurar-bull-board": [
+      "Configurar o painel de filas Bull Board",
+      "Set up Bull Board"
+    ],
+    "configurar-central-omnichannel": [
+      "Configurar a central de canais",
+      "Set up an omnichannel inbox"
+    ],
+    "configurar-dominios-da-stack": [
+      "Configurar domínios e rotas da stack",
+      "Set up domains for the stack"
+    ],
+    "configurar-ga4": [
+      "Instrumentar eventos no GA4",
+      "Set up GA4"
+    ],
+    "configurar-github": [
+      "Configurar o GitHub do projeto",
+      "Set up GitHub"
+    ],
+    "configurar-google-ads-mcp-no-chatgpt": [
+      "Configurar leitura e edição de campanhas do Google Ads no ChatGPT",
+      "Set up Google Ads MCP in ChatGPT"
+    ],
+    "configurar-gtm": [
+      "Revisar e preparar um contêiner GTM",
+      "Set up Google Tag Manager"
+    ],
+    "configurar-kommo-pelo-navegador": [
+      "Configurar o Kommo passo a passo com Computer Use",
+      "Set up Kommo in a browser"
+    ],
+    "configurar-meta-ads-mcp-no-chatgpt": [
+      "Cadastrar o Meta Ads MCP – Gestão ZAIP-AIOS no ChatGPT pelo navegador",
+      "Set up Meta Ads MCP in ChatGPT"
+    ],
+    "configurar-supabase-por-ambiente": [
+      "Configurar Supabase por ambiente",
+      "Set up Supabase by environment"
+    ],
+    "confirmar-pagamento": [
+      "Confirmar pagamento",
+      "Confirm payment"
+    ],
+    "consolidar-aprendizado-experimento": [
+      "Consolidar aprendizado de experimento",
+      "Summarize experiment findings"
+    ],
+    "consultar-documentacao-tecnica": [
+      "Consultar documentação técnica",
+      "Consult technical documentation"
+    ],
+    "consultar-status-template-whatsapp": [
+      "Consultar status de template WhatsApp",
+      "Check WhatsApp template status"
+    ],
+    "controlar-frequencia-contato": [
+      "Controlar frequência de contato",
+      "Manage contact frequency"
+    ],
+    "coordenar-movimentacao-de-pessoas": [
+      "Coordenar admissão, mudança de função ou desligamento",
+      "Coordinate staff changes"
+    ],
+    "corrigir-codificacao-texto": [
+      "Corrigir codificação de texto",
+      "Fix text encoding"
+    ],
+    "criar-apresentacao-executiva": [
+      "Criar apresentação executiva (PowerPoint por exemplo ou design system)",
+      "Create an executive presentation"
+    ],
+    "criar-automacao-boas-vindas": [
+      "Criar automação de boas-vindas",
+      "Create a welcome automation"
+    ],
+    "criar-automacao-carrinho-abandonado": [
+      "Criar automação de carrinho abandonado",
+      "Create an abandoned cart automation"
+    ],
+    "criar-automacao-comentario-conversao": [
+      "Criar automação de comentário para conversão",
+      "Create a comment conversion automation"
+    ],
+    "criar-automacao-pos-compra": [
+      "Criar automação pós-compra",
+      "Create a post-purchase automation"
+    ],
+    "criar-automacao-reativacao": [
+      "Criar automação de reativação",
+      "Create a reactivation automation"
+    ],
+    "criar-campanha-chatgpt-ads": [
+      "Criar campanha ChatGPT Ads",
+      "Create a ChatGPT Ads campaign"
+    ],
+    "criar-campanha-email-marketing": [
+      "Criar campanha de e-mail marketing",
+      "Create an email marketing campaign"
+    ],
+    "criar-campanha-google-ads": [
+      "Criar campanha Google Ads",
+      "Create a Google Ads campaign"
+    ],
+    "criar-campanha-meta-ads": [
+      "Criar campanha Meta Ads",
+      "Create a Meta Ads campaign"
+    ],
+    "criar-conteudo-facebook": [
+      "Criar conteúdo para Facebook",
+      "Create Facebook content"
+    ],
+    "criar-conteudo-tiktok": [
+      "Criar conteúdo para TikTok",
+      "Create TikTok content"
+    ],
+    "criar-conteudo-youtube": [
+      "Criar conteúdo para YouTube",
+      "Create YouTube content"
+    ],
+    "criar-copy-conteudo": [
+      "Criar copy de conteúdo em texto",
+      "Write copy for content"
+    ],
+    "criar-criativo-anuncio-instagram": [
+      "Criar criativo visual de anúncio para Instagram",
+      "Create an Instagram ad creative"
+    ],
+    "criar-estrategia-de-growth": [
+      "Criar estratégia de growth",
+      "Develop a growth strategy"
+    ],
+    "criar-guia-de-arquitetura": [
+      "Criar guia de arquitetura",
+      "Create an architecture guide"
+    ],
+    "criar-ia-gestora-de-marca": [
+      "Criar a IA gestora da marca",
+      "Create an AI brand manager"
+    ],
+    "criar-imagem": [
+      "Criar imagem ou foto",
+      "Create an image"
+    ],
+    "criar-imagem-produto-higgsfield": [
+      "Criar uma imagem de produto no Higgsfield",
+      "Create a product image with Higgsfield"
+    ],
+    "criar-lp-com-template-padrao": [
+      "Criar uma LP com o template padrão",
+      "Create a landing page from the standard template"
+    ],
+    "criar-manual-de-operacoes": [
+      "Criar manual de operações",
+      "Create an operations manual"
+    ],
+    "criar-memoria-empresa": [
+      "Criar memória da empresa",
+      "Build a company knowledge base"
+    ],
+    "criar-mockups-de-marca": [
+      "Criar mockups de marca",
+      "Create brand mockups"
+    ],
+    "criar-oferta-irresistivel": [
+      "Criar, avaliar e reescrever uma oferta pela equação de valor de Hormozi",
+      "Develop a compelling offer"
+    ],
+    "criar-plano-de-analise": [
+      "Criar plano de análise de dados",
+      "Create an analysis plan"
+    ],
+    "criar-plano-de-marketing": [
+      "Criar plano de marketing",
+      "Create a marketing plan"
+    ],
+    "criar-playbook-de-vendas": [
+      "Criar playbook de vendas",
+      "Create a sales playbook"
+    ],
+    "criar-plugin-kommo-crm": [
+      "Criar um plugin privado do Kommo CRM para o ChatGPT",
+      "Create a Kommo CRM plugin"
+    ],
+    "criar-plugin-zaip": [
+      "Criar um plugin da ZAIP",
+      "Create a ZAIP plugin"
+    ],
+    "criar-programa-indicacao": [
+      "Criar programa de indicação",
+      "Create a referral program"
+    ],
+    "criar-promocao-comercial": [
+      "Criar promoção comercial",
+      "Create a promotion"
+    ],
+    "criar-roteiro-video-curto": [
+      "Criar roteiro de vídeo curto",
+      "Write a short video script"
+    ],
+    "criar-roteiro-video-longo": [
+      "Criar roteiro de vídeo longo",
+      "Write a long video script"
+    ],
+    "criar-sequencia-nutricao": [
+      "Criar sequência de nutrição",
+      "Create a lead nurturing sequence"
+    ],
+    "criar-skill": [
+      "Criar uma skill portátil",
+      "Create a skill"
+    ],
+    "criar-storyboard-video": [
+      "Criar storyboard de vídeo",
+      "Create a video storyboard"
+    ],
+    "criar-template-whatsapp": [
+      "Criar template de WhatsApp",
+      "Create a WhatsApp template"
+    ],
+    "criar-thumbnail-youtube": [
+      "Criar thumbnail para YouTube",
+      "Create a YouTube thumbnail"
+    ],
+    "criar-variacao-oferta": [
+      "Criar variação de oferta",
+      "Create an offer variation"
+    ],
+    "cruzar-vendas-competencia-e-caixa": [
+      "Cruzar vendas, competência e caixa",
+      "Compare sales on accrual and cash bases"
+    ],
+    "definir-cache": [
+      "Definir uma estratégia de cache",
+      "Define a caching strategy"
+    ],
+    "definir-metas-empresariais": [
+      "Definir metas empresariais",
+      "Set business goals"
+    ],
+    "deploy-github": [
+      "Publicar a entrega no GitHub",
+      "Deploy via GitHub"
+    ],
+    "desdobrar-metas-semanais": [
+      "Desdobrar metas semanais",
+      "Break goals down by week"
+    ],
+    "desenvolver-alternativas-monetizacao": [
+      "Desenvolver alternativas de monetização",
+      "Develop alternative monetization strategies"
+    ],
+    "design-system-maker": [
+      "Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF",
+      "Build a design system"
+    ],
+    "detectar-fadiga-criativos": [
+      "Detectar fadiga de criativos",
+      "Detect creative fatigue"
+    ],
+    "diagnosticar-cobranca-e-acesso": [
+      "Investigar pagamento confirmado e acesso bloqueado",
+      "Diagnose billing and access issues"
+    ],
+    "diagnosticar-performance-aplicacao": [
+      "Diagnosticar desempenho de serviços",
+      "Diagnose application performance"
+    ],
+    "diagramar-brandbook": [
+      "Diagramar as edições do brandbook",
+      "Lay out a brand book"
+    ],
+    "distribuir-orcamento-departamentos": [
+      "Distribuir orçamento entre departamentos",
+      "Allocate budgets by department"
+    ],
+    "editar-video-automaticamente": [
+      "Editar vídeo automaticamente",
+      "Edit a video automatically"
+    ],
+    "elaborar-dre-gerencial": [
+      "Elaborar DRE gerencial",
+      "Prepare a management income statement"
+    ],
+    "ensaiar-restauracao-da-stack": [
+      "Ensaiar a restauração da stack",
+      "Rehearse stack recovery"
+    ],
+    "entender-projeto": [
+      "Entender ou preparar o projeto e configurar o ZAIP-AIOS como padrão",
+      "Understand or set up the project"
+    ],
+    "escalar-campanhas-rentaveis": [
+      "Escalar campanhas rentáveis",
+      "Scale profitable campaigns"
+    ],
+    "escrever-copy": [
+      "Escrever ou adaptar copy comercial entre canais",
+      "Write copy"
+    ],
+    "estimar-folego-e-necessidade-de-capital": [
+      "Estimar fôlego e necessidade de capital",
+      "Estimate cash runway and capital needs"
+    ],
+    "executar-campanha-whatsapp": [
+      "Executar campanha de WhatsApp",
+      "Run a WhatsApp campaign"
+    ],
+    "executar-ciclo-gestao-diario": [
+      "Executar ciclo de gestão diário",
+      "Run the daily management cycle"
+    ],
+    "executar-followup-comercial": [
+      "Executar follow-up comercial",
+      "Follow up with sales prospects"
+    ],
+    "executar-reuniao-semanal-diretoria": [
+      "Executar reunião semanal de diretoria",
+      "Run the weekly executive meeting"
+    ],
+    "executar-teste-ab-anuncios": [
+      "Executar teste A/B de anúncios",
+      "Run an ad A/B test"
+    ],
+    "executar-teste-ab-atendimento": [
+      "Executar teste A/B de atendimento",
+      "Run a support A/B test"
+    ],
+    "executar-teste-ab-email": [
+      "Executar teste A/B de e-mail",
+      "Run an email A/B test"
+    ],
+    "executar-teste-ab-landing-page": [
+      "Executar teste A/B de landing page",
+      "Run a landing page A/B test"
+    ],
+    "executar-teste-ab-oferta": [
+      "Executar teste A/B de oferta",
+      "Run an offer A/B test"
+    ],
+    "executar-teste-ab-template-whatsapp": [
+      "Executar teste A/B de templates WhatsApp",
+      "Run a WhatsApp template A/B test"
+    ],
+    "gerar-checkout-personalizado": [
+      "Gerar checkout personalizado",
+      "Create a custom checkout"
+    ],
+    "gerar-legendas-dinamicas": [
+      "Gerar legendas dinâmicas",
+      "Generate dynamic captions"
+    ],
+    "gerar-video-avatar-heygen": [
+      "Gerar um vídeo com apresentador no HeyGen",
+      "Create an avatar video with HeyGen"
+    ],
+    "gerenciar-assinatura-cliente": [
+      "Gerenciar assinatura do cliente",
+      "Manage a customer subscription"
+    ],
+    "gerenciar-calendario-multicanal": [
+      "Gerenciar calendário multicanal",
+      "Manage the multichannel calendar"
+    ],
+    "gerenciar-campanha-autonoma": [
+      "Gerenciar campanha autônoma",
+      "Manage an autonomous campaign"
+    ],
+    "gerenciar-comunidade-clientes": [
+      "Gerenciar comunidade de clientes",
+      "Manage a customer community"
+    ],
+    "gerenciar-consentimento-comunicacao": [
+      "Gerenciar consentimento de comunicação",
+      "Manage communications consent"
+    ],
+    "gerenciar-expansao-receita": [
+      "Gerenciar expansão de receita",
+      "Manage revenue expansion"
+    ],
+    "gerenciar-programa-indicacao": [
+      "Gerenciar programa de indicação",
+      "Manage a referral program"
+    ],
+    "google-ads": [
+      "Planejar e revisar Google Ads",
+      "Manage Google Ads"
+    ],
+    "identificar-desvios-financeiros": [
+      "Identificar desvios financeiros",
+      "Identify financial variances"
+    ],
+    "identificar-gargalo-negocio": [
+      "Identificar gargalo do negócio",
+      "Identify a business bottleneck"
+    ],
+    "identificar-oportunidade-produto": [
+      "Identificar oportunidade de produto",
+      "Identify a product opportunity"
+    ],
+    "identificar-oportunidades-receita": [
+      "Identificar oportunidades de receita",
+      "Identify revenue opportunities"
+    ],
+    "implementar-uploads": [
+      "Implementar uploads e acesso a arquivos",
+      "Implement file uploads"
+    ],
+    "instalar-plugins-do-projeto": [
+      "Instalar plugins do projeto",
+      "Install project plugins"
+    ],
+    "instalar-stack-1-vps": [
+      "Instalar a stack em uma VPS",
+      "Install the stack on one VPS"
+    ],
+    "instalar-stack-2-vps": [
+      "Instalar a stack em duas VPS",
+      "Install the stack on two VPS instances"
+    ],
+    "instrumentar-aplicacao": [
+      "Instrumentar uma aplicação",
+      "Instrument an application"
+    ],
+    "investigar-empresa": [
+      "Investigar a empresa para montar o ZAIP Brain",
+      "Research the company"
+    ],
+    "investigar-problema": [
+      "Investigar um problema",
+      "Investigate a problem"
+    ],
+    "liberar-acesso-produto": [
+      "Liberar acesso ao produto",
+      "Grant product access"
+    ],
+    "mapear-jornada-do-cliente-no-crm": [
+      "Mapear a jornada do cliente no CRM",
+      "Map the customer journey in the CRM"
+    ],
+    "medir-conversoes-meta": [
+      "Conferir Pixel e Conversions API",
+      "Measure Meta conversions"
+    ],
+    "meta-ads": [
+      "Planejar e revisar Meta Ads",
+      "Manage Meta Ads"
+    ],
+    "monitorar-comentarios-youtube": [
+      "Monitorar comentários em vídeos do YouTube",
+      "Monitor YouTube comments"
+    ],
+    "monitorar-custo-aquisicao": [
+      "Monitorar custo de aquisição",
+      "Monitor customer acquisition costs"
+    ],
+    "monitorar-custo-operacional-ia": [
+      "Monitorar custo operacional de IA",
+      "Monitor AI operating costs"
+    ],
+    "monitorar-directs-instagram": [
+      "Monitorar directs do Instagram",
+      "Monitor Instagram direct messages"
+    ],
+    "monitorar-entregabilidade-email": [
+      "Monitorar entregabilidade de e-mail",
+      "Monitor email deliverability"
+    ],
+    "monitorar-integridade-funil": [
+      "Monitorar integridade do funil",
+      "Monitor funnel integrity"
+    ],
+    "monitorar-messenger-facebook": [
+      "Monitorar mensagens do Facebook Messenger",
+      "Monitor Facebook Messenger"
+    ],
+    "monitorar-qualidade-whatsapp": [
+      "Monitorar qualidade do WhatsApp",
+      "Monitor WhatsApp quality"
+    ],
+    "montar-alpa-canvas": [
+      "Estruturar e testar um negócio com o Alpa Canvas até o pitch deck",
+      "Build an ALPA Canvas"
+    ],
+    "montar-avaliacao-nine-box": [
+      "Montar um ciclo de avaliação de desempenho e potencial com Nine Box",
+      "Prepare a nine-box assessment"
+    ],
+    "montar-business-model-canvas": [
+      "Desenhar como a operação cria, entrega e captura valor",
+      "Build a Business Model Canvas"
+    ],
+    "montar-canvas-da-validacao": [
+      "Testar uma hipótese e registrar o aprendizado no Canvas da Validação",
+      "Build a validation canvas"
+    ],
+    "montar-canvas-proposta-de-valor": [
+      "Conectar tarefas, dores e ganhos aos mecanismos da oferta",
+      "Build a value proposition canvas"
+    ],
+    "montar-diagrama-de-ishikawa": [
+      "Investigar causas e subcausas com o Diagrama de Ishikawa",
+      "Create an Ishikawa diagram"
+    ],
+    "montar-lean-canvas": [
+      "Priorizar as hipóteses de uma startup e o primeiro teste",
+      "Build a Lean Canvas"
+    ],
+    "montar-mapa-da-empatia": [
+      "Sintetizar entrevistas no Mapa da Empatia",
+      "Create an empathy map"
+    ],
+    "montar-mvp-canvas": [
+      "Recortar um piloto com jornada, métricas, custo e prazo",
+      "Build an MVP Canvas"
+    ],
+    "montar-pdi-de-lideranca": [
+      "Montar e acompanhar o plano de desenvolvimento individual de cada líder",
+      "Create a leadership development plan"
+    ],
+    "montar-pm-canvas": [
+      "Montar ou retomar o Project Model Canvas em cinco etapas",
+      "Build a PM Canvas"
+    ],
+    "operar-com-dot": [
+      "Executar uma tarefa pelo Dot ou Codex",
+      "Work with Dot"
+    ],
+    "organizar-dia-de-trabalho": [
+      "Organizar o dia de trabalho no Dot ou Codex",
+      "Organize the workday"
+    ],
+    "otimizar-conteudo-por-desempenho": [
+      "Otimizar conteúdo por desempenho",
+      "Optimize content based on performance"
+    ],
+    "otimizar-conversao-lp": [
+      "Otimizar conversão de uma página",
+      "Optimize landing page conversion"
+    ],
+    "otimizar-imagens": [
+      "Otimizar imagens para entrega web",
+      "Optimize images"
+    ],
+    "otimizar-instrucoes-pt-br": [
+      "Otimizar instruções em português",
+      "Improve instructions in Brazilian Portuguese"
+    ],
+    "otimizar-script-comercial": [
+      "Otimizar script comercial",
+      "Improve a sales script"
+    ],
+    "otimizar-video-publicado": [
+      "Otimizar vídeo publicado",
+      "Optimize a published video"
+    ],
+    "pausar-anuncios-deficitarios": [
+      "Pausar anúncios deficitários",
+      "Pause unprofitable ads"
+    ],
+    "personalizar-jornada-conversao": [
+      "Personalizar jornada de conversão",
+      "Personalize the conversion journey"
+    ],
+    "pesquisar-perfis-disc-mbti": [
+      "Pesquisar perfis DISC e MBTI e acordos entre líderes",
+      "Research DISC and MBTI profiles"
+    ],
+    "planejar-conteudo-cinco-niveis-consciencia": [
+      "Planejar conteúdo para cinco níveis de consciência",
+      "Plan content for five stages of awareness"
+    ],
+    "planejar-estrategia-de-influenciadores": [
+      "Planejar estratégia de influenciadores",
+      "Plan an influencer strategy"
+    ],
+    "planejar-growth-revops": [
+      "Desenhar experimentos de crescimento e RevOps",
+      "Plan growth and revenue operations"
+    ],
+    "planejar-integracao-ferramentas": [
+      "Preparar conexão com ferramentas",
+      "Plan tool integrations"
+    ],
+    "planejar-outbound-whatsapp": [
+      "Planejar outbound no WhatsApp",
+      "Plan outbound messaging on WhatsApp"
+    ],
+    "preparar-ambiente-dev": [
+      "Preparar ambiente de desenvolvimento",
+      "Prepare a development environment"
+    ],
+    "preparar-email": [
+      "Redigir e conferir um e-mail",
+      "Draft an email"
+    ],
+    "preparar-faturamento-de-servicos": [
+      "Preparar faturamento por marco aceito",
+      "Prepare service billing"
+    ],
+    "preparar-fechamento-contabil": [
+      "Preparar fechamento contábil",
+      "Prepare the accounting close"
+    ],
+    "preparar-feedback-qoica": [
+      "Preparar, revisar ou ensaiar uma conversa de feedback QOICA",
+      "Prepare QOICA feedback"
+    ],
+    "priorizar-contas-prospeccao": [
+      "Priorizar contas para prospecção",
+      "Prioritize prospect accounts"
+    ],
+    "priorizar-melhoria-produto": [
+      "Priorizar melhoria de produto",
+      "Prioritize product improvements"
+    ],
+    "processar-reembolso-autorizado": [
+      "Processar reembolso autorizado",
+      "Process an authorized refund"
+    ],
+    "produzir-locucao-elevencreative": [
+      "Produzir locução com o ElevenCreative",
+      "Produce a voiceover with ElevenCreative"
+    ],
+    "produzir-video-marketing": [
+      "Produzir vídeo de marketing",
+      "Produce a marketing video"
+    ],
+    "projetar-caixa-e-cenarios": [
+      "Projetar caixa por período",
+      "Forecast cash flow under different scenarios"
+    ],
+    "projetar-meta-semanal": [
+      "Projetar meta semanal",
+      "Project a weekly target"
+    ],
+    "promover-variante-vencedora": [
+      "Promover variante vencedora",
+      "Roll out a winning variant"
+    ],
+    "promover-vps-de-contingencia": [
+      "Promover uma VPS de contingência",
+      "Promote the standby VPS"
+    ],
+    "proteger-stack-1-vps": [
+      "Proteger uma VPS e os seus painéis",
+      "Secure the stack on one VPS"
+    ],
+    "proteger-stack-2-vps": [
+      "Proteger a comunicação entre duas VPS",
+      "Secure the stack on two VPS instances"
+    ],
+    "publicar-campanha-autorizada": [
+      "Publicar campanha autorizada",
+      "Publish an authorized campaign"
+    ],
+    "publicar-em-comunidades": [
+      "Publicar em comunidades",
+      "Post in communities"
+    ],
+    "publicar-facebook": [
+      "Publicar no Facebook",
+      "Publish on Facebook"
+    ],
+    "publicar-instagram": [
+      "Publicar uma peça no Instagram",
+      "Publish on Instagram"
+    ],
+    "publicar-linkedin": [
+      "Publicar no LinkedIn",
+      "Publish on LinkedIn"
+    ],
+    "publicar-tiktok": [
+      "Publicar no TikTok",
+      "Publish on TikTok"
+    ],
+    "publicar-youtube": [
+      "Publicar no YouTube",
+      "Publish on YouTube"
+    ],
+    "qualificar-lead-automaticamente": [
+      "Qualificar lead automaticamente",
+      "Qualify a lead automatically"
+    ],
+    "qualificar-parceria-comercial": [
+      "Qualificar uma parceria comercial",
+      "Qualify a business partnership"
+    ],
+    "recuperar-pagamento-pendente": [
+      "Recuperar pagamento pendente",
+      "Recover a pending payment"
+    ],
+    "redistribuir-verba-midia": [
+      "Redistribuir verba de mídia",
+      "Reallocate media spending"
+    ],
+    "relatar-indicadores": [
+      "Produzir um relatório de indicadores",
+      "Report performance metrics"
+    ],
+    "replanejar-meta-em-risco": [
+      "Replanejar meta em risco",
+      "Revise a target at risk"
+    ],
+    "reportar-erro-zaip": [
+      "Enviar um relato de erro à ZAIP",
+      "Report a ZAIP issue"
+    ],
+    "resolver-solicitacao-pos-venda": [
+      "Resolver solicitação pós-venda",
+      "Resolve a post-sale request"
+    ],
+    "responder-duvida-produto": [
+      "Responder dúvida sobre produto",
+      "Answer a product question"
+    ],
+    "resumir-consumo-servidor": [
+      "Resumir consumo do servidor",
+      "Summarize server resource usage"
+    ],
+    "resumir-tarefas": [
+      "Resumir tarefas por status e período",
+      "Summarize tasks"
+    ],
+    "revisar-contrato-comercial": [
+      "Revisar contrato contra a proposta aprovada",
+      "Review a commercial contract"
+    ],
+    "revisar-integracao-meta": [
+      "Revisar uma integração da plataforma Meta",
+      "Review a Meta integration"
+    ],
+    "revisar-propostas-de-memoria": [
+      "Revisar propostas de memória",
+      "Review proposed memory updates"
+    ],
+    "revisar-testes-agente-elevenlabs": [
+      "Revisar testes de um agente de voz no ElevenLabs",
+      "Review ElevenLabs agent tests"
+    ],
+    "revogar-acesso-produto": [
+      "Revogar acesso ao produto",
+      "Revoke product access"
+    ],
+    "segmentar-base-contatos": [
+      "Segmentar base de contatos",
+      "Segment a contact list"
+    ],
+    "separar-comandos-consultas": [
+      "Separar comandos e consultas com CQRS",
+      "Separate commands from queries"
+    ],
+    "sincronizar-lead-crm": [
+      "Registrar uma interação no CRM",
+      "Sync a lead with the CRM"
+    ],
+    "sintetizar-conhecimento-empresa": [
+      "Sintetizar o conhecimento da empresa",
+      "Synthesize company knowledge"
+    ],
+    "submeter-template-aprovacao-meta": [
+      "Submeter template à aprovação da Meta",
+      "Submit a template for Meta approval"
+    ],
+    "transferir-atendimento-humano": [
+      "Transferir atendimento humano",
+      "Transfer a conversation to a person"
+    ],
+    "transformar-conversas-em-melhorias": [
+      "Transformar conversas em melhorias",
+      "Turn conversations into improvements"
+    ],
+    "transformar-video-longo-em-shorts": [
+      "Transformar vídeo longo em Shorts",
+      "Turn a long video into Shorts"
+    ],
+    "triar-achados-daybreak": [
+      "Priorizar achados existentes do Daybreak",
+      "Triage Daybreak findings"
+    ],
+    "validar-elegibilidade-contato": [
+      "Validar elegibilidade de contato",
+      "Check contact eligibility"
+    ],
+    "validar-instalacao-zaip-aios": [
+      "Check-up de Instalação do ZAIP-AIOS",
+      "Validate the ZAIP-AIOS installation"
+    ],
+    "validar-tracking-ponta-a-ponta": [
+      "Validar tracking do evento de origem ao destino",
+      "Validate end-to-end tracking"
     ]
   },
   "plugins": {

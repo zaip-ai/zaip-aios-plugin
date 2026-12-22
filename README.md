@@ -1,8 +1,8 @@
-# ZAIP-AIOS v5 para Codex
+# ZAIP-AIOS v5.8 para Codex
 
-O ZAIP-AIOS reúne **480 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
+O ZAIP-AIOS reúne **504 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.4.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.4.0)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.8.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.8.0)
 
 ## Instalar no Codex
 
@@ -17,7 +17,9 @@ codex plugin marketplace add https://github.com/zaip-ai/zaip-aios-plugin --ref m
 codex plugin add zaip-aios-plugin@zaip-aios
 ```
 
-Abra uma nova conversa para carregar o ZAIP-AIOS v5.4.0.
+Abra uma nova conversa para carregar o ZAIP-AIOS v5.8.0.
+
+No Windows, se o Git exibir `Filename too long`, confira se `CODEX_HOME` aponta para uma pasta muito profunda. Prefira um caminho curto para uma instalação nova. Se já usa o Codex, preserve a pasta de configuração existente.
 
 ## Atualizar uma instalação existente
 
@@ -84,7 +86,7 @@ O campo `orchestration` em `.agents/zaip-aios/setup.json` guarda a escolha só p
 
 ## Perfis e Fast
 
-**Orquestração, perfil e velocidade são independentes.** Na primeira instalação, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `fast: false` mantém a velocidade padrão.
+**Orquestração, perfil e velocidade são independentes.** Em projetos novos, `Executive` distribui o trabalho e `Balanced` ajusta o esforço. A opção `allow-fast-mode-via-chat` vem como `true` e permite mudar a velocidade pelo chat. O plugin mantém a velocidade atual até você pedir a troca.
 
 | Perfil | Como funciona |
 | --- | --- |
@@ -94,26 +96,30 @@ O campo `orchestration` em `.agents/zaip-aios/setup.json` guarda a escolha só p
 
 Para trocar, peça **“Use o perfil Economic neste projeto”** e abra uma conversa nova. As preferências ficam em `.agents/zaip-aios/setup.json`. [Guia dos perfis](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/agent-effort.md)
 
-Para mudar a velocidade, peça **“Ative o Fast neste projeto”** ou **“Desative o Fast”**. A preferência vale para a sessão principal e seus especialistas. Fast pode consumir mais franquia. Confira a seleção em uma nova conversa na pasta do projeto.
+Para mudar a velocidade na conversa, peça **“Ative o Fast”** ou **“Desative o Fast e volte para Standard”**. Confira a mudança no seletor do Codex. Ela vale a partir do próximo turno e os especialistas herdam a velocidade da conversa principal. Se o controle pelo chat estiver indisponível, use o seletor. Fast pode consumir mais franquia.
 
-## Novidades da versão 5.4.0
+Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mode-via-chat` estiver como `false`, você ainda pode pedir para desligar o Fast. Para permitir a ativação pelo chat, execute `python -B .agents/tools/zaip.py project_config permitir-fast` na raiz do projeto atualizado e reabra o projeto.
 
-- **ZAIP Brain** investiga fontes autorizadas e propõe uma síntese. Escolha os itens a registrar. Em novas consultas, o Brain pode ler somente as fontes alteradas.
-- **Brandbook** começa com o texto em Word. Após aprovação, produza as edições interna e externa, mockups e uma IA gestora privada com o guia da marca.
-- **Finanças** relaciona vendas, competência e recebimentos para mostrar descasamentos, fôlego e necessidade de capital.
-- **CRM e marketing** permitem auditar o preenchimento, reconstruir a jornada do cliente e acompanhar campanhas com influenciadores.
-- **Infraestrutura** orienta a integração de aplicações de repositórios independentes na mesma VPS.
+## Novidades da versão 5.8.0
+
+Desde a [v5.4.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.4.0), o catálogo ganhou 24 skills. Experimente estes pedidos no Codex.
+
+- “Mapeie as dependências deste módulo e identifique quais contratos precisam ser preservados.”
+- “Prepare um plano de reversão e os testes para depois do deploy. Não publique nada.”
+- “Confira a migração do banco e indique quais permissões precisam ser testadas.”
+
+O suporte da edição CLI continua em `https://aios.zaip.com.br/mcp`. A única ferramenta remota, `reportar_erro_zaip`, envia um relato de falha crítica do plugin após a sua autorização do texto e do destinatário.
 
 O gerador local de PDF usa ReportLab, Pillow e pypdf. Para incluir códigos QR, use também qrcode. O executor protegido opcional usa cryptography para assinaturas Ed25519.
 
 ## Conferir o pacote
 
-Na [release 5.4.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.4.0), escolha **`zaip-aios-5.4.0-codex.zip`**. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Os arquivos **Source code** contêm o repositório completo.
+Na [release 5.8.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.8.0), escolha **`zaip-aios-5.8.0-codex.zip`**. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
 
-O SHA-256 do ZIP é `a456be378512d5d2ff095bf2e58c0ffe0373792e0304304ea64312d766d852a0`. O recibo de distribuição identifica a versão e os testes realizados.
+O SHA-256 do ZIP é `01fec738d973db942f92cbc3c954354c31cf77dd8cbec4c39922a6c5a6d3fb6a`. O recibo de distribuição identifica a versão e os testes realizados.
 
 Para conferir as assinaturas, use Python 3.11+ e OpenSSH. Confirme por um canal de confiança a impressão digital Ed25519 `SHA256:XlPnXbYzPHc0TAsKa5q1W/FDK1/aaTgpLjPMwFFdQzs` da [chave pública](tools/release.allowed_signers). Baixe o ZIP, o inventário `.components.json` e os dois arquivos `.sig` na mesma pasta, preservando os nomes originais. Na raiz de uma cópia deste repositório, substitua `CAMINHO` pela pasta dos anexos e execute o [verificador](tools/release_integrity.py).
 
 ```sh
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.4.0-codex.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.8.0-codex.zip"
 ```

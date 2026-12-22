@@ -17,6 +17,12 @@ Conduz a passagem do escopo vendido para a entrega ao cliente. Transforma o acor
 - Documentar um processo — `documentar-processo`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Conduzir implantação e aceite de serviços — `conduzir-implantacao-de-servico`
+- Conectar CRM ao projeto — `conectar-crm`
+- Configurar a central de canais — `configurar-central-omnichannel`
+- Liberar acesso ao produto — `liberar-acesso-produto`
+- Preparar conexão com ferramentas — `planejar-integracao-ferramentas`
+- Revogar acesso ao produto — `revogar-acesso-produto`
 
 ## Plugins da especialidade
 

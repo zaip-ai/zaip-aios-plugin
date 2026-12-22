@@ -22,6 +22,23 @@ Define as prioridades técnicas dos quatro squads de Tech. Equilibra a evoluçã
 - Planejar testes e dados de teste — `planejar-testes`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Identificar o Worker que atende uma URL — `conferir-rota-worker-cloudflare`
+- Documentar API com Swagger — `documentar-api-swagger`
+- Criar MCP remoto — `criar-mcp-remoto`
+- Criar MCP para plugin da OpenAI — `criar-mcp-plugin-openai`
+- Atualizar guia de arquitetura — `atualizar-guia-de-arquitetura`
+- Atualizar guia de stack — `atualizar-guia-de-stack`
+- Atualizar MCP local — `atualizar-mcp-local`
+- Atualizar plugin portátil — `atualizar-plugin`
+- Auditar a arquitetura e as pastas do projeto — `auditar-arquitetura-projeto`
+- Consultar documentação técnica — `consultar-documentacao-tecnica`
+- Criar guia de arquitetura — `criar-guia-de-arquitetura`
+- Criar um módulo de negócio com contratos e testes — `criar-modulo`
+- Criar um plugin da ZAIP — `criar-plugin-zaip`
+- Entender ou preparar o projeto e configurar o ZAIP-AIOS como padrão — `entender-projeto`
+- Integrar uma entrega externa em uma branch interna — `integrar-entrega-externa`
+- Preparar um projeto isolado para desenvolvimento externo com IA — `preparar-projeto-externo`
+- Validar contratos entre módulos — `validar-contratos-modulos`
+- Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 
 ## Plugins da especialidade
 

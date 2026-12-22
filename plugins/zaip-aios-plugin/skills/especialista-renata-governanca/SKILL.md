@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Renata](../entender-projeto/assets/manual/agen
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Renata --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Renata` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar matriz de governança — `criar-matriz-de-governanca`
 - Atualizar matriz de governança — `atualizar-matriz-de-governanca`
@@ -20,6 +20,13 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Documentar um processo — `documentar-processo`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
+- Ativar operação autônoma — `ativar-operacao-autonoma`
+- Controlar frequência de contato — `controlar-frequencia-contato`
+- Executar campanha de WhatsApp — `executar-campanha-whatsapp`
+- Gerenciar consentimento de comunicação — `gerenciar-consentimento-comunicacao`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
+- Validar elegibilidade de contato — `validar-elegibilidade-contato`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-governance-compliance` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

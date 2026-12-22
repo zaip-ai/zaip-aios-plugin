@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Gabi](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Gabi --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Gabi` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Analisar dados do Google Analytics 4 — `analisar-dados-ga4`
 - Analisar conversões e gargalos de funil — `analisar-funil`
@@ -21,6 +21,23 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Analisar o resultado de um teste A/B — `ler-teste-ab`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Auditar o preenchimento do CRM — `auditar-preenchimento-crm`
+- Analisar dados fornecidos — `analisar-dados`
+- Apurar receita diária — `apurar-receita-diaria`
+- Atualizar plano de análise de dados — `atualizar-plano-de-analise`
+- Avaliar viabilidade de promoção — `avaliar-viabilidade-promocao`
+- Calcular CAC e LTV — `calcular-cac-ltv`
+- Calcular lucro por canal — `calcular-lucro-por-canal`
+- Calcular ROAS de equilíbrio — `calcular-roas-equilibrio`
+- Criar plano de análise de dados — `criar-plano-de-analise`
+- Detectar fadiga de criativos — `detectar-fadiga-criativos`
+- Identificar oportunidades de receita — `identificar-oportunidades-receita`
+- Monitorar custo de aquisição — `monitorar-custo-aquisicao`
+- Monitorar integridade do funil — `monitorar-integridade-funil`
+- Projetar meta semanal — `projetar-meta-semanal`
+- Redistribuir verba de mídia — `redistribuir-verba-midia`
+- Produzir um relatório de indicadores — `relatar-indicadores`
+- Segmentar base de contatos — `segmentar-base-contatos`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-data-analyst` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

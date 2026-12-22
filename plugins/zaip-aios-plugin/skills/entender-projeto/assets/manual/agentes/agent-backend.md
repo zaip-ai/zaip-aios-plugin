@@ -24,6 +24,10 @@ Transforma o histórico recebido no lakehouse em tabelas consistentes. No data w
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Modelar entidades e relações — `modelar-dados`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Validar a migração de banco em cópia isolada — `validar-migracao-banco`
+- Auditar fronteiras de dados entre produtos — `auditar-fronteiras-dados`
+- Configurar Supabase por ambiente — `configurar-supabase-por-ambiente`
+- Definir uma estratégia de cache — `definir-cache`
 
 ## Plugins da especialidade
 

@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Lia](../entender-projeto/assets/manual/agentes
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Lia --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Lia` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar documento — `criar-documento`
 - Atualizar relatório — `atualizar-relatorio`
@@ -20,6 +20,24 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Preparar notas de versão — `preparar-notas-de-versao`
 - Extrair decisões e responsáveis de uma reunião no Tactiq — `extrair-acoes-reuniao-tactiq`
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
+- Sintetizar o conhecimento da empresa — `sintetizar-conhecimento-empresa`
+- Otimizar o contexto do projeto — `otimizar-contexto-projeto`
+- Atualizar apresentação executiva (PowerPoint por exemplo ou design system) — `atualizar-apresentacao-executiva`
+- Atualizar documento — `atualizar-documento`
+- Atualizar manual de operações — `atualizar-manual-de-operacoes`
+- Atualizar skill portátil — `atualizar-skill`
+- Auditar tokens de instruções — `auditar-tokens-instrucoes`
+- Corrigir codificação de texto — `corrigir-codificacao-texto`
+- Criar apresentação executiva (PowerPoint por exemplo ou design system) — `criar-apresentacao-executiva`
+- Criar manual de operações — `criar-manual-de-operacoes`
+- Criar memória da empresa — `criar-memoria-empresa`
+- Criar relatório — `criar-relatorio`
+- Criar uma skill portátil — `criar-skill`
+- Documentar processo por vídeo — `documentar-processo-por-video`
+- Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
+- Otimizar instruções em português — `otimizar-instrucoes-pt-br`
+- Redigir e conferir um e-mail — `preparar-email`
+- Revisar propostas de memória — `revisar-propostas-de-memoria`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-writer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

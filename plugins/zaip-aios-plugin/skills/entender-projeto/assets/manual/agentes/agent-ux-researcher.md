@@ -20,7 +20,11 @@ Investiga como as pessoas tentam concluir tarefas no produto e onde a interface 
 - Agrupar relatos de entrevistas por dificuldade observada — `sintetizar-entrevistas`
 - Criar brief de produto — `criar-brief-de-produto`
 - Criar relatório — `criar-relatorio`
-- Analisar jornada de usuário gravada — `analisar-jornada-gravada`
+- Analisar jornada gravada — `analisar-jornada-gravada`
+- Analisar feedback de clientes — `analisar-feedback-clientes`
+- Identificar oportunidade de produto — `identificar-oportunidade-produto`
+- Sintetizar entrevistas no Mapa da Empatia — `montar-mapa-da-empatia`
+- Priorizar melhoria de produto — `priorizar-melhoria-produto`
 
 ## Plugins da especialidade
 

@@ -21,7 +21,15 @@ Faz o primeiro contato com os leads e identifica quem está pronto para conversa
 - Localizar o contato certo no Google Contacts — `localizar-contato-google-contacts`
 - Preparar uma resposta com o histórico do Gmail — `preparar-resposta-gmail`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
-- Identificar objeções comerciais recorrentes — `identificar-objecoes-comerciais`
+- Identificar objeções comerciais — `identificar-objecoes-comerciais`
+- Conectar CRM ao projeto — `conectar-crm`
+- Controlar frequência de contato — `controlar-frequencia-contato`
+- Executar follow-up comercial — `executar-followup-comercial`
+- Planejar outbound no WhatsApp — `planejar-outbound-whatsapp`
+- Priorizar contas para prospecção — `priorizar-contas-prospeccao`
+- Qualificar lead automaticamente — `qualificar-lead-automaticamente`
+- Segmentar base de contatos — `segmentar-base-contatos`
+- Registrar uma interação no CRM — `sincronizar-lead-crm`
 
 ## Plugins da especialidade
 

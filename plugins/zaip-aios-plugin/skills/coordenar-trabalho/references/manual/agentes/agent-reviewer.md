@@ -20,6 +20,16 @@ Revisa mudanças de engenharia com foco no comportamento do produto e nos efeito
 - Planejar testes e dados de teste — `planejar-testes`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Revisar a entrega externa em relação à base fornecida — `revisar-entrega-externa`
+- Auditar a arquitetura e as pastas do projeto — `auditar-arquitetura-projeto`
+- Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
+- Validar contratos entre módulos — `validar-contratos-modulos`
+- Diagnosticar desempenho de serviços — `diagnosticar-performance-aplicacao`
+- Instrumentar uma aplicação — `instrumentar-aplicacao`
+- Investigar um problema — `investigar-problema`
+- Refatorar ou migrar código existente — `refatorar-projeto`
+- Separar comandos e consultas com CQRS — `separar-comandos-consultas`
+- Validar a segurança da versão candidata — `validar-seguranca-release`
 
 ## Plugins da especialidade
 

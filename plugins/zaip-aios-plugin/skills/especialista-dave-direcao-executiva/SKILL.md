@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Dave](../entender-projeto/assets/manual/agente
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Dave --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Dave` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Apoiar uma decisão — `apoiar-decisao`
 - Coordenar um pedido com as perspectivas do ZAIP — `coordenar-trabalho`
@@ -20,6 +20,19 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Encontrar horários em comum no Google Calendar — `encontrar-horarios-google-calendar`
 - Analisar pitch gravado — `analisar-pitch-gravado`
+- Preencher e revisar a matriz SWOT (FOFA) para orientar uma decisão — `analisar-swot`
+- Criar um negócio a partir dos meios disponíveis com Effectuation — `aplicar-effectuation`
+- Ativar operação autônoma — `ativar-operacao-autonoma`
+- Atualizar estratégia de growth — `atualizar-estrategia-de-growth`
+- Criar estratégia de growth — `criar-estrategia-de-growth`
+- Definir metas empresariais — `definir-metas-empresariais`
+- Desdobrar metas semanais — `desdobrar-metas-semanais`
+- Distribuir orçamento entre departamentos — `distribuir-orcamento-departamentos`
+- Executar reunião semanal de diretoria — `executar-reuniao-semanal-diretoria`
+- Identificar gargalo do negócio — `identificar-gargalo-negocio`
+- Estruturar e testar um negócio com o Alpa Canvas até o pitch deck — `montar-alpa-canvas`
+- Desenhar como a operação cria, entrega e captura valor — `montar-business-model-canvas`
+- Replanejar meta em risco — `replanejar-meta-em-risco`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-chief-executive` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Ana](../entender-projeto/assets/manual/agentes
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Ana --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Ana` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Criar plano anual de growth — `criar-plano-anual-growth`
 - Analisar conversões e gargalos de funil — `analisar-funil`
@@ -23,6 +23,24 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Analisar campanhas de Google Ads — `analisar-campanhas-google-ads`
 - Analisar campanhas de Meta Ads — `analisar-campanhas-meta`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Analisar campanha de influenciadores — `analisar-campanha-de-influenciadores`
+- Analisar concorrentes para uma decisão de oferta — `analisar-concorrencia`
+- Atualizar estratégia de growth — `atualizar-estrategia-de-growth`
+- Atualizar plano anual de growth — `atualizar-plano-anual-growth`
+- Atualizar plano de otimização de conversão — `atualizar-plano-cro`
+- Atualizar plano de marketing — `atualizar-plano-de-marketing`
+- Atualizar plano de vendas — `atualizar-plano-de-vendas`
+- Calcular CAC e LTV — `calcular-cac-ltv`
+- Calcular ROAS de equilíbrio — `calcular-roas-equilibrio`
+- Criar estratégia de growth — `criar-estrategia-de-growth`
+- Criar, avaliar e reescrever uma oferta pela equação de valor de Hormozi — `criar-oferta-irresistivel`
+- Criar promoção comercial — `criar-promocao-comercial`
+- Escalar campanhas rentáveis — `escalar-campanhas-rentaveis`
+- Executar campanha de WhatsApp — `executar-campanha-whatsapp`
+- Identificar oportunidades de receita — `identificar-oportunidades-receita`
+- Desenhar experimentos de crescimento e RevOps — `planejar-growth-revops`
+- Projetar meta semanal — `projetar-meta-semanal`
+- Redistribuir verba de mídia — `redistribuir-verba-midia`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-growth-strategist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

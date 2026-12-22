@@ -12,7 +12,7 @@ Consulte a [ficha de atuação de Nanda](../entender-projeto/assets/manual/agent
 
 ## Como executar
 
-Identifique o resultado solicitado e a evidência disponível. Selecione o método pelo objetivo abaixo. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
+Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Nanda --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Nanda` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
 
 - Revisar uma entrega — `revisar-entrega`
 - Executar testes de qualidade da entrega — `executar-qa-entrega`
@@ -20,6 +20,16 @@ Identifique o resultado solicitado e a evidência disponível. Selecione o méto
 - Planejar testes e dados de teste — `planejar-testes`
 - Preparar uma revisão de pull request no GitHub — `revisar-pr-github`
 - Preparar a implementação de uma tela do Figma — `especificar-tela-figma`
+- Revisar a entrega externa em relação à base fornecida — `revisar-entrega-externa`
+- Auditar a arquitetura e as pastas do projeto — `auditar-arquitetura-projeto`
+- Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
+- Validar contratos entre módulos — `validar-contratos-modulos`
+- Diagnosticar desempenho de serviços — `diagnosticar-performance-aplicacao`
+- Instrumentar uma aplicação — `instrumentar-aplicacao`
+- Investigar um problema — `investigar-problema`
+- Refatorar ou migrar código existente — `refatorar-projeto`
+- Separar comandos e consultas com CQRS — `separar-comandos-consultas`
+- Validar a segurança da versão candidata — `validar-seguranca-release`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-reviewer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

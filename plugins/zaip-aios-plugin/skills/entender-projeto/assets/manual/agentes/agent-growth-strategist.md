@@ -23,6 +23,24 @@ Define as prioridades de crescimento equilibrando aquisição, conversão e expa
 - Analisar campanhas de Google Ads — `analisar-campanhas-google-ads`
 - Analisar campanhas de Meta Ads — `analisar-campanhas-meta`
 - Verificar se uma base sustenta um indicador — `investigar-qualidade-com-data`
+- Analisar campanha de influenciadores — `analisar-campanha-de-influenciadores`
+- Analisar concorrentes para uma decisão de oferta — `analisar-concorrencia`
+- Atualizar estratégia de growth — `atualizar-estrategia-de-growth`
+- Atualizar plano anual de growth — `atualizar-plano-anual-growth`
+- Atualizar plano de otimização de conversão — `atualizar-plano-cro`
+- Atualizar plano de marketing — `atualizar-plano-de-marketing`
+- Atualizar plano de vendas — `atualizar-plano-de-vendas`
+- Calcular CAC e LTV — `calcular-cac-ltv`
+- Calcular ROAS de equilíbrio — `calcular-roas-equilibrio`
+- Criar estratégia de growth — `criar-estrategia-de-growth`
+- Criar, avaliar e reescrever uma oferta pela equação de valor de Hormozi — `criar-oferta-irresistivel`
+- Criar promoção comercial — `criar-promocao-comercial`
+- Escalar campanhas rentáveis — `escalar-campanhas-rentaveis`
+- Executar campanha de WhatsApp — `executar-campanha-whatsapp`
+- Identificar oportunidades de receita — `identificar-oportunidades-receita`
+- Desenhar experimentos de crescimento e RevOps — `planejar-growth-revops`
+- Projetar meta semanal — `projetar-meta-semanal`
+- Redistribuir verba de mídia — `redistribuir-verba-midia`
 
 ## Plugins da especialidade
 
