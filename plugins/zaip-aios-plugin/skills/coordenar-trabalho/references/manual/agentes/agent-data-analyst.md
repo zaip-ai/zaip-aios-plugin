@@ -38,6 +38,8 @@ Traduz os dados de marketing, vendas e faturamento em indicadores de receita. Co
 - Redistribuir verba de mídia — `redistribuir-verba-midia`
 - Produzir um relatório de indicadores — `relatar-indicadores`
 - Segmentar base de contatos — `segmentar-base-contatos`
+- Analisar insights do Brain — `analisar-insights-brain`
+- Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 
 ## Plugins da especialidade
 

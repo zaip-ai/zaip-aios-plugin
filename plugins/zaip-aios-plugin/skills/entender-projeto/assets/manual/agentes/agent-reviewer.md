@@ -30,6 +30,8 @@ Revisa mudanças de engenharia com foco no comportamento do produto e nos efeito
 - Refatorar ou migrar código existente — `refatorar-projeto`
 - Separar comandos e consultas com CQRS — `separar-comandos-consultas`
 - Validar a segurança da versão candidata — `validar-seguranca-release`
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Planejar rollback no Brain — `planejar-rollback-brain`
 
 ## Plugins da especialidade
 

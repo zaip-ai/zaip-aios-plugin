@@ -600,7 +600,9 @@
         "projetar-meta-semanal",
         "redistribuir-verba-midia",
         "relatar-indicadores",
-        "segmentar-base-contatos"
+        "segmentar-base-contatos",
+        "analisar-insights-brain",
+        "mensurar-impacto-brain"
       ],
       "plugins": [
         "data",
@@ -630,7 +632,9 @@
         "monitorar-custo-aquisicao",
         "monitorar-integridade-funil",
         "relatar-indicadores",
-        "segmentar-base-contatos"
+        "segmentar-base-contatos",
+        "analisar-insights-brain",
+        "mensurar-impacto-brain"
       ]
     },
     "Ana": {
@@ -859,7 +863,11 @@
         "organizar-dia-de-trabalho",
         "otimizar-contexto-projeto",
         "resumir-tarefas",
-        "remover-conteudo-brain"
+        "remover-conteudo-brain",
+        "corrigir-conteudo-brain",
+        "extrair-aprendizados-brain",
+        "investigar-no-brain",
+        "planejar-rollback-brain"
       ],
       "plugins": [
         "calendar",
@@ -940,7 +948,9 @@
         "otimizar-decisoes-projeto",
         "otimizar-instrucoes-pt-br",
         "preparar-email",
-        "revisar-propostas-de-memoria"
+        "revisar-propostas-de-memoria",
+        "corrigir-conteudo-brain",
+        "comparar-fontes-brain"
       ],
       "plugins": [
         "tactiq",
@@ -972,7 +982,8 @@
         "criar-relatorio",
         "criar-skill",
         "otimizar-instrucoes-pt-br",
-        "preparar-email"
+        "preparar-email",
+        "corrigir-conteudo-brain"
       ]
     },
     "Maia": {
@@ -1241,7 +1252,12 @@
         "identificar-oportunidade-produto",
         "montar-canvas-proposta-de-valor",
         "montar-mvp-canvas",
-        "priorizar-melhoria-produto"
+        "priorizar-melhoria-produto",
+        "revisar-decisao-brain",
+        "analisar-impactos-brain",
+        "extrair-aprendizados-brain",
+        "manter-catalogo-produtos",
+        "mensurar-impacto-brain"
       ],
       "plugins": [
         "drive",
@@ -1306,7 +1322,12 @@
         "montar-mvp-canvas",
         "montar-pm-canvas",
         "priorizar-melhoria-produto",
-        "transformar-conversas-em-melhorias"
+        "transformar-conversas-em-melhorias",
+        "comparar-fontes-brain",
+        "extrair-aprendizados-brain",
+        "investigar-no-brain",
+        "manter-catalogo-produtos",
+        "analisar-insights-brain"
       ],
       "plugins": [
         "tactiq",
@@ -1330,7 +1351,11 @@
         "montar-canvas-proposta-de-valor",
         "montar-lean-canvas",
         "montar-mvp-canvas",
-        "montar-pm-canvas"
+        "montar-pm-canvas",
+        "comparar-fontes-brain",
+        "extrair-aprendizados-brain",
+        "investigar-no-brain",
+        "manter-catalogo-produtos"
       ]
     },
     "Robert": {
@@ -1708,7 +1733,9 @@
         "integrar-entrega-externa",
         "preparar-projeto-externo",
         "validar-contratos-modulos",
-        "validar-isolamento-modulo"
+        "validar-isolamento-modulo",
+        "analisar-impactos-brain",
+        "planejar-rollback-brain"
       ],
       "plugins": [
         "github",
@@ -1745,7 +1772,9 @@
         "consultar-documentacao-tecnica",
         "criar-guia-de-arquitetura",
         "criar-plugin-zaip",
-        "entender-projeto"
+        "entender-projeto",
+        "analisar-impactos-brain",
+        "planejar-rollback-brain"
       ]
     },
     "Nanda": {
@@ -1781,7 +1810,9 @@
         "investigar-problema",
         "refatorar-projeto",
         "separar-comandos-consultas",
-        "validar-seguranca-release"
+        "validar-seguranca-release",
+        "analisar-impactos-brain",
+        "planejar-rollback-brain"
       ],
       "plugins": [
         "github",
@@ -2439,7 +2470,12 @@
         "identificar-gargalo-negocio",
         "montar-alpa-canvas",
         "montar-business-model-canvas",
-        "replanejar-meta-em-risco"
+        "replanejar-meta-em-risco",
+        "analisar-impactos-brain",
+        "comparar-fontes-brain",
+        "investigar-no-brain",
+        "mensurar-impacto-brain",
+        "revisar-decisao-brain"
       ],
       "plugins": [
         "tactiq",
@@ -2470,7 +2506,8 @@
         "identificar-gargalo-negocio",
         "montar-alpa-canvas",
         "montar-business-model-canvas",
-        "replanejar-meta-em-risco"
+        "replanejar-meta-em-risco",
+        "revisar-decisao-brain"
       ]
     },
     "Ivo": {
@@ -2646,7 +2683,8 @@
         "gerenciar-consentimento-comunicacao",
         "planejar-outbound-whatsapp",
         "submeter-template-aprovacao-meta",
-        "validar-elegibilidade-contato"
+        "validar-elegibilidade-contato",
+        "revisar-decisao-brain"
       ],
       "plugins": [
         "drive",
@@ -4523,6 +4561,46 @@
     "reparar-referencias-brain": [
       "Reparar referências do Brain",
       "Repair Brain references"
+    ],
+    "analisar-impactos-brain": [
+      "Analisar impactos no Brain",
+      "Map Brain impacts"
+    ],
+    "analisar-insights-brain": [
+      "Analisar insights do Brain",
+      "Analyze Brain insights"
+    ],
+    "comparar-fontes-brain": [
+      "Comparar fontes do Brain",
+      "Compare Brain sources"
+    ],
+    "corrigir-conteudo-brain": [
+      "Corrigir conteúdo do Brain",
+      "Correct Brain content"
+    ],
+    "extrair-aprendizados-brain": [
+      "Extrair aprendizados do Brain",
+      "Extract Brain lessons"
+    ],
+    "investigar-no-brain": [
+      "Investigar um nó do Brain",
+      "Investigate a Brain node"
+    ],
+    "manter-catalogo-produtos": [
+      "Manter catálogo de produtos e serviços",
+      "Maintain the product and service catalog"
+    ],
+    "mensurar-impacto-brain": [
+      "Mensurar o impacto de uma decisão",
+      "Measure a decision’s impact"
+    ],
+    "planejar-rollback-brain": [
+      "Planejar rollback no Brain",
+      "Plan a Brain rollback"
+    ],
+    "revisar-decisao-brain": [
+      "Revisar uma decisão do Brain",
+      "Review a Brain decision"
     ]
   },
   "plugins": {

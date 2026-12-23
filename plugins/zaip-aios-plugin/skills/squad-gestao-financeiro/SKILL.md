@@ -5,6 +5,8 @@ description: "Acione o squad de Financeiro, Contábil e Fiscal para coordenar as
 
 # Financeiro, Contábil e Fiscal
 
+**Ivo** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-gestao-financeiro.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-ivo-tesouraria` · Confere pagador, competência, taxas, estornos e valor líquido.

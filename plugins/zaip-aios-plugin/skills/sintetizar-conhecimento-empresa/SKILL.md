@@ -12,4 +12,6 @@ Trabalhe em leitura. Parta do recorte de [Investigar empresa](../investigar-empr
 3. Agrupe equivalentes. Para versões divergentes, mostre ambas, a origem, o impacto e a pergunta que permite decidir. Uma data recente pode se referir a uma regra futura. Preserve o histórico e diferencie vigente, anterior e ainda sem efeito. Nunca resolva uma contradição apenas pela frequência.
 4. Produza uma síntese curta com o essencial para orientar outra tarefa. Organize detalhes sob demanda por área, com referências diretas. Na primeira rodada mostre o panorama. Nas próximas destaque só alterações, lacunas, conflitos e decisões pendentes. Teste se outra pessoa consegue recuperar fatos e exceções sem reler tudo.
 
+Para produtos, módulos e serviços, consulte `manter-catalogo-produtos` e aponte diferenças entre decisões vigentes e fichas. Durante a síntese, mantenha sugestões no chat.
+
 Para cada novidade, indique se cabe no histórico de análises ou decisões, no contexto vigente da área ou apenas no chat. Proponha um único destino principal. Não grave hipóteses como regras. Passe à [revisão seletiva](../revisar-propostas-de-memoria/SKILL.md). A compactação de registros antigos é uma operação separada e requer autorização específica.

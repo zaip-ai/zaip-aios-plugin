@@ -5,6 +5,8 @@ description: "Acione o squad de Plataforma e Integrações para coordenar as esp
 
 # Plataforma e Integrações
 
+**Leo** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-tecnologia-plataforma.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-leo-plataforma` · Versiona os contratos de integração e testa mudanças com os sistemas consumidores.

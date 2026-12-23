@@ -38,6 +38,8 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Redistribuir verba de mídia — `redistribuir-verba-midia`
 - Produzir um relatório de indicadores — `relatar-indicadores`
 - Segmentar base de contatos — `segmentar-base-contatos`
+- Analisar insights do Brain — `analisar-insights-brain`
+- Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-data-analyst` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

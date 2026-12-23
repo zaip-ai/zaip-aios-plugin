@@ -590,7 +590,9 @@
         "projetar-meta-semanal",
         "redistribuir-verba-midia",
         "relatar-indicadores",
-        "segmentar-base-contatos"
+        "segmentar-base-contatos",
+        "analisar-insights-brain",
+        "mensurar-impacto-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/gabi.webp",
       "previous_profile_sha256": [
@@ -616,7 +618,9 @@
         "monitorar-custo-aquisicao",
         "monitorar-integridade-funil",
         "relatar-indicadores",
-        "segmentar-base-contatos"
+        "segmentar-base-contatos",
+        "analisar-insights-brain",
+        "mensurar-impacto-brain"
       ]
     },
     {
@@ -862,7 +866,11 @@
         "organizar-dia-de-trabalho",
         "otimizar-contexto-projeto",
         "resumir-tarefas",
-        "remover-conteudo-brain"
+        "remover-conteudo-brain",
+        "corrigir-conteudo-brain",
+        "extrair-aprendizados-brain",
+        "investigar-no-brain",
+        "planejar-rollback-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -945,7 +953,9 @@
         "otimizar-decisoes-projeto",
         "otimizar-instrucoes-pt-br",
         "preparar-email",
-        "revisar-propostas-de-memoria"
+        "revisar-propostas-de-memoria",
+        "corrigir-conteudo-brain",
+        "comparar-fontes-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
       "previous_profile_sha256": [
@@ -976,7 +986,8 @@
         "criar-relatorio",
         "criar-skill",
         "otimizar-instrucoes-pt-br",
-        "preparar-email"
+        "preparar-email",
+        "corrigir-conteudo-brain"
       ]
     },
     {
@@ -1269,7 +1280,12 @@
         "identificar-oportunidade-produto",
         "montar-canvas-proposta-de-valor",
         "montar-mvp-canvas",
-        "priorizar-melhoria-produto"
+        "priorizar-melhoria-produto",
+        "revisar-decisao-brain",
+        "analisar-impactos-brain",
+        "extrair-aprendizados-brain",
+        "manter-catalogo-produtos",
+        "mensurar-impacto-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/manu.webp",
       "previous_profile_sha256": [
@@ -1330,7 +1346,12 @@
         "montar-mvp-canvas",
         "montar-pm-canvas",
         "priorizar-melhoria-produto",
-        "transformar-conversas-em-melhorias"
+        "transformar-conversas-em-melhorias",
+        "comparar-fontes-brain",
+        "extrair-aprendizados-brain",
+        "investigar-no-brain",
+        "manter-catalogo-produtos",
+        "analisar-insights-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/bia.webp",
       "previous_profile_sha256": [
@@ -1351,7 +1372,11 @@
         "montar-canvas-proposta-de-valor",
         "montar-lean-canvas",
         "montar-mvp-canvas",
-        "montar-pm-canvas"
+        "montar-pm-canvas",
+        "comparar-fontes-brain",
+        "extrair-aprendizados-brain",
+        "investigar-no-brain",
+        "manter-catalogo-produtos"
       ]
     },
     {
@@ -1748,7 +1773,9 @@
         "integrar-entrega-externa",
         "preparar-projeto-externo",
         "validar-contratos-modulos",
-        "validar-isolamento-modulo"
+        "validar-isolamento-modulo",
+        "analisar-impactos-brain",
+        "planejar-rollback-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/rafa.webp",
       "previous_profile_sha256": [
@@ -1779,7 +1806,9 @@
         "consultar-documentacao-tecnica",
         "criar-guia-de-arquitetura",
         "criar-plugin-zaip",
-        "entender-projeto"
+        "entender-projeto",
+        "analisar-impactos-brain",
+        "planejar-rollback-brain"
       ]
     },
     {
@@ -1819,7 +1848,9 @@
         "investigar-problema",
         "refatorar-projeto",
         "separar-comandos-consultas",
-        "validar-seguranca-release"
+        "validar-seguranca-release",
+        "analisar-impactos-brain",
+        "planejar-rollback-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/nanda.webp",
       "previous_profile_sha256": [
@@ -2521,7 +2552,12 @@
         "identificar-gargalo-negocio",
         "montar-alpa-canvas",
         "montar-business-model-canvas",
-        "replanejar-meta-em-risco"
+        "replanejar-meta-em-risco",
+        "analisar-impactos-brain",
+        "comparar-fontes-brain",
+        "investigar-no-brain",
+        "mensurar-impacto-brain",
+        "revisar-decisao-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dave-ceo.webp",
       "previous_profile_sha256": [
@@ -2548,7 +2584,8 @@
         "identificar-gargalo-negocio",
         "montar-alpa-canvas",
         "montar-business-model-canvas",
-        "replanejar-meta-em-risco"
+        "replanejar-meta-em-risco",
+        "revisar-decisao-brain"
       ]
     },
     {
@@ -2734,7 +2771,8 @@
         "gerenciar-consentimento-comunicacao",
         "planejar-outbound-whatsapp",
         "submeter-template-aprovacao-meta",
-        "validar-elegibilidade-contato"
+        "validar-elegibilidade-contato",
+        "revisar-decisao-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/renata.webp",
       "previous_profile_sha256": [
@@ -2816,102 +2854,122 @@
     {
       "id": "squad-growth-conteudo",
       "name": "Marketing de Conteúdo e Comunidade",
-      "tribe": "Growth"
+      "tribe": "Growth",
+      "owner_role": "zaip-agent-marketing-analyst"
     },
     {
       "id": "squad-growth-aquisicao",
       "name": "Aquisição e Performance",
-      "tribe": "Growth"
+      "tribe": "Growth",
+      "owner_role": "zaip-agent-paid-media"
     },
     {
       "id": "squad-growth-vendas",
       "name": "Vendas e Parcerias",
-      "tribe": "Growth"
+      "tribe": "Growth",
+      "owner_role": "zaip-agent-sales-specialist"
     },
     {
       "id": "squad-growth-revops",
       "name": "Dados e RevOps",
-      "tribe": "Growth"
+      "tribe": "Growth",
+      "owner_role": "zaip-agent-growth-strategist"
     },
     {
       "id": "squad-operacoes-pessoas",
       "name": "Pessoas e Administração",
-      "tribe": "Ops"
+      "tribe": "Ops",
+      "owner_role": "zaip-agent-people-operations"
     },
     {
       "id": "squad-operacoes-entrega",
       "name": "Implantação e Entrega de Serviços",
-      "tribe": "Ops"
+      "tribe": "Ops",
+      "owner_role": "zaip-agent-general-operations"
     },
     {
       "id": "squad-operacoes-clientes",
       "name": "Sucesso do Cliente e Atendimento",
-      "tribe": "Ops"
+      "tribe": "Ops",
+      "owner_role": "zaip-agent-customer-success"
     },
     {
       "id": "squad-operacoes-qualidade",
       "name": "Qualidade e Auditoria da Entrega",
-      "tribe": "Ops"
+      "tribe": "Ops",
+      "owner_role": "zaip-agent-finalizer"
     },
     {
       "id": "squad-produto-portfolio",
       "name": "Estratégia e Portfólio",
-      "tribe": "Produto"
+      "tribe": "Produto",
+      "owner_role": "zaip-agent-orchestrator"
     },
     {
       "id": "squad-produto-branding",
       "name": "Branding e Design de Marca",
-      "tribe": "Produto"
+      "tribe": "Produto",
+      "owner_role": "zaip-agent-brand-strategist"
     },
     {
       "id": "squad-produto-experiencia",
       "name": "Pesquisa e Design de Experiência",
-      "tribe": "Produto"
+      "tribe": "Produto",
+      "owner_role": "zaip-agent-designer"
     },
     {
       "id": "squad-produto-retencao",
       "name": "Ativação e Retenção",
-      "tribe": "Produto"
+      "tribe": "Produto",
+      "owner_role": "zaip-agent-product-retention"
     },
     {
       "id": "squad-tecnologia-engenharia",
       "name": "Engenharia de Produto e Web",
-      "tribe": "Tech"
+      "tribe": "Tech",
+      "owner_role": "zaip-agent-builder"
     },
     {
       "id": "squad-tecnologia-plataforma",
       "name": "Plataforma e Integrações",
-      "tribe": "Tech"
+      "tribe": "Tech",
+      "owner_role": "zaip-agent-task-executor"
     },
     {
       "id": "squad-tecnologia-infra",
       "name": "TI, Infraestrutura e Segurança",
-      "tribe": "Tech"
+      "tribe": "Tech",
+      "owner_role": "zaip-agent-cloud-engineer"
     },
     {
       "id": "squad-tecnologia-dados",
       "name": "Engenharia de Dados",
-      "tribe": "Tech"
+      "tribe": "Tech",
+      "owner_role": "zaip-agent-backend"
     },
     {
       "id": "squad-gestao-estrategia",
       "name": "Estratégia, Planejamento e Capital",
-      "tribe": "Finance"
+      "tribe": "Finance",
+      "owner_role": "zaip-agent-chief-executive"
     },
     {
       "id": "squad-gestao-financeiro",
       "name": "Financeiro, Contábil e Fiscal",
-      "tribe": "Finance"
+      "tribe": "Finance",
+      "owner_role": "zaip-agent-finance-operations"
     },
     {
       "id": "squad-gestao-juridico",
       "name": "Jurídico, Compliance e Riscos",
-      "tribe": "Finance"
+      "tribe": "Finance",
+      "owner_role": "zaip-agent-legal-operations"
     },
     {
       "id": "squad-gestao-payments-billing",
       "name": "Payments e Billing",
-      "tribe": "Finance"
+      "tribe": "Finance",
+      "owner_role": "zaip-agent-payments-billing"
     }
   ]
 }

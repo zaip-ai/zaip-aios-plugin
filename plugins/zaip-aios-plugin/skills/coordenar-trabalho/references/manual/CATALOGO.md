@@ -1,6 +1,6 @@
-# Catálogo de tarefas da edição 5.8.3
+# Catálogo de tarefas da edição 5.8.4
 
-São 506 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 516 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
 ## Primeiro uso e coordenação · 12
 
@@ -608,3 +608,16 @@ São 506 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Gerenciar programa de indicação — `gerenciar-programa-indicacao`
 - Publicar em comunidades — `publicar-em-comunidades`
 - Gerenciar comunidade de clientes — `gerenciar-comunidade-clientes`
+
+## Análise do Brain e catálogo de produtos · 10
+
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Analisar insights do Brain — `analisar-insights-brain`
+- Comparar fontes do Brain — `comparar-fontes-brain`
+- Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
+- Extrair aprendizados do Brain — `extrair-aprendizados-brain`
+- Investigar um nó do Brain — `investigar-no-brain`
+- Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
+- Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
+- Planejar rollback no Brain — `planejar-rollback-brain`
+- Revisar uma decisão do Brain — `revisar-decisao-brain`

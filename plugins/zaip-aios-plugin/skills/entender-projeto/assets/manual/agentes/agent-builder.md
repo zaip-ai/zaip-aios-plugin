@@ -39,6 +39,8 @@ Define as prioridades técnicas dos quatro squads de Tech. Equilibra a evoluçã
 - Preparar um projeto isolado para desenvolvimento externo com IA — `preparar-projeto-externo`
 - Validar contratos entre módulos — `validar-contratos-modulos`
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Planejar rollback no Brain — `planejar-rollback-brain`
 
 ## Plugins da especialidade
 

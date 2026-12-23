@@ -113,8 +113,6 @@ function render(keepDates=false){
  const names=pages()
  for(const i of [0,1,2,3,12,14,4,13,5,6,7,8,9,10,11]){
   const title=names[i]
-  const group={0:t('Projeto','Project'),4:t('Operação','Operations'),8:t('Gestão','Management')}[i]
-  if(group)el(nav,'div','tiny',group)
   const b=btn(nav,title,()=>go(i),'',glyphs[i]);b.ariaLabel=b.title=title
   if(state.tab===i)b.setAttribute('aria-current','page')
   if(i===11)b.id='controls'
@@ -132,6 +130,14 @@ function hideMenu(){const p=$('menu');p.hidden=true;p.dataset.kind='';p.replaceC
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#toolbar,#period'))hideMenu();if(drawer&&!e.target.closest('#rail,nav')){drawer=false;sidebar()}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideMenu();drawer=false;sidebar()}})
 render()
+updateStartup(bootProgress.max,bootText('Painel pronto','Dashboard ready'))
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)loader.remove()
+else{
+ loader.classList.add('ready')
+ loader.setAttribute('aria-hidden','true')
+ loader.addEventListener('animationend',e=>{if(e.target===loader)loader.remove()})
+ setTimeout(()=>loader.remove(),400)
+}
 const revision=rev
 let sheet,checking=false
 function poll(){

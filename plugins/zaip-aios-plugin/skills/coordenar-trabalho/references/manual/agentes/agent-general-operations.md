@@ -40,6 +40,10 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Resumir tarefas por status e período — `resumir-tarefas`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
+- Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
+- Extrair aprendizados do Brain — `extrair-aprendizados-brain`
+- Investigar um nó do Brain — `investigar-no-brain`
+- Planejar rollback no Brain — `planejar-rollback-brain`
 
 ## Plugins da especialidade
 

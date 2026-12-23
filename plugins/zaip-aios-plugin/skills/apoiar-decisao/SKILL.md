@@ -15,4 +15,6 @@ Defina quem decide, qual escolha está em aberto, o prazo e o custo de adiar. Co
 
 Entregue uma recomendação com motivo e condição que faria reconsiderá-la. Exemplo: ampliar uma campanha pode depender de a equipe comercial absorver o volume sem piorar o tempo até o primeiro contato. Com evidência insuficiente para escolher, formule a menor observação capaz de mudar a decisão. Registre na memória da empresa somente uma decisão confirmada que a pessoa queira preservar.
 
+Quando o responsável aprovar uma decisão sobre produto, módulo ou serviço, use `manter-catalogo-produtos` para conferir e refletir o efeito autorizado na ficha. Enquanto houver apenas alternativas ou recomendação, mantenha a análise no chat.
+
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

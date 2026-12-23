@@ -5,6 +5,8 @@ description: "Acione o squad de Estratégia e Portfólio para coordenar as espec
 
 # Estratégia e Portfólio
 
+**Manu** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-produto-portfolio.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-manu-direcao-produto` · Compara oportunidades, dependências e custo de adiar uma decisão.

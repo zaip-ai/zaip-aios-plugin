@@ -5,6 +5,8 @@ description: "Acione o squad de Estratégia, Planejamento e Capital para coorden
 
 # Estratégia, Planejamento e Capital
 
+**Dave** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-gestao-estrategia.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-john-financas` · Compara previsão e realizado e investiga desvios relevantes.

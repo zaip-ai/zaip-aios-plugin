@@ -13,6 +13,8 @@ Em pesquisa multiformato do ZAIP Brain, passe pela [revisão das propostas](../r
 
 Compare empresa, área, versão, aprovação e vigência. Confira a revisão SHA-256 e o trecho único antes da troca. Se houver conflito, mostre o que mudou antes de reaplicar. Preserve exceções e histórico. Encerre a validade anterior somente com data confirmada. Releia a mudança, confira o recibo e reconcilie pares autorizados. Informe o que ficou pendente.
 
+Para cada decisão aprovada que afete produto, módulo ou serviço, use `manter-catalogo-produtos`. Inclua a alteração da ficha na prévia de registro quando necessária. Após confirmar a fonte vigente, atualize somente os campos autorizados em `.agents/context/product/product-catalog.md`. Se o registro já existir, confira se falta apenas a ficha, sem repetir a decisão.
+
 Não crie índice geral, ficha genérica ou catálogo para cada entrega. Não duplique conversas, tentativas, planos pontuais ou conteúdos já acessíveis no original. Uma referência direta basta quando necessária. Preserve registros antigos e histórico; não apague nem migre automaticamente. Ao repetir pedido sem mudança, mantenha arquivos e datas. Informe onde foi registrado ou a fonte consultada.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

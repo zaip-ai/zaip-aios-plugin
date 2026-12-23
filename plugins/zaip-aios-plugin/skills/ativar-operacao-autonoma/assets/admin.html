@@ -2,19 +2,20 @@
 <!-- ZAIP dashboard -->
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline' file:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src blob:; frame-src file:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline' file:; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; worker-src blob:; frame-src file:">
 <meta name="zaip-template" content="__TEMPLATE__">
 <link rel="stylesheet" href="../../.local/dashboard/revision.css">
 <link rel="icon" type="image/png" sizes="40x40" href="data:image/png;base64,__FAVICON__">
-<title>Dashboard ZAIP AIOS</title>
-<style>__STYLE__</style></head>
+<title>Dashboard Zaip</title>
+<style>
+__STYLE__</style></head>
 <body>
 <div class="railHead">
 <img class="wordmark" alt="Zaip" src="data:image/png;base64,__LOGO__" width="66" height="36">
 <img class="monogram" alt="Zaip" src="data:image/png;base64,__ICON__" width="54" height="54">
 <button id="rail" aria-controls="sidebar" type="button"></button>
 </div>
-<header><div class="identity"><div class="row"><strong>Dashboard ZAIP AIOS</strong><span id="repo"></span></div><small id="stamp"></small></div>
+<header><div class="identity"><div class="row"><strong>Dashboard</strong><span id="repo"></span></div><small id="stamp"></small></div>
 <div class="toolbar" id="toolbar"></div></header>
 <nav id="sidebar" aria-label="Dashboard"></nav>
 <main>
@@ -27,10 +28,35 @@
 <section id="view"></section>
 <footer id="foot"></footer>
 </main>
-<div id="startup" role="status">Preparando o painel local… <progress></progress></div>
+<div id="startup">
+ <div class="boot-panel">
+  <img class="boot-logo" alt="Zaip" width="1722" height="812">
+  <div class="boot-name">DASHBOARD</div>
+  <div class="boot-meter"><progress aria-labelledby="boot-label"></progress><div class="boot-fill"></div></div>
+  <div class="boot-info"><span id="boot-label" role="status">Preparando o painel…</span><span class="boot-percent" aria-hidden="true"></span></div>
+ </div>
+</div>
 <script>
 'use strict'
 void (async()=>{
+const loader=document.getElementById('startup')
+loader.querySelector('.boot-logo').src=document.querySelector('.railHead .wordmark').src
+const key='zaip-panel:'+location.pathname
+let pref={}
+try{pref=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const bootText=(pt,eng)=>pref.lang==='en-US'?eng:pt
+loader.lang=bootText('pt-BR','en-US')
+const bootLabel=loader.querySelector('#boot-label')
+const bootProgress=loader.querySelector('progress')
+const bootPercent=loader.querySelector('.boot-percent')
+bootLabel.textContent=bootText('Preparando o painel…','Preparing dashboard…')
+function updateStartup(done,message){
+ if(message)bootLabel.textContent=message
+ bootProgress.value=done
+ const pct=Math.floor(100*done/bootProgress.max)+'%'
+ bootPercent.textContent=pct
+ loader.style.setProperty('--loaded',pct)
+}
 __SCRIPT__
 })().catch(e=>{
  const note=document.getElementById('startup')||document.getElementById('notice')

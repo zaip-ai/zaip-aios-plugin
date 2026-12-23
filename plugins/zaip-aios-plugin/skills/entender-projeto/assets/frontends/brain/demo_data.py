@@ -87,4 +87,20 @@ def example():
                     f"# Entrega fictícia\n\nChat: {chat}\nMarco: {event}\nArea: {area}\n\n"
                     f"{ref} · {dec} · {result}\n\nFonte de demonstração .agents/{path}")
     docs["context/technology/project-catalog.md"] = catalog
+    docs["context/product/product-catalog.md"] = "# Produtos da Oficina Aurora · Demonstração\n\n## Oficinas comunitárias\n"
+    for i, (slug, name, description) in enumerate(PROJECTS):
+        kind = ("Produto", "Serviço", "Oferta")[i]
+        action = ("Reservar uma vaga na oficina", "Retirar uma ferramenta", "Participar de um encontro")[i]
+        audience = ("Famílias do bairro", "Pessoas que fazem pequenos reparos", "Voluntários da comunidade")[i]
+        situation = ("Em validação", "Em uso", "Planejado")[i]
+        docs["context/product/product-catalog.md"] += (
+            f"\n### {name}\n\n- **Tipo** {kind}\n- **Estágio** {situation}\n"
+            f"- **Público** {audience}\n- **Problema** {action} depende de uma confirmação da equipe.\n"
+            f"- **Entrega** {description}\n- **Como funciona** {TOPICS[i*5][2]}\n"
+            f"- **Situação** Cenário fictício de demonstração. {TOPICS[i*5][3]}\n"
+            "- **Comercial** Participação gratuita na simulação.\n"
+            "- **Próximo passo** Conferir a experiência com os participantes.\n"
+            f"- **Projetos** `{slug}`\n- **Fontes** [DEC-{9001+i*5}](../technology/{slug}.md) · "
+            "[Projetos](../technology/project-catalog.md)\n"
+        )
     return docs

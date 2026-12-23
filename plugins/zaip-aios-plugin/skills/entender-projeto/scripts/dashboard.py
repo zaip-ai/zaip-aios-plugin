@@ -15,7 +15,7 @@ from task_queue import atomic, exclusive, local, paths, read_cards
 BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
-<html lang="pt-BR"><meta charset="utf-8"><title>ZAIP-AIOS</title>
+<html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
 <meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html">
 <a href=".agents/dashboard/index.html">Abrir painel do ZAIP-AIOS</a></html>
 """

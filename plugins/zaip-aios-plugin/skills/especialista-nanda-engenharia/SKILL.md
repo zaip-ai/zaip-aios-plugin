@@ -30,6 +30,8 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Refatorar ou migrar código existente — `refatorar-projeto`
 - Separar comandos e consultas com CQRS — `separar-comandos-consultas`
 - Validar a segurança da versão candidata — `validar-seguranca-release`
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Planejar rollback no Brain — `planejar-rollback-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-reviewer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

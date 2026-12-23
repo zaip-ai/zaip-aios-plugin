@@ -5,6 +5,8 @@ description: "Acione o squad de Payments e Billing para coordenar as especialida
 
 # Payments e Billing
 
+**Vera** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-gestao-payments-billing.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-vera-payments-billing` · Concilia os identificadores da cobrança e da assinatura com os registros internos.

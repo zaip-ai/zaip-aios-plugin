@@ -33,6 +33,11 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Estruturar e testar um negócio com o Alpa Canvas até o pitch deck — `montar-alpa-canvas`
 - Desenhar como a operação cria, entrega e captura valor — `montar-business-model-canvas`
 - Replanejar meta em risco — `replanejar-meta-em-risco`
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Comparar fontes do Brain — `comparar-fontes-brain`
+- Investigar um nó do Brain — `investigar-no-brain`
+- Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
+- Revisar uma decisão do Brain — `revisar-decisao-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-chief-executive` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

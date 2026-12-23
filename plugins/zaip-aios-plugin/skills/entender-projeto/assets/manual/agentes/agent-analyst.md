@@ -31,6 +31,11 @@ Investiga problemas recorrentes dos clientes e os transforma em requisitos claro
 - Montar ou retomar o Project Model Canvas em cinco etapas — `montar-pm-canvas`
 - Priorizar melhoria de produto — `priorizar-melhoria-produto`
 - Transformar conversas em melhorias — `transformar-conversas-em-melhorias`
+- Comparar fontes do Brain — `comparar-fontes-brain`
+- Extrair aprendizados do Brain — `extrair-aprendizados-brain`
+- Investigar um nó do Brain — `investigar-no-brain`
+- Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
+- Analisar insights do Brain — `analisar-insights-brain`
 
 ## Plugins da especialidade
 

@@ -5,6 +5,8 @@ description: "Acione o squad de Engenharia de Produto e Web para coordenar as es
 
 # Engenharia de Produto e Web
 
+**Rafa** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-tecnologia-engenharia.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-rafa-lideranca-tecnica` · Explicita dependências, interfaces e critérios técnicos antes da implementação.

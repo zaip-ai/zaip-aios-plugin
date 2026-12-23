@@ -5,6 +5,8 @@ description: "Acione o squad de Ativação e Retenção para coordenar as especi
 
 # Ativação e Retenção
 
+**Mel** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-produto-retencao.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-hugo-tracking` · Mapeia disparos, parâmetros, consentimento e destino esperado.

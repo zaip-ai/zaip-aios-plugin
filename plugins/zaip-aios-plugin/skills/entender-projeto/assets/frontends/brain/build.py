@@ -8,7 +8,8 @@ import hashlib
 import json
 import re
 from brain_index import SOURCE, index_bodies, read, documents
-from chronology import enrich
+from chronology import enrich, git
+from subprocess import SubprocessError
 
 HERE = Path(__file__).resolve().parent
 DIST = HERE / "dist"
@@ -16,6 +17,15 @@ TARGET = HERE / "index.html"
 
 def encode(data):
     return b64encode(data).decode("ascii")
+
+def repository():
+    # Embed only owner/name. Never include remote credentials or a local path.
+    try:
+        url = git("config", "--local", "--get", "remote.origin.url").decode("utf8", "replace").strip()
+    except (OSError, SubprocessError):
+        return None
+    match = re.fullmatch(r"(?:https://github\.com/|(?:ssh://)?git@github(?:\.com|-[\w-]+)[:/])([\w-]+/[\w.-]+)", url.removesuffix(".git"))
+    return match[1] if match and match[1].split("/")[1] not in {".", ".."} else None
 
 def build(local=False):
     contents = {name: "data:image/png;base64," + encode(path.read_bytes())
@@ -29,7 +39,7 @@ def build(local=False):
     enrich(data, contents, demo=not local)
     data["demo"] = not local
     assert set(contents) == {item["path"] for item in data["files"]}
-    data.update(contents=contents, date=datetime.now().strftime("%d/%m/%Y às %H:%M"))
+    data.update(repository=repository() if local else None, contents=contents, date=datetime.now().strftime("%d/%m/%Y às %H:%M"))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     css = next(DIST.glob("*.css")).read_text("utf-8")
     script = re.sub("</script", r"<\\/script", (DIST / "app.js").read_text("utf-8"), flags=re.I)
@@ -39,7 +49,7 @@ def build(local=False):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{digest}'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" href="data:image/png;base64,{favicon}">
-<title>ZAIP-AIOS Brain{' · DEMO' if not local else ''}</title><style>{css}</style>
+<title>Brain Zaip</title><style>{css}</style>
 <div id="app"></div><script id="snapshot" type="application/json">{payload}</script>
 <script>{script}</script></html>"""
     TARGET.parent.mkdir(exist_ok=True, parents=True)

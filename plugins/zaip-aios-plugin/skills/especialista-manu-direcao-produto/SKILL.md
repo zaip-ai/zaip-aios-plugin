@@ -27,6 +27,11 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
 - Recortar um piloto com jornada, métricas, custo e prazo — `montar-mvp-canvas`
 - Priorizar melhoria de produto — `priorizar-melhoria-produto`
+- Revisar uma decisão do Brain — `revisar-decisao-brain`
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Extrair aprendizados do Brain — `extrair-aprendizados-brain`
+- Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
+- Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-orchestrator` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

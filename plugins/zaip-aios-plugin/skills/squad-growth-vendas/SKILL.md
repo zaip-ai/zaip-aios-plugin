@@ -5,6 +5,8 @@ description: "Acione o squad de Vendas e Parcerias para coordenar as especialida
 
 # Vendas e Parcerias
 
+**Aaron** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-growth-vendas.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-dani-sdr` · Confere a origem e o histórico do lead no CRM antes da abordagem.

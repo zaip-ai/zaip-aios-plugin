@@ -4,6 +4,30 @@ O **ZAIP-AIOS** é um sistema operacional de agentes de IA para planejar e execu
 
 ## Novidades da v5.8
 
+### Painéis e ações do Brain na v5.8.4
+
+Abra Dashboard e Brain pelos atalhos da raiz. O Mundi fica em `.agents/mundi/index.html`. Os painéis funcionam localmente. O Brain começa com uma demonstração e o Mundi processa CSV e XLSX no navegador. Para ler os documentos do projeto, gere uma cópia privada com `python -B .agents/brain/build.py --local` apenas quando autorizado.
+
+No Brain, selecione uma fonte, abra Ações e escolha o objetivo. Para comparar, inclua uma segunda fonte. Confira os trechos, retire dados sensíveis e copie o prompt. Cole manualmente na conversa do projeto certo no Codex. A primeira linha indica a skill. O ID ACT permite vincular a resposta a um registro posterior. Não há envio automático, gravação de memória ou execução de rollback ao copiar.
+
+| Pergunta ou ação | Skill | Responsável | Apoio |
+| --- | --- | --- | --- |
+| Por que decidimos isso? Como reproduzir a jornada ou verificar a entrega? | `investigar-no-brain` | Bia | Clara, Dave |
+| Onde as fontes divergem? Quais as alternativas? | `comparar-fontes-brain` | Bia | Lia, Dave |
+| Quem pode ser afetado? | `analisar-impactos-brain` | Rafa | Manu, Nanda, Dave |
+| O resultado mudou após a entrega? | `mensurar-impacto-brain` | Gabi | Manu, Dave |
+| O que a matriz ou o calendário revela? | `analisar-insights-brain` | Gabi | Bia |
+| Que aprendizado se aplica a outro caso? | `extrair-aprendizados-brain` | Bia | Clara, Manu |
+| Como corrigir uma informação ou atualizar a documentação? | `corrigir-conteudo-brain` | Lia | Clara |
+| Como alterar, substituir ou revogar uma decisão? | `revisar-decisao-brain` | Dave | Manu, Renata |
+| Como voltar ao comportamento anterior preservando mudanças posteriores? | `planejar-rollback-brain` | Rafa | Nanda, Clara |
+| Como preparar a minuta de uma tarefa? | `coordenar-trabalho` | Dave | Manu |
+| Como atualizar o catálogo após uma decisão de produto? | `manter-catalogo-produtos` | Bia | Manu |
+
+O responsável orienta o pedido. Consulte os apoios conforme o assunto. Dave conduz a revisão de decisões estratégicas ou que envolvem várias áreas. Se o impacto se limitar a uma área, consulte a diretoria responsável. A indicação na busca não concede autorização para executar mudanças.
+
+Quando uma decisão aprovada mudar um produto ou serviço, use `manter-catalogo-produtos` para refletir o efeito na ficha de `.agents/context/product/product-catalog.md`. A ficha resume público, problema, entrega, funcionamento, estágio, condições e fontes. Crie o catálogo na primeira gravação autorizada. Uma hipótese fica na prévia. Uma mudança de oferta atualiza a ficha existente e preserva o histórico no Git.
+
 ### Histórico do Brain na 5.8.3
 
 O Brain mantém o conteúdo vigente no projeto. Para recuperar uma versão anterior de um arquivo compartilhável, consulte os commits do Git. No GitHub, use o commit exato ou uma versão publicada com tag e release. Publicar depende de autorização. Não envie dados privados, cópias locais do Brain ou a pasta `.local/`.
@@ -23,9 +47,9 @@ A busca local separa o assunto dos limites de execução. Se a primeira opção 
 
 Para ler um guia por partes, use `python -B .agents/tools/zaip.py buscar --ler --trecho 1 "revisar-contrato-comercial"`. Confira o identificador e a numeração no fim do trecho antes de pedir o próximo.
 
-O setup instala uma busca local pelos **506 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
+O setup instala uma busca local pelos **516 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
 
-**Biblioteca de cada agente.** Os 444 métodos de trabalho têm um responsável principal. Os 42 perfis e 20 squads completam as 506 skills. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+**Biblioteca de cada agente.** A busca indica um agente para cada uma das 516 skills. São 454 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
 **Busca por setor.** A busca infere Tech, Growth, Finance, Ops, Produto e assuntos gerais. Use `python -B .agents/tools/zaip.py buscar --setor Tech --pagina 1` para ver oito títulos. Com um pedido, a busca retorna até três sugestões. Acrescente `--ler` para abrir apenas o primeiro guia. É possível repetir `--setor` em pedidos que envolvam várias áreas. Veja o [plano de descoberta por setor](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
@@ -35,7 +59,7 @@ O setup instala uma busca local pelos **506 guias**. Mesmo se o Codex omitir par
 
 Na raiz do projeto atualizado, teste a busca com `python -B .agents/tools/zaip.py buscar --ler "Separe receita própria e GMV dos clientes"`. O guia esperado é `validar-consumo-cobranca`. O resultado não autoriza cobrar ou publicar. Para conferir o ambiente, execute `python -B .agents/tools/zaip.py python` e `python -B .agents/tools/zaip.py confianca`. Confira a origem da pasta antes de decidir se confia nela. Abra uma conversa nova após atualizar e confirme os perfis reais pelas chamadas e pelos retornos.
 
-A edição traz 26 métodos novos e chega a 506 skills. [Audite as chamadas dos agentes e os acessos aos dados](#como-auditar-agentes-e-dados) ou [confira segurança, compatibilidade, cobrança e recuperação de uma versão](#como-validar-uma-mudança).
+A edição traz 10 métodos novos e chega a 516 skills. [Audite as chamadas dos agentes e os acessos aos dados](#como-auditar-agentes-e-dados) ou [confira segurança, compatibilidade, cobrança e recuperação de uma versão](#como-validar-uma-mudança).
 
 - **WhatsApp**. O ZAIP-AIOS recomenda a Cloud API oficial da Meta. A cada pedido para executar uma integração não oficial, a equipe deve [avisar sobre os riscos e pausar](../../ativar-operacao-autonoma/references/whatsapp.md). Só pode retomar após insistência explícita do usuário em nova mensagem, dentro do escopo permitido. Rotinas automáticas exigem a via oficial verificada.
 
@@ -49,7 +73,7 @@ A edição traz 26 métodos novos e chega a 506 skills. [Audite as chamadas dos 
 - **Brandbook**. Peça “Prepare o texto no Word e proponha as aplicações”. Após aprovação, produza os dois PDFs, o kit de marca e os mockups. A IA gestora pode virar um plugin privado com o avatar e o guia da empresa. O gerador opcional de PDF usa Python 3.11+, ReportLab, Pillow, pypdf e, para códigos QR, qrcode.
 - **Gestão**. Confronte vendas, competência e recebimentos, projete caixa e estime o fôlego da empresa. Audite o preenchimento do CRM e atribua vendas a influenciadores sem duplicação. Para infraestrutura compartilhada, confira versões por repositório e a jornada completa do serviço.
 
-Com **506 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
+Com **516 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
@@ -654,7 +678,7 @@ Para compartilhar uma indicação, diga **“Registre o Canva como plugin recome
 
 ## Usar os plugins conectados
 
-O índice reúne as 506 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
+O índice reúne as 516 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
 
 | Plugin | Exemplo de pedido |
 | --- | --- |
@@ -689,7 +713,7 @@ Cada produto pode somar **100 pontos em dez critérios**. Para os concorrentes, 
 
 | Produto | Nota obtida / máxima | Capacidade em destaque | Quando considerar |
 | --- | ---: | --- | --- |
-| **ZAIP-AIOS** | **96/100** | 506 skills, 42 agentes, 20 squads e 5 tribos com contexto, memória e fila por projeto. | Coordenar entregas entre áreas e retomar uma tarefa pela evidência registrada. |
+| **ZAIP-AIOS** | **96/100** | 516 skills, 42 agentes, 20 squads e 5 tribos com contexto, memória e fila por projeto. | Coordenar entregas entre áreas e retomar uma tarefa pela evidência registrada. |
 | [Traycer](https://docs.traycer.ai/) | 86/100 | Planejamento e coordenação da implementação por agentes de código. | Dividir uma mudança de software em etapas e acompanhar a execução. |
 | [AIOX Core](https://github.com/SynkraAI/aiox-core) | 84/100 | Framework com papéis de produto, desenvolvimento e qualidade. | Coordenar uma equipe de agentes ao longo da entrega de software. |
 | [TLC Spec-Driven](https://github.com/tech-leads-club/agent-skills/blob/main/packages/skills-catalog/skills/%28development%29/tlc-spec-driven/SKILL.md) | 83/100 | Skill que liga requisitos a tarefas, testes e verificação independente. | Demonstrar quais critérios de uma spec foram cobertos antes do aceite. |

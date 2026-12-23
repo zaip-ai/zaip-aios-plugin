@@ -38,6 +38,8 @@ Transforma decisões e conhecimento disperso em documentos que a equipe consegue
 - Otimizar instruções em português — `otimizar-instrucoes-pt-br`
 - Redigir e conferir um e-mail — `preparar-email`
 - Revisar propostas de memória — `revisar-propostas-de-memoria`
+- Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
+- Comparar fontes do Brain — `comparar-fontes-brain`
 
 ## Plugins da especialidade
 

@@ -1,0 +1,33 @@
+# Catálogo de produtos e serviços
+
+Catálogo fictício para leitura. Referência de 12/05/2026.
+
+## Formação
+
+### Oficina de atendimento
+
+- **Tipo** Serviço
+- **Estágio** Planejado
+- **Público** Supervisores de lojas que estão formando a primeira equipe.
+- **Problema** Cada atendente responde de forma diferente a pedidos de troca.
+- **Entrega** Oficina guiada e um roteiro de atendimento revisado pela equipe.
+- **Como funciona** O supervisor apresenta uma troca simulada e os participantes praticam a resposta até chegar a um roteiro comum.
+- **Situação** DEC-019 de 12/05/2026 aprovou o formato para um piloto. A realização ainda depende de agenda.
+- **Comercial** Sem inscrições abertas. Preço não informado.
+- **Próximo passo** Sugestão de validar a duração com uma turma piloto.
+- **Projetos** Nenhum
+- **Fontes** [DEC-019](../business/direction.md)
+
+### Pacote de formação e acompanhamento
+
+- **Tipo** Oferta
+- **Estágio** Planejado
+- **Público** Lojas que precisam acompanhar a aplicação do roteiro após a oficina.
+- **Problema** A equipe pode deixar de aplicar o roteiro nos primeiros atendimentos.
+- **Entrega** Oficina de atendimento e duas sessões de acompanhamento no primeiro mês.
+- **Como funciona** A loja contrata o pacote e agenda a oficina e as duas sessões com o supervisor.
+- **Situação** DEC-020 de 12/05/2026 aprovou o desenho comercial do pacote para avaliação.
+- **Comercial** Sem vendas abertas. Preço não informado.
+- **Próximo passo** Sugestão de verificar a capacidade de acompanhamento antes de abrir vendas.
+- **Projetos** Nenhum
+- **Fontes** [DEC-020](../business/direction.md)

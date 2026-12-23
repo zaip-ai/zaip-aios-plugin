@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 506
-INVENTORY_SHA256 = "2caf50994901f47d7d2f8dcdb5146467ae4928c6cd9d959716d4330e92aff98f"
+SKILL_COUNT = 516
+INVENTORY_SHA256 = "c742efd1476f09437cafd3198802080ee00a53747696eae9ed9fe63f4b9e89fd"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -388,6 +388,59 @@ def engineering_intent(phrase: str, read_only: bool) -> str | None:
     if (re.search(r"\b(?:crie|criar|implemente|implementar) (?:(?:um|o) )?(?:novo )?modulo\b", phrase)
             and not re.search(r"\b(?:aula|curso|treinamento|formacao|capacitacao)\b", phrase)):
         return "criar-modulo"
+    return None
+
+
+BRAIN_ROUTES = frozenset({
+    "analisar-impactos-brain",
+    "analisar-insights-brain",
+    "comparar-fontes-brain",
+    "coordenar-trabalho",
+    "corrigir-conteudo-brain",
+    "extrair-aprendizados-brain",
+    "investigar-no-brain",
+    "mensurar-impacto-brain",
+    "planejar-rollback-brain",
+    "revisar-decisao-brain",
+})
+BRAIN_HEADER = re.compile(r"zaip brain \| skill: ([a-z0-9-]+)", re.I)
+
+
+def brain_route(text):
+    marker = BRAIN_HEADER.fullmatch(text.strip().partition("\n")[0].strip())
+    return marker[1].lower() if marker and marker[1].lower() in BRAIN_ROUTES else None
+
+
+def brain_action(text):
+    """Reconheça a ação e o objeto sem tratar o registro de uma decisão como uma exclusão."""
+    if re.search(r"\bcatalogo (?:de |dos )?(?:produtos?|servicos?|ofertas?)\b", text) and (
+        re.search(r"\b(?:brain|cerebro|contexto|product|decisao|fichas?|portfolio)\b", text)
+        or re.search(r"\b(?:atualiz\w*|manter|mantenha|registr\w*|cri\w*|resum\w*)\b", text)
+    ):
+        return "manter-catalogo-produtos"
+    if not re.search(r"\b(?:brain|cerebro|dec \d+)\b", text):
+        return None
+    if re.search(r"\b(?:rollback|reversao|reverter)\b", text) and re.search(r"\b(?:decisao|contexto|memoria|no|planej\w*)\b", text):
+        return "planejar-rollback-brain"
+    if re.search(r"\b(?:impactos?|efeitos?|resultados?)\b", text):
+        if re.search(r"\b(?:mensur\w*|medir|meca|quantifi\w*|antes e depois)\b", text):
+            return "mensurar-impacto-brain"
+        if re.search(r"\b(?:analis\w*|avalie|mape\w*|qual|quais|estime|mostre|entend\w*)\b", text):
+            return "analisar-impactos-brain"
+    if re.search(r"\b(?:aprendizados?|aprendizagens?|licoes|aprendemos)\b", text):
+        return "extrair-aprendizados-brain"
+    if re.search(r"\b(?:compar\w*|confronte|diferencas)\b", text):
+        return "comparar-fontes-brain"
+    if re.search(r"\b(?:insights?|matriz|cobertura|repeticoes|tendencias)\b", text):
+        return "analisar-insights-brain"
+    if re.search(r"\b(?:edit\w*|alter\w*|mud\w*|substitu\w*|revog\w*|revis\w*|revise)\b", text) and re.search(r"\b(?:decisao|decisoes|dec \d+)\b", text):
+        return "revisar-decisao-brain"
+    if re.search(r"\b(?:corrig\w*|corrij\w*|retifi\w*)\b", text) and not re.search(
+            r"\b(?:links?|referencias?|dependencias?|indices?|historico|grafo|conexoes|vinculos?)\b", text):
+        return "corrigir-conteudo-brain"
+    if re.search(r"\b(?:investig\w*|expli\w*|entend\w*|reconstru\w*|verifi\w*)\b", text) and re.search(
+            r"\b(?:o no|um no|os nos|este no|esse no|decisao|decisoes|dec \d+|contexto|memoria|jornada|implementacao)\b", text):
+        return "investigar-no-brain"
     return None
 
 
@@ -890,6 +943,8 @@ class Catalog:
             matches = [query]
         elif notice:
             matches = ["conectar-whatsapp-cloud-api"]
+        elif (special := brain_action(phrase)) and special in self.options:
+            matches = [special]
         elif self.profile and self.profile in self.options:
             matches = [self.profile]
         elif requested_job in self.jobs and self.jobs[requested_job] in self.options:
@@ -1193,6 +1248,20 @@ class Catalog:
         if (consulta is None) == (identificador is None):
             return error("Informe exatamente um dos campos consulta e identificador.")
         if consulta is not None:
+            # A linha fixa escolhe o guia. Texto livre, trechos e IDs não são comandos.
+            if recurso is None and isinstance(consulta, str) and len(consulta) <= 65536:
+                route = brain_route(consulta)
+                if consulta.lstrip().lower().startswith("zaip brain | skill:") and route not in self.options:
+                    return {"estado": "sem_correspondencia", "total": 0, "opcoes": [],
+                            "efeitos_proibidos": limits("somente leitura")[1],
+                            "mensagem": "Ação do Brain desconhecida. Confira a edição e o identificador."}
+                if route and route in self.options:
+                    result = self._search(route, pagina)
+                    _, blocked = limits(consulta)
+                    result["efeitos_proibidos"] = sorted(set(blocked) | set(limits("somente leitura")[1]) | {"gravar"})
+                    if notice := _guards["whatsapp_notice"](consulta):
+                        result["mensagem"] = notice
+                    return result
             if recurso is not None or not isinstance(consulta, str) or not 1 <= len(consulta.strip()) <= 512:
                 return error("Informe uma consulta entre 1 e 512 caracteres. Use recurso apenas com identificador.")
             return self._search(consulta.strip().lower(), pagina)

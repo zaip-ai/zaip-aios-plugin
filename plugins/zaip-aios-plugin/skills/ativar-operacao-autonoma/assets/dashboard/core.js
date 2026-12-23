@@ -1,8 +1,5 @@
 const $=id=>document.getElementById(id),d=snapshot,s=d.security,P=d.projectView,v=$('view')
 const all=Object.values(P.columns).flat(),tasks=all.filter(x=>x.tipo==='task'),reports=Object.entries(d.reports)
-const key='zaip-panel:'+location.pathname
-let pref={}
-try{pref=JSON.parse(localStorage.getItem(key))||{}}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(pref))}catch{}}
 const state=Object.assign({tab:0,status:'task',ring:'records',daily:'deliveries',period:'month',start:'',end:'',q:'',type:'',list:false,stage:'',mem:'',scope:'',campaign:'',goal:'',area:''},pref.charts||{},history.state||{})
 const en=()=>pref.lang==='en-US',t=(pt,eng)=>en()?eng:pt,locale=()=>t('pt-BR','en-US')

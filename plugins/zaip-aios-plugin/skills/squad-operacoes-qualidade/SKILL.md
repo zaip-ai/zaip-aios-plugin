@@ -5,6 +5,8 @@ description: "Acione o squad de Qualidade e Auditoria da Entrega para coordenar 
 
 # Qualidade e Auditoria da Entrega
 
+**Gui** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-operacoes-qualidade.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 Separe os itens com aprovação comprovada, os que falharam e os que ficaram sem resultado informado. Nunca deduza aprovações pela diferença entre o total e as falhas. Se faltar evidência, indique quantos resultados estão pendentes e peça os registros de teste. Calcule a taxa de aprovação do lote apenas quando conhecer o resultado de todos os itens. Libere cada entrega somente após verificar seus critérios.

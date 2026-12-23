@@ -5,6 +5,8 @@ description: "Acione o squad de Engenharia de Dados para coordenar as especialid
 
 # Engenharia de Dados
 
+**Will** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-tecnologia-dados.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-danilo-integracao-dados` · Traz eventos de produto, registros do CRM e lançamentos financeiros para o data lake com origem e data de extração.

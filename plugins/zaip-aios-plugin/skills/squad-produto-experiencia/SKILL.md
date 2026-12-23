@@ -5,6 +5,8 @@ description: "Acione o squad de Pesquisa e Design de Experiência para coordenar
 
 # Pesquisa e Design de Experiência
 
+**Elisa** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-produto-experiencia.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-elisa-design` · Especifica componentes, navegação e hierarquia visual.

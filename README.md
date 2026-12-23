@@ -1,8 +1,8 @@
 # ZAIP-AIOS v5.8 para Codex
 
-O ZAIP-AIOS reúne **506 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
+O ZAIP-AIOS reúne **516 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.8.3](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.8.3)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.8.4](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.8.4)
 
 ## Instalar no Codex
 
@@ -17,7 +17,7 @@ codex plugin marketplace add https://github.com/zaip-ai/zaip-aios-plugin --ref m
 codex plugin add zaip-aios-plugin@zaip-aios
 ```
 
-Abra uma nova conversa para carregar o ZAIP-AIOS v5.8.3.
+Abra uma nova conversa para carregar o ZAIP-AIOS v5.8.4.
 
 No Windows, se o Git exibir `Filename too long`, confira se `CODEX_HOME` aponta para uma pasta muito profunda. Prefira um caminho curto para uma instalação nova. Se já usa o Codex, preserve a pasta de configuração existente.
 
@@ -100,7 +100,11 @@ Para mudar a velocidade na conversa, peça **“Ative o Fast”** ou **“Desati
 
 Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mode-via-chat` estiver como `false`, você ainda pode pedir para desligar o Fast. Para permitir a ativação pelo chat, execute `python -B .agents/tools/zaip.py project_config permitir-fast` na raiz do projeto atualizado e reabra o projeto.
 
-## Novidades da versão 5.8.3
+## Novidades da versão 5.8.4
+
+O Brain oferece 19 ações para investigar fontes, comparar decisões, medir resultados e planejar correções. Escolha uma ação, revise os trechos e cole o pedido no Codex. Os pedidos copiados autorizam apenas a análise. A nova skill [Manter o catálogo de produtos e serviços](plugins/zaip-aios-plugin/skills/manter-catalogo-produtos/SKILL.md) ajuda a refletir decisões aprovadas nas fichas de produto.
+
+A busca indica um responsável para cada uma das 516 skills, inclusive nos 20 guias de squad. Dave orienta as revisões estratégicas, Rafa avalia dependências e reversões, Bia investiga fontes, Gabi mede resultados e Lia orienta correções de conteúdo. Para consultar a distribuição completa, veja a [tabela de ações e responsáveis](plugins/zaip-aios-plugin/skills/entender-projeto/assets/README-plugin.md#painéis-e-ações-do-brain-na-v584).
 
 Ao configurar o projeto, abra `ZAIP-AIOS Dashboard.html` e `ZAIP-AIOS Brain.html` na raiz. O globo do Mundi fica em `.agents/mundi/index.html`. O Brain começa com dados fictícios. Mantenha cópias com documentos internos fora do Git.
 
@@ -109,7 +113,7 @@ O histórico do Brain fica nos commits do Git e nas versões publicadas no GitHu
 - Peça “Mostre o impacto de remover esta decisão do Brain, sem editar”. O guia [Remover conteúdo do Brain](plugins/zaip-aios-plugin/skills/remover-conteudo-brain/SKILL.md) verifica recuperação e autorização.
 - Se o arquivo já saiu, peça “Corrija os links quebrados do Brain e confira o grafo”. O guia [Reparar referências do Brain](plugins/zaip-aios-plugin/skills/reparar-referencias-brain/SKILL.md) orienta a localizar a versão no Git e testar as correções.
 
-Desde a [v5.4.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.4.0), o catálogo ganhou 26 skills. Experimente estes pedidos no Codex.
+Desde a [v5.4.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.4.0), o catálogo ganhou 36 skills. Experimente estes pedidos no Codex.
 
 - “Mapeie as dependências deste módulo e identifique quais contratos precisam ser preservados.”
 - “Prepare um plano de reversão e os testes para depois do deploy. Não publique nada.”
@@ -121,12 +125,12 @@ O gerador local de PDF usa ReportLab, Pillow e pypdf. Para incluir códigos QR, 
 
 ## Conferir o pacote
 
-Na [release 5.8.3](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.8.3), escolha **`zaip-aios-5.8.3-codex.zip`**. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
+Na [release 5.8.4](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.8.4), escolha **`zaip-aios-5.8.4-codex.zip`**. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
 
-O SHA-256 do ZIP é `e8c08f2a0a56c2acca2b20ba1e001e1a7a53397e28b5903c209bb5df5c89e66c`. O recibo de distribuição identifica a versão e os testes realizados.
+O SHA-256 do ZIP é `4ab2c86b6a226a0c45935adaca37259fc02b9bfe9557620b94753ded8ffdcef6`. O recibo de distribuição identifica a versão e os testes realizados.
 
 Para conferir as assinaturas, use Python 3.11+ e OpenSSH. Confirme por um canal de confiança a impressão digital Ed25519 `SHA256:XlPnXbYzPHc0TAsKa5q1W/FDK1/aaTgpLjPMwFFdQzs` da [chave pública](tools/release.allowed_signers). Baixe o ZIP, o inventário `.components.json` e os dois arquivos `.sig` na mesma pasta, preservando os nomes originais. Na raiz de uma cópia deste repositório, substitua `CAMINHO` pela pasta dos anexos e execute o [verificador](tools/release_integrity.py).
 
 ```sh
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.8.3-codex.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.8.4-codex.zip"
 ```

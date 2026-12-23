@@ -29,7 +29,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "5f9a3b7ddfabb2ae81e8fdcef4bed9e556d442ce3e46746f6c9d804ea00560c3":
+    if sha256(raw).hexdigest() != "427e09a826c76594636d1c7708e02e59601c20338959acd1b86c449b63d6035a":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
@@ -54,12 +54,15 @@ def ler(data, slug):
 
 def equipe(data):
     aliases, owners, fallback = {}, {}, {}
+    squad_roles = {s["id"]: s["owner_role"] for s in data["equipe"].get("squads", ()) if "owner_role" in s}
     for agent in data["equipe"]["agents"]:
         for key in (*agent.get("aliases", ()), agent["name"], agent["skill"], agent.get("role"),
                     agent.get("task_name"), role_title(agent)):
             if key:
                 aliases[normalize(key)] = agent
         owners[agent["skill"]] = agent["name"]
+        if agent.get("role") and squad_roles.get(agent.get("squad")) == agent["role"]:
+            owners[agent["squad"]] = agent["name"]
         for slug in agent.get("primary_methods", ()):
             owners[slug] = agent["name"]
         if "primary_methods" not in agent:

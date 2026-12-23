@@ -27,6 +27,11 @@ Define as prioridades do portfólio a partir dos problemas dos clientes e dos ob
 - Conectar tarefas, dores e ganhos aos mecanismos da oferta — `montar-canvas-proposta-de-valor`
 - Recortar um piloto com jornada, métricas, custo e prazo — `montar-mvp-canvas`
 - Priorizar melhoria de produto — `priorizar-melhoria-produto`
+- Revisar uma decisão do Brain — `revisar-decisao-brain`
+- Analisar impactos no Brain — `analisar-impactos-brain`
+- Extrair aprendizados do Brain — `extrair-aprendizados-brain`
+- Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
+- Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 
 ## Plugins da especialidade
 

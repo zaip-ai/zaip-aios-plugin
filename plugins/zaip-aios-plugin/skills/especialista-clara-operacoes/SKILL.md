@@ -40,6 +40,10 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Resumir tarefas por status e período — `resumir-tarefas`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
+- Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
+- Extrair aprendizados do Brain — `extrair-aprendizados-brain`
+- Investigar um nó do Brain — `investigar-no-brain`
+- Planejar rollback no Brain — `planejar-rollback-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-general-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

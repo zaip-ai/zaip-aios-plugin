@@ -1,6 +1,5 @@
 // O HTML público só lê páginas locais imutáveis. Nenhum script de dados roda no painel.
 const cachePath='../../.local/dashboard/',cachePages=new Map()
-const loader=document.getElementById('startup')
 const failText='Dados locais indisponíveis ou inconsistentes. Reaplique o setup do ZAIP-AIOS nesta pasta para reconstruir o painel.'
 async function unzip(data,raw=false){
  const bytes=Uint8Array.from(atob(data),x=>x.charCodeAt(0))
@@ -38,17 +37,23 @@ async function readPage(id,raw=false,base=cachePath){
  try{return await promise}catch(e){cachePages.delete(cacheKey);throw e}
 }
 async function boot(){
- const progress=loader.querySelector('progress')
  let rev=getComputedStyle(document.documentElement).getPropertyValue('--zaip-revision').trim()
  if(!/^r[a-f0-9]{64}$/.test(rev))throw Error('Missing cache')
  const manifest=await readPage(rev.slice(1))
  if(manifest.schema!==1)throw Error('Unknown cache')
  const buffers=[]
- progress.max=manifest.parts.length+1
+ // Count the manifest, each verified part, local indexing and the initial render.
+ bootProgress.max=manifest.parts.length+3
+ let done=1
+ updateStartup(done,bootText('Lendo dados locais…','Reading local data…'))
  for(let i=0;i<manifest.parts.length;i+=4){
-  buffers.push(...await Promise.all(manifest.parts.slice(i,i+4).map(key=>readPage(key,true))))
-  progress.value=buffers.length
+  buffers.push(...await Promise.all(manifest.parts.slice(i,i+4).map(async id=>{
+   const part=await readPage(id,true)
+   updateStartup(++done)
+   return part
+  })))
  }
+ bootLabel.textContent=bootText('Organizando registros…','Organizing records…')
  const snapshot=await new Response(new Blob(buffers)).json()
  const panel=snapshot.projectView
  for(const source of [panel.archive,snapshot.operationsArchive,panel.simulation]){
@@ -78,11 +83,11 @@ async function boot(){
    }
   }
  }
- progress.value=progress.max
- loader.remove()
+ updateStartup(++done,bootText('Montando o painel…','Building dashboard…'))
  return {snapshot,rev}
 }
 const {snapshot,rev}=await boot().catch(()=>{
+ loader.lang='pt-BR'
  recoveryScreen(loader)
  return new Promise(()=>{}) // Keep the recovery screen until the new revision reloads.
 })

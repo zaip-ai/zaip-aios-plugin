@@ -38,6 +38,8 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Otimizar instruções em português — `otimizar-instrucoes-pt-br`
 - Redigir e conferir um e-mail — `preparar-email`
 - Revisar propostas de memória — `revisar-propostas-de-memoria`
+- Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
+- Comparar fontes do Brain — `comparar-fontes-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-writer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

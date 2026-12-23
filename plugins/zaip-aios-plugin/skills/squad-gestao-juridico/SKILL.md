@@ -5,6 +5,8 @@ description: "Acione o squad de Jurídico, Compliance e Riscos para coordenar as
 
 # Jurídico, Compliance e Riscos
 
+**Helena** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-gestao-juridico.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-helena-contratos` · Compara a minuta com o escopo e a versão aprovada.

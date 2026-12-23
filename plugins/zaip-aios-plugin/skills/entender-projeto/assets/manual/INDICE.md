@@ -8,7 +8,7 @@ Para configurar a empresa, escolher o primeiro squad e receber uma primeira entr
 
 Para escolher entre **Balanced**, **Economic** e **Uniform**, consulte [os três perfis de esforço](../guide/agent-effort.md). A escolha vale para a pasta do projeto.
 
-O [catálogo por tarefa](./CATALOGO.md) reúne as 506 entradas do catálogo distribuído, incluindo as skills dos especialistas.
+O [catálogo por tarefa](./CATALOGO.md) reúne as 516 entradas do catálogo distribuído, incluindo as skills dos especialistas.
 
 Use a entrega pedida para escolher uma área. Leia o respectivo guia e as decisões locais relevantes antes de começar. Para uma tarefa de uma só especialidade, basta esse percurso. Se a entrega cruza áreas, consulte o squad correspondente e combine insumo, decisão e próximo responsável. Um mesmo chat pode aplicar várias perspectivas. Atribua execução, revisão e aprovação somente a quem de fato participou.
 

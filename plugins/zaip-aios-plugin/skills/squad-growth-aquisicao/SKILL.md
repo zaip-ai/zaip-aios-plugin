@@ -5,6 +5,8 @@ description: "Acione o squad de Aquisição e Performance para coordenar as espe
 
 # Aquisição e Performance
 
+**Enzo** responde por este guia.
+
 Consulte a [composição do squad](../entender-projeto/assets/manual/tribos/squad-growth-aquisicao.md). Identifique o resultado pedido, encaminhe cada parte ao especialista responsável e combine o critério de aceite antes de executar.
 
 - `especialista-enzo-midia-paga` · Confere público, investimento, conversão e janela de atribuição antes de comparar campanhas.
