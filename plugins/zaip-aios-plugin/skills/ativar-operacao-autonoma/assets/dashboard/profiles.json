@@ -867,7 +867,8 @@
         "corrigir-conteudo-brain",
         "extrair-aprendizados-brain",
         "investigar-no-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "refatorar-decisoes-antigas"
       ],
       "plugins": [
         "calendar",
@@ -950,7 +951,8 @@
         "preparar-email",
         "revisar-propostas-de-memoria",
         "corrigir-conteudo-brain",
-        "comparar-fontes-brain"
+        "comparar-fontes-brain",
+        "refatorar-decisoes-antigas"
       ],
       "plugins": [
         "tactiq",
@@ -983,7 +985,8 @@
         "criar-skill",
         "otimizar-instrucoes-pt-br",
         "preparar-email",
-        "corrigir-conteudo-brain"
+        "corrigir-conteudo-brain",
+        "refatorar-decisoes-antigas"
       ]
     },
     "Maia": {
@@ -2475,7 +2478,8 @@
         "comparar-fontes-brain",
         "investigar-no-brain",
         "mensurar-impacto-brain",
-        "revisar-decisao-brain"
+        "revisar-decisao-brain",
+        "refatorar-decisoes-antigas"
       ],
       "plugins": [
         "tactiq",
@@ -2684,7 +2688,8 @@
         "planejar-outbound-whatsapp",
         "submeter-template-aprovacao-meta",
         "validar-elegibilidade-contato",
-        "revisar-decisao-brain"
+        "revisar-decisao-brain",
+        "refatorar-decisoes-antigas"
       ],
       "plugins": [
         "drive",
@@ -4601,6 +4606,10 @@
     "revisar-decisao-brain": [
       "Revisar uma decisão do Brain",
       "Review a Brain decision"
+    ],
+    "refatorar-decisoes-antigas": [
+      "Refatorar decisões antigas",
+      "Reformat past decisions"
     ]
   },
   "plugins": {

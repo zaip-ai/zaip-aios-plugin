@@ -1,11 +1,12 @@
-# Catálogo de tarefas da edição 5.8.4
+# Catálogo de tarefas da edição 5.9.0
 
-São 516 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 517 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
-## Primeiro uso e coordenação · 12
+## Primeiro uso e coordenação · 13
 
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 - Revisar propostas de memória — `revisar-propostas-de-memoria`
 - Sintetizar o conhecimento da empresa — `sintetizar-conhecimento-empresa`
 - Investigar a empresa para montar o ZAIP Brain — `investigar-empresa`

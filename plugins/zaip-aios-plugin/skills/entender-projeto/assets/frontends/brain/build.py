@@ -9,6 +9,7 @@ import json
 import re
 from brain_index import SOURCE, index_bodies, read, documents
 from chronology import enrich, git
+from journey_snapshot import snapshot
 from subprocess import SubprocessError
 
 HERE = Path(__file__).resolve().parent
@@ -31,12 +32,13 @@ def build(local=False):
     contents = {name: "data:image/png;base64," + encode(path.read_bytes())
                 if path.suffix == ".png" else read(path)
                 for name, path in documents(SOURCE)} if local else example()
-    if not contents:
-        raise SystemExit("Sem documentos locais. A versão anterior foi preservada.")
     # Índice e diferenças devem usar exatamente a mesma cópia dos documentos.
     data = index_bodies((name, "" if name.endswith(".png") else body)
                         for name, body in contents.items())
     enrich(data, contents, demo=not local)
+    snapshot(data, contents, SOURCE, demo=not local)
+    if not contents and not data["journeyIndex"]["journeys"] and not data["journeyWork"]["milestones"]:
+        raise SystemExit("Sem documentos locais. A versão anterior foi preservada.")
     data["demo"] = not local
     assert set(contents) == {item["path"] for item in data["files"]}
     data.update(repository=repository() if local else None, contents=contents, date=datetime.now().strftime("%d/%m/%Y às %H:%M"))

@@ -94,6 +94,22 @@ def normalize_text(path, body):
     return PRIVATE.sub("[protegido]", body)
 
 
+def queue_receipt(name, body):
+    """Um ID citado no texto não basta para identificar um recibo da fila."""
+    chat = re.search(r"^Chat: ([\w-]+)$", body, re.M)
+    event = re.search(r"^Marco: ([\w-]+)$", body, re.M)
+    if not chat or not event:
+        return None
+    content = body[event.end():].partition("\n\n")[2]
+    row = re.match(r"([a-zA-Z0-9][\w-]{0,79}) · (.+)", content)
+    if not row:
+        return None
+    # Formatos da fila, data prefixada ou nome curto do acervo de demonstração.
+    stem = Path(name).stem
+    if stem == row[1] or stem.endswith(f"{chat[1]}.{row[1]}.{event[1]}"):
+        return row[1]
+
+
 def metadata(path, body, task_areas):
     parts = path.split("/")
     kind = "context"
@@ -115,9 +131,14 @@ def metadata(path, body, task_areas):
             header = json.loads(body.splitlines()[1])
             title = header.get("assunto") or title
             area = header.get("area", area)
-        elif event := EVENT.search(body):
-            title = event[0]
-            area = task_areas.get(event[1], area)
+        elif task_id := queue_receipt(path, body):
+            kind = "memory"  # A aprovação do cartão não é decisão empresarial.
+            title = next(line for line in body.splitlines() if line.startswith(task_id + " · "))
+            area = task_areas.get(task_id, area)
+        elif kind == "decision" and body.startswith("# Decisão\n\nChat: "):
+            choice = body.rpartition("\n\n")[2].strip()
+            if " · Cenário: " in choice and " · aprovação de " in choice:
+                title = choice.partition(" · escopo ")[0]
         if field := re.search(r"^[AÁ]rea: ([\w-]+)", body, re.M):
             area = field[1]
     return dict(path=path, title=title[:180], area=AREA.get(area, "operations"), type=kind)

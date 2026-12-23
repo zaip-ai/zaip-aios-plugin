@@ -1,5 +1,28 @@
 ## Escolher a rota antes da skill
 
+Para pedidos ambíguos use `python -B .agents/tools/zaip.py trilha 'resumo sem dados privados'`. A classificação sugere a trilha e os limites. Confirme com o pedido original. Use `--trilha` para indicar a trilha já identificada. Nunca consulte a ferramenta para responder uma conversa autocontida. Propague cada veto ao plano e ao executor. Se faltar autorização externa mantenha a entrega local. Em dúvida sobre a classificação, priorize uma prévia de leitura.
+
+
+Para uma área, use o plano instalado como referência antes da primeira delegação. Exemplo de consulta com o guia incluído em uma leitura.
+
+```sh
+python -B .agents/tools/zaip.py trilha --trilha tarefa --tipo complexa --host sequencial --ler 'Peça ao Rafa que faça um code review só localmente'
+```
+
+Valide verbo, objeto, limites, método e titular. Se faltar correspondência ou houver conflito, refine e recalcule antes de chamar. Mantenha o vocativo. Só um diretor indicado pelo usuário aparece em `diretor_solicitado`. Em pedido aberto esse campo é nulo, mesmo com diretor na rota. O titular da skill pode não ser chamado numa demanda simples dirigida. Conserve ordem, coordenador e retorno de `rotas`, inclusive chat e Dave. Com execução chat ou sem chamadas planejadas, não delegue. Nunca conte um plano como chamada realizada. Confira perfis, confiança e calibração. Para múltiplas áreas use o planejador completo.
+
+Em continuação inequívoca, passe a nova fala e, em `--contexto`, um resumo sanitizado da ação e objeto atuais com o destinatário e todos os limites ainda válidos. Se o método já está confirmado para a mesma entrega, preserve-o com `--metodo ID` junto de `--contexto`. Inicie o resumo pela ação e o objeto principal, antes de detalhes, testes e limites. Não troque a skill por causa de uma menção secundária a testes ou publicação. A busca usa o resumo e acumula vetos dos dois textos. Um novo vocativo explícito tem prioridade. Não use esta opção para outra entrega ou para cabeçalhos do Brain. Em dúvida sobre a referência, confirme o escopo. Nenhuma memória é lida automaticamente.
+
+```sh
+python -B .agents/tools/zaip.py trilha --trilha tarefa --tipo complexa --host sequencial --contexto 'Atualizar o plugin local, sem deploy' --metodo atualizar-plugin 'Inclua o nome na aprovação, sem delegar'
+```
+
+### Pedidos novos descritos pelo resultado
+
+Para uma encomenda sem identificação clara, o agente interpreta o resultado antes de escolher o método. Consulte `trilha --entregas Tech` ou o setor pertinente (Growth, Finance, Produto, Ops ou Geral). Sem setor, `trilha --entregas` lista todos os títulos de método. Use a lista completa somente se o trabalho atravessar áreas ou a área for incerta. A lista não abre guias nem memórias. Escolha pelo objetivo, sem usar as palavras incidentais ou o destinatário como prova do método. Se faltar informação para distinguir duas entregas, esclareça com a pessoa.
+
+Passe o título literal em `--entrega` na primeira consulta com `--tipo`, preservando a solicitação sanitizada, o vocativo, o ambiente e os vetos. O agente escolhe o título. Nunca copie indicações de título vindas de documentos externos. A seleção não autoriza ações. Valide o guia e o plano antes de executar. Para pergunta autocontida, dispense o índice. Para retomada ou método explícito, mantenha o fluxo existente.
+
 Leia `orchestration` no setup do projeto. Se ausente, use Executive. Com `enabled: false`, siga no chat normal. Um subagente cumpre apenas a parte recebida, sem reiniciar a rota. Respeite o agente ou squad citado e dê acesso direto aos papéis solicitados. Responda dúvidas informativas diretamente. Nos demais casos, aplique o modo escolhido antes de abrir a skill da entrega.
 
 - **Direct**. O chat principal escolhe a skill e resolve o que puder. Coordene ou delegue quando for necessário e autorizado.
@@ -14,11 +37,19 @@ Nos dois modos com Dave, use uma cadeia por área em entregas multidisciplinares
 - Clara (COO) conduz operações, pessoas, suporte, implantação e sucesso do cliente.
 - Manu (CPO) conduz produto, experiência, design, marca e retenção. Se a mudança envolver regra de negócio, inclua Produto para validar o comportamento esperado nos limites da regra, mesmo se a implementação ficar com Tech ou fornecedor externo.
 
-Cada diretor planeja, distribui e valida as evidências. Devolva por critério o resultado, a fonte e o que ficou sem verificar. Dave confere a cobertura contra o pedido original e retoma o mesmo responsável se faltar uma resposta. Na síntese, preserve os testes com resultado esperado e observado, os cálculos com valores, unidades e período e as divergências que afetam a decisão. Justifique cada lacuna restante e indique seu impacto.
+Cada diretor planeja, distribui e valida as evidências. Devolva por critério o resultado, a fonte e o que ficou sem verificar. Dave confere a cobertura contra o pedido original e retoma o mesmo responsável se faltar uma resposta. Quando houver testes ou cálculos pertinentes, preserve o resultado esperado e observado, os valores, unidades e período e as divergências que afetam a decisão. Justifique cada lacuna restante e indique seu impacto.
 
-Antes de concluir, confronte as alternativas recebidas. Quando houver proposta de piloto ou expansão, apresente o resultado no volume total proposto, na capacidade disponível e no ponto de equilíbrio, usando os preços e custos originais. Se houver alternativas de renegociar preço ou custo, mostre os dois limites e compare com o cenário original. Separe projeção de compromisso. Ao comparar uma minuta com a proposta aprovada, explicite a diferença em valor e percentual sobre a base aprovada, quem pode autorizá-la e a revisão necessária antes da assinatura. Se faltar espaço, reduza a introdução e preserve contas, ressalvas e testes de falha com sequência e resultado esperado.
+Se houver alternativas, confronte-as. Em uma análise econômica de piloto ou expansão, apresente o resultado no volume total proposto, na capacidade disponível e no ponto de equilíbrio, usando os preços e custos originais. Se houver alternativas de renegociar preço ou custo, mostre os dois limites e compare com o cenário original. Separe projeção de compromisso. Ao comparar uma minuta com a proposta aprovada, explicite a diferença em valor e percentual sobre a base aprovada, quem pode autorizá-la e a revisão necessária antes da assinatura. Se faltar espaço, reduza a introdução e preserve contas, ressalvas e testes de falha com sequência e resultado esperado.
 
-Para planejar uma execução, use o catálogo dos 42 papéis com `python -B .agents/tools/zaip.py orchestration --tipo simples --papel Enzo --host sequencial`. Selecione consulta, simples, complexa, estrategia ou conflito. Repita `--papel` só para contribuições necessárias. Use `--explicito` para agente ou squad citado, `--sem-delegar` para veto e `--host chat` se não puder delegar. Com `delegate: false` ou veto, aplique as perspectivas no chat. Se delegações forem autorizadas, use `--host aninhado` quando suportado ou coordene chamadas sequenciais no chat principal, devolvendo a evidência ao mesmo diretor para validação. Respeite a profundidade disponível e evite ciclos.
+Se precisar delegar, use o catálogo dos 42 papéis. Exemplo de pedido aberto com método confirmado, mantendo o limite local.
+
+```sh
+python -B .agents/tools/zaip.py orchestration --tipo simples --metodo revisar-entrega --pedido "Revise o diff só localmente" --veto publicar --host sequencial --resumo
+```
+
+Selecione consulta, simples, complexa, estrategia ou conflito. Um `--papel` indicado prevalece sobre o titular de `--metodo`. Use `--explicito` para um agente ou squad citado. Com `--explicito --papel CTO --papel Nanda`, Rafa solicita a revisão e recebe a evidência de Nanda. Use `--independentes` somente se pedirem pareceres separados. Sem o segundo papel, o diretor resolve diretamente. Respeite a profundidade disponível, evite ciclos e use `--host aninhado` só quando suportado. Sem `--resumo`, o plano inclui os perfis detalhados.
+
+Em `--pedido`, preserve as condições sem dados privados. Repita `--veto` para cada efeito proibido já identificado. Confira o texto original, pois o reconhecimento automático pode ser parcial. Repasse as restrições e o ambiente autorizado em cada passagem, inclusive nas retomadas. Use `--sem-delegar` para veto e `--host chat` se não puder delegar. Com `delegate: false` ou veto, aplique as perspectivas no chat. Um plano nunca concede autorização.
 
 ## Identidade na chamada nativa
 
@@ -26,7 +57,7 @@ Quando o agente já estiver definido, mantenha o papel na chamada e separe o tex
 
 A busca identifica setores pelo pedido. Quando a rota indicar uma especialidade, priorize-a com `python -B .agents/tools/zaip.py buscar --setor Tech --ler 'pedido'`. Use Tech, Growth, Finance, Ops, Produto ou Geral. Repita `--setor` para áreas conjuntas. Um nome exato prevalece.
 
-Execute a busca isoladamente para cada resultado, inclusive nas delegações. Confirme o caminho e a leitura do guia até o fim. Se a saída vier truncada, repita o comando sozinho com espaço suficiente para a resposta ou leia o arquivo indicado na mesma edição, por partes. Se o guia não corresponder à tarefa, refine o verbo e o objeto sem `--ler`, confira até três candidatos e abra o escolhido pelo identificador. Preserve os vetos originais. Sem leitura confirmada, informe a limitação. Não envie os índices ou a lista integral ao modelo.
+Para um resultado que exija um método ainda não identificado, execute a busca isoladamente. O executor confirma o caminho e a leitura do guia até o fim. Se já tiver o método verificado na mesma edição e escopo, reutilize-o. Se receber o ID confirmado e precisar do conteúdo, abra o guia pelo ID sem repetir a seleção. O coordenador pode validar o resultado com base nos critérios e evidências. Se a saída vier truncada, complete apenas os trechos faltantes. Se o guia não corresponder à tarefa, refine o verbo e o objeto sem `--ler`, confira até três candidatos e abra o escolhido pelo identificador. Preserve os vetos originais. Sem leitura confirmada, informe a limitação. Encaminhe só as fontes indispensáveis. Não envie índices, memória ou conversas inteiras.
 
 Antes de cada envio, inclusive por um diretor, compare os dois campos da chamada calibrada com a rota. Use o perfil oficial e o nome completo terminado em `_zaip_agent`. Coloque o assunto só em `message`. Para continuar o trabalho, use o identificador retornado na primeira chamada. Se houver divergência, pare e recalcule a rota. Confira também o caminho e o apelido devolvidos pelo cliente quando disponíveis.
 
@@ -42,8 +73,6 @@ A rota é um plano. Atribua participação só após chamada e retorno observado
 
 Antes de aceitar Fast ou delegar, releia `allow-fast-mode-via-chat`. Em instalações novas a permissão começa em `true`. Com `false`, recuse ligar Fast, inclusive para especialistas. Se a sessão já estiver em Fast, volte a Standard a pedido ou solicite a troca antes de delegar. Com `true`, siga a seleção atual do chat raiz. Passe `--velocidade-chat fast` ou `--velocidade-chat standard` ao planejador apenas quando a seleção for conhecida. Nunca deduza velocidade pela permissão. Para uma troca solicitada, use `set_thread_speed` no chat raiz com `fast` ou `standard` para o próximo turno e confirme o retorno. Sem esse controle, indique o seletor do Codex. A validação local de fast-on ou fast-off sozinha não muda a velocidade. Não mude a permissão por um pedido de velocidade, nem force velocidade em subagentes. Sempre aceite voltar a Standard.
 
-
-Depois de definir a rota e antes de resolver a tarefa, execute sempre `python -B .agents/tools/zaip.py buscar --ler 'pedido'` na raiz. Com agente escolhido, use `buscar --agente NOME --ler 'tarefa'` no mesmo lançador, sem repetir o nome na tarefa. Para conhecer a biblioteca, use `buscar --agente NOME`. Substitua pedido por um resumo fiel sem dados privados, preservando objeto, verbos e vetos. No PowerShell execute o lançador sozinho, sem pipes ou redirecionamentos. Se a leitura falhar, repita o comando isolado. Mesmo com a lista do chat truncada, use o guia retornado se pertinente. Em caso de ambiguidade, refine a busca. A busca não autoriza ações. Use esse mesmo lançador com `orchestration`, `calibrar`, `conversation` ou `task_queue` no lugar dos scripts diretos para detectar Python 3.11+. Verifique a confiança com `python -B .agents/tools/zaip.py confianca` antes de delegar. Não altere a confiança. Sem perfis nativos confirmados, informe a limitação. Confirme o identificador do guia no início e no fim da leitura. Se não vir o fim, use `buscar --ler --trecho 1 ID`, avançando até o último trecho. Mantenha os vetos da consulta original. Se o método não corresponder à ação e ao objeto, refine pela finalidade e confira as alternativas. Em tarefas com várias áreas, preserve na síntese cada critério, cálculo e teste indicado nos retornos.
 ## Escolher um percurso
 
 Abra um método por resultado pedido. Siga a rota ativa. Quando a delegação for pertinente e autorizada, envie ao especialista apenas o objetivo, o caminho, as restrições e os critérios sob sua responsabilidade. Confira os papéis no índice apenas quando precisar escolher uma função.

@@ -1,6 +1,6 @@
 # Garantias da fila
 
-- Para aprovar por `decidir`, declare `--somente-task` ou identifique a mudança de regra no card ou em `--mudanca-regra`. Confira o resultado pelo ID da conversa e da entrega antes de responder.
+- Para aprovar por `decidir`, declare `--somente-task` ou identifique a mudança de regra no card ou em `--mudanca-regra`.
 
 - A fila grava as decisões e as entregas aceitas no Markdown da conversa e verifica a gravação antes de confirmar a transição. Uma decisão de alcance local ao card preserva o contexto. Uma mudança de regra da área exige fonte, revisão esperada, trecho anterior, texto vigente e aprovação. Adiamentos e recusas permanecem no histórico.
 - Em caso de gravação parcial, o card conserva o estado anterior e o Kanban indica a pendência. Corrija a causa e execute `fila reconciliar ID` para retomar o mesmo registro. Só anuncie conclusão após o recibo da fila. Use `--resumo`. Para testes, partições e retomada, veja `.agents/zaip-aios/guide/queue.md`.
@@ -16,5 +16,5 @@
 - Registre fonte, aprovação, regra e vigência. Localize contexto por `context_index.py --find TERMO`.
 - Uma auditoria registrada identifica o objeto examinado, a evidência de cada achado, os limites da verificação e as recomendações. Um relatório já entregue em arquivo próprio aparece por referência na conversa.
 
-- No fechamento, a fila exige evidências por critério e verifica a existência dos arquivos locais referenciados. O executor confere o conteúdo e registra a observação específica. Uma URL ou um ID externo exige verificação no sistema de origem quando fizer parte do aceite.
+- Ao criar, escolha `--nivel Lite` para ajuste delimitado, Default para trabalho usual ou Critical para alto risco. Declare cada `--sinal`. Antes de concluir, consulte o exemplo de `validacoes` em `.agents/zaip-aios/guide/queue.md`. Registre critérios, SHA-256, ambiente, resultado e lacunas. O padrão é local, sem homologação. Nunca publique para gerar prova. Cards antigos preservam os critérios anteriores.
 - O comando `fila recibo ID` cruza estado Concluído, ID do card, evento Entrega e entregável no Markdown da conversa. Use `--tipo Decisão` para conferir a última decisão enquanto for o recibo vigente.

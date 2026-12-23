@@ -28,6 +28,7 @@ Traduz políticas internas em controles que podem ser acompanhados e revisados. 
 - Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
 - Validar elegibilidade de contato — `validar-elegibilidade-contato`
 - Revisar uma decisão do Brain — `revisar-decisao-brain`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 
 ## Plugins da especialidade
 

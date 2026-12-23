@@ -1,12 +1,14 @@
 """ZAIP Brain. Escritas autorizadas em registrar ou na seleção com gravar_base."""
 import argparse
+import codecs
 from contextlib import nullcontext
 import json
 from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
-from conversation import chat_id, checked, digest, increment
+from authority import aprovador
+from conversation import chat_id, checked, digest, increment, decision_details, decision_line
 from project_config import consultar
 from task_queue import AREAS, BACKLOG, atomic, context_change, emit, exclusive, identifier, local, paths
 
@@ -64,7 +66,8 @@ def _compact(root, data, company, save):
     if state and state.get("recorte") != scope:
         raise ValueError("Base incompatível com a seleção.")
     baseline = state.get("base", {})
-    revision = _hash([scope, stamps, baseline, budget, save, data.get("integral", False)])
+    # A edição anterior usava índices de caracteres. Não reaproveitar o cursor como byte.
+    revision = _hash(["byte-v1", scope, stamps, baseline, budget, save, data.get("integral", False)])
     start = offset = 0
     number = 1
     current = {}
@@ -98,15 +101,34 @@ def _compact(root, data, company, save):
         if not data.get("integral") and previous.get("marca") == stamp:
             current[key] = previous
             continue
-        raw = files[index].read_bytes()
+        # Reserve o caminho e os dígitos da contagem antes de abrir a fonte.
+        result["ler"][name] = ""
+        remaining = stamp[0] - offset
+        if remaining < 0:
+            raise ValueError("Cursor fora da fonte. Reinicie na página 1.")
+        used = result["bytes_lidos"]
+        digits = len(str(used + min(remaining, budget))) - len(str(used))
+        space = budget - len(json.dumps(result)) - 2 - digits
+        if space < 0 or (remaining and space < min(remaining, 4)):
+            del result["ler"][name]
+            break
+        # O JSON ASCII ocupa pelo menos tantos bytes quanto o texto em UTF-8.
+        # O decodificador guarda uma sequência incompleta para a próxima página.
+        with files[index].open("rb", buffering=0) as stream:
+            stream.seek(offset)
+            raw = stream.read(min(remaining, space))
         result["bytes_lidos"] += len(raw)
-        current[key] = {"marca": stamp, "sha256": digest(raw)}
-        if not data.get("integral") and current[key]["sha256"] == previous.get("sha256"):
-            continue
-        text = raw.decode("utf-8-sig")[offset:]
+        complete = len(raw) == remaining
+        encoding = "utf-8" if offset else "utf-8-sig"
+        text = codecs.getincrementaldecoder(encoding)().decode(raw, final=complete)
+        if not offset and complete:
+            current[key] = {"marca": stamp, "sha256": digest(raw)}
+            if not data.get("integral") and current[key]["sha256"] == previous.get("sha256"):
+                del result["ler"][name]
+                continue
         result["ler"][name] = text
-        if not fits():
-            lo, hi = 0, min(len(text), budget)
+        if not complete or not fits():
+            lo, hi = 0, len(text)
             while lo < hi:
                 mid = (lo + hi + 1) // 2
                 result["ler"][name] = text[:mid]
@@ -116,10 +138,16 @@ def _compact(root, data, company, save):
                     hi = mid - 1
             if lo:
                 result["ler"][name] = text[:lo]
-                offset += lo
+                consumed = len(text[:lo].encode("utf-8"))
+                if not offset and raw.startswith(codecs.BOM_UTF8):
+                    consumed += len(codecs.BOM_UTF8)
+                offset += consumed
             else:
                 del result["ler"][name]
             break
+        # A triagem de uma fonte paginada usa a marca estável. Uma mudança
+        # na marca obriga nova leitura. O registro confere o SHA da origem inteira.
+        current.setdefault(key, {"marca": stamp})
         offset = 0
     else:
         result.update(proxima_pagina=None, base_gravada=save)
@@ -216,6 +244,15 @@ def prepare(root, layout, data, item):
     current = {"id": key, "empresa": checked(data["empresa"], 120, "empresa"),
                "chat": chat_id(data["chat"]), "tipo": kind, "area": item["area"],
                "texto": summary, "fonte": ref}
+    if "ficha" in item:
+        if kind == "analise" or "escopo" not in item:
+            raise ValueError("Uma ficha exige uma decisão com escopo.")
+        current["ficha"] = decision_details(item["ficha"])
+        if any(k in item for k in ("tipo_aprovador", "delegacao", "situacao", "por")):
+            current["decisor"] = aprovador(item.get("por"), item.get("tipo_aprovador", "humano"),
+                                           item.get("delegacao"), item.get("situacao", "local"))
+            current["atribuicao"] = {k: item[k] for k in ("tipo_aprovador", "delegacao", "situacao", "por") if k in item}
+        decision_line(summary, current["ficha"], current.get("decisor", "A"), ref, item.get("vigencia") if kind == "contexto" else None)
     if "origem" in item:
         raw = source(root, item["origem"]).read_bytes()
         current.update(origem=item["origem"], sha256=digest(raw))
@@ -244,7 +281,10 @@ def prepare(root, layout, data, item):
 
 
 def _identity(plan):
-    return _hash([plan.get(k) for k in ("empresa", "area", "tipo", "texto", "vigencia", "arquivo")])[:32]
+    values = [plan.get(k) for k in ("empresa", "area", "tipo", "texto", "vigencia", "arquivo")]
+    if prior := plan.get("ficha", {}).get("substitui"):
+        values.append(prior)
+    return _hash(values)[:32]
 
 
 def _event(layout, plan):
@@ -271,7 +311,7 @@ def _duplicates(root, layout, plans):
                 if path.stem.endswith("." + event):
                     continue  # increment confirma o recibo de uma repetição idempotente.
                 lines = local(path).read_text("utf8").splitlines()
-                if (lines and lines[-1].startswith(plan["texto"] + " · aprovação de ")
+                if (lines and lines[-1].startswith((plan["texto"] + " · aprovação de ", plan["texto"] + " · Cenário: "))
                         and "Marco: " + path.stem.rsplit(".", 1)[1] in lines):
                     plan["duplicado_de"] = path.relative_to(root).as_posix()
                     break
@@ -324,6 +364,16 @@ def _register(root, layout, plans, author):
             resumo=plan["texto"], fonte=plan["fonte"], aprovado_por=None if kind == "analise" else author,
             contexto=plan.get("arquivo"), anterior=plan.get("anterior"), vigencia=plan.get("vigencia"),
             revisao_contexto=plan.get("revisao"), arquivo=None, revisao=None, encerrar_retomada=False)
+        if "ficha" in plan:
+            args.ficha = plan["ficha"]
+            if "atribuicao" in plan:
+                record = plan["atribuicao"]
+                args.aprovado_por = record["por"]
+                for field in ("tipo_aprovador", "delegacao", "situacao"):
+                    if field in record:
+                        setattr(args, field, record[field])
+            named = plan["decisor"] if "decisor" in plan else aprovador(author)
+            decision_line(args.resumo, args.ficha, named, args.fonte, args.vigencia)
         calls.append((key, args))
     receipts = []
     result = {"recibos": receipts}

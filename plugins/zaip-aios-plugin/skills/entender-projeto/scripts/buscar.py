@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from busca_motor import Catalog, SKILL_COUNT, PLUGIN_ID, limits, normalize, role_title, search_subject
+from busca_motor import Catalog, SKILL_COUNT, PLUGIN_ID, limits, normalize, positive_request, role_title, search_subject
 
 KEYWORDS = {
     "Tech": r"backend|frontend|deploy|api|codigo|banco de dados|supabase|infraestrutura|repositorio|refator\w*|modulos?",
@@ -29,7 +29,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "427e09a826c76594636d1c7708e02e59601c20338959acd1b86c449b63d6035a":
+    if sha256(raw).hexdigest() != "aebe89cd60c6963f10c6af008ded7c8d48941271284056dceb360247b8211a3e":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
@@ -86,6 +86,33 @@ def identificar(aliases, nome):
 
 FICHA = (r"(?:(?:me )?(?:mostre|abra|consulte|ver|quero ver|exiba|qual e|qual|quais sao|quais) )?"
          r"(?:(?:os|as|o|a) )?(?:(?:seus?|suas?) )?(?:perfil|ficha|papel|metodos|skills)")
+CHAMADA = re.compile(
+    r"^\s*(?:por favor[,\s]+)?(?:(?:chame|chamar|acione|convide|convoque|quero trabalhar com|quero que)|"
+    r"(?:(?:pe[çc]a|pedir|solicite|delegue|delegar|encaminhe|passe)\s+(?:[aà]|ao|para|pra|pro)))"
+    r"\s+(?:[ao]\s+)?@?", re.I)
+
+
+def chamada_indireta(aliases, pedido):
+    """Separe destinatário e tarefa, preservando pontuação, IDs e negativas no texto original."""
+    command = CHAMADA.match(pedido)
+    if not command:
+        return None
+    rest = pedido[command.end():]
+    # Procure o apelido mais longo para não cortar um nome técnico no primeiro hífen.
+    ends = [word.end() for word in re.finditer(r"[^\W_]+", rest[:160])]
+    for end in reversed(ends):
+        person = aliases.get(normalize(rest[:end]))
+        if not person:
+            continue
+        tail = rest[end:]
+        if tail and tail[0] not in " \t\r\n,:;.?!—–":
+            continue
+        body = re.sub(r"^[\s,:;.?!—–]+(?:(?:para|pra|que)\s+)?(?:que\s+)?", "", tail, flags=re.I)
+        subject = normalize(search_subject(limits(body)[0]))
+        if not subject or re.fullmatch(FICHA, subject):
+            return person, pedido, True
+        return person, body, False
+    return None
 
 
 def intencao(aliases, pedido):
@@ -94,10 +121,10 @@ def intencao(aliases, pedido):
     phrase = normalize(clean)
     if phrase in aliases:
         return aliases[phrase], pedido, True
+    if called := chamada_indireta(aliases, pedido):
+        return called
     command = re.match(
-        r"^" + FICHA + r" (?:de |d[ao] )?|"
-        r"^(?:chame|chamar|acione|convide|convoque|quem e|quero trabalhar com|"
-        r"(?:peca|delegue) (?:a|ao|para)) (?:[ao] )?", phrase)
+        r"^" + FICHA + r" (?:de |d[ao] )?|^quem e (?:[ao] )?", phrase)
     if command:
         rest = phrase[command.end():]
         # A função por si só identifica a ficha. Uma continuação pode descrever
@@ -147,23 +174,29 @@ def opcao(data, slug, owners, levels=None):
     return item
 
 
-def consultar(data, pedido, setores=(), agente=None):
+def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
     aliases, owners = equipe(data)
     called, query, profile = intencao(aliases, pedido)
     person = identificar(aliases, agente) or called
     profile_owner = called if profile else None
     if person and re.fullmatch(FICHA, normalize(limits(query)[0])):
         profile_owner = person
-    phrase = normalize(search_subject(limits(query)[0]))
+    phrase = normalize(positive_request(search_subject(limits(query)[0])))
     teams = list(dict.fromkeys(setores))
     if not teams and person and person.get("tribe") in data["setores"]:
         teams = [person["tribe"]]
     if not teams:
         teams = [name for name, pattern in KEYWORDS.items() if re.search(r"\b(?:" + pattern + r")\b", phrase)]
     levels, weights = afinidades(data, person, teams)
-    catalog = Catalog.from_snapshot(data["indice"], data["equipe"], levels, priorities=weights,
+    index = data["indice"]
+    if metodo is not None:
+        if metodo not in index:
+            raise ValueError("Método ausente nesta edição. Confira o identificador.")
+        # O ID vem da chamada local. O texto da fonte jamais o define.
+        index = {metodo: index[metodo]}
+    catalog = Catalog.from_snapshot(index, data["equipe"], levels, priorities=weights,
                                     profile=profile_owner["skill"] if profile_owner else None)
-    result = catalog.consultar(consulta=query)
+    result = catalog.consultar(consulta=query) if metodo is None else catalog.confirmar_metodo(metodo, query)
     result["versao"] = data["versao"]
     result["setores"] = teams
     result["acervo"] = len(data["guias"])
@@ -205,6 +238,7 @@ def main(load=carregar, read=ler, prefix="Guia do pacote · "):
     parser.add_argument("pedido", nargs="?", help="Pedido resumido, sem credenciais ou dados privados. Use - para stdin.")
     parser.add_argument("--setor", type=setor, action="append", default=[], help="Priorize um setor. Pode repetir.")
     parser.add_argument("--agente", help="Priorize os métodos deste agente ou liste sua biblioteca.")
+    parser.add_argument("--metodo", help="Use o ID já confirmado nesta edição. Inclua o pedido com seus vetos.")
     parser.add_argument("--pagina", type=int, default=1, help="Liste oito títulos por página.")
     parser.add_argument("--ler", action="store_true", help="Abrir também o primeiro guia encontrado.")
     parser.add_argument("--trecho", type=int, help="Ler uma parte numerada do guia selecionado, a partir de 1.")
@@ -214,13 +248,14 @@ def main(load=carregar, read=ler, prefix="Guia do pacote · "):
     try:
         data = load()
         if args.pedido is None:
-            if args.ler:
-                parser.error("Informe o pedido para abrir um guia.")
+            if args.ler or args.metodo is not None:
+                parser.error("Informe o pedido para abrir um guia ou confirmar um método.")
             print(json.dumps(listar(data, args.setor, args.agente, args.pagina), ensure_ascii=False))
             return
         if args.pagina != 1:
             parser.error("Use --pagina apenas ao listar uma biblioteca.")
-        result = consultar(data, sys.stdin.read() if args.pedido == "-" else args.pedido, args.setor, args.agente)
+        result = consultar(data, sys.stdin.read() if args.pedido == "-" else args.pedido,
+                           args.setor, args.agente, metodo=args.metodo)
         guide = read(data, result["opcoes"][0]["skill"]) if args.ler and result["opcoes"] else None
         if guide is not None:
             slug = result["opcoes"][0]["skill"]

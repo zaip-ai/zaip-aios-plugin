@@ -28,6 +28,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
 - Validar elegibilidade de contato — `validar-elegibilidade-contato`
 - Revisar uma decisão do Brain — `revisar-decisao-brain`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-governance-compliance` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

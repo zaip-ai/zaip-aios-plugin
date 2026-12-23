@@ -5,7 +5,7 @@ description: "Registre pela primeira vez um fato duradouro aprovado da empresa. 
 
 # Criar memória da empresa
 
-Por padrão, planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+Planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
 
 Para encontrar informação, identifique a empresa e consulte as fontes existentes da área pertinente conforme o [mapa por assunto](./references/memoria.md). Arquivos genéricos antigos podem ser consultados quando pertinentes, mas não são obrigatórios. Em consulta, apenas leia.
 

@@ -44,6 +44,7 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Extrair aprendizados do Brain — `extrair-aprendizados-brain`
 - Investigar um nó do Brain — `investigar-no-brain`
 - Planejar rollback no Brain — `planejar-rollback-brain`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 
 ## Plugins da especialidade
 

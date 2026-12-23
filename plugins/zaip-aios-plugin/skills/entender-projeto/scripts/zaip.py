@@ -17,7 +17,8 @@ BASE = HERE.parents[2 if PACKAGE else 1]
 ROOT = BASE.resolve()
 TOOLS = ROOT / HERE.relative_to(BASE)
 COMMANDS = {name: name + ".py" for name in
-            ("buscar", "orchestration", "conversation", "task_queue", "project_config", "confianca", "otimizar", "brain")}
+            ("buscar", "orchestration", "conversation", "task_queue", "project_config", "confianca", "otimizar", "brain", "trilha", "context_index")}
+COMMANDS["jornadas"] = "journeys.py"
 COMMANDS["calibrar"] = "calibrar_esforco.py"
 if PACKAGE:
     COMMANDS["instalar"] = "preparar_projeto.py"
@@ -75,6 +76,12 @@ def select_python(blocked=()):
         if exe in seen or not external(exe, blocked):
             continue
         seen.add(exe)
+        # O executável atual já passou pelas restrições de caminho, inclusive
+        # a pasta de destino de uma instalação. Não o invoque para ler a versão.
+        if exe == Path(sys.executable):
+            if sys.version_info[:2] >= MINIMUM:
+                return exe, ".".join(map(str, sys.version_info[:3]))
+            continue
         output = capture(exe, "-I", "-B", "-S", "-c", "import sys; print(*sys.version_info[:3])")
         if re.fullmatch(r"\d+ \d+ \d+\s*", output):
             version = tuple(map(int, output.split()))

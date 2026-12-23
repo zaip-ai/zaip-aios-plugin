@@ -14,7 +14,7 @@ from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
 sys.dont_write_bytecode = True
-from authority import DOMINIOS, SITUACOES, assinatura, conferir, destino
+from authority import DIRETORIA, nome_decisor, DOMINIOS, SITUACOES, assinatura, conferir, destino
 
 
 CONTEXT_ROOTS = ("business", "documents", "finance", "growth", "operations", "product", "technology", "media")
@@ -198,6 +198,14 @@ def check_files(root, references):
             raise ValueError(f"Referência de arquivo local inválida ou ausente: {ref}")
 
 
+def delivery_stamp(card):
+    from evidence import proof_summary
+    attempt = card["tentativas"][-1]
+    fingerprint = sha256(json.dumps(attempt, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    info = proof_summary(card)
+    return f"{info['nivel']} · {info['alcance']} · {info['verificacoes']} verificações · SHA-256 {fingerprint}"
+
+
 def receipt_for(layout, card, kind):
     from conversation import load_state, milestone_file
 
@@ -220,13 +228,19 @@ def receipt_for(layout, card, kind):
         file, expected = milestone_file(path, category, receipt["evento"], entry)
         if file.read_bytes().replace(b"\r\n", b"\n") != expected:
             raise ValueError("O recibo datado do marco diverge da conversa.")
+    if kind == "Entrega" and "validacao" in card:
+        from evidence import proof_summary
+        if not entry or not entry["texto"].startswith(card["id"] + " · " + delivery_stamp(card)):
+            raise ValueError("Comprovante de validação divergente do recibo da entrega.")
+        return {**receipt, "task": card["id"], "tipo": kind, **proof_summary(card)}
     return {**receipt, "task": card["id"], "tipo": kind}
 
 
-def read_cards(layout, *, dashboard_cache=None):
+def read_cards(layout, *, dashboard_cache=None, only=None):
     folder = layout["tasks"]
     cards = {}
-    for path in sorted(folder.iterdir()):
+    paths_to_read = [folder / (identifier(only) + ".json")] if only is not None else sorted(folder.iterdir())
+    for path in paths_to_read:
         if path.name.lower() in ("readme.md", ".gitkeep") or path.match(".zaip-write-*.tmp"):
             continue
         if path.suffix != ".json":
@@ -241,6 +255,12 @@ def read_cards(layout, *, dashboard_cache=None):
                 or not strings(card["criterios"]) or not card["criterios"]
                 or not strings(card["depende"]) or not isinstance(card["tentativas"], list)):
             raise ValueError(f"Record incompatível: {path}")
+        if "validacao" in card:
+            from evidence import plan
+            policy = card["validacao"]
+            if not isinstance(policy, dict) or policy != plan(policy["nivel"], policy["sinais"],
+                                                              policy["ambiente"], policy["autorizacao"]):
+                raise ValueError(f"Plano de validação incompatível: {path}")
         if card["estado"] == DONE:
             last = card["tentativas"][-1] if card["tentativas"] else {}
             proof = last.get("evidencias", {})
@@ -249,6 +269,8 @@ def read_cards(layout, *, dashboard_cache=None):
                 raise ValueError(f"Aceite sem evidência: {path}")
             if "escopo_sha256" in last and scope_hash(card) != last["escopo_sha256"]:
                 raise ValueError(f"Escopo alterado após o aceite: {path}")
+            if "validacao" in card and (not last.get("validacoes") or "escopo_sha256" not in last):
+                raise ValueError(f"Aceite sem validação: {path}")
         cards[key] = card
     return cards
 
@@ -283,6 +305,8 @@ def scope_hash(card):
         scope["partitions"] = card["partitions"]
     if "checks" in card:
         scope["checks"] = card["checks"]
+    if "validacao" in card:
+        scope["validacao"] = card["validacao"]
     if "mudanca_regra" in card:
         scope["mudanca_regra"] = card["mudanca_regra"]
     return sha256(json.dumps(scope, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
@@ -371,6 +395,10 @@ def finish_registration(layout, pending_card, previous, memory_plan=None):
         raise ValueError("Identidade divergente no registro pendente.")
     if final["estado"] == DONE:
         check_files(Path.cwd(), final["tentativas"][-1].get("referencias", []))
+        if "validacao" in final:
+            from evidence import changes
+            if changes(Path.cwd(), final["tentativas"][-1]["hashes"]):
+                raise ValueError("Revisão alterada antes da gravação do recibo.")
     if final["estado"] in (READY, ACTIVE, DONE):
         approval(layout, final)
     if memory_plan is None:
@@ -430,7 +458,10 @@ def register(layout, card, args, event, previous=None, change=False):
 
 def decision_event(card, decision):
     result = decision.get("resultado", "aprovar")
-    text = f"{card['escopo']}\n\nDecisão: {result}. Responsável: {decision['por']}. Fonte: {decision['fundamento']}"
+    owner = decision.get("nome", decision["por"])
+    if "nome" in decision and decision["por"] in DIRETORIA:
+        owner = f"Agente de IA: {owner} ({decision['por']})"
+    text = f"{card['escopo']}\n\nDecisão: {result}. Responsável: {owner}. Fonte: {decision['fundamento']}"
     if result == "aprovar" and card.get("mudanca_regra"):
         change = card["mudanca_regra"]
         text += f"\n\nRegra aprovada em {change['arquivo']}: {change['vigente']}"
@@ -451,7 +482,10 @@ def claim(layout, card, args):
                 raise ValueError("Informe a referência humana e a reaprovação do escopo.")
             # Uma tentativa recusada deve manter a autorização que já estava no card.
             candidate = {**card, "decisoes_anteriores": list(card.get("decisoes_anteriores", []))}
-            registrar_decisao(candidate, {"por": "humano", "fundamento": args.autorizacao_humana})
+            updated = {"por": "humano", "fundamento": args.autorizacao_humana}
+            if getattr(args, "nome_decisor", None) is not None:
+                updated["nome"] = nome_decisor(args.nome_decisor)
+            registrar_decisao(candidate, updated)
     try:
         reapprove = args.acao == "retomar" and (args.escopo_reaprovado or
                      (args.spec_reaprovada and scope_hash(card) == card.get("escopo_aprovado")))
@@ -524,6 +558,10 @@ def execute(root, layout, args, card, previous, revision):
                 continue
             if not all(nonempty(report.get(k)) for k in ("resultado", "proximo")):
                 raise ValueError("Informe resultado observado e próximo passo.")
+            notes = {name: proofs.short_notes(report[name], name)
+                     for name in ("aprendizados", "pendencias", "bloqueios") if name in report}
+            if state == DONE and notes.get("bloqueios"):
+                raise ValueError("Com bloqueios abertos use Bloqueado. Registre limites residuais em lacunas.")
             if state == DONE:
                 evidence = report.get("evidencias")
                 if not isinstance(evidence, dict) or set(evidence) != set(card["criterios"]) or not all(map(nonempty, evidence.values())):
@@ -555,10 +593,15 @@ def execute(root, layout, args, card, previous, revision):
                 if test:
                     if proofs.changes(root, test["files"]):
                         raise ValueError("Teste desatualizado.")
-                    attempt["teste"] = test
                     hashes.update(test["files"])
+                if "validacao" in card:
+                    proofs.check_proofs(root, card, report, hashes)
                 signatures = report.get("revisoes", {})
                 receipts = proofs.reviews(root, card, hashes, test, signatures, report)
+                if "validacao" in card:
+                    attempt["validacoes"] = report["validacoes"]
+                if test:
+                    attempt["teste"] = test
                 if receipts:
                     attempt["revisoes"] = dict(signatures)
                     hashes.update(receipts)
@@ -567,12 +610,15 @@ def execute(root, layout, args, card, previous, revision):
         except (ValueError, KeyError, TypeError, OSError) as exc:
             emit({"erro": str(exc)})
             continue
+        attempt.update(notes)
         attempt.update({k: report[k] for k in ("resultado", "proximo", "referencias", "evidencias") if k in report})
         attempt.update(fim=now(), estado=state)
         card["estado"] = state
         with exclusive(root, BACKLOG):
             if state == DONE:
                 text = report["resultado"]
+                if "validacao" in card:
+                    text = delivery_stamp(card) + "\n\n" + text
                 if references:
                     text += "\n\nReferências:\n" + "\n".join("- " + ref for ref in references)
                 event = {"tipo": "Entrega", "texto": text, "entregavel": "fila/" + card["id"]}
@@ -598,7 +644,7 @@ def run(args):
         import evidence
         import recovery
         with exclusive(root, BACKLOG):
-            card = read_cards(layout)[identifier(args.id)]
+            card = read_cards(layout, only=args.id)[identifier(args.id)]
             if args.acao == "detalhes":
                 return card
             if args.acao == "recuperar":
@@ -619,16 +665,19 @@ def run(args):
             changed = evidence.changes(root, last.get("hashes", {}))
             if changed or last.get("spec_sha256") != spec_revision(layout, card):
                 raise ValueError(f"Revisão divergente. Confira a spec e os arquivos {changed}.")
+            if "validacao" in card:
+                evidence.check_proofs(root, card, last, last["hashes"])
             if last.get("revisoes") or any("review" in r for r in card.get("checks", {}).values()):
                 approval(layout, card)
                 signatures = last.get("revisoes", {})
                 hashes = {k:v for k,v in last["hashes"].items() if k not in signatures.values()}
                 evidence.reviews(root, card, hashes, last.get("teste"), signatures, last)
             return {"id": card["id"], "arquivos": len(last.get("hashes", {})), "checks": len(card.get("checks", {})),
-                    "cobertura_manual": sorted(set(card["criterios"]) - set(card.get("checks", {})))}
+                    "cobertura_manual": sorted(set(card["criterios"]) - set(card.get("checks", {}))),
+                    **evidence.proof_summary(card)}
     if args.acao == "recibo":
         with exclusive(root, BACKLOG):
-            return receipt_for(layout, read_cards(layout)[identifier(args.id)], args.tipo)
+            return receipt_for(layout, read_cards(layout, only=args.id)[identifier(args.id)], args.tipo)
     if args.acao == "caminho":
         file = markdown_path(layout[args.tipo], args.id, now())
         return {"arquivo": file.relative_to(root).as_posix()}
@@ -683,6 +732,15 @@ def registrar_decisao(card, decisao):
     card["decisao"] = decisao
 
 
+def confirm_journey(layout, card, previous):
+    """O rascunho retém a intenção até a gravação idempotente do vínculo no índice."""
+    from journeys import bind_task
+    bind_task(layout["tasks"].parents[2], card["id"], card["jornada_pendente"])
+    del card["jornada_pendente"]
+    save(layout, card, previous=previous)
+    return card
+
+
 def prepare(layout, args):
     cards = read_cards(layout)
     if args.acao == "criar":
@@ -695,6 +753,9 @@ def prepare(layout, args):
             markdown_path(layout["specs"], args.spec, now()).read_bytes()
         card = dict(format="zaip-task-1", id=key, area=args.area, escopo=args.escopo,
                     criterios=args.criterio, spec=args.spec, depende=args.depende, estado=DRAFT, tentativas=[])
+        from evidence import inferred_signals, plan
+        signals = inferred_signals(args.escopo, args.criterio).union(args.sinal)
+        card["validacao"] = plan(args.nivel, signals, args.ambiente, args.autorizacao_ambiente)
         if args.partitions:
             from workspace import validate as validate_plan
             card["partitions"] = json.loads(local(args.partitions).read_bytes())
@@ -708,7 +769,17 @@ def prepare(layout, args):
             context_change(layout, card, card["mudanca_regra"])
         cards[key] = card
         graph(cards)
-        save(layout, card, create=True)
+        from journeys import prepare_task
+        link = prepare_task(layout["tasks"].parents[2], args)
+        if link:
+            card["jornada_pendente"] = link
+        previous = save(layout, card, create=True)
+        if link:
+            try:
+                confirm_journey(layout, card, previous)
+            except (ValueError, OSError) as exc:
+                raise ValueError(f"Rascunho salvo. Confira a jornada e use reconciliar {key}. {exc}") from exc
+            return {**card, "vinculo": link}
         return card
     graph(cards)
     if args.acao == "rodada":
@@ -728,6 +799,11 @@ def prepare(layout, args):
                 return claim(layout, card, args)
         return {"aviso": "Nenhum card elegível.", "pendencias": pending}
     card = cards[identifier(args.id)]
+    if "jornada_pendente" in card:
+        if args.acao != "reconciliar" or card["estado"] != DRAFT:
+            raise ValueError(f"Vínculo pendente. Use reconciliar {card['id']}.")
+        previous = local(layout["tasks"] / (card["id"] + ".json")).read_bytes()
+        return confirm_journey(layout, card, previous)
     if args.acao == "reconciliar":
         if "pendencia_memoria" not in card:
             return card
@@ -794,6 +870,13 @@ def prepare(layout, args):
             if not nonempty(args.fundamento):
                 raise ValueError("Identifique a evidência e o fundamento da decisão.")
             decision = {"por": args.por, "fundamento": args.fundamento, "resultado": args.resultado}
+            name = getattr(args, "nome_decisor", None)
+            if args.por != "humano":
+                decision["nome"] = DIRETORIA[args.por]
+                if name is not None and nome_decisor(name).casefold() != decision["nome"].casefold():
+                    raise ValueError("Nome incompatível com a diretoria autorizada.")
+            elif name is not None:
+                decision["nome"] = nome_decisor(name)
             if last:
                 decision["parecer"] = last["parecer"]
             if args.por != "humano":
@@ -854,8 +937,18 @@ def main():
     add.add_argument("--criterio", action="append", required=True)
     add.add_argument("--depende", action="append", default=[])
     add.add_argument("--spec")
+    add.add_argument("--jornada", help="ID da jornada aprovada para este objetivo")
+    add.add_argument("--subjornada", help="ID de uma filha direta da jornada")
+    add.add_argument("--secundaria", action="append", default=[], help="ID relacionado, sem duplicar a tarefa")
+    add.add_argument("--motivo-jornada", help="Por que a tarefa pertence à jornada")
+    add.add_argument("--sugerir", action="store_true", help="Registrar apenas uma hipótese de vínculo")
     add.add_argument("--partitions", type=Path, help="Plano de escrita por responsável")
     add.add_argument("--checks", type=Path, help="JSON de verificações locais por critério")
+    from evidence import LEVELS, ENVIRONMENTS, HIGH_RISK, CROSS_SCOPE
+    add.add_argument("--nivel", type=str.title, choices=LEVELS, help="Padrão Default, elevado conforme risco")
+    add.add_argument("--sinal", choices=sorted(HIGH_RISK | CROSS_SCOPE), action="append", default=[])
+    add.add_argument("--ambiente", choices=ENVIRONMENTS, default="local")
+    add.add_argument("--autorizacao-ambiente", help="Fonte da permissão existente para observar outro ambiente")
     for action in ("detalhes", "recuperar", "validar"):
         sub.add_parser(action).add_argument("id")
     add.add_argument("--mudanca-regra", type=Path, help="JSON com arquivo relativo à área, revisao, anterior e vigente.")
@@ -879,6 +972,7 @@ def main():
         decision.add_argument("--situacao", choices=SITUACOES)
         decision.add_argument("--regra")
         decision.add_argument("--fundamento")
+        decision.add_argument("--nome-decisor", help="Nome do usuário que decidiu. Para IA, use o cargo em --por.")
         decision.add_argument("--mudanca-regra", type=Path, help="JSON da alteração na fonte da área.")
         if action == "decidir":
             decision.add_argument("--somente-task", action="store_true", help="Decisão restrita ao card.")
@@ -892,6 +986,7 @@ def main():
         if action != "rodada":
             cmd.add_argument("id")
         if action == "retomar":
+            cmd.add_argument("--nome-decisor", help="Nome do usuário que autorizou a revisão.")
             cmd.add_argument("--autorizacao-humana", help="Referência à autorização humana específica após uma revisão.")
             cmd.add_argument("--inspecao", required=True)
             cmd.add_argument("--escopo-reaprovado", action="store_true", help="Reaprovar todo o escopo e a revisão da spec.")

@@ -3,10 +3,10 @@
 Peça **“O que ficou pendente nesta conversa?”**. Para outro chat, informe o ID. Confira o resumo, depois a tarefa ou a fonte da área se precisar de detalhes. Uma instrução antiga é histórico. A regra vigente está no contexto do projeto.
 
 ```sh
-python -B .agents/tools/conversation.py status --id CHAT
+python -B .agents/tools/zaip.py conversation status --id CHAT --rapido
 ```
 
-Substitua `CHAT` pelo ID. Sem `--id`, o comando usa `CODEX_THREAD_ID`. No primeiro turno com registro permitido, `python -B .agents/tools/conversation.py --iniciar` cria um resumo por chat, com data UTC. Repetir o comando preserva o registro. Sem pasta, em leitura, com o fluxo pausado ou a pedido de quem usa, siga sem gravar.
+Substitua `CHAT` pelo ID. Use essa prévia só em uma retomada solicitada. Para verificar o índice e os recibos, retire `--rapido`. Não confirme uma entrega pela prévia. Sem `--id`, o comando usa `CODEX_THREAD_ID`. No primeiro turno com registro permitido, `python -B .agents/tools/conversation.py --iniciar` cria um resumo por chat, com data UTC. Repetir o comando preserva o registro. Sem pasta, em leitura, com o fluxo pausado ou a pedido de quem usa, siga sem gravar.
 
 ## Registrar fora da fila
 
@@ -14,7 +14,7 @@ A fila já registra seus eventos. Confira uma entrega com `python .agents/tools/
 
 ```sh
 python -B .agents/tools/conversation.py registrar --area marketing --tipo analise --resumo "A queda ocorreu no formulário." --fonte "Relatório da campanha"
-python -B .agents/tools/conversation.py registrar --area sales --tipo decisao --resumo "Priorizar empresas com mais de 50 pessoas." --aprovado-por "Direção"
+python -B .agents/tools/conversation.py registrar --area sales --tipo decisao --resumo "Priorizar empresas acima de 50 pessoas" --escopo "Prospecção do piloto" --cenario "A agenda de demonstrações está cheia" --motivo "Atender primeiro os contratos de maior porte" --aprovado-por "Joana Lima" --fonte "Ata do piloto, item 2"
 python -B .agents/tools/conversation.py registrar --area sales --tipo retomada --resumo "Aguardar o arquivo de vendas."
 python -B .agents/tools/conversation.py registrar --area sales --tipo entrega --resumo "Relatório conferido" --arquivo sales-report.md --encerrar-retomada
 ```
@@ -34,7 +34,11 @@ Leia a fonte da área. Para uma decisão fora da fila, acrescente `--contexto RE
 
 ## Consulta seletiva
 
-Use `python -B .agents/tools/context_index.py --area sales --find price`. Em escrita autorizada, `--refresh` atualiza o índice local descartável. `--audit` sinaliza duplicatas, conflitos e fontes a revisar. Com `--area development` em Git, consulte arquivos, dependências e referências. Abra somente as fontes relevantes.
+Quando faltar uma regra vigente, procure na área correspondente com `python -B .agents/tools/context_index.py --area sales --find price --limit 1`. A busca rápida para ao alcançar o número de resultados ou 40 arquivos examinados. Ajuste o segundo limite com `--max-files`. Confira `coverage`, avisos e vigência. Uma busca parcial pode omitir resultados e contradições.
+
+Use `--include-subareas` para pesquisar as subáreas. Somente com `--include-code` em projeto Git a consulta inclui código, dependências e referências, inclusive arquivos novos ainda sem commit. Com autorização de escrita, `--refresh` atualiza o índice descartável do recorte. Para verificar conflitos e duplicatas no recorte inteiro, use `--audit` sem `--max-files`. Confira os avisos de arquivos grandes ou incompletos.
+
+Para comparar o contexto atual de Produto, use `python -B .agents/tools/zaip.py otimizar contexto --area product`. Inclua `--incluir-decisoes` apenas quando houver pedido de cruzamento com o histórico. A busca de decisões seleciona por pasta ou cabeçalho. Registros sem área identificada ficam fora desse recorte. A seleção compacta do Brain usa cursores por byte. Reinicie na página 1 se a versão ou a revisão da fonte mudar.
 
 Para fatos com vigência, use uma linha `Fact: product.price | BRL 247 | ata aprovada | 2026-12-12`. O quinto campo opcional é a data final inclusiva. Ao substituir uma regra, encerre a anterior com data aprovada e preserve a fonte. Conflitos exigem conciliação. A busca por termos e datas não interpreta toda a prosa. Confira o contexto antes de consolidar.
 

@@ -44,6 +44,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Extrair aprendizados do Brain — `extrair-aprendizados-brain`
 - Investigar um nó do Brain — `investigar-no-brain`
 - Planejar rollback no Brain — `planejar-rollback-brain`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-general-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -12,7 +12,7 @@ import unicodedata
 from task_queue import AREAS, atomic, local, paths
 
 
-VERSION = 2
+VERSION = 3
 CACHE = ".local/zaip-aios/otimizar.json"
 IGNORE = set("a as o os um uma e para por em ao aos da das de do dos na no nas nos com ser".split())
 ALIASES = dict(permite="permitir", permitir="permitir", permitido="permitir", proibido="permitir",
@@ -99,6 +99,29 @@ def parse(text, receipt=None):
     return dict(area=metadata.get("area"), id=metadata.get("id"), rows=features)
 
 
+def decision_area(path, folder):
+    """Recorte pelo caminho ou só pelo cabeçalho de recibos datados e legados."""
+    owner = next((part for part in path.relative_to(folder).parts[:-1] if part in AREAS), None)
+    if owner:
+        return owner
+    # O formato antigo não carrega a área no nome. Não leia o corpo do recibo.
+    with path.open("rb", buffering=0) as f:
+        for _ in range(16):
+            raw = f.readline(512)
+            if not raw or len(raw) == 512:
+                break
+            line = plain(raw.decode("utf-8-sig").strip()).replace("**", "")
+            line = re.sub(r"^(?:[-*+]|\d+\.)\s+", "", line)
+            if not line or line.startswith(("#", "---")):
+                continue
+            match = re.fullmatch(r"area\s*:\s*(.+)", line)
+            if match and match[1] in AREAS:
+                return match[1]
+            if not re.match(r"(chat|marco|id|fonte|vigencia|estado|status|data|origem)\s*:", line):
+                break
+    return None
+
+
 def scan(root, args):
     layout = paths(root)
     cache = local(root / CACHE)
@@ -108,19 +131,23 @@ def scan(root, args):
             saved = {}
     except (FileNotFoundError, ValueError):
         saved = {}
-    scope = args.modo + ":" + (args.area or "*")
+    decisions = args.modo == "decisoes" or args.incluir_decisoes
+    mode = "contexto-com-decisoes" if args.modo == "contexto" and decisions else args.modo
+    scope = mode + ":" + (args.area or "*")
     dates = saved.get("dates", {})
     now = int(time.time())
-    last = max(dates.get(scope, 0), dates.get(args.modo + ":*", 0))
+    last = max(dates.get(scope, 0), dates.get(mode + ":*", 0))
     if args.periodico and args.pagina == 1 and 0 <= now - last < args.periodico * 86400:
         return None
     previous = saved.get("entries", {})
-    entries = {k: v for k, v in previous.items() if args.area and v.get("owner") in AREAS
-               and v["owner"] != args.area}
+    entries = {k: v for k, v in previous.items()
+               if (args.area and v.get("owner") in AREAS and v["owner"] != args.area)
+               or (not decisions and v.get("owner") == "decisions")}
     docs = []
     unknown = 0
     folders = {layout[name]: name for name in AREAS}
-    folders[layout["decisions"]] = "decisions"
+    if decisions:
+        folders[layout["decisions"]] = "decisions"
     for folder, owner in folders.items():
         if args.area and owner not in (args.area, "decisions"):
             continue
@@ -131,6 +158,12 @@ def scan(root, args):
             stamp = [stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_ino]
             data = previous.get(key)
             if not data or data.get("stamp") != stamp:
+                if owner == "decisions" and args.area:
+                    candidate = decision_area(path, folder)
+                    if not candidate:
+                        unknown += 1
+                    if candidate != args.area:
+                        continue
                 data = dict(parse(path.read_text("utf-8-sig"), path if owner == "decisions" else None),
                             stamp=stamp, owner=owner)
             decision = owner == "decisions"
@@ -203,6 +236,8 @@ def report(root, docs, unknown, args):
     reserve = 10**12
     result = dict(pagina=reserve, proxima=reserve, arquivos=len(docs), sem_area=unknown, total=reserve,
                   economia_potencial_bytes=10**18, itens=[])
+    if unknown and args.area:
+        result["cobertura"] = "Parcial. Use decisoes sem --area para incluir fontes sem área."
     base = len(encode(result))
     used = base
     page, total = 1, 0
@@ -253,6 +288,8 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("modo", choices=("contexto", "decisoes"))
     cli.add_argument("--area", choices=AREAS)
+    cli.add_argument("--incluir-decisoes", action="store_true",
+                     help="Cruzar contexto com recibos de decisão. No modo decisoes o cruzamento já é feito.")
     cli.add_argument("--orcamento", type=int, default=1500)
     cli.add_argument("--pagina", type=int, default=1)
     cli.add_argument("--periodico", type=int)

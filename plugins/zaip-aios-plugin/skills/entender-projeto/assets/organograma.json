@@ -870,7 +870,8 @@
         "corrigir-conteudo-brain",
         "extrair-aprendizados-brain",
         "investigar-no-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "refatorar-decisoes-antigas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -955,7 +956,8 @@
         "preparar-email",
         "revisar-propostas-de-memoria",
         "corrigir-conteudo-brain",
-        "comparar-fontes-brain"
+        "comparar-fontes-brain",
+        "refatorar-decisoes-antigas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
       "previous_profile_sha256": [
@@ -987,7 +989,8 @@
         "criar-skill",
         "otimizar-instrucoes-pt-br",
         "preparar-email",
-        "corrigir-conteudo-brain"
+        "corrigir-conteudo-brain",
+        "refatorar-decisoes-antigas"
       ]
     },
     {
@@ -2557,7 +2560,8 @@
         "comparar-fontes-brain",
         "investigar-no-brain",
         "mensurar-impacto-brain",
-        "revisar-decisao-brain"
+        "revisar-decisao-brain",
+        "refatorar-decisoes-antigas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dave-ceo.webp",
       "previous_profile_sha256": [
@@ -2772,7 +2776,8 @@
         "planejar-outbound-whatsapp",
         "submeter-template-aprovacao-meta",
         "validar-elegibilidade-contato",
-        "revisar-decisao-brain"
+        "revisar-decisao-brain",
+        "refatorar-decisoes-antigas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/renata.webp",
       "previous_profile_sha256": [

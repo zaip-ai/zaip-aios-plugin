@@ -13,7 +13,42 @@ from task_queue import BACKLOG, LOCK, atomic, exclusive, local
 ITEMS = {"AGENTS.md": False, ".agents": True, ".codex": True, ENTRY: False, "ZAIP-AIOS Brain.html": False,
          ".local/dashboard": True, ".local/zaip-aios": True}
 ARCHIVES = ".local/zaip-aios-backups"
-PRIVATE_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"
+OLD_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"
+
+
+PRIVATE_RULES = b"*\n"
+
+
+def protect_local(path):
+    """Salve regras do usuário após a exclusão padrão para manter exceções explícitas."""
+    if not path.exists():
+        atomic(path, PRIVATE_RULES, create=True)
+        return
+    prior = local(path).read_bytes()
+    if prior.splitlines()[:1] == [b"*"]:
+        return
+    body = prior.removeprefix(b"\xef\xbb\xbf")
+    merged = PRIVATE_RULES if body.replace(b"\r\n", b"\n") == OLD_RULES else PRIVATE_RULES + body
+    if local(path).read_bytes() != prior:
+        raise ValueError("Regras privadas mudaram. Revise .local/.gitignore antes de atualizar.")
+    atomic(path, merged)
+
+
+def private_status(root):
+    """Inspeção local, sem retornar nomes privados e sem retirar arquivos do índice."""
+    import subprocess
+    if not (root/".git").exists():
+        return {"git": "ausente"}
+    try:
+        result = subprocess.run(["git", "--no-optional-locks", "ls-files", "-z", "--", ".local/"],
+                                cwd=root, timeout=5, capture_output=True,
+                                env={k:v for k,v in os.environ.items() if not k.startswith("GIT_")})
+        if not result.returncode:
+            n = result.stdout.count(b"\0")
+            return {"rastreados": n, "aviso": "Revise os arquivos privados já rastreados antes de publicar." if n else ""}
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    return {"git": "indisponível"}
 
 
 def retirar_controle_551(root, baseline, created, preserved):
@@ -88,7 +123,7 @@ def retirar_controle_551(root, baseline, created, preserved):
 def search_targets(agents):
     directory = Path(__file__).parent
     names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py",
-             "organograma.json", "calibrar_esforco.py", "otimizar.py", "guias.jsonl")
+             "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()
             for name in names}
@@ -234,6 +269,7 @@ def clean(root, options, plan, token, install):
 
 def verify(args, result):
     from confianca import diagnosticar
+    result["privacidade_local"] = private_status(args.projeto)
     result["confianca"] = diagnosticar(args.projeto)
     result["python"] = ".".join(map(str, sys.version_info[:3]))
     result["nomes_agentes"] = "Use a chamada calibrada sem hooks. Confira o perfil e o título retornados."

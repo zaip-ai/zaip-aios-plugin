@@ -1,6 +1,7 @@
 """Planeje uma rota local, sem chamar agentes nem conceder autorização."""
 import argparse
 import json
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -12,7 +13,7 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local
 from velocidade import chat_policy, check_speed
 
-VERSION = "5.8.4"
+VERSION = "5.9.0"
 CATALOG = {
   "zaip-agent-marketing-analyst": {
     "name": "Lucia",
@@ -836,24 +837,82 @@ def normalize(value):
     return "".join(c for c in unicodedata.normalize("NFKD", value.strip().casefold()) if not unicodedata.combining(c))
 
 
-def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequencial", child=False, speed=None):
+def resolve_roles(roles):
+    """Aceite os aliases do próprio organograma, sem inventar nomes de chamada."""
+    current = {}
+    for key, row in CATALOG.items():
+        for alias in (key, row["name"], row["task_name"], row["nickname"], row["skill"], *row["aliases"]):
+            label = normalize(alias)
+            if current.setdefault(label, key) != key:
+                raise ValueError("Alias ambíguo no organograma. Confira a instalação.")
+    selected = list(dict.fromkeys(current.get(normalize(role)) for role in roles))
+    if not selected or None in selected:
+        raise ValueError("Selecione os papéis necessários pelo nome ou ID do catálogo.")
+    return selected
+
+
+def method_owner(method):
+    """Use só o ID já confirmado e o índice íntegro da mesma edição."""
+    from buscar import carregar, equipe
+    data = carregar()
+    _, owners = equipe(data)
+    if method not in data["guias"] or method not in owners:
+        raise ValueError("Método desconhecido ou sem titular. Confira o ID na busca.")
+    return owners[method]
+
+
+def restrictions(prohibitions, request, no_delegate):
+    if isinstance(prohibitions, str):
+        prohibitions = [prohibitions]
+    if not all(isinstance(item, str) and re.fullmatch(r"[a-z][a-z0-9-]{0,63}", item)
+               for item in prohibitions):
+        raise ValueError("Informe um identificador de efeito por veto.")
+    blocked = set(prohibitions)
+    if no_delegate:
+        blocked.add("delegar")
+    if request:
+        from busca_motor import restricoes
+        blocked.update(restricoes(request))
+    return sorted(blocked)
+
+
+def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequencial", child=False, speed=None,
+         method=None, independent=False, prohibitions=(), request=None, compact=False):
     mode = config["orchestration"]
+    blocked = restrictions(prohibitions, request, no_delegate)
     result = dict(orchestration=mode, coordenador="chat", rotas=[], papeis={}, chamadas_realizadas=0,
-                  execucao="chat", chamadas_planejadas=[], autoriza_efeitos=False)
+                  execucao="chat", chamadas_planejadas=[], autoriza_efeitos=False, efeitos_proibidos=blocked)
     if not config["ativo"] or child or (kind == "consulta" and not explicit):
         return result
+    if independent and not explicit:
+        raise ValueError("Use --independentes com --explicito para pareceres separados.")
+    if method is not None:
+        primary = method_owner(method)
+        if not roles:
+            roles = [primary]
+        result["metodo"] = method
+        result["titular"] = primary
+    if method or blocked or request:
+        result["repasse"] = ("Preserve método, objetivo, aceite, ambiente autorizado e efeitos_proibidos. "
+                             "Envie só a fonte necessária. Retome pelo mesmo ID com resultado, prova e lacunas.")
     result.update(chat_policy(config["allow_fast"], speed))
     names = {row["name"]: key for key, row in CATALOG.items()}
-    current = {normalize(alias): key for key, row in CATALOG.items()
-               for alias in (key, row["name"], row["task_name"], row["nickname"], row["skill"])}
-    roles = list(dict.fromkeys(current.get(normalize(role)) for role in roles))
-    if not roles or any(role not in CATALOG for role in roles):
-        raise ValueError("Selecione os papéis necessários pelo nome ou ID do catálogo.")
     groups = {}
-    for role in roles:
+    for role in resolve_roles(roles):
         agent = CATALOG[role]
         area = "Growth" if agent["name"] == "Hugo" else agent["tribe"]
         groups.setdefault(area, []).append(agent["name"])
+    # Um único diretor indicado recebe inclusive o apoio de outra área. Com
+    # várias diretorias, associe por área e peça precisão se faltar o vínculo.
+    leads = {name for people in groups.values() for name in people
+             if explicit and not independent and name in DIRECTORS.values()}
+    supervisors = {}
+    for area, people in groups.items():
+        for person in people:
+            if leads and person != "Dave" and person not in leads:
+                if len(leads) > 1 and DIRECTORS[area] not in leads:
+                    raise ValueError("Indique a diretoria responsável por cada contribuição entre áreas.")
+                supervisors[person] = next(iter(leads)) if len(leads) == 1 else DIRECTORS[area]
     ceo = not explicit and mode != "Direct"
     owner = "Dave" if ceo else "chat"
     result["coordenador"] = owner
@@ -861,19 +920,23 @@ def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequen
     for area, people in groups.items():
         director = DIRECTORS[area]
         for person in people:
+            if person in supervisors.values():
+                continue
             path = [owner]
-            if via and person != "Dave":
+            if person in supervisors:
+                path.append(supervisors[person])
+            elif via and person != "Dave":
                 path.append(director)
             if person not in path:
                 path.append(person)
             result["rotas"].append(path + path[-2::-1])
             for name in path[1:]:
-                result["papeis"][names[name]] = CATALOG[names[name]]
-    if config["delegar"] and not no_delegate and host != "chat" and result["papeis"]:
+                result["papeis"][names[name]] = {"name": name} if compact else CATALOG[names[name]]
+    if config["delegar"] and "delegar" not in blocked and host != "chat" and result["papeis"]:
         if mode != "Direct" or explicit or kind != "simples" or len(groups) > 1:
             result["execucao"] = host
             result["chamadas_planejadas"] = [
-                {"agent_type": role, "task_name": row["task_name"]} for role, row in result["papeis"].items()
+                {"agent_type": role, "task_name": CATALOG[role]["task_name"]} for role in result["papeis"]
             ]
     return result
 
@@ -891,11 +954,16 @@ def verify(root, config, route):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--projeto", type=Path, default=Path.cwd())
     parser.add_argument("--tipo", choices=("consulta", "simples", "complexa", "estrategia", "conflito"), required=True)
     parser.add_argument("--papel", action="append", default=[])
     parser.add_argument("--explicito", action="store_true", help="Agente ou squad escolhido pela pessoa.")
+    parser.add_argument("--independentes", action="store_true", help="Pareceres separados dos papéis explícitos.")
+    parser.add_argument("--metodo", help="ID confirmado pela busca. Sem --papel, use o titular.")
+    parser.add_argument("--pedido", help="Resumo sem dados privados para extrair vetos. Use - para stdin.")
+    parser.add_argument("--veto", action="append", default=[], help="Efeito proibido no repasse. Pode repetir.")
+    parser.add_argument("--resumo", action="store_true", help="Omitir metadados dos perfis. Mantém a conferência.")
     parser.add_argument("--sem-delegar", action="store_true")
     parser.add_argument("--subagente", action="store_true")
     parser.add_argument("--host", choices=("chat", "sequencial", "aninhado"), default="chat")
@@ -904,7 +972,9 @@ if __name__ == "__main__":
     try:
         root = args.projeto.resolve()
         config = consultar(root)
-        route = plan(config, args.tipo, args.papel, explicit=args.explicito,
+        request = sys.stdin.read() if args.pedido == "-" else args.pedido
+        route = plan(config, args.tipo, args.papel, explicit=args.explicito, request=request,
+                     method=args.metodo, independent=args.independentes, prohibitions=args.veto, compact=args.resumo,
                      no_delegate=args.sem_delegar, host=args.host, child=args.subagente, speed=args.velocidade_chat)
         verify(root, config, route)
         print(json.dumps(route, ensure_ascii=True))

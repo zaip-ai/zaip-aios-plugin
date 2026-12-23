@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
-from brain_index import EVENT, ROOTS, SOURCE, allowed, documents, index_bodies, normalize_text, read, supported
+from brain_index import queue_receipt, ROOTS, SOURCE, allowed, documents, index_bodies, normalize_text, read, supported
 from change_history import Changes
 
 
@@ -176,10 +176,9 @@ def records(contents, mark, event, connect):
     for path, body in contents.items():
         if not path.startswith(("memories/decisions/", "memories/deliveries/")):
             continue
-        match = EVENT.search(body)
-        if not match or match[1] not in tasks:
+        ref = queue_receipt(path, body)
+        if ref not in tasks:
             continue
-        ref = match[1]
         task_path, actions, receipt = tasks[ref]
         chat = receipt.get("conversa")
         if not chat or f"\nChat: {chat}\n" not in body:

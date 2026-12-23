@@ -38,6 +38,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Investigar um nó do Brain — `investigar-no-brain`
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 - Revisar uma decisão do Brain — `revisar-decisao-brain`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-chief-executive` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

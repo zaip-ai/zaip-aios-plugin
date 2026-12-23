@@ -9,6 +9,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
+from authority import aprovador, conferir_memoria
 from task_queue import dated_path, markdown_path, AREAS, BACKLOG, atomic, emit, exclusive, identifier, local, nonempty, now, paths, strings
 
 FORMAT = "zaip-conversation-2"
@@ -332,7 +333,21 @@ def summarize(root, state, record):
     for item in record.get("decisoes", []):
         lines.append("Decisão — " + checked(item["texto"], 320, "decisão") + " (" + checked(item["por"], 160, "aprovação") + ")")
         key = item.get("id", digest(encoded([item["texto"], item["por"]]))[:24])
-        items.append(milestone(state, "decisoes", key, timestamp, lines[-1], area=area))
+        receipt = lines[-1]
+        if "ficha" in item:
+            choice = checked(item["texto"] + " · escopo " + checked(item["escopo"], 120, "escopo"), 320, "texto")
+            details = decision_details(item["ficha"])
+            if details.get("substitui", "").casefold() == key.casefold():
+                raise ValueError("A decisão substituída precisa de outro ID.")
+            author = aprovador(item["por"], item.get("tipo_aprovador", "humano"),
+                              item.get("delegacao"), item.get("situacao", "local"))
+            receipt = decision_line(choice, details, author,
+                                    checked(item["fonte"], 200, "fonte"), item.get("vigencia"))
+            prior = state.get("marcos", {}).get("decisoes", {}).get(key)
+            if prior and prior["texto"] != receipt:
+                raise ValueError("Decisão já registrada com outro conteúdo. Vincule uma nova decisão.")
+            lines[-1] = "Decisão — " + choice
+        items.append(milestone(state, "decisoes", key, timestamp, receipt, area=area))
     for item in record.get("analises", []):
         conclusion = checked(item["conclusao"], 400, "conclusão")
         source = checked(item["fonte"], 200, "fonte")
@@ -468,11 +483,23 @@ def audit(root):
     return report
 
 
-def situation(root, key):
+def situation(root, key, *, quick=False):
     """Consulta pontual sem criar arquivos, inclusive travas."""
     path = markdown_path(paths(root)["conversations"], key, now())
     if not path.exists():
         return {"id": key, "estado": "ausente"}
+    if quick:
+        # Só a prévia de retomada. Nunca confirma marcos, conclusão ou integridade da fila.
+        with local(path).open("rb") as stream:
+            data = stream.read(2 * LIMIT + 1)
+        if len(data) > 2 * LIMIT:
+            raise ValueError("Resumo grande. Use status sem --rapido.")
+        meta, body = header(data)
+        if meta["id"] != key or meta["formato"] not in (OPEN, LEGACY, FORMAT):
+            raise ValueError("Cabeçalho incompatível com o chat solicitado.")
+        return {"id": key, "estado": "prévia", "verificado": False,
+                "arquivo": path.relative_to(root).as_posix(), "resumo": body.strip(),
+                "aviso": "Para conferir índice e recibos use status sem --rapido."}
     data = path.read_bytes()
     state, slot = load_state(path, data)
     items = all_milestones(state)
@@ -491,11 +518,155 @@ def situation(root, key):
     return result
 
 
+def decision_details(item):
+    """A ficha aprovada complementa o texto, sem alterar o formato dos recibos antigos."""
+    if not isinstance(item, dict) or set(item) - {"cenario", "motivo", "rever_se", "substitui"}:
+        raise ValueError("Confira os campos da ficha de decisão.")
+    fields = {k: checked(item.get(k), n, k) for k, n in
+              (("cenario", 160), ("motivo", 160), ("rever_se", 120), ("substitui", 80))
+              if k in item or k in ("cenario", "motivo")}
+    if "substitui" in fields:
+        identifier(fields["substitui"])
+    return fields
+
+
+def decision_line(summary, fields, author, source, validity=None):
+    # A última linha contém todo o marco, inclusive as condições de revisão.
+    if not re.fullmatch(r"[^·]+ · escopo [^·]+(?: · vigência [^·]+)?", summary):
+        raise ValueError("Informe o escopo e reserve o separador · para os campos da ficha.")
+    if validity is not None:
+        validity = checked(validity, 60, "vigencia")
+    if not source or not author:
+        raise ValueError("A ficha requer escopo e fonte da aprovação.")
+    for value in [*fields.values(), author, source, validity or ""]:
+        if "·" in value:
+            raise ValueError("O separador · é reservado na ficha.")
+    line = summary + " · Cenário: " + fields["cenario"] + " · Motivo: " + fields["motivo"]
+    for field, label in (("rever_se", "Rever se"), ("substitui", "Substitui")):
+        if field in fields:
+            line += " · " + label + ": " + fields[field]
+    line += " · aprovação de " + author + " · Fonte: " + source
+    if validity:
+        line += " · vigência " + checked(validity, 60, "vigencia")
+    return checked(line, 600, "ficha completa")
+
+
+def decision_text(item):
+    """A apresentação humana é derivada na leitura, sem outra cópia em disco."""
+    head = " · ".join(item[key] for key in ("marco", "data", "area") if key in item)
+    if "texto" in item:
+        return head + "\n" + item["texto"]
+    lines = [head, item["decisao"]]
+    for field, label in (("escopo", "Onde se aplica"), ("cenario", "Contexto"),
+                         ("motivo", "Por quê"), ("vigencia", "Vigência"),
+                         ("rever_se", "Rever se"), ("substitui", "Substitui"),
+                         ("aprovado_por", "Aprovação"), ("fonte", "Fonte"), ("chat", "Conversa")):
+        if field in item:
+            if field == "aprovado_por" and item.get("tipo_aprovador") == "agente":
+                lines.append("Aprovação — Agente de IA: " + item[field])
+                lines.append("Delegação — " + item["delegacao"])
+                lines.append("Alçada — declarada no recibo. Confira o mandato vigente antes de agir.")
+            else:
+                lines.append(label + " — " + item[field])
+    return "\n".join(lines)
+
+
+def decision_sources(root, ref):
+    """Confere apenas o marco indicado e o índice ativo do chat associado."""
+    item = decision_receipt(root, ref, full=True)
+    key = item["marco"]
+    receipt = local(root / ref)
+    chat = receipt.stem.split("_", 3)[-1].rsplit(".", 1)[0]
+    path = markdown_path(paths(root)["conversations"], chat_id(chat), now())
+    if not path.exists():
+        raise ValueError("Resumo de origem ausente. Confira a fonte antes de refatorar.")
+    data = local(path).read_bytes()
+    state, slot = load_state(path, data)
+    entry = state.get("marcos", {}).get("decisoes", {}).get(key)
+    if slot is None or not entry or "task" in entry:
+        raise ValueError("O índice ativo não comprova este marco de decisão empresarial.")
+    expected, body = milestone_file(path, "decisoes", key, entry)
+    if receipt != expected or receipt.read_bytes().replace(b"\r\n", b"\n") != body:
+        raise ValueError("Recibo divergente da memória da conversa.")
+    if (local(path).read_bytes() != data or state.get("contexto_pendente")
+            or decision_receipt(root, ref, full=True) != item):
+        raise ValueError("Memória em atualização. Confira o chat antes de prosseguir.")
+    return dict(registro=item, recibo=receipt.relative_to(root).as_posix(), chat=chat,
+                arquivo=path.relative_to(root).as_posix(), revisao=digest(data),
+                assunto=state.get("assunto", ""), sintese=state.get("sintese", ""),
+                aviso="Resumo local do chat. Confira a fala original antes de atribuir aprovação.")
+
+
+def decision_receipt(root, ref, full=False):
+    """Lê um recibo explícito. Não infere vigência nem procura substituições em outros chats."""
+    relative = Path(ref)
+    prefix = Path(".agents/memories/decisions")
+    if (relative.anchor or ".." in relative.parts or ":" in ref or not relative.is_relative_to(prefix)
+            or len(relative.parts) != 7 or relative.suffix != ".md"):
+        raise ValueError("Informe o caminho relativo de um recibo de decisão.")
+    year, month, day = relative.parts[3:6]
+    stamp = date(int(year), int(month), int(day)).isoformat()
+    name = relative.stem.removeprefix("_".join([year, month, day]) + "_")
+    if name.count(".") != 1:
+        raise ValueError("Use uma decisão empresarial, sem o ID adicional de uma tarefa.")
+    chat, key = name.split(".")
+    path = dated_path(root / prefix, stamp, chat_id(chat) + "." + identifier(key))
+    if path != root / relative or path.stat().st_size > 2048:
+        raise ValueError("Recibo de decisão inválido.")
+    body = path.read_text("utf8")
+    header_text, _, line = body.rstrip("\n").rpartition("\n\n")
+    header_lines = header_text.splitlines()
+    if (header_lines[:4] != ["# Decisão", "", "Chat: " + chat, "Marco: " + key]
+            or not line or "\n" in line or len(header_lines) not in (4, 5)):
+        raise ValueError("Confira o recibo e o marco de decisão.")
+    result = dict(marco=key, data=stamp)
+    if len(header_lines) == 5:
+        area = header_lines[4].removeprefix("Area: ")
+        if area not in AREAS:
+            raise ValueError("Área da decisão desconhecida.")
+        result["area"] = area
+    choice, sep, detail = line.partition(" · Cenário: ")
+    if not sep or " · Motivo: " not in detail or " · escopo " not in choice:
+        return dict(result, formato="legado", texto=line)
+    explanation, approval = detail.split(" · aprovação de ", 1)
+    scenario, reason, *extra = explanation.split(" · ")
+    author, source, *validity = approval.split(" · ")
+    source = source.removeprefix("Fonte: ")
+    action, scope = choice.split(" · escopo ", 1)
+    scope, _, start = scope.partition(" · vigência ")
+    fields = dict(cenario=scenario, motivo=reason.removeprefix("Motivo: "))
+    for field in extra:
+        label, value = field.split(": ", 1)
+        fields[{"Rever se": "rever_se", "Substitui": "substitui"}[label]] = value
+    effective = validity[0].removeprefix("vigência ") if validity else None
+    if decision_line(choice, decision_details(fields), author, source, effective) != line:
+        raise ValueError("Ficha de decisão inconsistente.")
+    result.update(decisao=action, escopo=scope, **fields)
+    if effective or start:
+        result["vigencia"] = effective or start
+    if full:
+        result.update(chat=chat, aprovado_por=author, fonte=source)
+        if author.startswith("Agente de IA: ") and " | " in author:
+            name, ref = author.removeprefix("Agente de IA: ").split(" | ", 1)
+            result.update(aprovado_por=name, tipo_aprovador="agente", delegacao=ref, alcada="declarada")
+        elif author.startswith("Humano: "):
+            result.update(aprovado_por=author.removeprefix("Humano: "), tipo_aprovador="humano")
+    else:
+        del result["cenario"]
+    return result
+
+
 def increment(root, args):
     from project_config import consultar
     from task_queue import context_change
     if not consultar(root)["ativo"]:
         return {"ativo": False}
+    fields = getattr(args, "ficha", None)
+    scope = getattr(args, "escopo", None)
+    if fields is None and any(hasattr(args, k) for k in ("tipo_aprovador", "delegacao", "situacao")):
+        raise ValueError("Use a ficha de decisão com escopo, cenário e motivo para indicar o decisor.")
+    if fields is not None and args.tipo != "decisao":
+        raise ValueError("Ficha exclusiva de decisão aprovada.")
     if args.tipo != "decisao" and (args.aprovado_por or args.contexto):
         raise ValueError("Apenas decisões confirmadas podem atualizar o contexto.")
     if args.arquivo and args.fonte:
@@ -507,7 +678,7 @@ def increment(root, args):
     if args.contexto:
         if not all((args.anterior, args.vigencia, args.revisao_contexto, args.fonte)):
             raise ValueError("Informe --anterior, --vigencia, --revisao-contexto e --fonte.")
-    elif any((args.anterior, args.vigencia, args.revisao_contexto)):
+    elif any((args.anterior, args.vigencia if fields is None else None, args.revisao_contexto)):
         raise ValueError("Indique a fonte da área em --contexto.")
     summary = checked(args.resumo, 320, "resumo")
     source = checked(args.fonte, 200, "fonte") if args.fonte else ""
@@ -515,6 +686,25 @@ def increment(root, args):
         raise ValueError("Análise exige --fonte.")
     if args.tipo == "decisao":
         approver = checked(args.aprovado_por, 100, "aprovado-por")
+        if fields is not None:
+            if scope is not None:
+                summary = checked(summary + " · escopo " + checked(scope, 120, "escopo"), 320, "resumo")
+            fields = decision_details(fields)
+            approver = aprovador(approver, getattr(args, "tipo_aprovador", "humano"),
+                                  getattr(args, "delegacao", None), getattr(args, "situacao", "local"))
+            decision = decision_line(summary, fields, approver, source, args.vigencia)
+    preview = getattr(args, "prever_alcada", False)
+    agent = getattr(args, "tipo_aprovador", "humano") == "agente"
+    if preview and not agent:
+        raise ValueError("A prévia de alçada exige uma decisão por agente com ficha.")
+    if agent:
+        # Vincular também o destino e o conteúdo anterior para impedir reaproveitar
+        # o mesmo aval em outra fonte. Prévia sem escrita ou alteração do chat.
+        name, ref = approver.removeprefix("Agente de IA: ").split(" | ", 1)
+        mandate = dict(id=ref, agente=name, area=args.area, situacao=getattr(args, "situacao", "local"),
+                       decisao_sha256=digest(encoded([decision, args.contexto, args.anterior, args.revisao_contexto])))
+        if preview:
+            return {"previa": mandate, "autoriza_efeitos": False}
     if args.arquivo:
         relative = Path(args.arquivo)
         if relative.anchor or ".." in relative.parts or ":" in str(relative) or not local(root / relative).is_file():
@@ -523,6 +713,8 @@ def increment(root, args):
     payload = {k: v for k, v in vars(args).items() if k not in ("id", "marco", "revisao", "comando", "revisao_contexto")}
     fingerprint = digest(encoded(payload))
     event = identifier(args.marco or "M-" + fingerprint[:24])
+    if fields and fields.get("substitui", "").casefold() == event.casefold():
+        raise ValueError("A decisão substituída precisa de outro ID.")
     with exclusive(root, BACKLOG):
         if not consultar(root)["ativo"]:
             return {"ativo": False}
@@ -543,6 +735,9 @@ def increment(root, args):
         area = args.area or state["area"]
         if not area:
             raise ValueError("Informe --area no primeiro registro.")
+        verified = None
+        if agent and args.contexto and (not previous or pending):
+            verified = conferir_memoria(local(layout["policies"] / "ceo-mandate.md"), mandate)
         if not previous:
             if any(k.casefold() == event.casefold() for k in events) or any(
                     k.casefold() == event.casefold() for _, k, _ in all_milestones(state)):
@@ -562,6 +757,8 @@ def increment(root, args):
                     text += " · " + source
                 if args.contexto:
                     text += " · vigência " + checked(args.vigencia, 60, "vigencia")
+                if fields is not None:
+                    text = decision
                 if len(text.encode()) > 600:
                     raise ValueError("Condense o marco para até 600 bytes, incluindo a fonte.")
                 milestone(state, kind, event, stamp, text, area=area)
@@ -571,7 +768,7 @@ def increment(root, args):
                     state["entregaveis"].append(event)
                     if args.arquivo:
                         state["fontes"][event] = source
-                line = KINDS[kind] + " · " + brief(text, 240)
+                line = KINDS[kind] + " · " + brief(summary + " · " + event if fields else text, 240)
                 state["diretos"] = (state.get("diretos", []) + [line])[-3:]
             if args.encerrar_retomada:
                 state.pop("retomada", None)
@@ -600,6 +797,10 @@ def increment(root, args):
             raise ValueError("Marco não confirmado.")
         result = {"id": args.id, "marco": event, "novo": not previous,
                   "arquivo": path.relative_to(root).as_posix(), "revisao": digest(raw)}
+        if agent:
+            result["alcada"] = "declarada"
+            if verified:
+                result.update(alcada="conferida", regra_sha256=verified)
         if items:
             receipt, expected = milestone_file(path, *items[0])
             if receipt.read_bytes().replace(b"\r\n", b"\n") != expected:
@@ -613,21 +814,35 @@ def increment(root, args):
 def incremental_cli():
     from project_config import consultar
     cli = argparse.ArgumentParser(description="Registrar um marco ou conferir uma conversa sem alterar o projeto.")
-    cli.add_argument("comando", choices=["status", "registrar"])
+    cli.add_argument("comando", choices=["status", "registrar", "decisao"])
     cli.add_argument("--id", default=os.environ.get("CODEX_THREAD_ID"))
+    if sys.argv[1] == "decisao":
+        cli.add_argument("--recibo", required=True)
+        cli.add_argument("--fontes", action="store_true", help="Validar este marco no chat e incluir a síntese local.")
+        cli.add_argument("--completa", action="store_true", help="Inclui cenário, fonte, aprovação e chat.")
+        cli.add_argument("--humana", action="store_true", help="Apresenta a decisão completa em português.")
+    if sys.argv[1] == "status":
+        cli.add_argument("--rapido", action="store_true", help="Apenas o resumo, sem validar recibos.")
     if sys.argv[1] == "registrar":
         cli.add_argument("--tipo", choices=["decisao", "analise", "entrega", "retomada"], required=True)
         cli.add_argument("--area", choices=AREAS)
         cli.add_argument("--resumo", required=True)
         cli.add_argument("--marco", help="ID estável opcional. Sem ele, deriva dos dados enviados.")
         cli.add_argument("--fonte", help="Obrigatória em análises e mudanças de contexto.")
-        cli.add_argument("--aprovado-por", help="Responsável que confirmou a decisão.")
+        cli.add_argument("--aprovado-por", help="Nome confirmado de quem decidiu, usuário ou agente.")
+        cli.add_argument("--tipo-aprovador", choices=("humano", "agente"), default=argparse.SUPPRESS)
+        cli.add_argument("--prever-alcada", action="store_true", default=argparse.SUPPRESS,
+                         help="Mostrar campos do mandato sem gravar a decisão.")
+        cli.add_argument("--delegacao", default=argparse.SUPPRESS, help="Referência ao mandato do agente.")
+        cli.add_argument("--situacao", default=argparse.SUPPRESS, help="Use reservada para decisão humana exclusiva.")
         cli.add_argument("--arquivo", help="Caminho da entrega relativo ao projeto.")
         cli.add_argument("--revisao", help="SHA-256 esperado da conversa.")
         cli.add_argument("--encerrar-retomada", action="store_true")
         cli.add_argument("--contexto", help="Markdown da decisão, relativo à área. Só para mudança aprovada.")
         cli.add_argument("--anterior", help="Trecho único a substituir pela decisão.")
         cli.add_argument("--vigencia")
+        for field in ("cenario", "motivo", "escopo", "rever-se", "substitui"):
+            cli.add_argument("--" + field, default=argparse.SUPPRESS)
         cli.add_argument("--revisao-contexto", help="SHA-256 da fonte lida.")
     args = cli.parse_args()
     try:
@@ -635,19 +850,33 @@ def incremental_cli():
         if not consultar(root)["ativo"]:
             emit({"ativo": False})
             return
+        if args.comando == "decisao":
+            if args.fontes:
+                if args.humana or args.completa:
+                    cli.error("Use --fontes sem --completa ou --humana.")
+                emit(decision_sources(root, args.recibo))
+                return
+            item = decision_receipt(root, args.recibo, args.completa or args.humana)
+            print(decision_text(item) if args.humana else encoded(item).decode("utf8"))
+            return
         chat_id(args.id)
         if args.comando == "status":
-            emit(situation(root, args.id))
+            emit(situation(root, args.id, quick=args.rapido))
         else:
             if args.tipo == "retomada" and args.encerrar_retomada:
                 cli.error("Encerre a pendência junto com o próximo resultado.")
+            details = {key: vars(args).pop(key) for key in ("cenario", "motivo", "rever_se", "substitui")
+                       if hasattr(args, key)}
+            if details or hasattr(args, "escopo"):
+                args.escopo = checked(getattr(args, "escopo", None), 120, "escopo")
+                args.ficha = decision_details(details)
             emit(increment(root, args))
     except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
         cli.exit(1, f"Conversa: {exc}\n")
 
 
 def main():
-    if sys.argv[1:2] in (["status"], ["registrar"]):
+    if sys.argv[1:2] in (["status"], ["registrar"], ["decisao"]):
         return incremental_cli()
     cli = argparse.ArgumentParser(description=__doc__, epilog="Use registrar --help para gravar um marco ou status para conferir o chat.")
     cli.add_argument("--id", default=os.environ.get("CODEX_THREAD_ID"))

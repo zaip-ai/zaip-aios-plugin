@@ -22,15 +22,28 @@ def fingerprint(s):
     return sha256(" ".join(s.casefold().split()).encode()).hexdigest()
 
 
-def files(root, area):
+def markdown_sources(directory, boundaries):
+    """Não percorra subáreas ou atalhos fora do recorte."""
+    if not directory.exists():
+        return
+    for path in sorted(directory.iterdir()):
+        if path in boundaries:
+            continue
+        if path.is_dir():
+            yield from markdown_sources(local(path, True), boundaries)
+        elif path.suffix.lower() == ".md":
+            yield local(path)
+
+
+def files(root, area, *, include_code=False, include_subareas=False):
     layout = paths(root)
-    for name in ([area] if area else AREAS):
-        directory = layout[name]
-        for p in sorted(directory.rglob("*.md")):
-            if any(layout[other] in p.parents and directory in layout[other].parents for other in AREAS):
-                continue
-            yield local(p), name
-    if area and area not in ("architecture", "development", "technology"):
+    boundaries = {layout[k] for k in AREAS}
+    for name in AREAS:
+        if area and name != area and not (include_subareas and layout[area] in layout[name].parents):
+            continue
+        for p in markdown_sources(layout[name], boundaries):
+            yield p, name
+    if not include_code:
         return
     if not (root / ".git").exists():
         return
@@ -108,16 +121,35 @@ def claims(content):
             yield [kind, fingerprint(" ".join(tokens)), fingerprint(value), n, [fingerprint(t)[:16] for t in tokens]]
 
 
+def prose(content, item):
+    """Um ponteiro por termo. Conteúdo livre não vai ao índice nem à resposta."""
+    locations = {}
+    fenced = False
+    for n, line in enumerate(content.splitlines(), 1):
+        if line.lstrip().startswith(("~~~", chr(96) * 3)):
+            fenced = not fenced
+            continue
+        if fenced or line.lstrip().startswith(("#", "Fact:", ">")):
+            continue
+        for token in words(line):
+            if len(locations) >= 8192:
+                item["truncated"] = True
+                return locations
+            locations.setdefault(fingerprint(token)[:16], n)
+    return locations
+
+
 def parse(path, area, stamp):
     item = {"stamp": stamp, "area": area}
     if stamp[1] > 1024 * 1024:
         return dict(item, skipped=True)
     content = path.read_text("utf-8-sig", errors="replace")
-    if path.suffix == ".md":
+    if path.suffix.lower() == ".md":
         item["titles"] = re.findall(r"(?m)^#{1,3} (.{1,90})", content)[:12]
         if area != "code":
             item["digest"] = fingerprint(content)
             item["claims"] = list(claims(content))
+            item["prose"] = prose(content, item)
             item["facts"] = []
             for line, value in enumerate(content.splitlines(), 1):
                 if not value.startswith("Fact:"):
@@ -148,39 +180,59 @@ def parse(path, area, stamp):
     return item
 
 
-def scan(root, area=None, refresh=False):
-    cache = local(root / ".local/zaip-aios/index/context.json")
+def scan(root, area=None, refresh=False, *, include_code=False, include_subareas=False,
+         max_files=None, query=None, limit=4, coverage=None):
+    if area and area not in AREAS:
+        raise ValueError("Área desconhecida.")
+    scope = ("-" + area if area else "") + ("-sub" if include_subareas else "") + ("-code" if include_code else "")
+    cache = local(root / ".local/zaip-aios/index" / f"context{scope}.json")
     old = {}
     if cache.exists():
         try:
             saved = json.loads(cache.read_bytes())
-            old = saved["entries"] if isinstance(saved,dict) and saved.get("version")==2 else {}
-        except (KeyError, TypeError, ValueError):
+            if isinstance(saved, dict) and saved.get("version") == 3 and isinstance(saved.get("entries"), dict):
+                old = saved["entries"]
+        except ValueError:
             pass
     entries = {}
-    read = 0
-    for p, kind in files(root, area):
+    read = hits = 0
+    candidates = list(files(root, area, include_code=include_code, include_subareas=include_subareas))
+    if query:
+        terms = set(query.casefold().split())
+        candidates.sort(key=lambda pair: -sum(t in pair[0].relative_to(root).as_posix().casefold() for t in terms))
+    for p, kind in candidates:
+        if (max_files and len(entries) >= max_files) or (query and hits >= limit):
+            break
         stat = p.stat()
-        stamp = [stat.st_mtime_ns, stat.st_size, stat.st_ctime_ns]
+        stamp = [stat.st_mtime_ns, stat.st_size, stat.st_ctime_ns, stat.st_ino]
         name = p.relative_to(root).as_posix()
         item = old.get(name, {})
         if item.get("stamp") != stamp or item.get("area") != kind:
             item = parse(p, kind, stamp)
-            read += 1
+            if not item.get("skipped"):
+                read += 1
         entries[name] = item
+        if query and search({name: item}, query, 1):
+            hits += 1
+    omitted = len(candidates) - len(entries)
+    if coverage is not None:
+        skipped = sum(bool(item.get("skipped") or item.get("truncated")) for item in entries.values())
+        coverage.update(area=area, code=include_code, subareas=include_subareas or not area,
+                        candidates=len(candidates), omitted=omitted, incomplete=skipped,
+                        partial=bool(skipped or omitted))
     if refresh:
         from project_config import consultar
         if not consultar(root)["ativo"]:
             raise ValueError("Projeto pausado.")
-        kinds = {area, "code"} if area in ("development", "architecture") else {area}
-        merged = entries if area is None else {**{k:v for k,v in old.items() if v["area"] not in kinds}, **entries}
+        merged = {**old, **entries} if omitted else entries
         if old != merged:
-            cache.parent.mkdir(exist_ok=True)
+            cache.parent.mkdir(parents=True, exist_ok=True)
             try:
                 atomic(local(cache.parent / ".gitignore"), b"*\n", create=True)
             except FileExistsError:
                 pass
-            atomic(cache, json.dumps({"version": 2, "entries": merged}, sort_keys=True).encode(), create=not cache.exists())
+            atomic(cache, json.dumps({"version": 3, "entries": merged}, sort_keys=True).encode(),
+                   create=not cache.exists())
     return entries, read
 
 
@@ -194,6 +246,8 @@ def audit(root, entries):
             issues.append(["invalid", name, line])
         if item.get("skipped"):
             issues.append(["large", name])
+        if item.get("truncated"):
+            issues.append(["truncated", name])
         if "digest" in item:
             copies.setdefault(item["digest"], []).append(name)
         for key, value, line, start, end in item.get("facts", []):
@@ -241,6 +295,11 @@ def search(entries, query, limit):
             if hashes.intersection(tokens):
                 score += 1
                 tags.append("#" + str(line))
+        for line in sorted({row["prose"][h] for h in hashes if h in row.get("prose", {})}):
+            ref = "#" + str(line)
+            if ref not in tags:
+                score += 1
+                tags.append(ref)
         if score:
             matches.append((-score, name, tags[:3]))
     return [[name, tags] for _, name, tags in sorted(matches)[:limit]]
@@ -249,14 +308,25 @@ def search(entries, query, limit):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--area", choices=AREAS)
+    cli.add_argument("--include-code", action="store_true", help="Incluir fontes do projeto, mesmo fora do Git.")
+    cli.add_argument("--include-subareas", action="store_true", help="Incluir as áreas subordinadas.")
+    cli.add_argument("--max-files", type=int, help="Limite de arquivos examinados. Busca rápida usa até 40.")
     cli.add_argument("--refresh", action="store_true")
     cli.add_argument("--audit", action="store_true")
     cli.add_argument("--find")
     cli.add_argument("--limit", type=int, default=4, choices=range(1, 51))
     opt = cli.parse_args()
     root = Path.cwd()
-    data, count = scan(root, opt.area, opt.refresh)
-    summary = {"files": len(data), "read": count}
+    if opt.max_files is not None and opt.max_files < 1:
+        cli.error("Use --max-files positivo.")
+    quick = opt.find and not (opt.audit or opt.refresh)
+    coverage = {}
+    data, count = scan(root, opt.area, opt.refresh, include_code=opt.include_code,
+                       include_subareas=opt.include_subareas, max_files=opt.max_files or (40 if quick else None),
+                       query=opt.find if quick else None, limit=opt.limit, coverage=coverage)
+    summary = {"files": len(data), "read": count, "coverage": coverage}
+    if coverage["partial"]:
+        summary["warning"] = "Busca parcial. Confira as fontes omitidas e os limites antes de concluir. Para ampliar, use --audit."
     if opt.find:
         summary["matches"] = search(data, opt.find, opt.limit)
     if opt.audit or opt.find:
@@ -266,7 +336,8 @@ if __name__ == "__main__":
             queried = {fingerprint(t)[:16] for t in words(opt.find)}
             lines = {f"{name}#{n}" for name in found for _, _, _, n, terms in data[name].get("claims", [])
                      if queried.intersection(terms)}
-            issues = [i for i in issues if (i[0] == "conflict" and i[1].casefold() in opt.find.casefold())
+            issues = [i for i in issues if i[0] in ("expired", "future", "invalid", "large", "truncated")
+                      or (i[0] == "conflict" and i[1].casefold() in opt.find.casefold())
                       or (i[0] == "possible_conflict" and lines.intersection(i[2:]))]
         summary.update(issues=issues[:opt.limit], total=len(issues))
     print(json.dumps(summary, separators=(",", ":")))

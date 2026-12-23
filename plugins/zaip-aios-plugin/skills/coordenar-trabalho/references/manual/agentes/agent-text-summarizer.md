@@ -40,6 +40,7 @@ Transforma decisões e conhecimento disperso em documentos que a equipe consegue
 - Revisar propostas de memória — `revisar-propostas-de-memoria`
 - Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
 - Comparar fontes do Brain — `comparar-fontes-brain`
+- Refatorar decisões antigas — `refatorar-decisoes-antigas`
 
 ## Plugins da especialidade
 

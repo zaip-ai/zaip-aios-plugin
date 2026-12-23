@@ -20,7 +20,7 @@ from task_queue import local, paths
 from velocidade import check_speed
 from identidades import check_duplicates
 
-VERSION = "5.8.4"
+VERSION = "5.9.0"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -86,7 +86,7 @@ def inspect(root, *, panel=False):
         for name in ("busca.json", "organograma.json", "guias.jsonl"):
             require(verified(f".agents/tools/{name}") == (SETUP / "scripts" / name).read_bytes(),
                     f"Reinstale o componente de busca {name}.")
-        for tool in TOOLS:
+        for tool in (*TOOLS, "trilha", "journeys"):
             data = verified(f".agents/tools/{tool}.py")
             if tool == "orchestration":
                 check_routes(data, json.loads((SETUP / "assets/organograma.json").read_bytes())["agents"])

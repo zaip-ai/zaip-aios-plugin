@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 516
-INVENTORY_SHA256 = "c742efd1476f09437cafd3198802080ee00a53747696eae9ed9fe63f4b9e89fd"
+SKILL_COUNT = 517
+INVENTORY_SHA256 = "3011813832d8cb5199cba9533440a0a5b4b9fab8e71c4f15f4ff471772fe3bc0"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -48,6 +48,13 @@ ALIASES = {
     "site": "web", "mobile": "celular", "conteiner": "container",
 }
 ACTIONS = set(ALIASES.values()) - {"web", "celular", "container", "grafana"}
+# Sinônimos de objetos participam da pontuação temática, ao contrário dos verbos.
+SUBJECT_ALIASES = {
+    "aplicativo": "aplicacao", "app": "aplicacao",
+    "influencer": "influenciador", "rentavel": "rentabilidade",
+    "lucrativo": "rentabilidade", "lucrativa": "rentabilidade",
+    "gravada": "gravado", "gravacao": "gravado",
+}
 # Search vocabulary for terms a user may know better than the method's
 # Portuguese label. Results still display the original catalog description.
 SEARCH_TERMS = {
@@ -59,6 +66,7 @@ SEARCH_TERMS = {
     "auditar-orquestracao-agentes": "auditoria chat orquestração subagentes delegações nomes papéis chamadas retornos evidências",
     "auditar-fronteiras-dados": "auditoria fronteiras tabelas schemas gravar permissões escrita produtos responsáveis",
     "otimizar-contexto-projeto": "otimização de contexto redundância duplicação de arquivos trechos repetidos economia de tokens memória do projeto",
+    "refatorar-decisoes-antigas": "refatorar decisões antigas migrar registros legados reescrever DEC no novo modelo ficha curta memórias e chats aprovação original",
     "otimizar-decisoes-projeto": "decisões duplicadas vigentes contraditórias revogadas histórico conflitos exceções e regras substituídas",
     "iniciar-projeto-software": "inicie novo repositório estrutura pastas frontend backend Hono Kysely BullMQ React Vite",
     "criar-modulo": "implemente módulo domínio contrato público composição",
@@ -129,6 +137,25 @@ def normalize(value: str) -> str:
     return " ".join(re.findall("[a-z0-9]+", "".join(c for c in value if not unicodedata.combining(c))))
 
 
+@lru_cache(maxsize=8192)
+def singular(word):
+    """Normalize famílias regulares sem retirar o 's' de siglas e palavras curtas."""
+    if len(word) >= 5:
+        if word.endswith("oes"):
+            return word[:-3] + "ao"
+        if word.endswith(("ores", "eres")):
+            return word[:-2]
+        if word.endswith("ais"):
+            return word[:-3] + "al"
+        if word.endswith(("aveis", "iveis")):
+            return word[:-3] + "el"
+        if word.endswith("agens") or word == "itens":
+            return word[:-3] + "em"
+        if word.endswith("s"):
+            return word[:-1]
+    return word
+
+
 def terms(value: str) -> set[str]:
     normalized = normalize(value)
     # Portuguese labels used in briefs for the same digital marketing asset.
@@ -138,11 +165,8 @@ def terms(value: str) -> set[str]:
     for word in normalized.split():
         if word in STOPWORDS:
             continue
-        if len(word) >= 5 and word.endswith("oes"):
-            word = word[:-3] + "ao"
-        elif len(word) >= 5 and word.endswith("s"):
-            word = word[:-1]
-        words.add(ALIASES.get(word, word))
+        word = singular(word)
+        words.add(ALIASES.get(word, SUBJECT_ALIASES.get(word, word)))
     return words
 
 
@@ -157,6 +181,68 @@ EXTERNAL_ROUTES = {"deploy-github": "push", "reportar-erro-zaip": "enviar", "pub
 
 
 INSTALL_QA = "validar-instalacao-zaip-aios"
+
+
+_EXTERNAL = {"push", "abrir-pr", "publicar", "enviar", "ativar", "cobrar"}
+_ANALYSIS = _EXTERNAL | {"commit", "gravar", "executar", "implementar", "abrir-tarefa", "remover"}
+_ONLY = r"(?:so|somente|apenas|exclusivamente)"
+_DENY = r"(?:sem|nem|nunca|nada de|nao(?: quero| pode| deve| e para)?)"
+_SCOPE = (r"(?:(?:mex(?:er|a)|tocar|toque|test(?:ar|e)|rod(?:ar|e)|execut(?:ar|e)|alter(?:ar|e)|"
+          r"us(?:ar|e)|acess(?:ar|e)|publicar|deploy) )?(?:(?:os )?testes? )?"
+          r"(?:(?:no|na|em|o|a|ao|para|de|ambiente) ){0,3}")
+_LOCAL = (rf"\b{_ONLY} (?:(?:leitura|arquivos|documentos|no projeto|ambiente|em|no|aqui|os|estes|meus|o) )*"
+          r"(?:localmente|local|locais|localhost)\b|\bleitura local\b")
+_STAGING = r"(?:homologacao|homolog|staging|hml|beta)"
+_PLAN = (rf"\b{_ONLY} (?:(?:quero|preciso|de|prepare|preparar|monte|montar|elabore|mostre|faca|fazer|a|o|um|uma|em) )*"
+         r"(?:plano|planejamento|proposta|diagnostico|analise|leitura|previa|simulacao)\b"
+         r"|\b(?:em leitura exclusiva|modo de leitura|leitura local|sem executar nada)\b")
+_VETOES = {
+    "hooks": r"(?:(?:usar|ativar|instalar|criar) )?hooks?",
+    "gravar": (r"escrita|gravacoes|gravacao|edicao|alteracoes|mudancas|"
+               r"(?:mud(?:ar|e)|mex(?:er|a)|tocar|toque|alter(?:ar|e)|edit(?:ar|e)|modifi(?:car|que)) "
+               r"(?:(?:em|no|nos|os|o|nenhum|qualquer|meus|meu) ){0,3}(?:nada|arquivos?|codigo|repositorio|projeto|fontes?)"),
+    "executar": r"execut(?:ar|e)(?! (?:o )?deploy\b)|execucao|aplicar|aplique|rodar|rode|acoes reais|acao real",
+    "implementar": r"implementar|implemente|implementacao|codificar|codifique",
+    "abrir-tarefa": (r"(?:abrir|abra|criar|crie|registrar|registre|enfileirar|enfileire) "
+                     r"(?:uma? |a |as |novas? )*(?:tasks?|tarefas?|cards?|fila)"),
+    "delegar": r"delegar|delegue|delegacao|delegacoes|(?:usar |chamar |acionar )?(?:outros? )?subagentes?",
+    "rede": r"(?:usar |acessar )?(?:a )?(?:rede|internet)",
+    "producao": _SCOPE + r"(?:prod|producao)",
+    "homologacao": _SCOPE + _STAGING,
+    "backend": _SCOPE + r"back ?end",
+    "frontend": _SCOPE + r"front ?end",
+    "api": _SCOPE + r"api(?! oficial)",
+}
+
+
+def restricoes(pedido: str) -> list[str]:
+    """Restrições do pedido integral para busca e planejamento. Nunca concedem autorização."""
+    blocked = set(limits(pedido)[1])
+    text = normalize(pedido)
+    for effect, pattern in _VETOES.items():
+        if re.search(rf"\b{_DENY} (?:{pattern})\b", text):
+            blocked.add(effect)
+    if re.search(rf"\b{_DENY} (?:fazer|executar|execute|realizar) (?:o )?deploy\b", text):
+        blocked.add("publicar")
+    if re.search(_PLAN, text) or BRAIN_PREFIX.match(pedido):
+        blocked.update(_ANALYSIS)
+    if re.search(_LOCAL, text):
+        blocked.update(_EXTERNAL | {"rede", "producao", "homologacao"})
+    if re.search(rf"\b(?:{_ONLY} (?:em |na |no |no ambiente de )?{_STAGING}|{_STAGING} {_ONLY})\b", text):
+        blocked.add("producao")
+    if re.search(rf"\b{_ONLY} (?:em |no )?front ?end\b", text):
+        blocked.add("backend")
+    if re.search(rf"\b{_ONLY} (?:em |no )?back ?end\b", text):
+        blocked.add("frontend")
+    if re.search(rf"\b{_DENY} (?:efeitos?|acoes?|alteracoes) extern[ao]s?\b", text):
+        blocked.update(_EXTERNAL)
+    if re.search(BRAIN_VETO, text):
+        blocked.add("remover")
+    if preview_request(text):
+        blocked.update(("publicar", "enviar"))
+        if re.search(r"\bdeploy\b", text):
+            blocked.update(("commit", "push"))
+    return sorted(blocked)
 
 
 # Vocabulário das atribuições, separado dos verbos de execução dos métodos.
@@ -212,6 +298,10 @@ def team_request(phrase, options):
 
 def positive_request(text):
     """Separe proibições de criação ou conexão do pedido afirmativo, sem alterar os vetos originais."""
+    # O ambiente proibido não é o destino. Um veto de execução não pede testes.
+    text = re.sub(rf"\b{_DENY} {_SCOPE}(?:prod|producao|{_STAGING}|back ?end|front ?end)\b", " ", text)
+    text = re.sub(rf"\b{_DENY} (?:executar|execute|rode|rodar|implementar|implemente)\b"
+                  r"(?: (?:os )?testes?)?", " ", text)
     return re.sub(
         r"\b(?:nao|sem|nem) (?:quero |deve |precisa )?(?:cri(?:e|ar)|conect(?:e|ar)|instal(?:e|ar))\b"
         r"[^,;.!?\n]*?(?=[,;.!?\n]|$|\b(?:apenas|somente|so|mas|em vez disso|e analise|e avalie)\b)",
@@ -223,6 +313,8 @@ def preview_request(text):
     if re.match(r"^(?:por favor )?(?:publique|poste|envie|dispare) (?:[ao] |uma? )?"
                 r"(?:simulacao|previa|rascunho)\b", text):
         return False
+    if re.search(_PLAN, text) and re.search(r"\b(?:plano|planejamento) (?:de|do|para o) deploy\b", text):
+        return True
     return re.search(
         r"\b(?:simule|simular|simulacao (?:de|da|do)|(?:previa|rascunho) (?:de|da|do)|"
         r"(?:so|apenas|somente) (?:uma? )?(?:previa|rascunho|simulacao)|"
@@ -231,7 +323,7 @@ def preview_request(text):
 
 def ordered_subject(text):
     """Preserve a ordem e o qualificador ZAIP, que a busca por termos normalmente ignora."""
-    for word in re.sub(r"\bempresariais\b", "empresarial", text).split():
+    for word in text.split():
         if word == "zaip":
             yield word
         else:
@@ -243,8 +335,25 @@ def object_label(slug):
     return tuple(ordered_subject(slug.partition("-")[2].replace("-", " ")))
 
 
+@lru_cache(maxsize=256)
+def regular_commands(verb):
+    """Aceite pedidos no infinitivo ou imperativo regular da ação do próprio catálogo."""
+    if verb == "extrair":
+        return (verb, "extraia", "extraiam")
+    if verb in {"distribuir", "definir"}:
+        return (verb, verb[:-2] + "a", verb[:-2] + "am")
+    if not verb.endswith("ar"):
+        return ()
+    stem = verb[:-2]
+    for ending, substitute in (("c", "qu"), ("g", "gu")):
+        if stem.endswith(ending):
+            stem = stem[:-1] + substitute
+            break
+    return (verb, stem + "e", stem + "em")
+
+
 OPERATIONS = {
-    "criar": r"crie|criar|monte|montar|elabore|produza|escreva|conceba|projete|redija|prepare|desenhe",
+    "criar": r"crie|criar|monte|montar|elabore|produza|escreva|conceba|projete|redija|prepare|desenhe|estruture|estruturar",
     "atualizar": r"atualiz\w*|revise|rever|altere|alteracao|mude|troque|corrija|substitua|edite|ajuste",
     "conectar": r"conect\w*|conexao", "instalar": r"instal\w*",
     "analisar": r"analis\w*|compare", "avaliar": r"avali\w*",
@@ -255,12 +364,16 @@ OPERATIONS = {
 }
 
 
+_CART = r"carrinhos?|cestas?|sacolas?|check ?outs?"
+
+
 def explicit_method(phrase, options):
     """Prefira o objeto encomendado a termos incidentais das perguntas seguintes."""
     phrase = re.sub(r"\ba b\b", "ab", phrase)
     phrase = re.sub(r"\b(?:post|publicacao)\b", "conteudo", phrase)
     phrase = re.sub(r"\b(?:texto|copy) (?:do |de |para |da )?(?:artigo|newsletter|blog)\b", "copy conteudo", phrase)
     phrase = re.sub(r"\bscript de vendas\b", "script comercial", phrase)
+    phrase = re.sub(r"\b(?:plano comercial|planos comerciais|planejamento comercial)\b", "plano de vendas", phrase)
     phrase = re.sub(r"\bcrescimento\b", "growth", phrase)
     phrase = re.sub(r"\b(?:uma unica|uma|unica|um unico) vps\b", "1 vps", phrase)
     phrase = re.sub(r"\b(?:duas|dois) vps\b", "2 vps", phrase)
@@ -271,14 +384,17 @@ def explicit_method(phrase, options):
     if re.search(r"\b(?:submissao|submeta|submeter|publique|publicar)\b", phrase):
         verbs.discard("criar")
     existing = re.search(r"\b(?:atual|vigente|existente|ja escrit[oa]|ja criad[oa])\b", phrase)
+    # A encomenda de um artefato novo também pode vir sem o verbo "criar".
+    if not existing and not verbs and re.match(
+            r"^(?:quero|gostaria de|preciso de|precisamos de) uma? (?:nov[oa] )?", phrase):
+        verbs.add("criar")
     if existing and "criar" not in verbs and re.search(r"\b(?:renome\w*|falta|adicione|inclua|substitu\w*)\b", phrase):
         verbs.add("atualizar")
-    if not verbs:
-        return None
+    leading = set(phrase.split()[:4])
     candidates = []
     for slug in options:
         op = slug.partition("-")[0]
-        if op not in verbs:
+        if op not in verbs and (op in OPERATIONS or slug in EXTERNAL_ROUTES or leading.isdisjoint(regular_commands(op))):
             continue
         label = object_label(slug)
         if not label or label[0] not in words:
@@ -292,11 +408,16 @@ def explicit_method(phrase, options):
                 break
             end = words.index(token, end+1)
         else:
-            if len(label) == 1 and (start > 2 or (op != "conectar" and slug.split("-", 1)[1] not in {
+            # Uma ordem literal com seu objeto direto prevalece sobre detalhes incidentais.
+            # Não confundir, por exemplo, o artefato pedido com a marca descrita no briefing.
+            direct_object = (start <= 1 and re.match(
+                rf"^(?:{'|'.join(regular_commands(op))}) (?:(?:o|a|os|as|um|uma|novo|nova|primeiro) )*"
+                rf"{re.escape(slug.partition('-')[2])}\b", phrase))
+            if len(label) == 1 and not direct_object and (start > 2 or (op != "conectar" and slug.split("-", 1)[1] not in {
                     "imagem", "documento", "relatorio", "effectuation", "indicadores", "empresa", "site",
                     "campanha", "automacao"})):
                 continue
-            if slug == "criar-automacao" and re.search(r"\b(?:comentario\w*|carrinho|boas vindas|pos compra)\b", phrase):
+            if slug == "criar-automacao" and re.search(rf"\b(?:comentario\w*|{_CART}|boas vindas|pos compra)\b", phrase):
                 continue
             if slug == "planejar-campanha" and re.search(r"\b(?:ads|whatsapp|email|influenciadores)\b", phrase):
                 continue
@@ -308,11 +429,240 @@ def explicit_method(phrase, options):
     return None
 
 
+# Dois ou mais sinais independentes para pedidos que descrevem o resultado.
+# Reconhecer um assunto isolado (p.ex. "compra") não basta para mudar o método.
+DELIVERY_SIGNALS = {
+    "criar-sequencia-nutricao": (
+        r"nutricao|nutrir|educar leads", r"regua|sequencia|serie|cadencia|mensagens|emails"),
+    "priorizar-contas-prospeccao": (
+        r"prospeccao|prospects?|outbound", r"priori[dz]\w*|ranking|classifi\w*|ordene|ordem de abordagem"),
+    "corrigir-codificacao-texto": (
+        r"codificacao|utf ?8|mojibake|encoding|acentuacao", r"acentos?|caracteres|ilegivel|corrij\w*|consert\w*|quebrad\w*"),
+    "atualizar-brandbook": (
+        r"brandbook|manual de marca", r"incorpore|substitua|ja usamos|vigente|inclua|atualiz\w*", r"tipografia|paleta|cores|tom de voz|logotipo"),
+    "validar-contratos-modulos": (
+        r"contratos?|interfaces?", r"modulos?|produtores?|consumidores?", r"compativ\w*|compatibil\w*|conviv\w*|versoes"),
+    "distribuir-orcamento-departamentos": (
+        r"ratei\w*|repart\w*|reservar|aloca\w*|distribu\w*|divid\w*|destin\w*",
+        r"areas?|departamentos?|centros? de custo|setores|diretorias", r"mil|reais|trimestre|ano|orcamento|verba"),
+    "preparar-fechamento-contabil": (
+        r"contador\w*|contabilidade|fechamento contabil", r"document\w*|comprovantes?|fech\w*|lancamentos?|competencia"),
+    "validar-elegibilidade-contato": (
+        r"podem receber|pode receber|elegiveis|aptos a receber", r"autorizac\w*|descadastro|opt out|consentimento",
+        r"lista|base|nomes|destinatarios|contatos", r"e mail|email|newsletter"),
+    "diagnosticar-cobranca-e-acesso": (
+        r"compr\w*|pagou|pagamento|cartao|fatura", r"aulas?|curso|plataforma|assinatura|acesso",
+        r"trancad\w*|nao liber\w*|nao abre|continua bloquead\w*|deixou de liberar|sem acesso"),
+    "validar-consumo-cobranca": (
+        r"consumo|utilizacao|uso|excedente", r"franquia|cota|limite do plano", r"conta|fatura|valor|cobran\w*|tarif\w*"),
+    "planejar-estrategia-de-influenciadores": (
+        r"influenciadores?|criadores? de conteudo", r"perfis|selecao|estrategia|primeira acao", r"formatos?|briefing|campanha|publico"),
+    "monitorar-entregabilidade-email": (
+        r"caixa de entrada|e ?mail|smtp|mailing", r"reputacao|entregabilidade|spam|bounces?|rejeic\w*|bloqueio do dominio"),
+    "transformar-video-longo-em-shorts": (
+        r"shorts|videos curtos verticais", r"longo|aula|palestra|entrevista|webinar|podcast|minutos"),
+    "detectar-fadiga-criativos": (
+        r"anuncios?|criativos?|publicidade", r"desgast\w*|fadiga|satura\w*|cansou"),
+    "ler-teste-ab": (
+        r"a b|a e b|experimento|variantes?", r"encerrou|encerrad\w*|terminou|concluido|inconclusiv\w*|significancia", r"resultados?|vencedor\w*|convers\w*|evidencia"),
+    "identificar-objecoes-comerciais": (
+        r"vendas?|comercial|prospects?|compradores?", r"motivos|razoes|resistencias|objecoes",
+        r"nao fechar|recusa\w*|desist\w*|nao comprar|nao contratar|perdemos"),
+    "analisar-desempenho-vendedores": (
+        r"consultores|vendedores|representantes|equipe comercial", r"compare|comparar|por pessoa|por vendedor|ranking",
+        r"conversao|fechad\w*|metas?|negocios|propostas?"),
+    "qualificar-parceria-comercial": (
+        r"parceir\w*|parceria|distribuidor\w*", r"revend\w*|indicac\w*|canal de vendas", r"avali\w*|viabilidade|riscos?|avancar"),
+    "calcular-cac-ltv": (
+        r"cac|aquisicao|atrair|captar|trazer|conquistar", r"ltv|vida util|ao longo|permanencia|ciclo de vida", r"assinantes?|clientes?|usuarios?|cac"),
+    "analisar-concorrencia": (
+        r"concorrentes?|rivais|competidores?", r"posicion\w*|precos?|diferenciais|ofertas?|promessas?"),
+    "conduzir-implantacao-de-servico": (
+        r"cliente|contrato|consultoria", r"kick ?off|reuniao de abertura|implantacao|integracao inicial",
+        r"primeira entrega|aceite|responsaveis|cronograma"),
+    "encontrar-horarios-google-calendar": (
+        r"google agenda|agenda google|google calendar", r"janelas?|livres?|disponibilidade|horarios?"),
+    "preparar-notas-de-versao": (
+        r"versao|release|atualizacao", r"novidades|changelog|notas da versao|mudancas da versao",
+        r"usuari\w*|clientes?|correcoes|texto|notas"),
+    "avaliar-saude-da-conta": (
+        r"cliente|conta|contrato", r"churn|cancelar|cancelamento|nao renovar|perder o cliente", r"sinais|riscos?|indicadores|saude"),
+    "triar-caixa-omnichannel": (
+        r"urgencia|triagem|prioridade", r"central|omnichannel|canais", r"mensagens?|conversas?|chamados?|tickets?"),
+    "testar-regressao": (
+        r"rode|repita|reexecute|execute", r"testes?|cenarios?|suite", r"antigos?|passava|quebrou|regressao|versao anterior"),
+    "desenvolver-alternativas-monetizacao": (
+        r"monetiz\w*|gerar receita|rentabiliz\w*", r"modelos?|alternativas?|formas|opcoes", r"gratuito|produto|recurso|cobranca|assinatura"),
+    "criar-brief-de-produto": (
+        r"ficha de produto|brief(?:ing)? (?:de|do) produto", r"primeir\w*|nov[ao]|do zero", r"problema|publico|escopo|aceite|aceitar"),
+    "criar-plataforma-de-marca": (
+        r"essencia|identidade estrategica", r"promessa|valores|atributos", r"posicionamento"),
+    "criar-storyboard-video": (
+        r"quadros?|storyboard|plano a plano", r"roteiro|video|filme", r"cenas?|enquadramento|planos?|duracao"),
+    "testar-usabilidade-prototipo": (
+        r"prototipo|wireframe", r"usuarios?|participantes?|usabilidade", r"test\w*|observ\w*|tarefa\w*"),
+    "configurar-gtm": (
+        r"google tag manager|gtm", r"disparo|acionador|gatilho|variavel", r"prepare|crie|configure|instale|implemente"),
+    "analisar-retencao-por-coorte": (
+        r"safra|turmas?|mes de entrada|coortes?|mes de cadastro", r"continu\w*|retencao|volta\w*|retorn\w*", r"usuarios?|clientes?|assinantes?|cadastrad\w*"),
+    "revisar-pr-github": (
+        r"pull request|pr \d+", r"diff|alteracoes|linhas|arquivos", r"revise|leia|analise|avalie|riscos?|regressao"),
+    "separar-comandos-consultas": (
+        r"leitura|consulta|listagem", r"alteracao|escrita|mutacao|atualizacao", r"separ\w*|divid\w*|distint\w*|desacopl\w*"),
+    "planejar-reversao-release": (
+        r"versao|release|implantacao|liberacao", r"reversao|rollback|retorno|volta\w*|reverter", r"roteiro|plano|checagens|planej\w*"),
+    "sincronizar-lead-crm": (
+        r"crm|kommo", r"leads?|interessados|formulario|contato\w*", r"duplic\w*|atualiz\w*|sincron\w*|vincul\w*|deduplic\w*"),
+    "modelar-dados": (
+        r"tabelas?|entidades", r"relacionamentos?|cardinalidade|chaves estrangeiras", r"desenh\w*|model\w*|proponha|defin\w*|estrutur\w*"),
+}
+
+
+def delivery_intent(text):
+    """Reconheça o resultado solicitado com indícios complementares, sem inferir autorização."""
+    def has(pattern):
+        return re.search(r"\b(?:" + pattern + r")\b", text) is not None
+
+    # Um sinal cruzado cobre paráfrases. Conflitos seguem para a busca normal.
+    signals = [slug for slug, patterns in DELIVERY_SIGNALS.items() if all(has(p) for p in patterns)]
+    if len(signals) == 1:
+        return signals[0]
+
+    # Em pedidos de edição, prefira o artefato em vigor a um novo documento.
+    if has(r"vigente|em vigor|atual|ja aprov\w*|existent\w*|alter\w*|atualiz\w*|inclua|adicione|reorganiz\w*|remarque"):
+        for obj, slug in (
+            (r"calendario editorial|cronograma de (?:posts|conteudo)", "calendario-editorial"),
+            (r"matriz (?:de |da )?(?:governanca|alcadas|aprovacoes)", "matriz-de-governanca"),
+            (r"manual (?:de operacoes|operacional)", "manual-de-operacoes"),
+            (r"playbook (?:comercial|de vendas)", "playbook-de-vendas"),
+            (r"brief(?:ing)? (?:de|do) produto", "brief-de-produto"),
+        ):
+            if has(obj):
+                return "atualizar-" + slug
+
+    if has(r"anuncios?|publicidade|criativos?|midia") and has(
+            r"fadiga|desgast\w*|saturac\w*|cansac\w*|perdeu forca"):
+        return "detectar-fadiga-criativos"
+    if has(r"a b|experimento|variantes?") and has(
+            r"incerteza|significancia|intervalo de confianca|ganho relativo|diferenca em pontos|resultado do teste") and not has(
+            r"promova|promover|substitua|implante|implemente|publique|planeje|desenhe"):
+        return "ler-teste-ab"
+    if has(r"leads?") and has(r"oportunidades?") and has(r"vendas?") and has(
+            r"cust\w*|gastos?|cpl|cpo|cpv|investimento"):
+        return "calcular-cpl-cpo-cpv"
+    if has(r"pdi|plano (?:de desenvolvimento individual|individual de desenvolvimento)"):
+        return "montar-pdi-de-lideranca"
+    if has(r"saude (?:d[ae]s? |dess[ae] |dest[ae] )?(?:conta|cliente)|health score") and not has(
+            r"servidor|banco|infra|supabase"):
+        return "avaliar-saude-da-conta"
+    if has(r"triagem|priori[sz]\w*|urgencia|fila unica") and has(r"caixa|tickets?|chamados?|atendimentos?") and has(
+            r"mensagens?|canais|omnichannel|e ?mail|whatsapp|instagram"):
+        return "triar-caixa-omnichannel"
+    if has(r"regressao|versao anterior|antes e depois|versoes") and has(
+            r"testes?|suite|testar|cenarios?") and has(r"repet\w*|repit\w*|regressao|corrigid\w*|falh\w*") and not has(
+            r"planej\w*|plano de testes|risco de regressao|revise o diff|pos deploy"):
+        return "testar-regressao"
+    if has(r"gravacao|video|screencast") and has(r"bug|erro|falha|defeito") and has(
+            r"passos?|reprodu\w*|recri\w*|instante|timestamp"):
+        return "investigar-bug-por-video"
+    if has(r"marca|branding") and has(r"posicionamento|plataforma de marca") and has(
+            r"promessa|valores|proposito|atributos|diferenciacao") and not has(r"brandbook|diagrama\w*"):
+        existing = has(r"reposicion\w*|revis\w*|atualiz\w*|vigente|existente")
+        return ("atualizar" if existing else "criar") + "-plataforma-de-marca"
+    if has(r"telas?|interfaces?|painel|layout") and has(
+            r"redesenh\w*|novo (?:desenho|layout)|reorganiz\w*|reprojet\w*|refaca o visual") and not has(
+            r"figma|implemente|codigo|css|frontend"):
+        return "redesenhar-interface"
+    if has(r"entrevistas?") and has(r"relatos?|achados?|evidencias?|padroes|recorrentes?|sintese|sintetiz\w*") and not has(
+            r"roteiro|perguntas|recrut\w*|planej\w*"):
+        return "sintetizar-entrevistas"
+    if has(r"usuarios?|assinantes?|cadastro") and has(r"volt\w*|retorn\w*|continuam|permanec\w*") and has(
+            r"grupos?|coortes?|semana|mes seguinte|d7|d30") and not has(r"campanha|automat\w*|reativ\w*"):
+        return "analisar-retencao-por-coorte"
+    if has(r"fotos?|imagens|imagem") and has(
+            r"larguras?|resoluc\w*|versoes menores|compressao|pesad[oa]s?|nitidez") and not has(
+            r"crie uma imagem|campanha|criativo|ensaio|audite"):
+        return "otimizar-imagens"
+    if has(r"dockerfile|docker|conteiner|container") and has(
+            r"empacot\w*|rodar|constru\w*|crie|prepare|root|volume|healthcheck") and not has(
+            r"vps|stack|infra compartilhada|orquestrador"):
+        return "preparar-container"
+    if has(r"modelo relacional|diagrama entidade relacionamento|modelagem de dados|entidades e relacionamentos"):
+        return "modelar-dados"
+    if has(r"competencia") and has(r"caixa|banco|repasses?|recebimentos?") and has(
+            r"vendas?|pedidos?|faturas?|parcelas?") and not has(r"dre|fechamento contabil"):
+        return "cruzar-vendas-competencia-e-caixa"
+    return None
+
+
 def subject_intent(text):
     """Distingue finalidade de edição, diagnóstico e execução com sinais do domínio."""
     def has(pattern):
         return re.search(r"\b(?:" + pattern + r")\b", text) is not None
 
+    subjects = terms(text)
+    if has(r"(?:audit(?:e|ar|oria)|revis(?:e|ar|ao)) (?:as? |das? |de |nas? )?automac(?:ao|oes)"):
+        return "auditar-automacoes"
+    if has(r"(?:guia|manual|documentacao) (?:do |de |existente do )?design system") and has(
+            r"acrescent\w*|atualiz\w*|inclua|incluir|adicione|edite|altere|revis\w*"):
+        return "atualizar-guia-de-design-system"
+    if has(r"faturamento|faturar") and has(r"horas?|servicos?|consultoria") and has(
+            r"prepar\w*|deix\w* pront[oa]|organiz\w*|mont\w*|faturar|fature") and not has(r"previsao|projecao|analise"):
+        return "preparar-faturamento-de-servicos"
+    if has(r"contatos?|destinatarios?|assinantes?|leads?") and has(
+            r"elegiveis|elegibilidade|apt[oa]s? a receber|podem receber|autorizad[oa]s? a receber") and has(
+            r"newsletter|mensagens?|campanhas?|e ?mails?|consentimento|descadastro|opt out|permissoes") and not has(
+            r"campanhas? (?:de |no |via )?whatsapp|whatsapp (?:em massa|marketing)"):
+        return "validar-elegibilidade-contato"
+    if has(r"transferencia|movimentacao|realocacao") and has(
+            r"supervisor(?:a|es|as)?|gerentes?|diretor(?:a|es|as)?|analistas?|colaborador\w*|funcionari\w*") and has(
+            r"filia(?:l|is)|unidades?|equipe\w*|setor\w*|departamento\w*|responsabilidades"):
+        return "coordenar-movimentacao-de-pessoas"
+    if has(_CART) and has(r"automac\w*|automatic\w*|fluxos?|sequencias?|lembretes?|recuper\w*") and has(
+            r"abandon\w*|desisti\w*|nao (?:compr\w*|finaliz\w*|conclui\w*|pag\w*)|"
+            r"sem (?:comprar|(?:fechar|finalizar|concluir) (?:a |o )?(?:pedido|compra|pagamento)|pagar|pagamento)") and not has(
+            r"atualiz\w*|edite|altere|revise|audite|diagnosti\w*|analise|relatorio|pagamento pendente"):
+        return "criar-automacao-carrinho-abandonado"
+    if has(r"templates?|modelos? de mensagem") and has(r"whatsapp|meta") and has(
+            r"status|situacao|andamento|ja (?:foi |esta )?aprov\w*|aprovou|rejeitou|"
+            r"(?:consulte|verifique|confira|cheque) (?:se |a )?(?:foi )?(?:aprov\w*|reprov\w*|rejeit\w*)") and not has(
+            r"submeta|submeter|submissao|envie|enviar|crie|criar|redija|escreva|teste a b"):
+        return "consultar-status-template-whatsapp"
+    if "brandbook" in subjects and has(r"diagram(?:ar|e|em|acao|ando)|paginacao|projeto grafico|editoracao"):
+        return "diagramar-brandbook"
+    if "brandbook" in subjects and re.match(
+            r"^(?:(?:quero|preciso de|por favor|pode) )?(?:(?:crie|criar|elabore|elaborar|monte|montar|produza) )?"
+            r"(?:(?:um|o|novo|primeiro|nosso) )*brandbook\b", text) and not has(r"vigente|existente|atualiz\w*"):
+        return "criar-brandbook"
+    if (has(r"(?:transferencia|movimentacao|realocacao|promocao) interna|mudanca de (?:area|equipe|cargo)")
+            and has(r"pessoa|colaborador\w*|profissional|funcionari\w*|empregad\w*|time|equipes?")):
+        return "coordenar-movimentacao-de-pessoas"
+    if has(r"(?:audite|auditar|auditoria|diagnostico) (?:o |de |do )?seo"):
+        return "auditar-seo"
+    if "influenciador" in subjects or has(r"criador(?:es)? de conteudo"):
+        if has(r"planej\w*|planos?|estrategias?|briefings?|selec\w*|escolh\w*|recrut\w*") and not has(
+                r"resultados? (?:d[aeo]s?|anteriores)|ja (?:rodou|encerrou|terminou)|desempenho (?:d[ao]s?)"):
+            return "planejar-estrategia-de-influenciadores"
+    if "rentabilidade" in subjects and subjects & {"operacao", "unidade", "servico", "negocio"} and not has(
+            r"campanhas?|promocoes|promocao|canal|canais"):
+        return "avaliar-rentabilidade-operacao"
+    if "carteira" in subjects and has(r"clientes?|contas?|contatos?|leads?|renovac\w*|prospeccao") and has(
+            r"priori\w*|orden\w*|fila|primeir[oa]s?|comec\w*|iniciar|urgencia|ordem"):
+        return "priorizar-carteira"
+    if has(r"entrevistas?|entrevistar") and not has(r"vagas?|contratacao|recrutamento|candidat[oa]s?|selecao"):
+        if has(r"sintetiz\w*|sintese|consolid\w*|agrupe|agrupar|categorize|extrair achados|identificar padroes"):
+            return "sintetizar-entrevistas"
+        if has(r"perguntas?|roteiro|planej\w*|prepar\w*|desenh\w*") and has(
+                r"produto|usuarios?|clientes?|descoberta|usabilidade|experiencia"):
+            return "planejar-entrevista-de-produto"
+    if has(r"ativacao|ativad[oa]s?|primeiro valor") and has(
+            r"marco|evento|primeira experiencia|primeiro valor|criterio|quando considerar") and not has(
+            r"pixel|disparo|tagueamento|ga4|gtm|campanha|coortes?|automacao"):
+        return "definir-marco-de-ativacao"
+    if has(r"humano|humana|operador|atendente|equipe de atendimento") and has(
+            r"encaminh\w*|repass\w*|passar|passe|transfer\w*|transfira|escal\w*|transicao") and has(
+            r"conversa|chamado|chat|atendimento|robo|bot|assistente|cliente"):
+        return "transferir-atendimento-humano"
     if has(r"media|mediana") and has(r"amostra|desvio padrao|quartil|distribuicao|percentil"):
         return "analisar-dados"
     if has(r"demo|demonstracao") and has(r"gravad\w*|gravacao|video"):
@@ -366,9 +716,58 @@ def remote_service(text):
             and not re.search(r"\b(?:suporte|reportar erro|relato|falhas?|local)\b", text))
 
 
+def plugin_change(phrase: str) -> bool:
+    """O objeto pode vir antes da alteração, inclusive com nome próprio e versão."""
+    change = r"(?:ajust(?:ar|e)|corrigir|corrija|atualiz(?:ar|e)|alter(?:ar|e)|modifi(?:car|que)|implement(?:ar|e)|melhor(?:ar|e)|elev(?:ar|e)|inclu(?:ir|a))"
+    version = r"(?:(?:versao )?v?\d+(?: \d+){0,3} (?:d[ao] )?)?"
+    package = r"(?:plugin(?: [a-z][a-z0-9]*){0,3}|(?:[a-z][a-z0-9]* ){1,3}plugin)"
+    return bool(re.match(r"^(?:n[ao] |para (?:[oa] )?)" + version + package + r" " + change + r"\b", phrase)
+                or re.match(r"^(?:pode |favor )?" + change +
+                            r" (?:tod[ao]s? )?(?:(?:ess[ae]s?|est[ae]s?|as?|os?) )?(?:melhorias?|ajustes?|correcoes|correcao|mudancas?) (?:n[ao]|d[ao]) " + version + package + r"\b", phrase))
+
+
+def interface_change(phrase: str) -> bool:
+    """Um ajuste visual ou de componente exige ação e objeto de interface."""
+    # A restrição "sem mudar o enquadramento" não solicita uma alteração de UI.
+    positive = re.split(r"\b(?:sem|nao) (?:mudar|alterar|mexer|trocar|modificar)\b", phrase, 1)[0]
+    change = re.search(r"\b(?:ajust\w*|corrij\w*|corrig\w*|alter\w*|troqu\w*|troc\w*|mud\w*|"
+                       r"aument\w*|reduz\w*|alinhe|alinhar|reposicion\w*|arrum\w*|consert\w*|"
+                       r"renome\w*|substitu\w*|centraliz\w*|redimension\w*)\b", positive)
+    component = re.search(r"\b(?:botoes|botao|formulario|inputs?|campo|menu|cabecalho|rodape|modal|"
+                          r"barra lateral|abas?|tela|interface|componente|layout|front ?end|css|tsx|jsx|vue)\b", phrase)
+    visual = re.search(r"\b(?:espacamento|margens?|margem|padding|gap|alinhamento|altura|largura|tamanho|"
+                       r"icone|rotulo|label|texto|cor|cores|fonte|placeholder|quebra de linha|cortad[oa]|sobreposicao|"
+                       r"transbord\w*|desalinhad[oa]|responsiv\w*|mobile|celular|\d+ ?px|css|tsx|jsx|vue)\b", phrase)
+    return bool(change and component and visual and not re.search(
+        r"\b(?:roteiro|video|anuncio|campanha|figma|mockup|prototipo|brief|copy|auditoria|revise|code review)\b", phrase))
+
+
+def workflow_request(phrase: str, query: str) -> bool:
+    """Planejamento do trabalho e retomadas de cards, inclusive por identificador."""
+    if (re.search(r"\b(?:subjornadas?|jornadas? (?:de trabalho|do projeto|do brain)|jornadas? e subjornadas?)\b", phrase)
+            or (re.search(r"\bjornadas?\b", phrase) and re.search(r"\b(?:tarefas?|tasks?|cards?|fila)\b", phrase))):
+        return True
+    if re.search(r"\b(?:prd|specs?|especificacao (?:do produto|de produto|de requisitos))\b", phrase):
+        return bool(re.search(r"\b(?:cri\w*|monte|montar|escrev\w*|redij\w*|redigir|elabor\w*|prepar\w*|"
+                              r"gerar|gere|transform\w*|convert\w*|desdobr\w*|detalh\w*|atualiz\w*|revis\w*)\b", phrase)
+                            and not re.search(r"\b(?:openapi|swagger|spec ts|spec js)\b", phrase))
+    # A situação de um contrato ou fila técnica não implica retomada de cartão.
+    if (re.search(r"\b(?:modulos?|contratos?|eventos?|mensagens?|workers?)\b", phrase)
+            and not re.search(r"\b[a-z][a-z0-9-]*-\d+\b", query)
+            and not re.search(r"\b(?:task|tarefa|card|kanban|retome|pendencias|onde paramos)\b", phrase)):
+        return False
+    return bool(re.search(r"\b(?:retom\w*|continu\w*|prosseg\w*|pendencias?|pendente|status|onde paramos)\b", phrase)
+                and (re.search(r"\b(?:task|tarefa|card|kanban|fila)\b", phrase)
+                     or re.search(r"\b(?!dec-)[a-z][a-z0-9-]*-\d+\b", query)))
+
+
 def engineering_intent(phrase: str, read_only: bool) -> str | None:
     """Distingue criação, adequação do legado e conferência sem edição."""
     read_only = read_only or bool(re.search(r"\b(?:sem|nao) (?:alterar|altere|editar|edite|modificar|modifique)\b", phrase))
+    if (re.search(r"\barquitetura\b", phrase) and re.search(
+            r"\b(?:desenh\w*|projet(?:e|ar)|defin\w*|proponha|modele|alternativas?|conceba)\b", phrase)
+            and not re.search(r"\b(?:guias?|manuais|manual|audit\w*|revis\w*|marca|informacao)\b", phrase)):
+        return "desenhar-arquitetura"
     structure = re.search(r"\b(?:pastas|diretorios|estrutura de arquivos|organizacao do codigo|(?:re)?organize os arquivos)\b", phrase)
     if structure and re.search(r"\b(?:projeto(?! de )|repositorio|codigo|backend|frontend|padrao|arquitetura|software)\b", phrase):
         if read_only or re.search(r"\b(?:audite|auditar|confira|verifique|revise)\b", phrase):
@@ -377,8 +776,15 @@ def engineering_intent(phrase: str, read_only: bool) -> str | None:
             return "refatorar-projeto"
     if re.search(r"\b(?:ciclos|dependencias circulares)\b.*\bmodulos\b", phrase):
         return "auditar-arquitetura-projeto"
-    if re.search(r"\b(?:arquivos que importam|consumidores d[eo] modulo)\b", phrase):
+    if re.search(r"\b(?:arquivos que importam|consumidores d[eo] modulo)\b", phrase) or (
+            re.search(r"\b(?:quem|quais|onde|mape\w*|localiz\w*|identifi\w*)\b", phrase)
+            and re.search(r"\b(?:dependem|depende|importam|importa|consomem|consome|chamam|chama|referenciam)\b", phrase)
+            and re.search(r"\b(?:codigo|modulos?|bibliotecas?|funcoes|funcao|classes?|arquivos?|componentes?)\b", phrase)):
         return "mapear-dependencias-codigo"
+    if re.search(r"\b(?:atualiz\w*|moderniz\w*|suba|subir|eleve|upgrade|bump)\b", phrase) and re.search(
+            r"\b(?:dependencias|bibliotecas|pacotes|libs|lockfile|package json|requirements txt)\b", phrase) and not re.search(
+            r"\b(?:sem|nao) (?:atualiz\w*|subir)|dependencias (?:entre|de negocio|de produto|de tarefas)\b", phrase):
+        return "atualizar-dependencias"
     if read_only:
         return None
     if re.search(r"^(?:quero |preciso )?(?:refatore|refatorar|repatorar)\b", phrase):
@@ -403,12 +809,32 @@ BRAIN_ROUTES = frozenset({
     "planejar-rollback-brain",
     "revisar-decisao-brain",
 })
+BRAIN_PREFIX = re.compile(r"^\s*zaip\s+brain\s*\|\s*skill\b", re.I)
 BRAIN_HEADER = re.compile(r"zaip brain \| skill: ([a-z0-9-]+)", re.I)
 
 
 def brain_route(text):
     marker = BRAIN_HEADER.fullmatch(text.strip().partition("\n")[0].strip())
     return marker[1].lower() if marker and marker[1].lower() in BRAIN_ROUTES else None
+
+
+def reformat_decisions(text):
+    """Mudança de formato, preservando escolhas. Não confundir autoria de skill ou revisão de mérito."""
+    if not re.search(r"\b(?:decisao|decisoes|dec \d+)\b", text):
+        return False
+    if re.search(r"\b(?:revog\w*|substitu\w*|revert\w*|rollback|desfaca|"
+                 r"(?:cri\w*|edite|atualiz\w*) (?:uma? |a |nova )*skill)\b", text):
+        return False
+    if re.search(r"\b(?:refator\w*|reformat\w*|repadroniz\w*) (?:as? |os? |essas? |todas? |minhas? |nossas? |"
+                 r"antigas? |fichas? |registros? |de |das? |dos? |texto |historico )*(?:decisao|decisoes|dec \d+)\b", text):
+        return True
+    if re.search(r"\b(?:decisao|decisoes|dec \d+)\b.*\b(?:refatorar|refatore|reformatar|reformate) (?:para |no |na )", text):
+        return True
+    return bool(re.search(r"\b(?:migra\w*|migre|convert\w*|converta|reescrev\w*|adapt\w*|adeq\w*|"
+                          r"padroniz\w*|atualiz\w*|passar|passe|transfira|transform\w*|reconstru\w*|reorganiz\w*)\b", text)
+                and re.search(r"\b(?:fichas? (?:curtas?|oficia\w*)|(?:novo|atual|oficial) (?:modelo|padrao|formato)|"
+                              r"(?:modelos?|padrao|formato|fichas?) (?:da |de |para a )?(?:nov\w*|atua\w*|oficial|v?5 9)|"
+                              r"legad[oa]s?|antig[oa]s?)\b", text))
 
 
 def brain_action(text):
@@ -420,22 +846,32 @@ def brain_action(text):
         return "manter-catalogo-produtos"
     if not re.search(r"\b(?:brain|cerebro|dec \d+)\b", text):
         return None
-    if re.search(r"\b(?:rollback|reversao|reverter)\b", text) and re.search(r"\b(?:decisao|contexto|memoria|no|planej\w*)\b", text):
+    decision = re.search(r"\b(?:decisao|decisoes|dec \d+)\b", text)
+    if re.search(r"\b(?:roll ?back|reversao|revert\w*|desfaz\w*|desfaca|voltar ao estado anterior)\b", text) and (
+            decision or re.search(r"\b(?:contexto|memoria|planej\w*)\b", text)):
         return "planejar-rollback-brain"
+    if re.search(r"\b(?:impactos?|efeitos?|resultados?|desempenho|metricas?|indicadores?|taxas?|receita|conversao)\b", text) and (
+            re.search(r"\b(?:mensur\w*|medir|meca|quantifi\w*|antes e depois|dois periodos|variacao|evolucao)\b", text)
+            or re.search(r"\b(?:melhorou|piorou|mudou|aumentou|caiu|subiu)\b", text)
+            and re.search(r"\b(?:depois|apos|desde|antes)\b", text)):
+        return "mensurar-impacto-brain"
+    if decision and re.search(r"\b(?:dependem|depende|dependentes|dependencias (?:diretas|indiretas)|"
+                              r"afetad[oa]s?|impactad[oa]s?|quem afeta|o que muda)\b", text):
+        return "analisar-impactos-brain"
     if re.search(r"\b(?:impactos?|efeitos?|resultados?)\b", text):
-        if re.search(r"\b(?:mensur\w*|medir|meca|quantifi\w*|antes e depois)\b", text):
-            return "mensurar-impacto-brain"
         if re.search(r"\b(?:analis\w*|avalie|mape\w*|qual|quais|estime|mostre|entend\w*)\b", text):
             return "analisar-impactos-brain"
-    if re.search(r"\b(?:aprendizados?|aprendizagens?|licoes|aprendemos)\b", text):
+    if re.search(r"\b(?:aprendizados?|aprendizagem|aprendizagens|licao|licoes|aprendemos|aprendi|aprender)\b", text):
         return "extrair-aprendizados-brain"
-    if re.search(r"\b(?:compar\w*|confronte|diferencas)\b", text):
+    if re.search(r"\b(?:compar\w*|confront\w*|diferencas|lado a lado)\b", text) or (
+            re.search(r"\b(?:fontes|documentos|registros|versoes)\b", text)
+            and re.search(r"\b(?:diverg\w*|inconsistencias|contradiz\w*|contradicoes)\b", text)):
         return "comparar-fontes-brain"
-    if re.search(r"\b(?:insights?|matriz|cobertura|repeticoes|tendencias)\b", text):
+    if re.search(r"\b(?:insights?|matriz|cobertura|repeticoes|tendencias|padroes|lacunas)\b", text):
         return "analisar-insights-brain"
-    if re.search(r"\b(?:edit\w*|alter\w*|mud\w*|substitu\w*|revog\w*|revis\w*|revise)\b", text) and re.search(r"\b(?:decisao|decisoes|dec \d+)\b", text):
+    if re.search(r"\b(?:edit\w*|alter\w*|mud\w*|substitu\w*|revog\w*|revis\w*)\b", text) and decision:
         return "revisar-decisao-brain"
-    if re.search(r"\b(?:corrig\w*|corrij\w*|retifi\w*)\b", text) and not re.search(
+    if re.search(r"\b(?:corrig\w*|corrij\w*|retifi\w*|correcao|errad[oa]s?|incorret[oa]s?|erro de digitacao)\b", text) and not re.search(
             r"\b(?:links?|referencias?|dependencias?|indices?|historico|grafo|conexoes|vinculos?)\b", text):
         return "corrigir-conteudo-brain"
     if re.search(r"\b(?:investig\w*|expli\w*|entend\w*|reconstru\w*|verifi\w*)\b", text) and re.search(
@@ -469,6 +905,13 @@ def audit_intent(text: str) -> str | None:
         return re.search(r"\b(?:" + pattern + r")\b", text) is not None
 
     audit = has(r"audit\w*|verifi\w*|confira|conferir|revise|revisar|reveja|analise|analisar|cheque|comprove")
+    if has(r"skills?|metodos? (?:do catalogo|da biblioteca)") and has(
+            r"sobrepo\w*|redundan\w*|duplicad[ao]s?|equivalentes?|mesm[ao]s? (?:coisa|funcao|finalidade|"
+            r"proposito|objetivo|entrega|trabalho|pedido|papel)|escopos? (?:iguais|parecidos|similares)") and not has(
+            r"tokens?|contextos?|decisoes|webhooks?|pagamentos?"):
+        return "auditar-sobreposicao-skills"
+    if audit and has(r"grafana|grafano") and has(r"cobertura|monitorad[oa]s?|monitoramento|observabilidade"):
+        return "auditar-cobertura-grafana"
     if has(r"orquestracao|sub ?agentes?") and has(r"configure|configurar|mude|mudar|ative|desative"):
         return "entender-projeto"
     if audit and has(r"sub ?agentes?") and has(r"instalacao|arquivos instalados|perfis instalados") and not has(
@@ -514,6 +957,13 @@ def quality_intent(text: str, original: str) -> str | None:
     if has(r"freelancers?|fornecedor|prestador|terceir\w*|entrega externa") and has(
             r"acessos?|permissoes|credenciais") and has(r"encerr\w*|revog\w*|revoc\w*|remov\w*|retir\w*|cancelamento"):
         return "integrar-entrega-externa"
+    entitlement = r"acessos?|permissao|permissoes|direitos? de uso|matriculas?"
+    revoke = (r"revog\w*|revoque|retir\w*|remov\w*|suspend\w*|cort(?:e|ar)|desabilit\w*|bloqueie|"
+              rf"tir(?:e|ar|em) (?:[ao]s? )?(?:{entitlement})")
+    if has(entitlement) and has(
+            r"produtos?|assinaturas?|licencas?|plataformas?|cursos?|area de membros") and has(revoke) and not has(
+            rf"(?:sem|nao|nem) (?:{revoke})|(?:retir\w*|remov\w*) (?:o |os )?bloqueios?"):
+        return "revogar-acesso-produto"
     if has(r"compatibil\w*|compativ\w*|coexist\w*|convivencia") and has(r"versoes|v1") and has(
             r"transicao|sistemas?|v2|sistema legado"):
         return "validar-contratos-modulos"
@@ -522,12 +972,19 @@ def quality_intent(text: str, original: str) -> str | None:
         return "validar-consumo-cobranca"
     if has(r"regress\w+|pos deploy") and has(r"planej\w* (?:a |os |uma |um )?(?:testes?|cobertura|cenarios?)"):
         return "planejar-testes"
+    if has(r"testar|testes?|testad[oa]s?") and has(
+            r"(?:quais|que) (?:os )?(?:cenarios?|casos?|testes?)|(?:plano|estrategia|roteiro) de testes?|"
+            r"(?:liste|monte|elabore|defina|descreva) (?:os )?(?:cenarios?|casos?)") and not has(
+            r"a b|ab|experimentos?|campanhas?|rode|execute|rodar|executar"):
+        return "planejar-testes"
     if has(r"pipeline|github actions") and has(r"crie|criar|prepare|preparar|configure|configurar|monte"):
         return "preparar-pipeline-github"
     if review and has(r"entrega externa|fornecedor|freelancer|terceir\w*") and has(r"codigo|diff|entrega|code review"):
         return "revisar-entrega-externa"
     if review and has(r"pr|pull request|pull \d+") and not has(r"antes de (?:abrir|criar|enviar|submeter)"):
         return "revisar-pr-github"
+    if review and has(r"diff|alteracoes locais|codigo local|code review") and not has(r"rode|execute|rodar|executar"):
+        return "revisar-entrega"
     if has(r"incidente[s]? (?:em|de|na) (?:prod|producao)|pos incidente|post ?mortem") or (
             has(r"prod|producao") and has(r"causa raiz|linha do tempo|indisponibilidade")):
         return "analisar-incidente-producao"
@@ -547,7 +1004,9 @@ def quality_intent(text: str, original: str) -> str | None:
     if has(r"permissoes|permissao|acesso|habilitac\w*|autorizacao") and has(
             r"funcionalidades?|produtos?|plano") and has(r"test\w*|valid\w*|confira|verifique|matriz|audit\w*"):
         return "validar-permissoes-produto"
-    if has(r"outra conta|outra organizacao|dados de outra|outro tenant") and has(r"acess\w*|leia|ler|ver|veja"):
+    if (has(r"outras? (?:contas?|organizacoes|organizacao)|dados de outra|outros? tenants?|"
+            r"entre (?:contas|organizacoes|tenants)|(?:conta|organizacao|tenant) .+ (?:de|da|do) outr[ao]") and has(
+            r"acess\w*|leia|ler|ver|veja|abrir|abra|visualiz\w*|consult\w*|isol\w*|separ\w*|vaz\w*")):
         return "isolar-acesso-por-conta"
     if has(r"ia|llms?|prompts?|modelos? de linguagem") and has(
             r"qualidade|respostas|alucinac\w+|regress\w+|evals?|benchmark|compare.*prompts"):
@@ -590,6 +1049,16 @@ def method_intent(text: str) -> str | None:
     def has(pattern):
         return re.search(r"\b(?:" + pattern + r")\b", text) is not None
 
+    if (has(r"uploads?|downloads?|anex(?:ar|e|os?) (?:de )?arquivos?") and
+            has(r"implement\w*|permit\w*|aceit\w*|adicion\w*|habilit\w*|inclu\w*|suport\w*|limites?|tamanho|maximo|progresso")):
+        return "implementar-uploads"
+    if has(r"instrument\w*|telemetria|observabilidade|tracing|traces?") and has(
+            r"aplicacao|aplicativos?|apps?|servicos?|logs?|requisic\w*|metricas?|rastreamento|spans?") and not has(
+            r"consult\w*|auditor\w*|audite|grafana"):
+        return "instrumentar-aplicacao"
+    if has(r"grafana|grafano") and has(r"latencia|erros?|requisicoes|disponibilidade|p\d+|throughput|tempos? de resposta|metricas?") and not has(
+            r"instal\w*|configur\w*|permissoes|credenciais|cobertura|auditor\w*|painel novo"):
+        return "consultar-metricas-grafana"
     if has(r"crm") and has(r"funil|pipeline|etapas de vendas?") and has(r"estrutur\w*|configur\w*|mont\w*"):
         return "estruturar-vendas-crm"
     if has(r"analis(?:e|ar) (?:as |minhas |nossas )?vendas|analise de vendas") and not has(
@@ -598,9 +1067,12 @@ def method_intent(text: str) -> str | None:
     if has(r"e ?mail") and has(r"atendimento|suporte|cliente") and has(
             r"respostas?|respond\w*|atend(?:a|er)") and not has(r"campanha|automacao|sequencia"):
         return "atender-cliente-email"
-    if has(r"swagger|open ?api") and has(r"document\w*|especific\w*|descrev\w*"):
+    if has(r"swagger|open ?api") and (has(r"document\w*|especific\w*|descrev\w*") or (
+            has(r"endpoints?|rotas?|operacoes|parametros?|campos?|respostas?|exemplos?") and
+            has(r"inclu\w*|adicion\w*|registr\w*|coloc\w*|coloque|ponha|poe|gere|gerar|publique"))):
         return "documentar-api-swagger"
-    if has(r"imagens|imagem") and has(r"otimiz\w*|comprim\w*|redimension\w*") and not has(
+    if has(r"imagens|imagem|fotos?") and has(
+            r"otimiz\w*|comprim\w*|redimension\w*|(?:reduz\w*|diminu\w*) (?:o )?(?:peso|tamanho)") and not has(
             r"campanha|anuncios?|seo"):
         return "otimizar-imagens"
     if has(r"webhooks?") and has(r"integrar|integre|integracao|integracoes|idempotencia|duplicidade") and not has(
@@ -614,6 +1086,11 @@ def business_intent(phrase: str) -> str | None:
     def has(pattern):
         return re.search(r"\b(?:" + pattern + r")\b", phrase) is not None
 
+    if has(r"faturamos|faturou|faturamento|receitas?|vendemos|vendas?") and has(
+            r"hoje|ontem|anteontem|d[eo] (?:cada )?dia|por dia|diari[ao]s?") and has(
+            r"quanto|total|estornos?|liquid[ao]|apure|apurar|fech\w*|some|somar|calcule") and not has(
+            r"previsao|projecao|preve\w*|prever|caixa|competencia|concili\w*|taxa de conversao|metas?|comiss\w*"):
+        return "apurar-receita-diaria"
     if has(r"contratos comerciais|contrato comercial|minuta|clausulas?|vigencia") and has(
             r"valid\w*|confer\w*|revis\w*|avali\w*|riscos?|descontos?|exclusividade"):
         return "revisar-contrato-comercial"
@@ -667,6 +1144,10 @@ def recording_intent(phrase: str) -> str | None:
     if re.search(r"\b(?:bug|bugs|defeito|falha|erro)\b", phrase):
         if media and re.search(r"\b(?:tela|reprodu\w*|bug|defeito)\b", phrase):
             return "investigar-bug-por-video"
+    if (media and re.search(r"\b(?:aulas?|treinamentos?|cursos?|formacao|capacitacao)\b", phrase)
+            and re.search(r"\b(?:gravac\w+|gravad\w+|gravei|assista|avali\w*|analis\w*|didatica)\b", phrase)
+            and not re.search(r"\b(?:edit\w*|cortes?|clipes?|legendas?|retencao|publique|publicar)\b", phrase)):
+        return "analisar-treinamento-gravado"
     return None
 
 
@@ -895,7 +1376,21 @@ class Catalog:
             self.resources[identifier] = resources
             self.materials[identifier] = sorted(resources.keys() - {"SKILL.md"}, key=lambda k: (k.startswith("../"), k))
 
-    def _search(self, query: str, page: int) -> dict:
+    def confirmar_metodo(self, method: str, query: str) -> dict:
+        """Use um guia já escolhido, sem aceitar outra rota via cabeçalho ou ignorar os vetos."""
+        if method not in self.options:
+            raise ValueError("Método ausente nesta edição. Confira o identificador.")
+        if BRAIN_PREFIX.match(query):
+            if brain_route(query) != method:
+                return {"estado": "sem_correspondencia", "total": 0, "opcoes": [],
+                        "efeitos_proibidos": restricoes(query),
+                        "mensagem": "O cabeçalho do Brain não confirma o método solicitado."}
+            return self.consultar(consulta=query)
+        if not 1 <= len(query.strip()) <= 512:
+            raise ValueError("Informe um pedido de até 512 caracteres com os limites originais.")
+        return self._search(query.strip().lower(), 1, confirmed=method)
+
+    def _search(self, query: str, page: int, *, confirmed=None) -> dict:
         if ":" in query and re.fullmatch(r"[a-z0-9-]+:[a-z0-9-]+", query):
             origin, slug = query.split(":")
             if origin != PLUGIN_ID or slug not in self.options:
@@ -903,22 +1398,23 @@ class Catalog:
             query = slug
         notice = _guards["whatsapp_notice"](query)
         original = normalize(query)
-        query, blocked = limits(query)
+        blocked = restricoes(query)
+        query, _ = limits(query)
         # Vetos e avisos vêm do pedido original, nunca do texto usado na classificação.
         query = positive_request(search_subject(query))
         phrase = normalize(query)
         access_token = re.search(r"\b(?:tokens? (?:de |da |do )?(?:acesso|api|autenticacao|oauth)|oauth|credencia(?:l|is))\b", phrase)
         unspecified_draft = blocked and not (terms(query) - ACTIONS - {"so", "apena", "somente", "rascunho", "leitura", "modo"})
         # A classificação de uma pergunta conceitual não demanda execução.
-        if phrase.startswith(("como ", "qual ", "explique ", "o que ")) and re.search(r"\b(?:diferenca|difere de)\b", phrase):
+        if not confirmed and phrase.startswith(("como ", "qual ", "explique ", "o que ")) and re.search(r"\b(?:diferenca|difere de)\b", phrase):
             return {"estado": "sem_correspondencia", "total": 0, "opcoes": [], "efeitos_proibidos": blocked}
         undefined_object = re.search(r"\b(?:ainda nao (?:defini|disse|decidi|escolhi) (?:se|qual)|de que mesmo|qual deles)\b", phrase)
         generic_artifact = re.fullmatch(r"(?:(?:quero|preciso de|monte|crie) (?:um )?)?(?:canvas|design system)", phrase)
-        if not phrase or unspecified_draft or undefined_object or generic_artifact:
+        if not confirmed and (not phrase or unspecified_draft or undefined_object or generic_artifact):
             return {"estado": "precisa_contexto", "total": 0, "opcoes": [], "efeitos_proibidos": blocked,
                     "mensagem": "Qual objeto você quer verificar ou qual entrega quer obter?"}
         intent = installation_intent(phrase)
-        if intent == "perguntar":
+        if not confirmed and intent == "perguntar":
             return {"estado": "precisa_contexto", "total": 0, "opcoes": [], "efeitos_proibidos": blocked,
                     "mensagem": "Você quer conferir a instalação do ZAIP-AIOS ou outro objeto?"}
         requested_name = re.sub(r"^(?:quero trabalhar com|chame|chamar|acione|quem e) ", "", phrase).strip()
@@ -938,11 +1434,21 @@ class Catalog:
         # O primeiro período pode simplesmente apresentar o documento existente.
         if re.search(r"\b(?:" + OPERATIONS["atualizar"] + r")\b", phrase) and not re.search(
                 r"^(?:crie|escreva|monte|prepare|avalie|analise|atualize|revise|edite|altere|corrija)\b", head):
-            head = phrase
-        if query in self.options:
+            # Um preâmbulo longo não participa da distância entre verbo e objeto.
+            commands = [normalize(sentence) for sentence in re.split(r"[.!?;\n]", query)]
+            head = next((s for s in commands if re.match(
+                r"^(?:" + OPERATIONS["atualizar"] + r")\b", s) and explicit_method(s, self.options)), phrase)
+        if confirmed and notice and confirmed != "conectar-whatsapp-cloud-api":
+            return {"estado": "sem_correspondencia", "total": 0, "opcoes": [],
+                    "efeitos_proibidos": blocked, "mensagem": notice}
+        if confirmed:
+            matches = [confirmed]
+        elif query in self.options:
             matches = [query]
         elif notice:
             matches = ["conectar-whatsapp-cloud-api"]
+        elif "refatorar-decisoes-antigas" in self.options and reformat_decisions(phrase):
+            matches = ["refatorar-decisoes-antigas"]
         elif (special := brain_action(phrase)) and special in self.options:
             matches = [special]
         elif self.profile and self.profile in self.options:
@@ -951,12 +1457,33 @@ class Catalog:
             matches = [self.jobs[requested_job]]
         elif (teams := team_request(phrase, self.options)):
             matches = teams
+        elif "atualizar-plugin" in self.options and plugin_change(phrase):
+            matches = ["atualizar-plugin"]
+        elif "redesenhar-interface" in self.options and re.match(
+                r"^redesenh(?:ar|e) (?:[ao] |uma? )?(?:interface|tela|fluxo de telas)\b", phrase):
+            matches = ["redesenhar-interface"]
+        elif ("auditar-tokens-instrucoes" in self.options
+              and re.search(r"\btokens?\b", phrase)
+              and re.search(r"\b(?:agents md|instrucoes|contexto fixo)\b", phrase)
+              and re.search(r"\b(?:audit\w+|revisao|revise|medir|meca|gasto|consumo)\b", phrase)):
+            matches = ["auditar-tokens-instrucoes"]
+        elif ("avaliar-prontidao-aplicacao" in self.options
+              and re.search(r"\b(?:audite|auditoria|avalie|avaliar|revise)\b", phrase)
+              and re.search(r"\b(?:pront[ao]s?|prontidao) (?:pra|para|em) (?:a )?producao\b", phrase)):
+            matches = ["avaliar-prontidao-aplicacao"]
+        elif "coordenar-trabalho" in self.options and workflow_request(phrase, query):
+            matches = ["coordenar-trabalho"]
+        elif "desenvolver-frontend" in self.options and interface_change(phrase):
+            matches = ["desenvolver-frontend"]
         elif draft_report:
             matches = ["reportar-erro-zaip"]
         elif simulation and re.search(r"\bdeploy\b", phrase) and not re.search(r"\b(?:pos deploy|rollback|incidente)\b", phrase):
             matches = ["deploy-github"]
         elif re.search(r"\b(?:atualiz\w*|revis\w*) (?:os )?plugins? (?:usados?|em uso|instalados?)\b", phrase):
             matches = ["atualizar-plugins-usados"]
+        elif "atualizar-plugin" in self.options and re.match(
+                r"^(?:atualiz\w*|altere|edite|modifique) (?:(?:o|meu|este|esse|um) )*plugin\b", head):
+            matches = ["atualizar-plugin"]
         elif re.search(r"\bprojeto (?:novo )?sem setup\b", phrase) and re.search(r"\b(?:preparar|conhecer|configurar)\b", phrase):
             matches = ["entender-projeto"]
         elif re.fullmatch(r"pre release (?:no |em )?beta", phrase):
@@ -964,8 +1491,9 @@ class Catalog:
         elif ("cloud api" in phrase and re.search(r"\b(?:whatsapp|baileys|wppconnect)\b", phrase)
               and re.search(r"\b(?:migr\w+|conect\w+|conexao)\b", phrase)):
             matches = ["conectar-whatsapp-cloud-api"]
-        elif re.fullmatch(r"(?:faca|execute|realize) (?:o )?deploy(?: da versao(?: fechada| vigente)?)?"
-                          r"(?: no github)?(?: com (?:analise |qualificacao )?100 100)?", phrase):
+        elif re.fullmatch(r"(?:faca|execute|realize) (?:o )?deploy(?: da versao(?: fechada| vigente)?|"
+                          r"(?: d[aeo])?(?: versao| release| tag)? v?\d+(?: \d+){1,3}(?: (?:rc|beta|alpha)\d*)?)?"
+                          r"(?: no github| em producao| em homologacao)?(?: com (?:analise |qualificacao )?100 100)?", phrase):
             matches = [] if {"push", "publicar"}.intersection(blocked) else ["deploy-github"]
         elif (re.search(r"\b(?:consumo|uso|utilizacao)\b", phrase)
               and re.search(r"\b(?:servidor|vps|grafana)\b", phrase)
@@ -992,6 +1520,8 @@ class Catalog:
             matches = ["criar-mcp-remoto"]
         elif (direct := explicit_method(head, self.options)):
             matches = [direct]
+        elif (delivery := delivery_intent(phrase)) and delivery in self.options:
+            matches = [delivery]
         elif (subject := subject_intent(phrase)) and subject in self.options:
             matches = [subject]
         elif (not access_token and not re.search(r"\bsem contexto\b", phrase)
@@ -1068,11 +1598,12 @@ class Catalog:
             matches = ["squad-growth-aquisicao", "squad-produto-retencao"]
         elif requested_name in self.aliases:
             matches = [self.aliases[requested_name]]
+        # A pessoa convocada ou citada como objeto não substitui o método da auditoria.
+        elif (re.search(r"\b(?:audite|auditem|auditar)\b", phrase)
+              and (audit := audit_intent(phrase)) and audit in self.options):
+            matches = [audit]
         elif (vocative := re.match(r"^(\w+)\s*,", query)) and normalize(vocative[1]) in self.people:
             matches = [self.people[normalize(vocative[1])]]
-        elif (auditor := re.match(r"^(?:chame|acione|convoque) (?:a |o )?(\w+) para auditar\b", phrase)
-              ) and auditor[1] in self.people:
-            matches = [self.people[auditor[1]]]
         # Um papel citado como objeto da auditoria não é uma ordem para chamá-lo.
         elif (re.match(r"^(?:audite|verifique|confira|comprove)\b", phrase) and "zaip agent " in phrase
               and audit_intent(phrase) == "auditar-orquestracao-agentes" and "auditar-orquestracao-agentes" in self.options):
@@ -1148,14 +1679,18 @@ class Catalog:
                     score *= 0.65
                 # A afinidade só ordena opções com correspondência textual. Intenções
                 # explícitas, vetos e avisos continuam independentes da biblioteca.
-                score *= self.priorities.get(identifier, 1.18 if identifier in self.preferred else 1.0)
+                affinity = self.priorities.get(identifier, 1.18 if identifier in self.preferred else 1.0)
                 operation = identifier.partition("-")[0]
                 if operation in {"criar", "atualizar"} and operation in requested:
                     score += 35
                 if phrase.startswith(("atualiz", "revis")) and "existente" in requested and operation == "criar":
                     score -= 35
-                ranked.append((-score, -len(hits), identifier))
-            matches = [identifier for _, _, identifier in sorted(ranked)]
+                # Afinidade desempata pedidos específicos, sem inverter evidência
+                # lexical forte por causa do diretor ou de um agente de apoio.
+                if len(subjects) <= 1:
+                    score *= affinity
+                ranked.append((-score, -len(hits), -affinity, identifier))
+            matches = [identifier for _, _, _, identifier in sorted(ranked)]
             # Segunda leitura por ação e objeto quando o ranking lexical não
             # aponta o método específico. Só métodos disponíveis nesta edição.
             retry = business_intent(phrase) if not recording else None
@@ -1251,14 +1786,13 @@ class Catalog:
             # A linha fixa escolhe o guia. Texto livre, trechos e IDs não são comandos.
             if recurso is None and isinstance(consulta, str) and len(consulta) <= 65536:
                 route = brain_route(consulta)
-                if consulta.lstrip().lower().startswith("zaip brain | skill:") and route not in self.options:
+                if BRAIN_PREFIX.match(consulta) and route not in self.options:
                     return {"estado": "sem_correspondencia", "total": 0, "opcoes": [],
-                            "efeitos_proibidos": limits("somente leitura")[1],
+                            "efeitos_proibidos": restricoes(consulta),
                             "mensagem": "Ação do Brain desconhecida. Confira a edição e o identificador."}
                 if route and route in self.options:
                     result = self._search(route, pagina)
-                    _, blocked = limits(consulta)
-                    result["efeitos_proibidos"] = sorted(set(blocked) | set(limits("somente leitura")[1]) | {"gravar"})
+                    result["efeitos_proibidos"] = restricoes(consulta)
                     if notice := _guards["whatsapp_notice"](consulta):
                         result["mensagem"] = notice
                     return result
