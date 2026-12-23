@@ -109,16 +109,32 @@ Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mod
 
 [Assistir à demonstração da v5.9.0](https://nvgopgvpruacxzllftsq.supabase.co/storage/v1/object/public/publico/zaip-aios/5.9.0/demonstracao.mp4)
 
-Os pacotes assinados são os mesmos da homologação. A menção a “candidata local” no guia interno descreve a etapa em que o arquivo foi gerado. A versão publicada é a **5.9.0**.
+A edição do Codex mantém o ZIP assinado da homologação. A menção a “candidata local” no guia interno descreve a etapa em que o arquivo foi gerado. A versão publicada é a **5.9.0**.
 
-## Conferir o pacote
+## Qual ZIP baixar
 
-Na [release 5.9.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.0), escolha **`zaip-aios-5.9.0-codex.zip`**. O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
+| Uso | Arquivo da v5.9.0 | Nome do pacote e chave MCP |
+| --- | --- | --- |
+| Instalar no Codex | [`zaip-aios-5.9.0-codex.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.0/zaip-aios-5.9.0-codex.zip) | `zaip-aios-plugin` |
+| Atualizar a ficha inicial ZAIP-AIOS da OpenAI, publicada como 3.5.1 | [`zaip-aios-plugin-mcp-5.9.0.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.0/zaip-aios-plugin-mcp-5.9.0.zip) | `zaip-aios-plugin-mcp` |
 
-O SHA-256 do ZIP é `2c8f07151c744fb1a2ffb98c25c4c0871692a9cb87610b991f410914e995e706`. O recibo de distribuição identifica a versão e os testes realizados.
+A edição da ficha inicial preserva o nome público **ZAIP-AIOS**, o endereço `https://plugin.zaip.com.br/mcp-codex` e a conexão sem autenticação. Antes de reenviar o rascunho, confira **Package name**, **MCP key** e **MCP URL** na ficha. O envio para revisão na OpenAI é uma etapa separada.
 
-Para conferir as assinaturas, use Python 3.11+ e OpenSSH. Confirme por um canal de confiança a impressão digital Ed25519 `SHA256:XlPnXbYzPHc0TAsKa5q1W/FDK1/aaTgpLjPMwFFdQzs` da [chave pública](tools/release.allowed_signers). Baixe o ZIP, o inventário `.components.json` e os dois arquivos `.sig` na mesma pasta, preservando os nomes originais. Na raiz de uma cópia deste repositório, substitua `CAMINHO` pela pasta dos anexos e execute o [verificador](tools/release_integrity.py).
+## Conferir os pacotes
+
+Os dois ZIPs e suas assinaturas estão na [release 5.9.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.0). O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
+
+| Edição | SHA-256 do ZIP |
+| --- | --- |
+| Codex | `2c8f07151c744fb1a2ffb98c25c4c0871692a9cb87610b991f410914e995e706` |
+| OpenAI, ficha inicial | `f56da52f2f1f97cbb7fe26e8415ba09d0757b5777152fe03f6fef15c8d396d35` |
+
+Para conferir as assinaturas, use Python 3.11+ e OpenSSH. Confirme por um canal de confiança a impressão digital Ed25519 `SHA256:XlPnXbYzPHc0TAsKa5q1W/FDK1/aaTgpLjPMwFFdQzs` da [chave pública](tools/release.allowed_signers). Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois arquivos `.sig` na mesma pasta, preservando os nomes originais. Na raiz de uma cópia deste repositório, substitua `CAMINHO` pela pasta dos anexos e execute o [verificador](tools/release_integrity.py).
 
 ```sh
+# Para o Codex
 python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.9.0-codex.zip"
+
+# Para a ficha inicial da OpenAI
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-5.9.0.zip"
 ```
