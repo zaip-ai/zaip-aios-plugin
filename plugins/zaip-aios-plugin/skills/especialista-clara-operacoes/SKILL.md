@@ -39,6 +39,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Organizar o dia de trabalho no Dot ou Codex — `organizar-dia-de-trabalho`
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Resumir tarefas por status e período — `resumir-tarefas`
+- Remover conteúdo do Brain — `remover-conteudo-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-general-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

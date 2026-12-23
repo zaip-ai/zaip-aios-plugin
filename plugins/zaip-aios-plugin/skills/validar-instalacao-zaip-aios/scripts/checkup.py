@@ -20,7 +20,7 @@ from task_queue import local, paths
 from velocidade import check_speed
 from identidades import check_duplicates
 
-VERSION = "5.8.0"
+VERSION = "5.8.3"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -117,6 +117,8 @@ def inspect(root, *, panel=False):
         check_duplicates(root, agents)
 
     def dashboard_files():
+        for page in ("ZAIP-AIOS Brain.html", ".agents/brain/index.html", ".agents/mundi/index.html"):
+            require(local(root / page).is_file(), f"Falta o visualizador {page}.")
         require(dashboard.valid_shell(read(dashboard.BASE + "index.html").decode("utf8")),
                 "Restaure o painel local pelo instalador.")
         cache = local(root / ".local/dashboard", True)

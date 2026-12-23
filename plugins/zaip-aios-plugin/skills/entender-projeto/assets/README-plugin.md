@@ -4,15 +4,28 @@ O **ZAIP-AIOS** é um sistema operacional de agentes de IA para planejar e execu
 
 ## Novidades da v5.8
 
+### Histórico do Brain na 5.8.3
+
+O Brain mantém o conteúdo vigente no projeto. Para recuperar uma versão anterior de um arquivo compartilhável, consulte os commits do Git. No GitHub, use o commit exato ou uma versão publicada com tag e release. Publicar depende de autorização. Não envie dados privados, cópias locais do Brain ou a pasta `.local/`.
+
+A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive`. A atualização preserva acervos antigos, recibos e cópias privadas. Os backups técnicos do instalador continuam separados do histórico do conteúdo.
+
+1. Peça ao Codex “Mostre o impacto de remover esta decisão do Brain, sem alterar arquivos”. Identifique a decisão ou informe o caminho.
+2. Para uma prévia local, execute `python -B .agents/brain/historico.py --arquivo CAMINHO --revisao HEAD` na raiz. Substitua `CAMINHO` pelo arquivo relativo. O diagnóstico compara os bytes e indica links diretos em documentos ativos. Confira também IDs, geradores, imagens e testes.
+3. Depois de autorizar a remoção, use [Remover conteúdo do Brain](../../remover-conteudo-brain/SKILL.md) e [Reparar referências do Brain](../../reparar-referencias-brain/SKILL.md). Antes de excluir, confirme que a versão foi preservada e migre os vínculos. Se faltar histórico ou houver alterações locais, preserve o original até resolver a divergência.
+4. Para conferir uma versão removida, procure o último commit que **contém** o arquivo com `git log --all -- CAMINHO`. Confira com `git show COMMIT:CAMINHO` e use esse commit no diagnóstico. Restaure em uma cópia isolada antes de substituir a versão atual.
+
+### Instalação e busca
+
 O MCP da v5.8 usa `https://plugin.zaip.com.br/mcp-zaip-aios-v5-8`. Novos projetos permitem escolher Fast pelo chat do Codex. A instalação preserva a velocidade atual. Para o novo cadastro no portal da OpenAI, use [ZAIP-AIOS v5.8.zip](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/dist/ZAIP-AIOS%20v5.8.zip) e siga o [roteiro de envio](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md).
 
 A busca local separa o assunto dos limites de execução. Se a primeira opção não for pertinente, confira as alternativas e refine o pedido. Em tarefas com várias áreas, a equipe confere as evidências de cada responsável e preserva os critérios de aceite na recomendação final.
 
 Para ler um guia por partes, use `python -B .agents/tools/zaip.py buscar --ler --trecho 1 "revisar-contrato-comercial"`. Confira o identificador e a numeração no fim do trecho antes de pedir o próximo.
 
-O setup instala uma busca local pelos **504 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
+O setup instala uma busca local pelos **506 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
 
-**Biblioteca de cada agente.** Os 442 métodos de trabalho têm um responsável principal. Os 42 perfis e 20 squads completam as 504 skills. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+**Biblioteca de cada agente.** Os 444 métodos de trabalho têm um responsável principal. Os 42 perfis e 20 squads completam as 506 skills. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
 **Busca por setor.** A busca infere Tech, Growth, Finance, Ops, Produto e assuntos gerais. Use `python -B .agents/tools/zaip.py buscar --setor Tech --pagina 1` para ver oito títulos. Com um pedido, a busca retorna até três sugestões. Acrescente `--ler` para abrir apenas o primeiro guia. É possível repetir `--setor` em pedidos que envolvam várias áreas. Veja o [plano de descoberta por setor](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
@@ -22,7 +35,7 @@ O setup instala uma busca local pelos **504 guias**. Mesmo se o Codex omitir par
 
 Na raiz do projeto atualizado, teste a busca com `python -B .agents/tools/zaip.py buscar --ler "Separe receita própria e GMV dos clientes"`. O guia esperado é `validar-consumo-cobranca`. O resultado não autoriza cobrar ou publicar. Para conferir o ambiente, execute `python -B .agents/tools/zaip.py python` e `python -B .agents/tools/zaip.py confianca`. Confira a origem da pasta antes de decidir se confia nela. Abra uma conversa nova após atualizar e confirme os perfis reais pelas chamadas e pelos retornos.
 
-A edição traz 24 métodos novos e chega a 504 skills. [Audite as chamadas dos agentes e os acessos aos dados](#como-auditar-agentes-e-dados) ou [confira segurança, compatibilidade, cobrança e recuperação de uma versão](#como-validar-uma-mudança).
+A edição traz 26 métodos novos e chega a 506 skills. [Audite as chamadas dos agentes e os acessos aos dados](#como-auditar-agentes-e-dados) ou [confira segurança, compatibilidade, cobrança e recuperação de uma versão](#como-validar-uma-mudança).
 
 - **WhatsApp**. O ZAIP-AIOS recomenda a Cloud API oficial da Meta. A cada pedido para executar uma integração não oficial, a equipe deve [avisar sobre os riscos e pausar](../../ativar-operacao-autonoma/references/whatsapp.md). Só pode retomar após insistência explícita do usuário em nova mensagem, dentro do escopo permitido. Rotinas automáticas exigem a via oficial verificada.
 
@@ -36,7 +49,7 @@ A edição traz 24 métodos novos e chega a 504 skills. [Audite as chamadas dos 
 - **Brandbook**. Peça “Prepare o texto no Word e proponha as aplicações”. Após aprovação, produza os dois PDFs, o kit de marca e os mockups. A IA gestora pode virar um plugin privado com o avatar e o guia da empresa. O gerador opcional de PDF usa Python 3.11+, ReportLab, Pillow, pypdf e, para códigos QR, qrcode.
 - **Gestão**. Confronte vendas, competência e recebimentos, projete caixa e estime o fôlego da empresa. Audite o preenchimento do CRM e atribua vendas a influenciadores sem duplicação. Para infraestrutura compartilhada, confira versões por repositório e a jornada completa do serviço.
 
-Com **504 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
+Com **506 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
@@ -641,7 +654,7 @@ Para compartilhar uma indicação, diga **“Registre o Canva como plugin recome
 
 ## Usar os plugins conectados
 
-O índice reúne as 504 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
+O índice reúne as 506 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
 
 | Plugin | Exemplo de pedido |
 | --- | --- |
@@ -676,7 +689,7 @@ Cada produto pode somar **100 pontos em dez critérios**. Para os concorrentes, 
 
 | Produto | Nota obtida / máxima | Capacidade em destaque | Quando considerar |
 | --- | ---: | --- | --- |
-| **ZAIP-AIOS** | **96/100** | 504 skills, 42 agentes, 20 squads e 5 tribos com contexto, memória e fila por projeto. | Coordenar entregas entre áreas e retomar uma tarefa pela evidência registrada. |
+| **ZAIP-AIOS** | **96/100** | 506 skills, 42 agentes, 20 squads e 5 tribos com contexto, memória e fila por projeto. | Coordenar entregas entre áreas e retomar uma tarefa pela evidência registrada. |
 | [Traycer](https://docs.traycer.ai/) | 86/100 | Planejamento e coordenação da implementação por agentes de código. | Dividir uma mudança de software em etapas e acompanhar a execução. |
 | [AIOX Core](https://github.com/SynkraAI/aiox-core) | 84/100 | Framework com papéis de produto, desenvolvimento e qualidade. | Coordenar uma equipe de agentes ao longo da entrega de software. |
 | [TLC Spec-Driven](https://github.com/tech-leads-club/agent-skills/blob/main/packages/skills-catalog/skills/%28development%29/tlc-spec-driven/SKILL.md) | 83/100 | Skill que liga requisitos a tarefas, testes e verificação independente. | Demonstrar quais critérios de uma spec foram cobertos antes do aceite. |

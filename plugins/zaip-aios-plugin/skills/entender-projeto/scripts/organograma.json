@@ -861,7 +861,8 @@
         "executar-ciclo-gestao-diario",
         "organizar-dia-de-trabalho",
         "otimizar-contexto-projeto",
-        "resumir-tarefas"
+        "resumir-tarefas",
+        "remover-conteudo-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -1996,7 +1997,9 @@
         "instalar-plugins-do-projeto",
         "operar-com-dot",
         "preparar-ambiente-dev",
-        "preparar-pipeline-github"
+        "preparar-pipeline-github",
+        "remover-conteudo-brain",
+        "reparar-referencias-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/leo.webp",
       "previous_profile_sha256": [
@@ -2061,7 +2064,9 @@
         "criar-modulo",
         "preparar-projeto-externo",
         "separar-comandos-consultas",
-        "validar-isolamento-modulo"
+        "validar-isolamento-modulo",
+        "remover-conteudo-brain",
+        "reparar-referencias-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/tati.webp",
       "previous_profile_sha256": [
@@ -2081,7 +2086,9 @@
         "migrar-banco",
         "mapear-dependencias-codigo",
         "modularizar-funcionalidade",
-        "separar-comandos-consultas"
+        "separar-comandos-consultas",
+        "remover-conteudo-brain",
+        "reparar-referencias-brain"
       ]
     },
     {

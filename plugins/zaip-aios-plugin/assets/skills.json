@@ -1,6 +1,6 @@
 {
   "plugin": "zaip-aios-plugin",
-  "versao": "5.8.0",
+  "versao": "5.8.3",
   "skills": {
     "acompanhar-fluxo-de-caixa": {
       "guia": "skills/acompanhar-fluxo-de-caixa/SKILL.md",
@@ -940,7 +940,7 @@
     "criar-mcp-plugin-openai": {
       "guia": "skills/criar-mcp-plugin-openai/SKILL.md",
       "fonte": "catalog/skills/criar-mcp-plugin-openai/SKILL.md",
-      "sha256": "896bd392f1512c046fe5e3857a78b396f26776b37b5610adf6eac57188cc152f"
+      "sha256": "2b3a838744e7b0edbbb53b6f9c529738f7e183bf0571ced4786f4792f69cd334"
     },
     "criar-mcp-remoto": {
       "guia": "skills/criar-mcp-remoto/SKILL.md",
@@ -1015,7 +1015,7 @@
     "criar-plugin-zaip": {
       "guia": "skills/criar-plugin-zaip/SKILL.md",
       "fonte": "plugin/skills/criar-plugin-zaip/SKILL.md",
-      "sha256": "bae9671649d4a17ca6cc971b2fb7cb71b376bfa9055d07eb3d41b8821847f93f"
+      "sha256": "e147deaf7e6d8e8460b187be767bcb58e13cb81ac46aa0f641309f93d9eb5faa"
     },
     "criar-plugin": {
       "guia": "skills/criar-plugin/SKILL.md",
@@ -1250,7 +1250,7 @@
     "especialista-clara-operacoes": {
       "guia": "skills/especialista-clara-operacoes/SKILL.md",
       "fonte": "catalog/skills/especialista-clara-operacoes/SKILL.md",
-      "sha256": "bb0ce55959cc5c27b0b0e12c589848970408c893e38b80b926c8cae0a6d14d9b"
+      "sha256": "f96ec81afc91d7a8ddd27735aa241ad61f022ecb902311d1268fb6bd215f6b97"
     },
     "especialista-cora-contabil-fiscal": {
       "guia": "skills/especialista-cora-contabil-fiscal/SKILL.md",
@@ -1340,7 +1340,7 @@
     "especialista-leo-plataforma": {
       "guia": "skills/especialista-leo-plataforma/SKILL.md",
       "fonte": "catalog/skills/especialista-leo-plataforma/SKILL.md",
-      "sha256": "526bd48f3ed2dac20c13917fd1a2b43c237af75f7fc2d7d77a9b8fcd28708dab"
+      "sha256": "22dacc82254d703c8d3bfe32e1bd99a1c4fd0d11e915083c3049031c4c4b05ff"
     },
     "especialista-lia-redacao": {
       "guia": "skills/especialista-lia-redacao/SKILL.md",
@@ -1420,7 +1420,7 @@
     "especialista-tati-refatoracao": {
       "guia": "skills/especialista-tati-refatoracao/SKILL.md",
       "fonte": "catalog/skills/especialista-tati-refatoracao/SKILL.md",
-      "sha256": "edc05af0cbc80679ac5b0938e095d2d178a488cd1b7e483e9e7030c0c62e278a"
+      "sha256": "8885b3d92ac76e8e1e1bc09dacb40b8ca1280acedbcf04d1ec5ef8bc62187932"
     },
     "especialista-theo-parcerias": {
       "guia": "skills/especialista-theo-parcerias/SKILL.md",
@@ -2196,6 +2196,16 @@
       "guia": "skills/relatar-indicadores/SKILL.md",
       "fonte": "catalog/skills/relatar-indicadores/SKILL.md",
       "sha256": "66d703aff986a090864af5132d929ef3d7fba70d196ebbe231a2541e0b15f37d"
+    },
+    "remover-conteudo-brain": {
+      "guia": "skills/remover-conteudo-brain/SKILL.md",
+      "fonte": "catalog/skills/remover-conteudo-brain/SKILL.md",
+      "sha256": "39d64315d1c61e1c27838d43026d3b535eeed3b675526657105d4b2cf7b85ac6"
+    },
+    "reparar-referencias-brain": {
+      "guia": "skills/reparar-referencias-brain/SKILL.md",
+      "fonte": "catalog/skills/reparar-referencias-brain/SKILL.md",
+      "sha256": "bd065ae17b118bed2b8cf1aeb7f475c6519e4aff320c6149e334c459ffe2ef79"
     },
     "replanejar-meta-em-risco": {
       "guia": "skills/replanejar-meta-em-risco/SKILL.md",

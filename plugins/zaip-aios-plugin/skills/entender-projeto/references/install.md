@@ -11,7 +11,7 @@ A consulta fica em leitura. Use Python 3.11+ na pasta desta skill e a raiz do pr
 
 ### Escopo e recuperação
 
-A lista fechada é `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `.local/dashboard/` e `.local/zaip-aios/`. O restante de `.local/`, o perfil global, o Git e os demais arquivos ficam fora da troca. A pasta `.local/zaip-aios-backups/ID/anterior/` conserva a estrutura original. A troca tenta reverter falhas. Em caso de interrupção, confira `plano.json`, `anterior/`, `nova/` e a raiz. Pare os escritores. Com autorização de recuperação, guarde a instalação nova em outro destino exclusivo e devolva cada original ao caminho relativo livre. Pare se algum item for ambíguo. Confira a versão e os dados antes de retomar.
+A lista fechada é `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `ZAIP-AIOS Brain.html`, `.local/dashboard/` e `.local/zaip-aios/`. O restante de `.local/`, o perfil global, o Git e os demais arquivos ficam fora da troca. A pasta `.local/zaip-aios-backups/ID/anterior/` conserva a estrutura original. A troca tenta reverter falhas. Em caso de interrupção, confira `plano.json`, `anterior/`, `nova/` e a raiz. Pare os escritores. Com autorização de recuperação, guarde a instalação nova em outro destino exclusivo e devolva cada original ao caminho relativo livre. Pare se algum item for ambíguo. Confira a versão e os dados antes de retomar.
 
 ### Configuração opcional
 
@@ -24,3 +24,10 @@ Com `true`, você escolhe [Fast ou Standard no chat](https://learn.chatgpt.com/d
 Na primeira instalação o perfil é Balanced. Para uma escolha expressa, use `--perfil Economic`, `--perfil Balanced` ou `--perfil Uniform`, e `--preferencias` para escolhas por papel. Uma atualização sem essas opções conserva o perfil. Confira [calibração](../../coordenar-trabalho/references/calibracao.md) e [configuração do projeto](./setup-projeto.md). Para uma proposta do painel, revise raiz, ativação, delegação, perfil e tecnologias com a pessoa. Só após autorização específica use `--atualizar --painel CAMINHO_DO_JSON --aplicar`. A proposta não concede poderes, gastos ou agendamentos.
 
 Para entender a empresa, leia as fontes indicadas pelo mapa. Registre apenas dados autorizados. Consulte o [organograma](../assets/manual/TRIBOS.md), as [alçadas](../assets/guide/decisions.md) e o [guia de manutenção](./conversations.md) quando necessário. Para plugins adicionais, siga [Instalar plugins do projeto](../../instalar-plugins-do-projeto/SKILL.md) só a pedido.
+
+
+### Visualizações offline
+
+Abra `ZAIP-AIOS Dashboard.html` ou `ZAIP-AIOS Brain.html` na raiz. Os visualizadores ficam em `.agents/brain/index.html` e `.agents/mundi/index.html`. Abra o Mundi pelo caminho interno para importar CSV ou XLSX. A planilha fica só na página.
+
+O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização preserva HTMLs personalizados. A instalação limpa arquiva os anteriores no backup da prévia.

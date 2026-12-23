@@ -4,6 +4,8 @@ Para executar uma API não oficial do WhatsApp, avise a cada pedido antes de agi
 
 Consulte só fontes vigentes pertinentes e histórico necessário. Preserve sigilo, mandatos e autorizações externas. Em leitura ou sem registro, não grave.
 
+O histórico do Brain fica nos commits do Git e nas versões autorizadas no GitHub. Não crie pastas `history` ou `archive`. Preserve acervos existentes. Para remoção autorizada, use `remover-conteudo-brain` e `reparar-referencias-brain`. Confira a recuperação e os vínculos antes de excluir. Preserve recibos e dados privados.
+
 Antes de `--iniciar`, trate a investigação, síntese e prévia do ZAIP Brain como leitura. Use `investigar-empresa`. Sem aprovação explícita dos itens, mantenha as propostas no chat, sem abrir registros, fila ou cache. Repasse esse limite à equipe.
 
 Antes de editar trabalho persistente, assuma a task e mantenha a fila aberta. Ela registra seus eventos. Fora dela, antes de concluir resultado durável, use `python -B .agents/tools/conversation.py registrar --tipo T --area A --resumo "…"` e confira o retorno. Use decisao com --aprovado-por, analise com --fonte, entrega com --arquivo se houver ou retomada. Consulte `status` por ID ao retomar.

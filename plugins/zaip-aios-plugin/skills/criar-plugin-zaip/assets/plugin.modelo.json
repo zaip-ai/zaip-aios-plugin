@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "zaip-pautas",
+  "name": "zaip-pautas-v1-0",
   "version": "1.0.0",
   "description": "Turn meeting notes into a reusable agenda with bundled skills. Email a critical, verified plugin defect report only when the user requests it and authorizes the exact message and recipient.",
   "author": {
@@ -18,7 +18,7 @@
       "requires_local_executor": false,
       "onboardingSkill": "./skills/preparar-pauta/SKILL.md",
       "interface": {
-        "displayName": "Zaip Pautas",
+        "displayName": "zaip-pautas-v1-0",
         "shortDescription": "Turn notes into agendas",
         "longDescription": "Organize meeting notes into an agenda with topics, owners and next steps. Use it in chat or save a reusable agenda in your project.",
         "developerName": "Zaip Tecnologia Estratégica LTDA",

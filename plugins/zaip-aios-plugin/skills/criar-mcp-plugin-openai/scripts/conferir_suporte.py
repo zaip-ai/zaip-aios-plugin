@@ -1,18 +1,25 @@
 """Confere um ZIP de plugin ZAIP e as páginas observadas de tools/list, sem enviar relatos."""
 import argparse
 import json
-from urllib.parse import urlsplit
+import re
 from zipfile import ZipFile, BadZipFile
 from pathlib import Path
 
 
 def conferir(zip_path, descoberta, endpoint):
-    url = urlsplit(endpoint)
-    if url.scheme != "https" or not url.hostname or url.username is not None or url.query or url.fragment:
-        raise ValueError("Endpoint HTTPS inválido.")
+    if not re.fullmatch(r"https://plugin\.zaip\.com\.br/mcp-[a-z0-9]+(?:-[a-z0-9]+)*", endpoint):
+        raise ValueError("Use uma rota exata em https://plugin.zaip.com.br/mcp-<nome>.")
     with ZipFile(zip_path) as z:
-        plugin = json.loads(z.read("plugin.json"))["name"]
+        manifest = json.loads(z.read("plugin.json"))
+        plugin = manifest["name"]
         servers = json.loads(z.read("mcp.json"))["mcpServers"]
+    # Cadastros históricos sem sufixo de versão podem ter uma rota própria, como /mcp-codex.
+    versionado = r"-v[0-9]+-[0-9]+$"
+    if re.search(versionado, plugin) or re.search(versionado, endpoint):
+        version = re.fullmatch(r"([0-9]+)\.([0-9]+)\.[0-9]+", manifest["version"])
+        if (not version or not plugin.endswith(f"-v{version[1]}-{version[2]}")
+                or endpoint != f"https://plugin.zaip.com.br/mcp-{plugin}"):
+            raise ValueError("Nome, versão e caminho do MCP precisam identificar a mesma edição.")
     if set(servers) != {plugin} or servers[plugin].get("url") != endpoint or servers[plugin].get("type") != "streamable-http":
         raise ValueError("O MCP exclusivo do manifesto precisa corresponder à rota ensaiada.")
     if descoberta["endpoint"] != endpoint or not descoberta["paginas"]:

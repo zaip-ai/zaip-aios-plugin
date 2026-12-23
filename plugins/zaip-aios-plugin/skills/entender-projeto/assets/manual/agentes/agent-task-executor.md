@@ -36,6 +36,8 @@ Mantém APIs e serviços comuns aos sistemas da empresa. Define com as equipes c
 - Executar uma tarefa pelo Dot ou Codex — `operar-com-dot`
 - Preparar ambiente de desenvolvimento — `preparar-ambiente-dev`
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
+- Remover conteúdo do Brain — `remover-conteudo-brain`
+- Reparar referências do Brain — `reparar-referencias-brain`
 
 ## Plugins da especialidade
 

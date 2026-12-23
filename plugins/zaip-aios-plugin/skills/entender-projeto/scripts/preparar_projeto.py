@@ -368,6 +368,10 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     targets.update(search_targets(agents))
     core = set(targets)
     targets[root / ENTRY] = SHORTCUT
+    frontends = ASSETS / "frontends"
+    targets[root / "ZAIP-AIOS Brain.html"] = (frontends / "brain.html").read_bytes()
+    for name in ('brain/index.html', 'brain/NILEARN-LICENSE.txt', 'brain/THIRD-PARTY-NOTICES.txt', 'brain/build.py', 'brain/brain_index.py', 'brain/change_history.py', 'brain/chronology.py', 'brain/demo_data.py', 'brain/dist/app.js', 'brain/dist/style.css', 'brain/src/assets/favicon.png', 'mundi/index.html', 'mundi/THIRD-PARTY-NOTICES.txt', 'brain/.gitignore', 'brain/historico.py'):
+        targets[agents / name] = (frontends / name).read_bytes()
     # As referências de outras skills ficam lado a lado no projeto instalado.
     index = (ASSETS / "guide/README.md").read_bytes()
     targets[agents / "zaip-aios/guide/README.md"] = re.sub(

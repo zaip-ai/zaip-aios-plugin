@@ -36,6 +36,8 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Executar uma tarefa pelo Dot ou Codex — `operar-com-dot`
 - Preparar ambiente de desenvolvimento — `preparar-ambiente-dev`
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
+- Remover conteúdo do Brain — `remover-conteudo-brain`
+- Reparar referências do Brain — `reparar-referencias-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-task-executor` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

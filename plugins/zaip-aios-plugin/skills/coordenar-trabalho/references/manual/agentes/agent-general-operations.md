@@ -39,6 +39,7 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Organizar o dia de trabalho no Dot ou Codex — `organizar-dia-de-trabalho`
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Resumir tarefas por status e período — `resumir-tarefas`
+- Remover conteúdo do Brain — `remover-conteudo-brain`
 
 ## Plugins da especialidade
 

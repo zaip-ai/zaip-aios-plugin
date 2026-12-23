@@ -1,6 +1,6 @@
-# Catálogo de tarefas da edição 5.8.0
+# Catálogo de tarefas da edição 5.8.3
 
-São 504 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 506 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
 ## Primeiro uso e coordenação · 12
 
@@ -17,7 +17,7 @@ São 504 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Instalar plugins do projeto — `instalar-plugins-do-projeto`
 - Sincronizar Markdown e Word — `sincronizar-documentos`
 
-## Arquitetura de software · 30
+## Arquitetura de software · 32
 
 - Integrar aplicação à infraestrutura compartilhada — `integrar-aplicacao-infra-compartilhada`
 - Instalar a stack em uma VPS — `instalar-stack-1-vps`
@@ -48,6 +48,8 @@ São 504 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Preparar configuração Cloudflare — `preparar-cloudflare`
 - Projetar filas e tarefas assíncronas — `processar-filas`
 - Refatorar ou migrar código existente — `refatorar-projeto`
+- Remover conteúdo do Brain — `remover-conteudo-brain`
+- Reparar referências do Brain — `reparar-referencias-brain`
 - Separar comandos e consultas com CQRS — `separar-comandos-consultas`
 
 ## Stack e convenções de desenvolvimento · 32

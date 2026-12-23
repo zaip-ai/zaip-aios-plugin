@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 504
-INVENTORY_SHA256 = "d2bea9a63e400f484fd8a69f488dc29c46b342efa7cb6e7d40abf9fa6ee8b6ac"
+SKILL_COUNT = 506
+INVENTORY_SHA256 = "2caf50994901f47d7d2f8dcdb5146467ae4928c6cd9d959716d4330e92aff98f"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -51,6 +51,8 @@ ACTIONS = set(ALIASES.values()) - {"web", "celular", "container", "grafana"}
 # Search vocabulary for terms a user may know better than the method's
 # Portuguese label. Results still display the original catalog description.
 SEARCH_TERMS = {
+    "remover-conteudo-brain": "excluir apagar deletar retirar memória contexto decisão cérebro archive history",
+    "reparar-referencias-brain": "corrigir links quebrados dependências índices conexões histórico Git cérebro",
     "refatorar-projeto": "refatore refatoração refaturação repatorar código legado comportamento quebre arquivo linhas contratos dividir função migrar Astro rotas formulários caracterização remova código morto duplicado frontend backend organize reorganize pastas repositórios diferentes",
     "separar-comandos-consultas": "separe leitura escrita CQRS comandos consultas",
     "auditar-arquitetura-projeto": "auditoria revise organização pastas imports apps modules packages dependências circulares acesso dados privados limites linhas",
@@ -386,6 +388,25 @@ def engineering_intent(phrase: str, read_only: bool) -> str | None:
     if (re.search(r"\b(?:crie|criar|implemente|implementar) (?:(?:um|o) )?(?:novo )?modulo\b", phrase)
             and not re.search(r"\b(?:aula|curso|treinamento|formacao|capacitacao)\b", phrase)):
         return "criar-modulo"
+    return None
+
+
+BRAIN_REMOVE = r"\b(?:remov[ae]r?|apag(?:ar|ue|a)|delet[ae]r?|exclu(?:ir|a)|retir[ae]r?)\b"
+BRAIN_VETO = r"\b(?:nao(?: quero| pode)?|sem|nunca) " + BRAIN_REMOVE
+
+
+def brain_intent(text: str) -> str | None:
+    if not re.search(r"\b(?:brain|cerebro|agents (?:history|archive)|memoria da empresa)\b", text):
+        return None
+    if re.search(BRAIN_VETO, text) or re.search(r"\b(?:apos|depois de|ja tentei) " + BRAIN_REMOVE, text):
+        return "reparar-referencias-brain"
+    removal = re.search(BRAIN_REMOVE, text)
+    repair = re.search(r"\b(?:repar\w*|corrij\w*|corrig\w*|ajust\w*|restaur\w*|recuper\w*|quebrad\w*)\b", text)
+    if (repair and (not removal or repair.start() < removal.start())
+            and re.search(r"\b(?:links?|referencias?|dependencias?|indices?|historico|grafo|conexoes|vinculos?)\b", text)):
+        return "reparar-referencias-brain"
+    if removal:
+        return "remover-conteudo-brain"
     return None
 
 
@@ -1016,6 +1037,10 @@ class Catalog:
               and re.search(r"\b(?:leia|ler|analise|interpret\w*|resultados?|vencedor[ae]?s?)\b", phrase)
               and not re.search(r"\b(?:crie|planej\w*|execute|configure|rode|inicie)\b", phrase)):
             matches = ["ler-teste-ab"]
+        elif (brain := brain_intent(phrase)) and brain in self.options:
+            matches = [brain]
+            if re.search(BRAIN_VETO, phrase):
+                blocked = sorted(set(blocked) | {"remover"})
         elif (audit := audit_intent(phrase)) and audit in self.options:
             matches = [audit]
         elif (engineering := engineering_intent(phrase, "gravar" in blocked)):

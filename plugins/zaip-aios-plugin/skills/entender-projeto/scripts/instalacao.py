@@ -10,7 +10,7 @@ import sys
 from dashboard import ENTRY
 from task_queue import BACKLOG, LOCK, atomic, exclusive, local
 
-ITEMS = {"AGENTS.md": False, ".agents": True, ".codex": True, ENTRY: False,
+ITEMS = {"AGENTS.md": False, ".agents": True, ".codex": True, ENTRY: False, "ZAIP-AIOS Brain.html": False,
          ".local/dashboard": True, ".local/zaip-aios": True}
 ARCHIVES = ".local/zaip-aios-backups"
 PRIVATE_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"

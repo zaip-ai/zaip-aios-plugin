@@ -27,6 +27,8 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Preparar um projeto isolado para desenvolvimento externo com IA — `preparar-projeto-externo`
 - Separar comandos e consultas com CQRS — `separar-comandos-consultas`
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
+- Remover conteúdo do Brain — `remover-conteudo-brain`
+- Reparar referências do Brain — `reparar-referencias-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-refactoring-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -1,6 +1,6 @@
 # Rota exclusiva e contrato de suporte
 
-Defina `https://plugin.zaip.com.br/mcp-<identificador>` antes de preparar qualquer ZIP. Confira a combinação de nome, ID, chave e URL nos manifestos e ZIPs anteriores, nos plugins/apps e rascunhos da organização e nas rotas e Workers da zona Cloudflare. Verifique o proprietário do Worker e se há rota mais ampla para o mesmo host. Um 404 ou um endereço que responde não prova disponibilidade no cadastro da OpenAI. Se houver conflito, preserve os valores desejados e siga o [procedimento do portal](portal.md).
+O subdomínio público de suporte dos plugins ZAIP é sempre `plugin.zaip.com.br`. Em uma nova edição versionada, use `<nome-base>-v<maior>-<menor>` como nome técnico e chave MCP. A URL exata é `https://plugin.zaip.com.br/mcp-<nome-técnico>`. Por exemplo, `zaip-pautas-v1-0` usa `https://plugin.zaip.com.br/mcp-zaip-pautas-v1-0`. Altere apenas o nome e o caminho da URL. Não crie subdomínio por versão, registro DNS ou domínio personalizado, mesmo em caso de conflito no portal. Preserve os vínculos de cadastros anteriores. Use uma rota exata na zona existente, sem `custom_domain`. Confira a combinação de nome, ID, chave e URL nos manifestos e ZIPs anteriores, nos plugins/apps e rascunhos da organização e nas rotas e Workers da zona Cloudflare. Verifique o proprietário do Worker e se há rota mais ampla para o mesmo host. Um 404 ou um endereço que responde não prova disponibilidade no cadastro da OpenAI. Se houver conflito, preserve os valores desejados e siga o [procedimento do portal](portal.md).
 
 No `mcp.json`, use o seguinte formato, substituindo os dois valores de Pautas pelos definitivos. O servidor de suporte compartilhado fica atrás do Worker. O endereço externo identifica um único plugin.
 
@@ -8,9 +8,9 @@ No `mcp.json`, use o seguinte formato, substituindo os dois valores de Pautas pe
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
-    "zaip-pautas": {
+    "zaip-pautas-v1-0": {
       "type": "streamable-http",
-      "url": "https://plugin.zaip.com.br/mcp-pautas"
+      "url": "https://plugin.zaip.com.br/mcp-zaip-pautas-v1-0"
     }
   }
 }

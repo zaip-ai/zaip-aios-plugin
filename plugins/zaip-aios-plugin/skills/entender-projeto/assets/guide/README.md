@@ -6,6 +6,8 @@
 
 Abra apenas o guia da sua dúvida.
 
+Para excluir uma memória ou corrigir links, consulte [Histórico do Brain](workflow.md#histórico-do-brain). O Git guarda as revisões e o GitHub reúne as versões publicadas.
+
 | Quero… | Consultar |
 | --- | --- |
 | Saber quando basta uma resposta e quando criar uma tarefa | [Fluxo de trabalho](workflow.md) |

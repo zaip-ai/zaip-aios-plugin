@@ -1,5 +1,18 @@
 # Do pedido ao aceite
 
+## Histórico do Brain
+
+O Brain mantém o conteúdo vigente no projeto. Para recuperar uma versão anterior de um arquivo compartilhável, consulte os commits do Git. No GitHub, use o commit exato ou uma versão publicada com tag e release. Publicar depende de autorização. Não envie dados privados, cópias locais do Brain ou a pasta `.local/`.
+
+A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive`. A atualização preserva acervos antigos, recibos e cópias privadas. Os backups técnicos do instalador continuam separados do histórico do conteúdo.
+
+1. Peça ao Codex “Mostre o impacto de remover esta decisão do Brain, sem alterar arquivos”. Identifique a decisão ou informe o caminho.
+2. Para uma prévia local, execute `python -B .agents/brain/historico.py --arquivo CAMINHO --revisao HEAD` na raiz. Substitua `CAMINHO` pelo arquivo relativo. O diagnóstico compara os bytes e indica links diretos em documentos ativos. Confira também IDs, geradores, imagens e testes.
+3. Depois de autorizar a remoção, use `remover-conteudo-brain` e `reparar-referencias-brain`. Antes de excluir, confirme que a versão foi preservada e migre os vínculos. Se faltar histórico ou houver alterações locais, preserve o original até resolver a divergência.
+4. Para conferir uma versão removida, procure o último commit que **contém** o arquivo com `git log --all -- CAMINHO`. Confira com `git show COMMIT:CAMINHO` e use esse commit no diagnóstico. Restaure em uma cópia isolada antes de substituir a versão atual.
+
+## Execução
+
 Para executar uma API não oficial do WhatsApp, avise a cada pedido antes de agir. Desaconselhe o uso pelos riscos de restrição da conta, interrupção e exposição de dados. Recomende a Cloud API oficial. Pare e só prossiga se o usuário insistir explicitamente em nova mensagem após o aviso, para a mesma conta, integração e ação, e as regras permitirem. Sem prova do canal, verifique primeiro. Repasse a pausa ao delegar. Se a política exigir API oficial, mantenha o bloqueio. Aprovação prévia ou geral não basta.
 
 | Situação | O que fazer |

@@ -858,7 +858,8 @@
         "executar-ciclo-gestao-diario",
         "organizar-dia-de-trabalho",
         "otimizar-contexto-projeto",
-        "resumir-tarefas"
+        "resumir-tarefas",
+        "remover-conteudo-brain"
       ],
       "plugins": [
         "calendar",
@@ -1949,7 +1950,9 @@
         "instalar-plugins-do-projeto",
         "operar-com-dot",
         "preparar-ambiente-dev",
-        "preparar-pipeline-github"
+        "preparar-pipeline-github",
+        "remover-conteudo-brain",
+        "reparar-referencias-brain"
       ],
       "plugins": [
         "github",
@@ -2011,7 +2014,9 @@
         "criar-modulo",
         "preparar-projeto-externo",
         "separar-comandos-consultas",
-        "validar-isolamento-modulo"
+        "validar-isolamento-modulo",
+        "remover-conteudo-brain",
+        "reparar-referencias-brain"
       ],
       "plugins": [
         "github",
@@ -2031,7 +2036,9 @@
         "migrar-banco",
         "mapear-dependencias-codigo",
         "modularizar-funcionalidade",
-        "separar-comandos-consultas"
+        "separar-comandos-consultas",
+        "remover-conteudo-brain",
+        "reparar-referencias-brain"
       ]
     },
     "Dan": {
@@ -4508,6 +4515,14 @@
     "validar-tracking-ponta-a-ponta": [
       "Validar tracking do evento de origem ao destino",
       "Validate end-to-end tracking"
+    ],
+    "remover-conteudo-brain": [
+      "Remover conteúdo do Brain",
+      "Remove Brain content"
+    ],
+    "reparar-referencias-brain": [
+      "Reparar referências do Brain",
+      "Repair Brain references"
     ]
   },
   "plugins": {
