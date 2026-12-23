@@ -2,7 +2,7 @@
 
 O ZAIP-AIOS reúne **517 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.9.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.0)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.9.1](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.1)
 
 ## Instalar no Codex
 
@@ -17,7 +17,7 @@ codex plugin marketplace add https://github.com/zaip-ai/zaip-aios-plugin --ref m
 codex plugin add zaip-aios-plugin@zaip-aios
 ```
 
-Abra uma nova conversa para carregar o ZAIP-AIOS v5.9.0.
+Abra uma nova conversa para carregar o ZAIP-AIOS v5.9.1.
 
 No Windows, se o Git exibir `Filename too long`, confira se `CODEX_HOME` aponta para uma pasta muito profunda. Prefira um caminho curto para uma instalação nova. Se já usa o Codex, preserve a pasta de configuração existente.
 
@@ -100,7 +100,13 @@ Para mudar a velocidade na conversa, peça **“Ative o Fast”** ou **“Desati
 
 Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mode-via-chat` estiver como `false`, você ainda pode pedir para desligar o Fast. Para permitir a ativação pelo chat, execute `python -B .agents/tools/zaip.py project_config permitir-fast` na raiz do projeto atualizado e reabra o projeto.
 
-## Novidades da versão 5.9.0
+## Brain mais compacto na v5.9.1
+
+Em **Jornadas**, a tela inicial mostra “Visão geral” uma única vez, no seletor. O cabeçalho começa a 8 px do topo. Ao abrir uma jornada, você continua vendo o caminho para voltar. Se houver correções locais, o botão de exportação aparece ao lado do seletor.
+
+Depois de [atualizar o plugin no Codex](https://github.com/zaip-ai/zaip-aios-plugin#atualizar-uma-instalação-existente), atualize o projeto e reabra `ZAIP-AIOS Brain.html`. Se você já gerou um Brain com os dados do projeto, a atualização preserva esse HTML. Para aplicar o novo visual a ele, regenere a visualização local com `python -B .agents/brain/build.py --local` na raiz do projeto. O HTML gerado contém dados do projeto e deve permanecer privado.
+
+### Outros recursos da v5.9
 
 - Peça uma entrega ao CEO ou diretamente a um dos cinco diretores. A busca encontra as 517 skills pelo identificador, mesmo quando o pedido começa com outro agente.
 - Navegue pelas jornadas e subjornadas do Brain. Os vínculos secundários conectam entregas sem duplicar a contagem de tarefas.
@@ -109,32 +115,30 @@ Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mod
 
 [Assistir à demonstração da v5.9.0](https://nvgopgvpruacxzllftsq.supabase.co/storage/v1/object/public/publico/zaip-aios/5.9.0/demonstracao.mp4)
 
-A edição do Codex mantém o ZIP assinado da homologação. A menção a “candidata local” no guia interno descreve a etapa em que o arquivo foi gerado. A versão publicada é a **5.9.0**.
-
 ## Qual ZIP baixar
 
-| Uso | Arquivo da v5.9.0 | Nome do pacote e chave MCP |
+| Uso | Arquivo da v5.9.1 | Nome do pacote e chave MCP |
 | --- | --- | --- |
-| Instalar no Codex | [`zaip-aios-5.9.0-codex.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.0/zaip-aios-5.9.0-codex.zip) | `zaip-aios-plugin` |
-| Atualizar a ficha inicial ZAIP-AIOS da OpenAI, publicada como 3.5.1 | [`zaip-aios-plugin-mcp-5.9.0.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.0/zaip-aios-plugin-mcp-5.9.0.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [`zaip-aios-5.9.1-codex.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.1/zaip-aios-5.9.1-codex.zip) | `zaip-aios-plugin` |
+| Atualizar a ficha inicial ZAIP-AIOS da OpenAI, publicada como 3.5.1 | [`zaip-aios-plugin-mcp-5.9.1.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.1/zaip-aios-plugin-mcp-5.9.1.zip) | `zaip-aios-plugin-mcp` |
 
 A edição da ficha inicial preserva o nome público **ZAIP-AIOS**, o endereço `https://plugin.zaip.com.br/mcp-codex` e a conexão sem autenticação. Antes de reenviar o rascunho, confira **Package name**, **MCP key** e **MCP URL** na ficha. O envio para revisão na OpenAI é uma etapa separada.
 
 ## Conferir os pacotes
 
-Os dois ZIPs e suas assinaturas estão na [release 5.9.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.0). O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
+Os dois ZIPs e suas assinaturas estão na [release 5.9.1](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.1). O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
-| Codex | `2c8f07151c744fb1a2ffb98c25c4c0871692a9cb87610b991f410914e995e706` |
-| OpenAI, ficha inicial | `f56da52f2f1f97cbb7fe26e8415ba09d0757b5777152fe03f6fef15c8d396d35` |
+| Codex | `8fa1c9ea6a60abbe8b7060933d66071acd8a7b657a582e8301a0f21b02af4125` |
+| OpenAI, ficha inicial | `46bd5d0771213b3821a16c9c921cdd0b56a5f50528cd5e834c2128f8a51dbf1f` |
 
 Para conferir as assinaturas, use Python 3.11+ e OpenSSH. Confirme por um canal de confiança a impressão digital Ed25519 `SHA256:XlPnXbYzPHc0TAsKa5q1W/FDK1/aaTgpLjPMwFFdQzs` da [chave pública](tools/release.allowed_signers). Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois arquivos `.sig` na mesma pasta, preservando os nomes originais. Na raiz de uma cópia deste repositório, substitua `CAMINHO` pela pasta dos anexos e execute o [verificador](tools/release_integrity.py).
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.9.0-codex.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.9.1-codex.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-5.9.0.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-5.9.1.zip"
 ```

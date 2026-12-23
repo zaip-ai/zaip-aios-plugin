@@ -20,7 +20,7 @@ from task_queue import local, paths
 from velocidade import check_speed
 from identidades import check_duplicates
 
-VERSION = "5.9.0"
+VERSION = "5.9.1"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",

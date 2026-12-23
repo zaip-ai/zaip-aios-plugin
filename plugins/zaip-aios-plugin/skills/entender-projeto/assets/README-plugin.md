@@ -4,7 +4,7 @@ O **ZAIP-AIOS** é um sistema operacional de agentes de IA para planejar e execu
 
 ## Novidades da v5.9
 
-**A versão 5.9.0 é uma candidata local em homologação.** A distribuição anterior é a 5.8.4. Confira a versão em `plugin.json` antes de instalar.
+Na [versão 5.9.1 para Codex](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.1), a tela de Jornadas do Brain mostra um único seletor na visão geral e aproveita melhor a altura da tela.
 
 - **Pedido aberto ou dirigido.** Peça “Compare as campanhas de Meta Ads das últimas duas semanas” ou “Ana, compare as campanhas de Meta Ads das últimas duas semanas”. No modo Executive, Dave coordena o primeiro pedido. No segundo, Ana recebe a demanda diretamente. A busca também funciona pelo nome da skill, sem precisar saber quem é o titular.
 - **Contexto sob demanda.** Uma dúvida simples fica no chat. O projeto mantém as fontes vigentes compartilháveis em `.agents/context/`. Consulte memórias para uma retomada solicitada, um ID ou um histórico específico. As versões anteriores ficam no Git e chegam ao GitHub após publicação autorizada.
@@ -50,12 +50,12 @@ A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive
 
 ### Instalação e busca
 
-Para homologar a candidata, escolha o pacote conforme o destino em `dist/5.9.0/`. A tabela mostra os endereços declarados pelos manifestos. Confira a conexão antes de distribuir.
+Para conferir a versão 5.9.1, escolha o pacote conforme o destino em `dist/5.9.1/`. A tabela mostra os endereços declarados pelos manifestos. Confira a conexão antes de distribuir.
 
 | Destino | Arquivo | Identificador e chave MCP | Endereço do suporte |
 | --- | --- | --- | --- |
 | Portal, edição versionada | `ZAIP-AIOS v5.9.zip` | `zaip-aios-v5-9` | `https://plugin.zaip.com.br/mcp-zaip-aios-v5-9` |
-| Portal, cadastro original | `ZAIP-AIOS v5.9 - cadastro original.zip` | `zaip-aios-plugin` | `https://plugin.zaip.com.br/mcp-zaip-aios-plugin` |
+| Portal, cadastro inicial ZAIP-AIOS (3.5.1) | `ZAIP-AIOS v5.9 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
 | Codex CLI, marketplace local | `ZAIP-AIOS v5.9 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
 
 Preserve cada cadastro e sua rota. A versão do novo cadastro muda o nome e o caminho no domínio compartilhado. Consulte o [roteiro de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md). Novos projetos permitem escolher Fast pelo chat do Codex. A instalação preserva a velocidade atual.
@@ -98,7 +98,7 @@ Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas
 
 ## Comece pelo projeto aberto no Codex
 
-Para testar a candidata no Codex CLI, use `dist/5.9.0/ZAIP-AIOS v5.9 - Codex CLI.zip` em um perfil isolado. Para usar uma versão publicada, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, confira a versão e escolha o arquivo com o sufixo **Codex.CLI.zip**. Os arquivos **Source code** contêm o código do repositório.
+Para testar a versão 5.9.1 no Codex CLI, use `dist/5.9.1/ZAIP-AIOS v5.9 - Codex CLI.zip` em um perfil isolado. Para usar uma versão publicada, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, confira a versão e escolha o arquivo com o sufixo **Codex.CLI.zip**. Os arquivos **Source code** contêm o código do repositório.
 
 Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar decisões e retomar o trabalho em outras conversas, abra a pasta do projeto no Codex e siga os passos abaixo.
 
@@ -112,7 +112,7 @@ Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar d
 
 **Pode personalizar os arquivos do projeto.** Edite os `README.md` e guarde decisões e fontes em `.agents/context/` e `.agents/memories/`. A atualização preserva esses textos. O check-up verifica as pastas e a integridade dos arquivos técnicos. Personalizar o conteúdo mantém a nota da instalação.
 
-**Já usa o ZAIP-AIOS?** Para ensaiar a atualização da 5.8.4, preserve uma cópia privada do projeto e das configurações do cliente. Carregue a candidata em ambiente isolado, abra a cópia e peça **“Atualize o ZAIP-AIOS neste projeto e confira a instalação.”** O instalador verifica os arquivos gerenciados e aponta conflitos. As preferências de orquestração, perfil, velocidade, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
+**Já usa o ZAIP-AIOS?** Para ensaiar a atualização da 5.9.0, preserve uma cópia privada do projeto e das configurações do cliente. Carregue a versão 5.9.1 em ambiente isolado, abra a cópia e peça **“Atualize o ZAIP-AIOS neste projeto e confira a instalação.”** O instalador verifica os arquivos gerenciados e aponta conflitos. As preferências de orquestração, perfil, velocidade, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
 
 [Guia de instalação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#check-up-de-instalação) · [Configuração do projeto](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#velocidade-e-orquestração) · [Política de privacidade do ZAIP-AIOS](https://zaip.com.br/zaip-aios/privacidade/)
 
@@ -819,16 +819,16 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 ## Preparar o ZIP de envio
 
-No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md). O comando `preparar-v590` monta os três pacotes locais em `dist/5.9.0/`. Preserve a distribuição anterior. Se alterar o frontend, recompile-o antes de montar os ZIPs, conforme o [roteiro de homologação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/homologacao-v5.9.md).
+No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md). O comando `preparar-v590` monta os três pacotes locais em `dist/5.9.1/`. Preserve a distribuição anterior. Se alterar o frontend, recompile-o antes de montar os ZIPs, conforme o [roteiro de homologação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/homologacao-v5.9.md).
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r tests/requirements54.txt
 .\.venv\Scripts\python.exe tools/pacote.py inventario
 .\.venv\Scripts\python.exe tools/pacote.py preparar-v590
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.0/ZAIP-AIOS v5.9.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.0/ZAIP-AIOS v5.9 - cadastro original.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.0/ZAIP-AIOS v5.9 - Codex CLI.zip" --codex --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.1/ZAIP-AIOS v5.9.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.1/ZAIP-AIOS v5.9 - cadastro original.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.1/ZAIP-AIOS v5.9 - Codex CLI.zip" --codex --offline
 .\.venv\Scripts\python.exe -B -m unittest tests.test_upgrade590 tests.test_cli_orquestracao59 tests.test_atribuicoes590
 ```
 

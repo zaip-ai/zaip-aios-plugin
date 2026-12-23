@@ -29,7 +29,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "aebe89cd60c6963f10c6af008ded7c8d48941271284056dceb360247b8211a3e":
+    if sha256(raw).hexdigest() != "6aa493f7779d0a4a4ce81e6c79a82c25deb2d14ce72455ddabccece0c3bba9bf":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
