@@ -9,7 +9,7 @@ from brain_index import normalize_text, queue_receipt, regular
 
 INDEX = Path("memories/journeys/index.json")
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}")
-KINDS = {"decision", "delivery", "correction", "release", "documentation", "rule"}
+KINDS = {"decision", "delivery", "correction", "release", "documentation"}
 
 
 def text(value):
@@ -67,6 +67,8 @@ def load(source):
             or not isinstance(data.get("company"), str) or not isinstance(data.get("links"), dict)
             or not all(isinstance(data.get(k), list) for k in ("journeys", "events", "history"))):
         raise ValueError("Índice de jornadas incompatível. Confira a versão e o projeto.")
+    # A revisão continua sendo a do arquivo inteiro, inclusive dos marcos legados.
+    data["events"] = [e for e in data["events"] if e.get("kind") not in ("rule", "update")]
     return data, sha256(raw).hexdigest()
 
 
@@ -77,7 +79,7 @@ def demo_index(contents):
     branches = [("Inscrição e vagas", "Comunicação e materiais"),
                 ("Retirada e devolução", "Manutenção do acervo"),
                 ("Agenda e temas", "Divulgação e participação")]
-    for n, (project, name, objective) in enumerate(PROJECTS):
+    for n, (_, name, objective) in enumerate(PROJECTS):
         keys = [f"DEMO-{n * 5 + j + 1:03d}" for j in range(5)]
         tasks = [json.loads(contents[f"memories/tasks/{key}.json"]) for key in keys]
         main = f"J-{n + 1}"
@@ -94,9 +96,6 @@ def demo_index(contents):
             index["links"][key] = dict(journey=None if status == "independent" else main,
                                        subjourney=None if status == "independent" else branch, status=status,
                                        secondary=[], reason="Vínculo ilustrativo da Oficina Aurora.")
-        index["events"].append(dict(id=f"REG-{n + 1}", journey=main, subjourney=f"{main}-1",
-                                    kind="rule", title=tasks[0]["criterios"][0],
-                                    source=f".agents/context/technology/{project}.md", date=tasks[0]["criada_em"]))
     return index
 
 

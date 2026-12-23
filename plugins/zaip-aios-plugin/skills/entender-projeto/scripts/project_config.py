@@ -9,7 +9,8 @@ MODOS = ("Balanced", "Economic", "Uniform")
 
 
 def inicial(perfil="Balanced", preferencias=None):
-    return {"versao": 1, "ativo": True, "delegar": True, "perfil": perfil, "allow_fast": True, "orchestration": "Executive",
+    from velocidade import DEFAULT_ALLOW_FAST
+    return {"versao": 1, "ativo": True, "delegar": True, "perfil": perfil, "allow_fast": DEFAULT_ALLOW_FAST, "orchestration": "Executive",
             "preferencias": {} if preferencias is None else preferencias}
 
 
@@ -121,13 +122,8 @@ if __name__ == "__main__":
     try:
         root = args.projeto.resolve()
         if args.acao in ("fast-on", "fast-off"):
-            from velocidade import KEY
-            cfg = consultar(root)
-            allowed = cfg["ativo"] and cfg["allow_fast"]
-            if args.acao == "fast-on" and not allowed:
-                raise ValueError("Fast bloqueado pelo projeto. A permissão não foi alterada.")
-            result = {KEY: allowed, "destino": "chat_raiz", "aplicado": False,
-                      "velocidade_solicitada": "fast" if args.acao == "fast-on" else "standard"}
+            from velocidade import speed_request
+            result = speed_request(root, consultar(root), args.acao)
         else:
             result = external(configurar(root, args.acao))
         print(json.dumps(result, ensure_ascii=True))

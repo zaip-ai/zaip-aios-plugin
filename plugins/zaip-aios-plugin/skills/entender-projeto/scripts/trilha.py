@@ -19,6 +19,26 @@ TRACKS = {
 }
 PREVIEW = {"gravar", "commit", "remover", "implementar", "abrir-tarefa", "executar"}
 EXTERNAL = {"publicar", "push", "abrir-pr", "ativar", "enviar", "cobrar"}
+SUMMARY_LIMIT = 512
+SECTORS = ("Tech", "Finance", "Growth", "Produto", "Ops", "Geral")
+DELIVERY_LABELS = {
+    "checar-pixel-meta": "Auditar instalação, disparos e valores do Pixel Meta",
+    "medir-conversoes-meta": "Conferir ou implementar deduplicação Meta do mesmo pedido entre Pixel do navegador e API do servidor",
+    "processar-filas": "Implementar filas, consumidores, retentativas e fila de falhas",
+}
+DELIVERY_ALIASES = {
+    "checar-pixel-meta": ("Checar Pixel do Facebook e Conversions API",
+                          "Auditar Pixel Meta, valores e eventos duplicados"),
+    "medir-conversoes-meta": ("Conferir Pixel e Conversions API",
+                              "Implementar contrato de conversões Meta entre navegador e servidor"),
+}
+
+
+def context_budget(track, *, confirmed=False, read=False):
+    """Limites desta consulta, não uma estimativa de tokens ou permissão de acesso."""
+    active = track != "conversa"
+    return dict(buscas=int(active and not confirmed), guias=int(active and read),
+                memorias_automaticas=0, resumo_caracteres=SUMMARY_LIMIT if active else 0)
 
 
 # Só o pedido ativo participa da classificação. O destinatário real continua
@@ -30,15 +50,22 @@ PLAN = r"(?:so|apenas|somente) (?:quero |preciso de |monte |mostre |faca )?(?:o 
 DOCUMENT = (r"(?:(?:cri(?:e|ar)|escreva|escrever|redija|redigir|monte|prepare|"
             r"elabore|gere|revise|atualiz(?:e|ar)|aprove|aprovo) )?(?:(?:o|a|um|uma|novo|nova) )*")
 ANALYSIS = (r"analis(?:e|ar)|avali(?:e|ar)|revis(?:e|ar)|compar(?:e|ar)|investig(?:ue|ar)|"
-            r"audit(?:e|ar)|simul(?:e|ar)|diagnosti(?:que|car)|apur(?:e|ar)|calcul(?:e|ar)|"
+            r"audit(?:e|ar)|simul(?:e|ar)|diagnosti(?:que|car)|apur(?:e|ar)|(?:re)?calcul(?:e|em|ar)|"
+            r"descont(?:e|em|ar)|abat(?:a|am|er)|deduz(?:a|am|ir)|subtrai(?:a|am|r)|"
+            r"(?:confirm|recuper|reavali|reestim|reconcili)(?:e|em|ar)|revej(?:a|am)|rever|"
             r"verifi(?:que|car)|confira|conferir|consult(?:e|ar)|identifi(?:que|car)|"
-            r"meca|medir|estim(?:e|ar)|reconcilie|concilie|levante|resuma|liste|"
+            r"meca|medir|estim(?:e|ar)|reconcilie|concilie|levante|resum(?:a|ir)|liste|"
             r"separ(?:e|ar)|bat(?:a|er)|sinteti(?:ze|zar)|orden(?:e|ar)|cruz(?:e|ar)|"
             r"acompanhe|acompanhar|assist(?:a|ir)|ou(?:ca|ve|vir)|ve|veja|ver|olhe|"
             r"encontr(?:e|ar)|proponha|propor|projet(?:e|ar)|agrup(?:e|ar)|"
             r"interpret(?:e|ar)|diga|dizer|leia|ler|reuna|confront(?:e|ar)|mostre|apont(?:e|ar)|destaque|reconstrua|"
             r"revisite|detalhe|recolha|mensure|quantifique|rastreie|observe|relacione|"
             r"conte|explore|valide|consolide|isole|examine|procure|"
+            r"(?:ach|orient|localiz|monitor|pesquis|aconselh|recomend)(?:e|em|ar)|"
+            r"(?:mape|pontu|cot|inspecion|levant|contabiliz|dimension)(?:e|ar)|catalogue|catalogar|checar|"
+            r"(?:de|dar|atribua|atribuir) (?:uma? |a |o )?(?:nota|parecer|diagnostico|avaliacao|pontuacao)|"
+            r"trac(?:e|ar)|prioriz(?:e|ar) riscos|"
+            r"devolv(?:a|am|er)|retorn(?:e|em|ar)|mostr(?:em|ar)|rastrear|trazer|"
             r"repita|repetir|classifi(?:que|car)|cheque|vejam|pegue|pega|pegar|busque|buscar|descubra|descobrir|da uma olhada")
 TASK = (r"acrescent(?:e|ar)|adicion(?:e|ar)|deix(?:e|ar) pront[oa]s?|ajust(?:e|ar)|implement(?:e|ar)|cri(?:e|ar)|atualiz(?:e|ar)|alter(?:e|ar)|"
         r"corrija|corrigir|publi(?:que|car)|ger(?:e|ar)|execut(?:e|ar)|test(?:e|ar)|"
@@ -55,7 +82,13 @@ TASK = (r"acrescent(?:e|ar)|adicion(?:e|ar)|deix(?:e|ar) pront[oa]s?|ajust(?:e|a
         r"consert(?:e|ar)|incorpor(?:e|ar)|feche|fechar|junte|juntar|passa|registre|registrar|reorganiz(?:e|ar)|passe|"
         r"deixe|deixar|mude|mudar|divida|dividir|selecione|centralize|atue|remova|retire|bloqueie|revogue|"
         r"torne|conduza|esboce|descreva|entregue|substitua|envie|"
-        r"rascunhe|unifique|reformule|agende|reagende|aplique|"
+        r"rascunhe|unifique|reformule|agende|reagende|aplique|traduz(?:a|ir)|"
+        r"(?:habilit|desabilit|ativ|desativ|liber|encaix|encaminh|remanej|reposicion)(?:e|em|ar)|"
+        r"(?:vincul|desvincul|associ|sincroniz|cadastr|provision|implant|automatiz)(?:e|em|ar)|"
+        r"(?:providenci|viabiliz|redirecion|agend|materializ)(?:e|em|ar)|"
+        r"(?:encerr|finaliz|deslig|descontinu|empacot|compact|condens)(?:e|em|ar)|"
+        r"interromp(?:a|am|er)|enxug(?:ue|uem|ar)|simplifi(?:que|quem|car)|encurt(?:e|em|ar)|"
+        r"acess(?:e|em|ar)|entr(?:e|em|ar) (?:n[oa]s?|pel[oa]s?|via|com|em)|"
         r"delegue|delegar|priorize|priorizar|reestruture|reestruturar|determine|determinar")
 
 # A composição inclui os verbos dos métodos desta edição. Nenhum índice é
@@ -63,29 +96,134 @@ TASK = (r"acrescent(?:e|ar)|adicion(?:e|ar)|deix(?:e|ar) pront[oa]s?|ajust(?:e|a
 METHOD_VERBS = ('acompanhar', 'acompanhe', 'acompanhem', 'adaptar', 'adapte', 'adaptem', 'analisar', 'analise', 'analisem', 'aplicar', 'aplique', 'apliquem', 'apoiar', 'apoie', 'apoiem', 'apurar', 'apure', 'apurem', 'ativar', 'ative', 'ativem', 'atualizar', 'atualize', 'atualizem', 'auditar', 'audite', 'auditem', 'avaliar', 'avalie', 'avaliem', 'calcular', 'calcule', 'calculem', 'checar', 'cheque', 'chequem', 'comparar', 'compare', 'comparem', 'conciliar', 'concilie', 'conciliem', 'conectar', 'conecte', 'conectem', 'configurar', 'configure', 'configurem', 'confirmar', 'confirme', 'confirmem', 'consolidar', 'consolide', 'consolidem', 'consultar', 'consulte', 'consultem', 'controlar', 'controle', 'controlem', 'coordenar', 'coordene', 'coordenem', 'criar', 'crie', 'criem', 'cruzar', 'cruze', 'cruzem', 'defina', 'definam', 'definir', 'desdobrar', 'desdobre', 'desdobrem', 'desenhar', 'desenhe', 'desenhem', 'detectar', 'detecte', 'detectem', 'diagnosticar', 'diagnostique', 'diagnostiquem', 'diagramar', 'diagrame', 'diagramem', 'distribua', 'distribuam', 'distribuir', 'documentar', 'documente', 'documentem', 'editar', 'edite', 'editem', 'elaborar', 'elabore', 'elaborem', 'encontrar', 'encontre', 'encontrem', 'ensaiar', 'ensaie', 'ensaiem', 'escalar', 'escale', 'escalem', 'especificar', 'especifique', 'especifiquem', 'estimar', 'estime', 'estimem', 'estruturar', 'estruture', 'estruturem', 'executar', 'execute', 'executem', 'extraia', 'extraiam', 'extrair', 'gerar', 'gere', 'gerem', 'gerenciar', 'gerencie', 'gerenciem', 'identificar', 'identifique', 'identifiquem', 'implementar', 'implemente', 'implementem', 'iniciar', 'inicie', 'iniciem', 'instalar', 'instale', 'instalem', 'instrumentar', 'instrumente', 'instrumentem', 'integrar', 'integre', 'integrem', 'investigar', 'investigue', 'investiguem', 'isolar', 'isole', 'isolem', 'liberar', 'libere', 'liberem', 'localizar', 'localize', 'localizem', 'mapear', 'mapee', 'mapeem', 'melhorar', 'melhore', 'melhorem', 'mensurar', 'mensure', 'mensurem', 'migrar', 'migre', 'migrem', 'modelar', 'modele', 'modelem', 'modularizar', 'modularize', 'modularizem', 'monitorar', 'monitore', 'monitorem', 'montar', 'monte', 'montem', 'operar', 'opere', 'operem', 'organizar', 'organize', 'organizem', 'otimizar', 'otimize', 'otimizem', 'pausar', 'pause', 'pausem', 'personalizar', 'personalize', 'personalizem', 'pesquisar', 'pesquise', 'pesquisem', 'planejar', 'planeje', 'planejem', 'preparar', 'prepare', 'preparem', 'priorizar', 'priorize', 'priorizem', 'processar', 'processe', 'processem', 'projetar', 'projete', 'projetem', 'publicar', 'publique', 'publiquem', 'qualificar', 'qualifique', 'qualifiquem', 'reconciliar', 'reconcilie', 'reconciliem', 'recuperar', 'recupere', 'recuperem', 'redesenhar', 'redesenhe', 'redesenhem', 'refatorar', 'refatore', 'refatorem', 'relatar', 'relate', 'relatem', 'reparar', 'repare', 'reparem', 'replanejar', 'replaneje', 'replanejem', 'reportar', 'reporte', 'reportem', 'revisar', 'revise', 'revisem', 'revogar', 'revogue', 'revoguem', 'segmentar', 'segmente', 'segmentem', 'separar', 'separe', 'separem', 'sincronizar', 'sincronize', 'sincronizem', 'sintetizar', 'sintetize', 'sintetizem', 'testar', 'teste', 'testem', 'transformar', 'transforme', 'transformem', 'triar', 'trie', 'triem', 'validar', 'valide', 'validem')
 
 
+# Processar material já fornecido no chat dispensa consulta ao catálogo.
+# Só a instrução anterior ao material determina se há um destino externo.
+TEXT_ACTION = re.compile(
+    r"^(?:resum(?:a|ir|e)|sinteti(?:ze|zar)|traduz(?:a|ir)|reescrev(?:a|er)|"
+    r"reformul(?:e|ar)|simplifi(?:que|car)|encurt(?:e|ar)|enxug(?:ue|ar)|condens(?:e|ar)|corrija|corrigir|"
+    r"parafraseie|revise|reveja|rever|melhore|explique|(?:faca|fazer|monte|gere|quero|preciso de) "
+    r"(?:um |uma |o |a )?(?:resumo|sintese|traducao|parafrase|correcao))\b")
+TEXT_OBJECT = re.compile(
+    r"\b(?:textos?|frases?|trechos?|paragrafos?|mensagem|mensagens|sentencas?|palavras?|"
+    r"enunciado|conteudo|ortografia|gramatica|pontuacao)\b")
+REMOTE_OR_ACTION = re.compile(
+    r"\b(?:arquivos?|anexos?|pdf|docx?|planilha|link|url|site|pagina|repositorio|codigo|"
+    r"banco de dados|memorias?|historico|relatorio|contrato|documento|projeto|crm|"
+    r"producao|homologacao|sistema|aplicacao|campanha|landing page|posts?|cliente|"
+    r"task|tarefa|ticket|suporte|gmail|whatsapp|drive|github|instagram|linkedin|"
+    r"consulte|consultar|busque|buscar|salve|salvar|grave|gravar|envie|enviar|publique|"
+    r"publicar|atualize|atualizar|registre|registrar|aplique|aplicar|delegue)\b")
+POLITE_REQUEST = (r"(?:(?:voce |voces )?(?:consegue|conseguem|conseguiria|poderia|poderiam|pode|podem)|"
+                  r"da (?:para|pra)|tem como) ")
+
+
+def self_contained(request):
+    """Reconheça transformações do próprio chat, mantendo tarefas com efeito fora dele."""
+    head = request
+    prefix = re.match(r"^\s*(@?\w+)\s*[:,]\s+", request)
+    if prefix and not TEXT_ACTION.fullmatch(normalize(prefix[1])):
+        head = request[prefix.end():]
+    parts = re.split(r'[:\n“«"]', head.strip(), maxsplit=1)
+    text = normalize(parts[0])
+    text = re.sub(rf"^(?:por favor |so |apenas |me |{POLITE_REQUEST}|"
+                  r"quero que |preciso que )+", "", text)
+    if re.fullmatch(r"(?:oi |ola )?(?:como (?:voce )?esta|tudo bem|como vai|quem e voce)", text):
+        return True
+    if re.match(r"^(?:diga|dizer|conte|contar|explique|explicar|oriente|orientar) (?:me )?(?:sobre )?"
+                r"(?:o que (?:e|significa)|a diferenca entre|como funciona)\b", text):
+        return True
+    if re.match(r"^(?:voce acha|na sua opiniao|qual (?:e )?a melhor forma de)\b", text):
+        return True
+    if "?" in head and re.match(r"^[a-z]+(?:ar|er|ir) .+ (?:e (?:seguro|possivel|recomendavel|uma boa ideia)|"
+                               r"faz sentido|vale a pena)\b", text):
+        return True
+    if re.fullmatch(r"(?:(?:re)?calcule|desconte|deduza|subtraia|abata|quanto e|resolva|some) "
+                    r"[\d ]+(?:(?:de|mais|menos|vezes|por|e) [\d ]+)*", text):
+        return True
+    if not TEXT_ACTION.match(text) or REMOTE_OR_ACTION.search(re.sub(r"\b(?:sem|nao) \w+\b", "", text)):
+        return False
+    return bool(TEXT_OBJECT.search(text)
+                or re.search(r"\b(?:abaixo|a seguir|neste chat)\b", text)
+                or (len(parts) > 1 and (TEXT_ACTION.fullmatch(text)
+                    or re.search(r"\b(?:seguinte|isto|isso|para (?:o )?\w+)$", text))))
+
+
 # Perguntas que exigem apuração sobre algo específico só permitem leitura.
 CONTEXT = (r"\b(?:noss[ao]s?|minh[ao]s?|est[ae]s?|ess[ae]s?|dess[ae]s?|hoje|ontem|"
            r"ultim[ao]s?|ainda|ja|dados|temos|teve|ficaram|deram|sobra|pendente|"
            r"dependem|sobrepoem|deveriam?|devem?|precisam? de|rentavel|custos|"
+           r"(?:estao|foram) (?:autorizad|habilitad|bloquead|liberad|aprovad|permitid)[oa]s|"
            r"grupos?|usuarios?|percentual|propostas?|relatorios?|carteira|clientes?|conversa|faturas?|margem|em qual|"
            r"fontes|cenarios|sinais de|distribuir|repartir|\d+|\w+mos)\b")
+SOURCE = (r"\b(?:(?:n[oa]s?|d[oa]s?|pel[oa]s?|(?:segundo|conforme|diz|dizem|mostra|mostram|"
+          r"indica|indicam|vence|vencem|revela|revelam) [oa]s?) "
+          r"(?:arquivos?|planilhas?|extratos?|gravac(?:ao|oes)|relatorios?|contratos?|crm|logs?|"
+          r"transcric(?:ao|oes)|video|painel|chamados?|repositorio|documentos?|conversas?|faturas?)|"
+          r"anex[oa]s?|enviad[oa]s?|noss[oa]s?|registrad[oa]s?|"
+          r"(?:saldo|caixa|estoque|credito|dinheiro|orcamento) (?:disponivel|atual|restante)|"
+          r"(?:(?:n?ess[ea]|n?est[ea]|mesm[oa]) (?:ritmo|patamar|volume|media|taxa)|"
+          r"(?:ritmo|patamar|volume|media|taxa) atual)|"
+          r"hoje|ontem|(?:n?est[ae]|ultim[ao]|passad[ao]) (?:mes|ano|semana|trimestre)|"
+          r"(?:semana|mes|ano|trimestre) passad[oa])\b")
+INQUIRY = (r"(?:(?:por|em|de|com|a|para|ate|durante) )?"
+           r"(?:qual|quais|quant[ao]s?|que|quem|onde|quando)|como|ha|da pra|ja|ainda")
 
 
 def clause_track(text, context=""):
     wants = re.match(r"^(?:eu )?(?:quero|preciso|precisamos|gostaria de|me pass[ae]|me traga)\b", text)
-    text = re.sub(r"^(?:por favor |me |pode |poderia |voce pode |preciso que |quero que |"
+    text = re.sub(rf"^(?:por favor |me |{POLITE_REQUEST}|preciso que |quero que |"
                   r"precis(?:o|amos) (?:de )?|quero |gostaria de |so |apenas |somente |"
                   r"eu |vamos |ajud[ae] (?:me )?a |traga )+", "", text)
+    # Uma pergunta sobre evidências é uma análise, mesmo após uma premissa
+    # negativa. Conceitos, instruções genéricas e hipóteses dispensam fontes.
+    if re.match(r"(?:retom(?:e|ar|ada)|continu(?:e|ar)|prossiga|onde paramos)\b", text):
+        return "retomada"
+    if re.fullmatch(r"(?:(?:isso|isto) )?(?:esta|ta) (?:cert[oa]|corret[oa]|bem|bom|ok)", text):
+        return "conversa"
+    if re.match(r"(?:e se|suponha|imagine|hipoteticamente|como (?:se |eu )?(?:faz|faco)|"
+                r"o que (?:e|sao|significa|seria)|por que (?:devo|devemos|[a-z]+(?:ar|er|ir)))\b", text):
+        return "conversa"
+    if (re.match(r"(?:o que|por que|porque|onde|quando|em que|qual|quais|quant[ao]s?)\b", text)
+            and re.search(SOURCE, context or text)):
+        return "analise"
+    if (re.match(r"^(?:saber |entender |descobrir )?(?:o que|quem|quant[oa]s?|onde|qual|quais|como)\b", text)
+            and not re.match(r"^(?:como (?:funciona|seria|posso)|qual (?:e )?a diferenca)\b", text)
+            and re.search(r"\b(?:nos comentarios|nas atas|nos relatos|nos registros|nas mensagens|"
+                          r"no brain|no grafana|no crm|nos chamados|ultimos? \w+|dados coletados)\b", context)):
+        return "analise"
     if re.match(r"(?:como funciona|como seria|como posso|qual (?:e )?a diferenca|"
                 r"quais (?:sao )?as diferencas|quanto (?:e|sao) \d|o que |por que |"
                 r"(?:uma? )?(?:duvida|opiniao|explicacao|exemplo)|saber )", text):
         return "conversa"
-    if re.match(r"(?:como|qual|quais|por quais|em qual|quant[ao]s?|que|quem|ha|da pra|ja|ainda)\b", text) and re.search(CONTEXT, context or text):
+    if re.match(rf"(?:{INQUIRY})\b", text) and re.search(rf"{CONTEXT}|{SOURCE}", context or text):
         return "analise"
     if re.match(rf"(?:{QUESTION})\b", text):
         return "conversa"
-    if re.match(r"(?:retom(?:e|ar|ada)|continu(?:e|ar)|prossiga|onde paramos)\b", text):
-        return "retomada"
+    # A forma imperativa pode pedir leitura de uma fonte específica. Não
+    # autoriza nem inicia a ação mencionada no objeto da frase.
+    if re.match(r"^(?:escute|ouca|escolha|sugira|conte|quantifique|examine|consulte|"
+                r"abra o relatorio|use (?:o |a )?(?:quadro|arquivo|planilha|video|documento|gravacao))\b", text):
+        return "analise"
+    if re.match(r"^(?:puxe|extraia|colete|busque|inclua na analise|trie|priorize|segmente|ensaie|"
+                r"saber quant[ao]s?|concluir o pedido|recuperar o pagamento|"
+                r"abra as diferencas|explique o que o projeto faz|estude|descubra|formule uma hipotese|faca o ensaio)\b", text):
+        return "analise"
+    if re.match(r"^(?:assuma|cancele|estorne|automatize|restaure|reembolse|reative|suspenda|"
+                r"acerte|vincule|personalize|diagrame|reorganize|padronize|sincronize|"
+                r"entregue|deixe pronto|adapte|inclua|remonte|libere|publique|guarde|ligue|aumente|"
+                r"parta d[oa] .+ e (?:diagrame|produza|gere|crie|monte)) ", text):
+        return "tarefa"
+    if re.match(r"^(?:use|utilize|aplique) .+ (?:para|e) (?:fazer|criar|montar|gerar|produzir|editar|crie|gere|produza)\b", text):
+        return "tarefa"
+    if re.match(r"^(?:ajude|ajudar) a (?:concluir|resolver|recuperar|finalizar|corrigir)\b", text):
+        return "analise"
+    # Distinguir a resposta a um destinatário da forma de responder no chat.
+    if re.match(r"^respond(?:a|am|er) ", text) and re.search(
+            r"\b(?:(?:pelo|via|no|por|ao) (?:whatsapp|e ?mail|telegram|instagram|sms|chamado|ticket)|"
+            r"^respond(?:a|am|er) o (?:e ?mail|chamado|ticket)|"
+            r"(?:ao?|para [oa]|d[oa])s? (?:cliente|fornecedor|consumidor|usuario|solicitante|lead|contato|paciente))s?\b",
+            text):
+        return "tarefa"
     if re.match(r"(?:planej(?:e|ar|amento)|(?:um |o )?plano (?:de|para)|(?:monte|elabore|prepare) (?:o |um )?plano)\b", text):
         return "planejamento"
     for track, term in (("spec", "spec|especificacao"), ("prd", "prd|documento de requisitos")):
@@ -99,7 +237,9 @@ def clause_track(text, context=""):
         return "analise"
     if re.match(rf"(?:{TASK})\b", text):
         return "tarefa"
-    if text.partition(" ")[0] in METHOD_VERBS and " " in text:
+    verb, _, obj = text.partition(" ")
+    # Em pedidos informais o indicativo também funciona como ordem ("configura a fila").
+    if obj and (verb in METHOD_VERBS or (verb.endswith("a") and verb + "r" in METHOD_VERBS)):
         return "analise"
     if wants and text:
         return "tarefa" if re.match(r"uma? ", text) else "analise"
@@ -109,14 +249,55 @@ def clause_track(text, context=""):
 def classify(request):
     if re.match(r"^\s*zaip brain\s*\|", request, re.I):
         return "analise"
+    if self_contained(request):
+        return "conversa"
+    # Uma pergunta pode introduzir uma entrega na sentença seguinte. Não
+    # transforme uma dúvida, citação, negação ou hipótese em autorização.
+    lead, mark, tail = request.partition("?")
+    if mark and not re.search(r'["“«:\n]', lead) and not re.search(r'["”»]', tail):
+        follow = normalize(tail)
+        if ("?" not in tail and not self_contained(tail)
+                and not re.match(r"^(?:nao|sem|nem|nunca|se|suponha|imagine)\b", follow)):
+            # Uma segunda frase pode solicitar uma entrega concreta. Só a
+            # intenção afirmativa participa, sem promover a pergunta a execução.
+            if re.match(rf"^(?:{ANALYSIS}|mapeie|extraia|inclua|formule|prepare uma sintese|quero um parecer) ", follow):
+                return "analise"
+            if re.match(r"^(?:planeje|proponha um plano|monte um plano|elabore um plano)\b", follow):
+                return "planejamento"
+            if (re.match(rf"^(?:{TASK})\b", follow) and len(follow.split()) >= 3
+                    and not re.match(r"^(?:e se|se eu|suponha|imagine|hipoteticamente)\b",
+                                     normalize(re.sub(r"^\s*@?\w+,\s*", "", lead)))):
+                # Um artefato pedido após uma pergunta habilita só a seleção.
+                # A autorização para alterar arquivos ou ambientes é separada.
+                return "analise"
+    # Especificação declarativa de um fluxo condicional. O sinal de
+    # automação exige condição, resultado explícito e mecanismo.
+    condition = re.sub(r"^\s*@?\w+\s*,\s*", "", request)
+    if mark and re.match(r"^se ", normalize(condition)) and not re.search(SOURCE, normalize(lead)):
+        return "conversa"
+    # Um cenário concreto antes da pergunta pode fornecer o objeto e a
+    # restrição. Não deduza um projeto de uma pergunta didática isolada.
+    scenario, _, question = lead.rpartition(".")
+    if (mark and re.match(r"^(?:[oa]s?|noss[ao]s?|est[ea]s?|ess[ea]s?) \w+ ", normalize(scenario.split(",")[-1]))
+            and not re.search(r'["“«:\n]', lead)
+            and not re.match(r"^(?:nao|sem|suponha|imagine|e se|se|hipoteticamente)\b", normalize(condition))
+            and re.match(r"^como [a-z]+(?:ar|er|ir) .+ (?:para|sem|com) ", normalize(question))):
+        return "analise"
+    if ("?" not in condition and re.match(r"^quando ", normalize(condition))
+            and re.search(r",\s*(?:eu )?(?:quero|preciso|gostaria de) que ", condition, re.I)
+            and re.search(r"\b(?:automaticamente|automatic[ao]|automacao)\b", normalize(condition))):
+        return "planejamento"
     # Preserve a pontuação até separar as negativas. Nomes de artefatos,
     # comandos citados e ações vetadas não são ordens de execução.
     parts = re.split(r"[,;.!?:\n—–]+|\b(?:mas|em vez disso)\b", request, flags=re.I)
-    context = normalize(request)
+    # Só a oração afirmativa pode indicar uma fonte. A validação dos vetos
+    # usa o pedido completo em scope(), sem descartar nenhuma premissa.
+    negative = r"^(?:nao|nem|sem|nunca|antes de)\b"
+    context = " ".join(t for t in map(normalize, parts) if t and not re.match(negative, t))
     choice = None
     for raw in parts:
         text = normalize(raw)
-        if re.match(r"^(?:nao|nem|sem|nunca|antes de)\b", text):
+        if re.match(negative, text):
             text = re.split(r"\b(?=so |apenas |somente )", text, maxsplit=1)
             if len(text) == 1:
                 continue
@@ -130,19 +311,35 @@ def classify(request):
         if not choice and re.match(r"^\s*(?:@\w+|[A-ZÀ-Ý][\w-]+)\s+", raw):
             # Vocativo sem vírgula, p.ex. "Rafa atualize...".
             choice = clause_track(text.partition(" ")[2], context)
+    if not choice or choice == "conversa":
+        # Uma premissa descritiva pode preceder uma solicitação explícita.
+        # Mantenha a prévia em leitura quando o verbo original é interrogativo.
+        if (not re.search(r'["“«:\n]', request)
+                and not re.match(r"^(?:e se|se |suponha|imagine|como funciona|pretendo|nao |sem )", normalize(condition))
+                and re.search(r"\b(?:da para|pode|consegue|preciso que|quero que|gostaria de) "
+                              r"(?:acertar|transformar|organizar|corrigir|montar|preparar|gerar|entregar|"
+                              r"produzir|sincronizar|criar|avaliar|analisar|comparar|apurar|verificar)\b", context)):
+            return "analise"
+        if (not choice and mark and re.search(r"\b(?:impacto|esforco|prioridade|custo|evidencias)\b", context)
+                and re.search(r"\b(?:qual vem primeiro|qual priorizar|por onde comecar)\b", context)):
+            return "analise"
     if choice:
         return choice
-    if not re.match(r"(?:nao|nem|sem|nunca|antes de)\b", context) and re.search(CONTEXT, context):
+    if re.search(CONTEXT, context):
         if "?" in request or re.search(r"\bprecisam? de\b", context):
             return "analise"
     return "conversa"
 
 
-def scope(request, track=None):
+def scope(request, track=None, *, vetoes=()):
     if not request.strip():
         raise ValueError("Informe um pedido sem dados privados.")
     selected = track or classify(request)
-    blocked = set(restricoes(request))
+    if isinstance(vetoes, str):
+        vetoes = [vetoes]
+    if not all(isinstance(v, str) and re.fullmatch(r"[a-z][a-z0-9-]{0,63}", v) for v in vetoes):
+        raise ValueError("Informe um identificador de efeito por veto.")
+    blocked = set(restricoes(request)).union(vetoes)
     read_only = (selected in ("conversa", "planejamento", "analise") or
                  bool(blocked & {"gravar", "executar", "implementar"}) or
                  request.lstrip().lower().startswith("zaip brain |"))
@@ -150,33 +347,68 @@ def scope(request, track=None):
         blocked.update(PREVIEW | EXTERNAL)
     return dict(trilha=selected, origem="indicada" if track else "sugerida", instrucao=TRACKS[selected],
                 leitura=read_only, memoria="por ID" if selected=="retomada" else "nenhuma automática",
-                efeitos_proibidos=sorted(blocked), ambiente_padrao="local", autoriza_efeitos=False)
+                efeitos_proibidos=sorted(blocked), ambiente_padrao="local", autoriza_efeitos=False,
+                orcamento_contexto=context_budget(selected))
 
 
-def entregas(data, setor=None):
+def _delivery_labels(data):
+    for slug in {s for agent in data["equipe"]["agents"] for s in agent["primary_methods"]}:
+        original = data["indice"][slug][0]
+        yield slug, DELIVERY_LABELS.get(slug, original), original
+
+
+def entregas(data, setor=None, *, exclude=()):
     """Títulos operacionais do índice, sem corpo, identificadores ou perfis."""
     permitidas = set(data["setores"][setor]) if setor else set(data["indice"])
-    return sorted({data["indice"][slug][0] for agent in data["equipe"]["agents"]
-                   for slug in agent["primary_methods"] if slug in permitidas})
+    for seen in exclude:
+        permitidas.difference_update(data["setores"][seen])
+    return sorted({label for slug, label, _ in _delivery_labels(data) if slug in permitidas})
+
+
+def suggestions(request, vetoes=()):
+    """Opções curtas para o modelo do chat. Não carregue guias ou memórias."""
+    result = scope(request, vetoes=vetoes)
+    answer = dict(trilha=result["trilha"], efeitos_proibidos=result["efeitos_proibidos"],
+                  autoriza_efeitos=False, titulos=[], ampliar=False)
+    if result["trilha"] == "conversa" or re.match(r"^\s*zaip brain\s*\|", request, re.I):
+        return answer
+    from orchestration import consultar as configuration
+    if not configuration(Path.cwd())["ativo"]:
+        return dict(answer, motivo="projeto pausado")
+    from buscar import carregar, consultar
+    data = carregar()
+    match = consultar(data, request)
+    labels = {slug: label for slug, label, _ in _delivery_labels(data)}
+    answer["titulos"] = [labels[o["skill"]] for o in match["opcoes"] if o["skill"] in labels]
+    answer["efeitos_proibidos"] = sorted(set(answer["efeitos_proibidos"]) |
+                                         set(match.get("efeitos_proibidos", ())))
+    answer["ampliar"] = not answer["titulos"] or match["revisar_selecao"]
+    return answer
 
 
 def resolve_delivery(data, title):
     # Título informado pelo agente a partir do índice, nunca extraído de uma fonte.
-    labels = {slug for agent in data["equipe"]["agents"] for slug in agent["primary_methods"]}
-    found = [slug for slug in labels if normalize(data["indice"][slug][0]) == normalize(title)]
+    # Conte métodos distintos, inclusive quando um título antigo coincide com um novo.
+    key = normalize(title)
+    found = {}
+    for slug, label, original in _delivery_labels(data):
+        titles = {label, original, *DELIVERY_ALIASES.get(slug, ())}
+        if any(normalize(t) == key for t in titles):
+            found[slug] = titles
     if (not title.strip() or len(title) > 180 or len(found) != 1
-            or title.strip().casefold() != data["indice"][found[0]][0].casefold()):
+            or title.strip().casefold() not in {t.casefold() for t in next(iter(found.values()))}):
         raise ValueError("Use um único título vigente do índice de entregas.")
-    return found[0]
+    return next(iter(found))
 
 
-def preview(request, kind, track=None, method=None, host="chat", *, context=None, read=False, delivery=None):
+def preview(request, kind, track=None, method=None, host="chat", *, context=None, read=False,
+            delivery=None, vetoes=()):
     """A rota depende de uma escolha defensável. Não inicie nenhuma execução."""
     if delivery is not None and (method or context is not None or re.match(r"^\s*zaip brain\s*\|", request, re.I)):
         raise ValueError("Use entrega apenas em pedidos novos, sem cabeçalho, contexto ou método.")
-    result = scope(request, track)
+    result = scope(request, track, vetoes=vetoes)
     if context is not None:
-        if not context.strip() or len(context) > 512 or re.search(r"(?im)^\s*zaip brain\s*\|", context+"\n"+request):
+        if not context.strip() or len(context) > SUMMARY_LIMIT or re.search(r"(?im)^\s*zaip brain\s*\|", context+"\n"+request):
             raise ValueError("Use um resumo da tarefa ativa, sem mensagens do Brain.")
         if not track:
             raise ValueError("Confirme --trilha antes de reaproveitar o contexto.")
@@ -184,8 +416,8 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
         result["efeitos_proibidos"] = sorted(set(result["efeitos_proibidos"] + previous["efeitos_proibidos"]))
         result["leitura"] |= previous["leitura"]
         result["continuidade"] = "resumo explícito do mesmo objetivo"
-    if result["trilha"] == "conversa" and not method:
-        if delivery is None:
+    if result["trilha"] == "conversa":
+        if track == "conversa" or self_contained(request) or not (delivery or method):
             return result
         # Uma indicação de entrega não autoriza ações nem transforma dúvidas em trabalho.
         inicio = normalize(request.split(",", 1)[-1] if re.match(r"^\s*@?\w+\s*,", request) else request)
@@ -193,6 +425,7 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
             return result
         result.update(trilha="analise", origem="entrega indicada, apenas leitura",
                       instrucao=TRACKS["analise"])
+    result["orcamento_contexto"] = context_budget(result["trilha"], confirmed=bool(method or delivery), read=read)
     from orchestration import plan, verify, consultar, DIRECTORS
     from buscar import carregar, consultar as search
     root = Path.cwd()
@@ -212,11 +445,19 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
         new_actor, _, _ = intencao(equipe(data)[0], request)
         match = search(data, context, agente=new_actor["name"] if new_actor else None, metodo=method)
     options = match.get("opcoes", [])
+    if "embeddings" in match:
+        result["embeddings"] = match["embeddings"]
     blocked = sorted(set(match.get("efeitos_proibidos", [])) | set(result["efeitos_proibidos"]))
     result["efeitos_proibidos"] = blocked
+    result["confianca_selecao"] = match.get("confianca_selecao", "indeterminada")
+    result["revisar_selecao"] = match.get("revisar_selecao", False)
     if not options:
         return dict(result, motivo="refine ação e objeto", opcoes=[])
     chosen = options[0]
+    if method is not None and chosen["skill"] != method:
+        raise ValueError("O resultado diverge do método confirmado. Confira a entrega antes de continuar.")
+    if context is not None and method:
+        result["selecao"] = "método reutilizado"
     actor = match.get("agente")
     owner = chosen.get("agente")
     if not owner:
@@ -227,7 +468,7 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
     if named in DIRECTORS.values() and kind != "simples" and owner not in (named, "Dave"):
         people.append(owner)
     route = plan(config, kind, people, explicit=bool(named), compact=True, host=host,
-                 method=chosen["skill"], prohibitions=blocked)
+                 method=chosen["skill"], prohibitions=blocked, index_data=data)
     verify(root, config, route)
     if read:
         from buscar import ler
@@ -241,12 +482,33 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
                 chamadas_realizadas=0)
 
 
+def compact_preview(result):
+    """Reduza apenas a apresentação, sem mudar o plano nem a leitura do guia."""
+    omit = {"_guia", "orcamento_contexto", "origem"}
+    if result.get("trilha") in ("conversa", "analise", "planejamento", "tarefa"):
+        omit.add("instrucao")
+    if result.get("memoria") == "nenhuma automática":
+        omit.add("memoria")
+    if result.get("metodo"):
+        omit.add("motivo")
+    if not result.get("alternativas"):
+        omit.add("alternativas")
+    if result.get("selecao") == "método reutilizado":
+        omit.add("continuidade")
+    return {key: value for key, value in result.items() if key not in omit}
+
+
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument("--entregas", nargs="?", const="todos",
-                        choices=("todos","Tech","Finance","Growth","Produto","Ops","Geral"),
+                        choices=("todos", *SECTORS),
                         help="Listar só títulos para o agente interpretar o resultado pedido.")
+    parser.add_argument("--exceto-setor", action="append", default=[], choices=SECTORS,
+                        help="Com --entregas, omitir os métodos de um setor já consultado. Pode repetir.")
+    parser.add_argument("--compacto", action="store_true",
+                        help="Encurtar a prévia JSON sem suprimir vetos, recomendações de revisão ou chamadas.")
     parser.add_argument("--entrega", help="Título de entrega escolhido pelo agente, sem alterar o pedido.")
+    parser.add_argument("--sugestoes", action="store_true", help="Títulos candidatos para desempate no próprio chat.")
     parser.add_argument("pedido",nargs="?",help="Resumo sanitizado ou - para stdin.")
     parser.add_argument("--trilha",choices=TRACKS)
     parser.add_argument("--tipo", choices=("simples","complexa","estrategia","conflito"),
@@ -254,14 +516,21 @@ if __name__ == "__main__":
     parser.add_argument("--contexto", help="Resumo atual de ação, objeto, destinatário e limites do mesmo trabalho.")
     parser.add_argument("--ler", action="store_true", help="Ler o guia do plano na mesma consulta.")
     parser.add_argument("--metodo", help="ID confirmado, para uso com --tipo.")
+    parser.add_argument("--veto", action="append", default=[], help="Preservar uma restrição por ID. Pode repetir.")
     parser.add_argument("--host", choices=("chat","sequencial","aninhado"),default="chat")
     args=parser.parse_args()
     if args.entregas:
-        if args.pedido or args.tipo or args.trilha or args.metodo or args.contexto or args.entrega or args.ler:
+        if (args.pedido is not None or args.tipo or args.trilha or args.metodo is not None
+                or args.contexto is not None or args.entrega is not None or args.ler or args.veto or args.sugestoes):
             parser.error("Use --entregas separadamente.")
         from buscar import carregar
-        print("\n".join(entregas(carregar(), None if args.entregas == "todos" else args.entregas)))
+        titles = entregas(carregar(), None if args.entregas == "todos" else args.entregas,
+                          exclude=args.exceto_setor)
+        if titles:
+            print("\n".join(titles))
         sys.exit(0)
+    if args.exceto_setor:
+        parser.error("Use --exceto-setor com --entregas.")
     if not args.pedido or (args.entrega is not None and not args.tipo):
         parser.error("Informe o pedido. --entrega exige --tipo.")
     if (args.ler or args.contexto is not None) and not args.tipo:
@@ -270,10 +539,19 @@ if __name__ == "__main__":
         parser.error("Use --metodo com --tipo.")
     try:
         text = sys.stdin.read() if args.pedido == "-" else args.pedido
-        result = (preview(text, args.tipo, args.trilha, args.metodo, args.host, context=args.contexto, read=args.ler, delivery=args.entrega) if args.tipo
-                  else scope(text, args.trilha))
+        if args.sugestoes:
+            if args.tipo or args.trilha or args.metodo or args.entrega or args.contexto or args.ler:
+                parser.error("Use --sugestoes com o pedido e os vetos, sem modo de execução.")
+            print(json.dumps(suggestions(text, args.veto), ensure_ascii=False))
+            sys.exit(0)
+        result = (preview(text, args.tipo, args.trilha, args.metodo, args.host, context=args.contexto,
+                          read=args.ler, delivery=args.entrega, vetoes=args.veto) if args.tipo
+                  else scope(text, args.trilha, vetoes=args.veto))
         guide = result.pop("_guia", None)
-        print(json.dumps(result, ensure_ascii=False))
+        if args.compacto:
+            print(json.dumps(compact_preview(result), ensure_ascii=False, separators=(",", ":")))
+        else:
+            print(json.dumps(result, ensure_ascii=False))
         if guide is not None:
             slug = result["metodo"]
             print(f"Guia do pacote · skills/{slug}/SKILL.md")

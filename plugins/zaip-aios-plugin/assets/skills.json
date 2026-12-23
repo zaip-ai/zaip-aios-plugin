@@ -1,6 +1,6 @@
 {
   "plugin": "zaip-aios-plugin",
-  "versao": "5.9.1",
+  "versao": "5.9.2",
   "skills": {
     "acompanhar-fluxo-de-caixa": {
       "guia": "skills/acompanhar-fluxo-de-caixa/SKILL.md",
@@ -525,7 +525,7 @@
     "checar-pixel-meta": {
       "guia": "skills/checar-pixel-meta/SKILL.md",
       "fonte": "catalog/skills/checar-pixel-meta/SKILL.md",
-      "sha256": "3886ee968867426b39b157d4aef89289d13a6ba0af6679a3bebaa6f11e6bd032"
+      "sha256": "cb2ba15e6a63ee7ec4eb0e00d1bbfa09af46cc3cdb0387d08dd1e7186911ba32"
     },
     "checar-tagueamento-ga4": {
       "guia": "skills/checar-tagueamento-ga4/SKILL.md",
@@ -745,7 +745,7 @@
     "coordenar-trabalho": {
       "guia": "skills/coordenar-trabalho/SKILL.md",
       "fonte": "catalog/skills/coordenar-trabalho/SKILL.md",
-      "sha256": "9d22eb102bf2afa20292069fcb13afd2cb19f7308b07bdcffd83d682ae6ca28b"
+      "sha256": "35432a93bfa5e6679af830f827e0f9f56c845a7989f2ab5a6b4ed9cd104f2e85"
     },
     "corrigir-codificacao-texto": {
       "guia": "skills/corrigir-codificacao-texto/SKILL.md",
@@ -1235,7 +1235,7 @@
     "entender-projeto": {
       "guia": "skills/entender-projeto/SKILL.md",
       "fonte": "catalog/skills/entender-projeto/SKILL.md",
-      "sha256": "5a03cd4bdf7030088d3f5edd2e15bb272f91b25b7adda9a9f9ad3c563cc59547"
+      "sha256": "4a55921ad7c71694bfc6116754c32c1f0e4d5d011acf84fb64f28489407b9bd3"
     },
     "escalar-campanhas-rentaveis": {
       "guia": "skills/escalar-campanhas-rentaveis/SKILL.md",
@@ -1750,7 +1750,7 @@
     "medir-conversoes-meta": {
       "guia": "skills/medir-conversoes-meta/SKILL.md",
       "fonte": "catalog/skills/medir-conversoes-meta/SKILL.md",
-      "sha256": "433457bca0a68d6bff10f4a87b81004d92ded822ae5598db6bd84ac491e490f7"
+      "sha256": "171b8cc6bf45bcffe3b3a307d53ac364dfa4a012dbdaf99ab5b5f14d7017b630"
     },
     "melhorar-formulario-lp": {
       "guia": "skills/melhorar-formulario-lp/SKILL.md",

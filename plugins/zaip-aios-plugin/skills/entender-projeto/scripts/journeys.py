@@ -12,7 +12,9 @@ from task_queue import (AREAS, BACKLOG, atomic, emit, exclusive, identifier, loc
 
 PATH = ".agents/memories/journeys/index.json"
 STATES = ("active", "paused", "done", "archived")
-KINDS = ("decision", "delivery", "correction", "release", "documentation", "rule")
+KINDS = ("decision", "delivery", "correction", "release", "documentation")
+# Mantenha os marcos antigos na origem ao salvar vínculos e outras alterações.
+STORED_KINDS = KINDS + ("rule", "update")
 JOURNEY = {"id", "name", "objective", "criteria", "area", "state", "created", "updated", "parent"}
 LINK = {"journey", "subjourney", "secondary", "status", "reason"}
 EVENT = {"id", "journey", "subjourney", "kind", "title", "source", "date"}
@@ -115,7 +117,7 @@ def validate(data):
             check_target(index, event)
             source_path(event["source"])
             timestamp(event["date"])
-            require(event["kind"] in KINDS and nonempty(event["title"]), "Marco inválido.")
+            require(event["kind"] in STORED_KINDS and nonempty(event["title"]), "Marco inválido.")
             key = event_key(event)
             require(key not in keys, "Marco repetido.")
             keys.add(key)
@@ -196,8 +198,9 @@ def event_key(event):
 
 
 def add_event(root, data, args):
-    if args.tipo in ("decision", "rule"):
-        require(args.aprovar, "Confirme a aprovação documentada da decisão ou regra com --aprovar.")
+    require(args.tipo in KINDS, "Tipo de marco inválido.")
+    if args.tipo == "decision":
+        require(args.aprovar, "Confirme a aprovação documentada da decisão com --aprovar.")
     path = source_path(args.fonte)
     if path is not None:
         require(not path.as_posix().casefold().startswith((".agents/memories/conversations/",
@@ -338,7 +341,8 @@ def run(root, args):
             rows = [row for row in rows if row["state"] == args.estado]
         result = dict(version=1, project=data["project"], company=data["company"], revision=before, journeys=rows)
         if args.completo:
-            result.update(links=data["links"], events=data["events"], history=data["history"])
+            events = [event for event in data["events"] if event["kind"] in KINDS]
+            result.update(links=data["links"], events=events, history=data["history"])
         if args.tarefa is not None:
             result["links"] = {key: link}
         return result
@@ -404,7 +408,7 @@ def main():
             cmd.add_argument("--tipo", choices=KINDS, required=True)
             cmd.add_argument("--titulo", required=True)
             cmd.add_argument("--fonte", required=True)
-            cmd.add_argument("--aprovar", action="store_true", help="Atestar decisão ou regra já aprovada")
+            cmd.add_argument("--aprovar", action="store_true", help="Atestar decisão já aprovada")
         if action == "importar":
             cmd.add_argument("arquivo", type=Path)
     try:

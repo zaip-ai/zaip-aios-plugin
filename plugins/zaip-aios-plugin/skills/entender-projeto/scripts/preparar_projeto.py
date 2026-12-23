@@ -374,6 +374,9 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     from dashboard import github
     repo = github(root)
     if repo:
+        brain = agents / "brain/index.html"
+        targets[brain] = targets[brain].replace(b'data-mode="demo"',
+            ('data-mode="demo" data-repository="' + repo + '"').encode("utf8"), 1)
         globe = agents / "mundi/index.html"
         targets[globe] = targets[globe].replace(b'data-repository=""',
             ('data-repository="' + repo + '"').encode("utf8"), 1)
@@ -559,13 +562,21 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
             relative = path.relative_to(root).as_posix()
             digest = sha256(data).hexdigest()
             old_hash = sha256(original).hexdigest() if original is not None else None
+
+            # Conserve o hash do modelo público no registro, nunca o hash de dados privados.
+            if relative == ".agents/brain/index.html" and original is not None:
+                from instalacao import brain_snapshot_update
+                merged = brain_snapshot_update(original, data)
+                if merged is not None:
+                    targets[path] = data = merged
+                    baseline[relative] = old_hash
             # perfil_local já confirmou identidade e conteúdo, inclusive LF/CRLF.
             known_legacy = ((relative not in baseline and old_hash in PREVIOUS.get(relative, ()))
                             or (path in legacy_profiles and old_hash == legacy_profiles[path]))
             if (original is not None and original != data and old_hash != baseline.get(relative)
                     and not known_legacy):
                 preserved.append(relative)
-                if path == root / ENTRY:
+                if path in (root / ENTRY, root / "ZAIP-AIOS Brain.html"):
                     hashes.pop(relative, None)
                 if path in core or path.parent == destination:
                     conflicts.append(relative)
@@ -675,7 +686,8 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 raise ValueError(f"Registro alterado durante a verificação: {marker}")
             atomic(marker, record, create=raw_marker is None)
             created.append(MARKER)
-    return {"painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "allow-fast-mode-via-chat": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
+    return {"brain": ".agents/brain/index.html" if "ZAIP-AIOS Brain.html" in preserved else "ZAIP-AIOS Brain.html",
+            "painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "allow-fast-mode-via-chat": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
             "preservados": preserved, "versao_anterior": previous, "versao_projeto": version, "versao_plugin": target_version}
 
 

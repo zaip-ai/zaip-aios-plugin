@@ -13,7 +13,7 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local
 from velocidade import chat_policy, check_speed
 
-VERSION = "5.9.1"
+VERSION = "5.9.2"
 CATALOG = {
   "zaip-agent-marketing-analyst": {
     "name": "Lucia",
@@ -478,7 +478,8 @@ CATALOG = {
       "especialista-hugo-tracking",
       "Hugo Especialista em Mensuracao Digital Zaip Agent",
       "hugo_especialista_em_mensuracao_digital_zaip_agent"
-    ]
+    ],
+    "operational_tribe": "Growth"
   },
   "zaip-agent-product-retention": {
     "name": "Mel",
@@ -851,10 +852,10 @@ def resolve_roles(roles):
     return selected
 
 
-def method_owner(method):
+def method_owner(method, index_data=None):
     """Use só o ID já confirmado e o índice íntegro da mesma edição."""
     from buscar import carregar, equipe
-    data = carregar()
+    data = carregar() if index_data is None else index_data
     _, owners = equipe(data)
     if method not in data["guias"] or method not in owners:
         raise ValueError("Método desconhecido ou sem titular. Confira o ID na busca.")
@@ -877,7 +878,7 @@ def restrictions(prohibitions, request, no_delegate):
 
 
 def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequencial", child=False, speed=None,
-         method=None, independent=False, prohibitions=(), request=None, compact=False):
+         method=None, independent=False, prohibitions=(), request=None, compact=False, index_data=None):
     mode = config["orchestration"]
     blocked = restrictions(prohibitions, request, no_delegate)
     result = dict(orchestration=mode, coordenador="chat", rotas=[], papeis={}, chamadas_realizadas=0,
@@ -887,7 +888,7 @@ def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequen
     if independent and not explicit:
         raise ValueError("Use --independentes com --explicito para pareceres separados.")
     if method is not None:
-        primary = method_owner(method)
+        primary = method_owner(method, index_data)
         if not roles:
             roles = [primary]
         result["metodo"] = method
@@ -900,7 +901,7 @@ def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequen
     groups = {}
     for role in resolve_roles(roles):
         agent = CATALOG[role]
-        area = "Growth" if agent["name"] == "Hugo" else agent["tribe"]
+        area = agent.get("operational_tribe", agent["tribe"])
         groups.setdefault(area, []).append(agent["name"])
     # Um único diretor indicado recebe inclusive o apoio de outra área. Com
     # várias diretorias, associe por área e peça precisão se faltar o vínculo.

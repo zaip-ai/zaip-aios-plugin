@@ -1,6 +1,6 @@
 ---
 name: checar-pixel-meta
-description: "Audite instalação do Pixel Meta, eventos do navegador e do servidor, parâmetros e duplicação de conversões."
+description: "Audite a instalação do Pixel Meta, o disparo no navegador, nome do evento, valor, moeda e repetições por clique ou recarga."
 ---
 
 # Checar Pixel do Facebook e Conversions API
@@ -11,8 +11,8 @@ Só se faltar uma regra vigente, consulte o trecho pertinente em `.agents/contex
 
 Aplique o método desta edição em [Estratégia e processo de marketing](./references/zaip/marketing.md), [Análise de dados e indicadores](./references/zaip/dados.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
 
-Identifique qual conjunto de dados é o destino esperado e onde o código dispara cada evento. Verifique nome de evento, chave de ocorrência e emissões repetidas por navegação ou clique. Rastreie o par Pixel e servidor separadamente e respeite consentimento.
+Identifique a página, o evento e o conjunto de dados esperado. Teste o disparo no navegador por clique, recarga e nova navegação. Confira o nome do evento, valor e moeda contra o pedido de origem. Registre emissões ausentes ou repetidas e a evidência disponível, respeitando o consentimento.
 
-Para um único lead, confira se as duas vias compartilham a chave e se um novo lead recebe outra. Relate emissão local, aceitação pelo destino, deduplicação e atribuição apenas quando observadas. Um Pixel instalado por si só não valida uma compra.
+Se o objetivo for saber se o mesmo pedido enviado pelo navegador e pelo servidor foi contado duas vezes, use `medir-conversoes-meta`. No diagnóstico apenas do navegador, não conclua que houve deduplicação entre canais ou atribuição de venda.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

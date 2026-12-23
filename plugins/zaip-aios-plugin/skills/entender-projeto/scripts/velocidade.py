@@ -8,11 +8,12 @@ from task_queue import atomic, local
 
 CONFIG = ".codex/config.toml"
 KEY = "allow-fast-mode-via-chat"
+DEFAULT_ALLOW_FAST = True
 BLOCK = b"fast_mode = false # ZAIP-AIOS"
 LEGACY = {b'service_tier = "default" # ZAIP-AIOS', b'service_tier = "fast" # ZAIP-AIOS'}
 
 
-def permission(data, fallback=True):
+def permission(data, fallback=DEFAULT_ALLOW_FAST):
     if KEY in data and "fast" in data:
         raise ValueError(f"Use apenas {KEY}. Remova a chave antiga fast.")
     value = data.get(KEY, data.get("fast", fallback))
@@ -21,11 +22,26 @@ def permission(data, fallback=True):
     return value
 
 
+def speed_request(root, config, action):
+    """O controle nativo muda o próximo turno. Nunca grave o tier no projeto."""
+    allowed = config["ativo"] and config["allow_fast"]
+    if action == "fast-on":
+        if not allowed:
+            raise ValueError("Fast bloqueado pelo projeto. A permissão não foi alterada.")
+        current = check_speed(root, allowed)
+        if current and tomllib.loads(current.decode("utf8")).get("features", {}).get("fast_mode") is False:
+            raise ValueError(f"Fast bloqueado por configuração personalizada em {CONFIG}.")
+    elif action != "fast-off":
+        raise ValueError("Pedido de velocidade desconhecido.")
+    return {KEY: allowed, "destino": "chat_raiz", "aplicado": False,
+            "velocidade_solicitada": "fast" if action == "fast-on" else "standard"}
+
+
 def chat_policy(allowed, observed=None):
     """Avalie a observação desta chamada. Nunca memorize a seleção do chat."""
     if observed not in (None, "standard", "fast", "ultrafast"):
         raise ValueError("Velocidade do chat desconhecida.")
-    if not allowed and observed == "fast":
+    if not allowed and observed in ("fast", "ultrafast"):
         raise ValueError("Fast bloqueado no projeto. Volte a Standard no chat raiz antes de delegar.")
     return {KEY: allowed, "origem_velocidade": "chat_raiz", "velocidade_observada": observed}
 
@@ -60,7 +76,7 @@ def plan_speed(root, allowed):
                     del settings["features"]
                 break
     elif not allowed:
-        if current is True or settings.get("service_tier") in ("fast", "priority"):
+        if current is True or settings.get("service_tier") in ("fast", "priority", "ultrafast"):
             raise ValueError(f"Fast personalizado em {CONFIG}. Preserve e revise o conflito antes de bloquear.")
         if current is None:
             header = next((i for i, line in enumerate(lines)
@@ -103,3 +119,4 @@ def check_speed(root, allowed):
     before, after = plan_speed(root, allowed)
     if before != after:
         raise ValueError("Reaplique a permissão de Fast para sincronizar o bloqueio do projeto.")
+    return before

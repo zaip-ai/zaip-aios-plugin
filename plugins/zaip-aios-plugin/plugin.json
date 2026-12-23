@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zaip-aios-plugin",
-  "version": "5.9.1",
+  "version": "5.9.2",
   "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 517 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
   "author": {
     "name": "Zaip Tecnologia Estratégica LTDA",
@@ -39,7 +39,7 @@
         "logoDark": "./assets/perfil_icone_final.png"
       },
       "publication": {
-        "release_notes": "5.9.1 removes the duplicate Overview label in Brain Journeys and reduces the top space. Journey navigation and correction exports remain available.",
+        "release_notes": "5.9.2 improves intent matching, context selection and speed controls for agent teams. The dashboard reports component versions and checks the offline Brain interface while preserving project data.",
         "translations": {
           "pt-BR": {
             "subtitle": "Revise bloqueios do projeto",

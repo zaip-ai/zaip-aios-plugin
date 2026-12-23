@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import sys
 
@@ -17,6 +18,55 @@ OLD_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"
 
 
 PRIVATE_RULES = b"*\n"
+
+
+# Interfaces oficiais de 5.9.0 e 5.9.1, inclusive as variantes da mesma edição.
+BRAIN_SHELLS = {
+    "e059423df5b341f7326209b9ee74d48e8a078c163d9966f6b8974dcdc3b4b980",
+    "444a14c9d2d94d27f8909475320abdda5acdf94f75bbaf26de1534c0626ed237",
+    "b56e6aed63f5788a2d3706f8222992abdb79c5b7edb1abfbab69cea9db56c6fb",
+    "cfedc765d785e097fc621af9ccd4f96fc876907b4163b7c4c8560a8c6528d745",
+    "417539592cd41f02048bee3fc5a533aabb10e14b832d1207c1403b27994f1f5d",
+    "431f69684dac68c5a66ad37156a91ebb6e3023927315656327789a2bfb14713f",
+}
+
+
+def brain_parts(page):
+    start = b'<script id="snapshot" type="application/json">'
+    head, marker, body = page.partition(start)
+    payload, end, tail = body.partition(b'</script>')
+    if not marker or not end:
+        return b'', b'', b''
+    return head + marker, payload, end + tail
+
+
+def brain_shell(head, tail):
+    """Identidade pública da interface sem modo, repositório ou snapshot local."""
+    head = re.sub(rb' data-repository="[\w.-]+/[\w.-]+"', b'', head, count=1)
+    return sha256(head.replace(b'data-mode="demo"', b'data-mode="local"', 1) + tail).hexdigest()
+
+
+def brain_snapshot_update(original, template):
+    """Troque só a interface oficial. Nunca execute o HTML ou reindexe o projeto."""
+    old_head, payload, old_tail = brain_parts(original)
+    head, _, tail = brain_parts(template)
+    previous, current = brain_shell(old_head, old_tail), brain_shell(head, tail)
+    if not head or previous not in BRAIN_SHELLS | {current} or not payload or b'<' in payload:
+        return None
+    local_mode = b'data-mode="local"' in old_head
+    try:
+        snapshot = json.loads(payload)
+    except (ValueError, RecursionError):
+        return None
+    if not isinstance(snapshot, dict) or snapshot.get("demo") is not (not local_mode):
+        return None
+    # build.py --local já gravou o repositório no snapshot. A interface
+    # vigente não precisa de novo atributo nem de regravação.
+    if local_mode and previous == current and b' data-repository=' not in old_head:
+        return original
+    if local_mode:
+        head = head.replace(b'data-mode="demo"', b'data-mode="local"', 1)
+    return head + payload + tail
 
 
 def protect_local(path):
@@ -122,7 +172,7 @@ def retirar_controle_551(root, baseline, created, preserved):
 
 def search_targets(agents):
     directory = Path(__file__).parent
-    names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py",
+    names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py", "semantica.py",
              "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()

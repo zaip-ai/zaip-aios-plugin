@@ -151,6 +151,12 @@ def delivered(contents, nodes, mark, event, connect):
                         connect(key, node["id"], at, "record", ref)
 
 
+TASK_EVENTS = {
+    "Pronto": "approval", "Em execução": "work", "Verificação": "check",
+    "Bloqueado": "blocker", "Concluído": "delivery",
+}
+
+
 def records(contents, mark, event, connect):
     tasks = {}
     for path, body in contents.items():
@@ -162,13 +168,11 @@ def records(contents, mark, event, connect):
             mark(path, local(task.get("criada_em")), "record", ref)
             actions = {}
             for movement in task.get("movimentos", []):
-                kind = {"Pronto": "approval", "Concluído": "delivery"}.get(movement.get("estado"))
+                kind = TASK_EVENTS.get(movement.get("estado"))
                 at = local(movement.get("em"))
                 if at and kind:
                     actions[kind] = at
                     event(path, at, kind, ref)
-                elif at and movement.get("estado") != "Rascunho":
-                    event(path, at, "update", ref)
             tasks[ref] = (path, actions, task.get("registro_memoria") or {})
         elif path.startswith("memories/conversations/") and body.startswith("---\n{"):
             header = json.loads(body.splitlines()[1])

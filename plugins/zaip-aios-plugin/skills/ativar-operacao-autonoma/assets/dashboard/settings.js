@@ -60,6 +60,42 @@ function installationScore(stats,cfg){
  small(scoreLabel,valid?status+' · '+dt(c.at):status)
  check.title=valid?dt(c.at,true)+' · '+c.run:t('Peça ao Codex um check-up da instalação com a nota no painel.','Ask Codex to run an installation check and save the score here.')
 }
+
+function componentReport(body,cfg){
+ const c=d.checkup
+ const valid=c&&c.version===cfg.version&&c.fingerprint===cfg.fingerprint
+ const details=valid&&c.components
+ const panel=el(body,'details','card componentReport')
+ const title=t('Versões e componentes','Versions and components')
+ el(panel,'summary','',title+' · Dashboard v'+publicTeam.version)
+ if(publicTeam.version!==cfg.version){
+  text(panel,t('A página aberta e o projeto têm versões diferentes. Reabra o atalho após atualizar.','The open page and the project have different versions. Reopen the shortcut after updating.'))
+ }
+ if(!details){
+  text(panel,t('Peça um check-up local com a nota no painel.','Request a local installation check with the score saved to the dashboard.'),'muted')
+  return
+ }
+ panel.open=!!c.failed
+ text(panel,t('Última conferência local','Last local check')+' · '+dt(c.at,true),'muted')
+ const line=(label,value)=>{const row=box(panel,'row');el(row,'strong','',label);el(row,'span','',value)}
+ const version=x=>x?'v'+x:'—'
+ line(t('Projeto','Project'),version(cfg.version))
+ line(t('Verificador','Checker'),version(c.version))
+ line(t('Catálogo de skills','Skill catalog'),version(details.catalog))
+ line(t('Orquestração','Orchestration'),version(details.orchestration))
+ const b=details.brain
+ if(b){
+  line('Brain',version(b.version)+' · '+(b.matches?t('JS e CSS conferidos','JS and CSS verified'):t('Interface divergente','Interface mismatch')))
+  if(b.custom)text(panel,t('HTML personalizado preservado.','Custom HTML preserved.'),'muted')
+  for(const name of ['js','css']){
+   const item=b[name]
+   line(name.toUpperCase(),(item.actual||'—')+(item.actual===item.expected?'':' · '+t('esperado','expected')+' '+item.expected))
+   if(item.installed!==item.expected)line(name.toUpperCase()+' · dist',item.installed)
+  }
+  if(!b.matches)text(panel,t('Revise a página do Brain e reaplique o instalador. Preserve as personalizações.','Review the Brain page and rerun the installer. Preserve customizations.'))
+ }else text(panel,t('Brain não verificado.','Brain was not checked.'))
+}
+
 function setup(){
  const cfg=P.settings
  const {body,h}=popup(t('Configuração do projeto','Project settings'),'','projectSetup')
@@ -69,6 +105,7 @@ function setup(){
  el(info,'span','mono','.agents/zaip-aios/setup.json')
  const stats=box(body,'stats')
  installationScore(stats,cfg)
+ componentReport(body,cfg)
  auditData(body)
  stat(stats,t('Agentes','Agents'),d.agents.length);stat(stats,'Squads',Object.keys(d.squads).length)
  stat(stats,t('Skills do pacote','Packaged skills'),d.skills);stat(stats,t('Python do painel','Dashboard Python'),cfg.python)

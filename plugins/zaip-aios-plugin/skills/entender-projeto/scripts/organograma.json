@@ -1639,6 +1639,7 @@
       ],
       "squad": "squad-produto-retencao",
       "tribe": "Produto",
+      "operational_tribe": "Growth",
       "methods": [
         "planejar-mensuracao",
         "checar-tagueamento-ga4",

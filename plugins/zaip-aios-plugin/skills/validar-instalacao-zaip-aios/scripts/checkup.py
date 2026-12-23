@@ -1,5 +1,6 @@
 """Verificação local da instalação ZAIP-AIOS. Python 3.11+."""
 import argparse
+from base64 import b64encode
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -19,8 +20,9 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local, paths
 from velocidade import check_speed
 from identidades import check_duplicates
+from instalacao import BRAIN_SHELLS, brain_parts, brain_shell
 
-VERSION = "5.9.1"
+VERSION = "5.9.2"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -44,14 +46,40 @@ def check_routes(source, agents):
     require(set(catalog) == {a["role"] for a in agents}, "Confira os papéis de CATALOG em orchestration.py.")
     for agent in agents:
         row = catalog[agent["role"]]
-        require(isinstance(row, dict) and all(row.get(key) == agent[key] for key in keys),
+        require(isinstance(row, dict) and all(row.get(key) == agent[key] for key in keys)
+                and row.get("operational_tribe") == agent.get("operational_tribe"),
                 f"Rota de {agent['role']} divergente do organograma em orchestration.py.")
+
+
+def brain_components(page, assets, read):
+    """Confira os bytes executados no HTML. Nunca avalie scripts ou indexe o snapshot."""
+    head, _, tail = brain_parts(page)
+    expected_head, _, expected_tail = brain_parts((assets / "index.html").read_bytes())
+    js = tail.partition(b"<script>")[2].partition(b"</script>")[0]
+    css = head.partition(b"<style>")[2].partition(b"</style>")[0]
+    label = re.search(rb'"brain-version"\},"v(\d+\.\d+\.\d+)"', js)
+    policy = b"script-src 'sha256-" + b64encode(sha256(js).digest()) + b"'"
+    info = dict(version=label[1].decode() if label else None, matches=policy in head,
+                custom=brain_shell(head, tail) not in BRAIN_SHELLS | {brain_shell(expected_head, expected_tail)})
+    for kind, name, embedded in (("js", "app.js", js), ("css", "style.css", css)):
+        source = (assets / "dist" / name).read_bytes()
+        expected = source.replace(b"\r\n", b"\n")
+        if kind == "js":
+            expected = re.sub(rb"</script", rb"<\\/script", expected, flags=re.I)
+        installed = read(".agents/brain/dist/" + name)
+        info["matches"] &= source == installed and expected == embedded
+        info[kind] = dict(actual=sha256(embedded).hexdigest()[:12] if embedded else None,
+                          expected=sha256(expected).hexdigest()[:12],
+                          installed=sha256(installed).hexdigest()[:12])
+    return info
 
 
 def inspect(root, *, panel=False):
     root = root.resolve(strict=True)
     failures = {}
     hashes = {}
+    components = {}
+    writable_panel = False
 
     def read(name):
         return local(root / name).read_bytes()
@@ -84,12 +112,16 @@ def inspect(root, *, panel=False):
         for name in (".agents/rules/zaip-workflow.md", ".agents/requirements/zaip-queue.md"):
             require(name in block[0] and verified(name).strip(), f"Instruções ausentes em {name}.")
         for name in ("busca.json", "organograma.json", "guias.jsonl"):
-            require(verified(f".agents/tools/{name}") == (SETUP / "scripts" / name).read_bytes(),
+            data = verified(f".agents/tools/{name}")
+            if name == "busca.json":
+                components["catalog"] = json.loads(data)["versao"]
+            require(data == (SETUP / "scripts" / name).read_bytes(),
                     f"Reinstale o componente de busca {name}.")
-        for tool in (*TOOLS, "trilha", "journeys"):
+        for tool in (*TOOLS, "trilha", "journeys", "semantica"):
             data = verified(f".agents/tools/{tool}.py")
             if tool == "orchestration":
                 check_routes(data, json.loads((SETUP / "assets/organograma.json").read_bytes())["agents"])
+                components["orchestration"] = VERSION
 
     def memory():
         layout = paths(root)
@@ -119,11 +151,18 @@ def inspect(root, *, panel=False):
     def dashboard_files():
         for page in ("ZAIP-AIOS Brain.html", ".agents/brain/index.html", ".agents/mundi/index.html"):
             require(local(root / page).is_file(), f"Falta o visualizador {page}.")
-        require(dashboard.valid_shell(read(dashboard.BASE + "index.html").decode("utf8")),
+        nonlocal writable_panel
+        shell = read(dashboard.BASE + "index.html").decode("utf8")
+        require(dashboard.valid_shell(shell),
                 "Restaure o painel local pelo instalador.")
         cache = local(root / ".local/dashboard", True)
         require(local(cache / "revision.css").is_file() and "projectView" in dashboard_pages.read_snapshot(cache),
                 "Reconstrua os dados do painel pelo instalador.")
+        writable_panel = True
+        components["brain"] = brain_components(read(".agents/brain/index.html"),
+                                                SETUP / "assets/frontends/brain", read)
+        require(components["brain"]["matches"],
+                "Interface do Brain divergente. Confira .agents/brain/index.html e dist antes de atualizar.")
 
     checks = {"Configuração": config, "Instruções e ferramentas": instructions, "Contexto e memória": memory,
               "Perfis": profiles, "Painel": dashboard_files}
@@ -135,9 +174,10 @@ def inspect(root, *, panel=False):
 
     score = 100 * (len(checks) - len(failures)) // len(checks)
     errors = [f"{label} — {detail}" for label, detail in failures.items()]
-    if panel and "Painel" not in failures:
+    if panel and writable_panel:
         try:
-            dashboard.publish(root, checkup=dict(score=score, version=VERSION, run="local-" + uuid4().hex,
+            dashboard.publish(root, checkup=dict(score=score, version=VERSION, components=components,
+                run="local-" + uuid4().hex,
                 at=datetime.now(timezone.utc).isoformat(timespec="seconds"), failed=len(errors), pending=0))
         except (OSError, ValueError, KeyError, TypeError) as exc:
             if not errors:

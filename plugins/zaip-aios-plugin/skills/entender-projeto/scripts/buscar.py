@@ -2,11 +2,13 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import sys
 
-from busca_motor import Catalog, SKILL_COUNT, PLUGIN_ID, limits, normalize, positive_request, role_title, search_subject
+from busca_motor import (Catalog, SKILL_COUNT, PLUGIN_ID, limits, normalize, positive_request,
+                         role_title, search_subject, terms, operation_family, ACTIONS)
 
 KEYWORDS = {
     "Tech": r"backend|frontend|deploy|api|codigo|banco de dados|supabase|infraestrutura|repositorio|refator\w*|modulos?",
@@ -29,7 +31,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "6aa493f7779d0a4a4ce81e6c79a82c25deb2d14ce72455ddabccece0c3bba9bf":
+    if sha256(raw).hexdigest() != "07631b56e7ce166ad10ad12291a22a7783d5683210deec46b9fa64e9b8ac05cd":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
@@ -174,6 +176,38 @@ def opcao(data, slug, owners, levels=None):
     return item
 
 
+def certainty(phrase, options, index, confirmed):
+    """Sinal qualitativo, sem tratar proximidade lexical como autorização."""
+    if not options:
+        return "insuficiente"
+    best = options[0]["skill"]
+    if confirmed or phrase in (normalize(best), normalize(options[0]["titulo"])):
+        return "confirmada"
+    if len(options) == 1:
+        return "unica"
+    # Segunda análise só entre alternativas já filtradas por limites e edição.
+    objects = terms(phrase) - ACTIONS
+    family = operation_family(phrase)
+
+    def evidence(item):
+        slug = item["skill"]
+        title, description = index[slug][1][:2]
+        action = slug.partition("-")[0]
+        return (2 * len(objects.intersection(title)) + len(objects.intersection(description))
+                + 2 * (action in family))
+
+    scores = [evidence(item) for item in options]
+    return "provavel" if scores[0] >= 4 and scores[0] >= max(scores[1:]) + 2 else "ambigua"
+
+
+def semantic_module():
+    if __package__:
+        from . import semantica
+    else:
+        import semantica
+    return semantica
+
+
 def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
     aliases, owners = equipe(data)
     called, query, profile = intencao(aliases, pedido)
@@ -183,8 +217,10 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
         profile_owner = person
     phrase = normalize(positive_request(search_subject(limits(query)[0])))
     teams = list(dict.fromkeys(setores))
-    if not teams and person and person.get("tribe") in data["setores"]:
-        teams = [person["tribe"]]
+    if not teams and person:
+        team = person.get("operational_tribe", person.get("tribe"))
+        if team in data["setores"]:
+            teams = [team]
     if not teams:
         teams = [name for name, pattern in KEYWORDS.items() if re.search(r"\b(?:" + pattern + r")\b", phrase)]
     levels, weights = afinidades(data, person, teams)
@@ -196,7 +232,19 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
         index = {metodo: index[metodo]}
     catalog = Catalog.from_snapshot(index, data["equipe"], levels, priorities=weights,
                                     profile=profile_owner["skill"] if profile_owner else None)
+    status = {}
+    if metodo is None and os.environ.get("ZAIP_EMBEDDINGS_DIR"):
+        def rerank(text, normalized, matches):
+            try:
+                ranked = semantic_module().rank(data, text, normalized, matches, catalog.options)
+            except (ImportError, OSError, ValueError, RuntimeError) as exc:
+                status["embeddings"] = "indisponível/" + type(exc).__name__
+                return matches
+            status["embeddings"] = "e5-local"
+            return ranked
+        catalog.semantic_rank = rerank
     result = catalog.consultar(consulta=query) if metodo is None else catalog.confirmar_metodo(metodo, query)
+    result.update(status)
     result["versao"] = data["versao"]
     result["setores"] = teams
     result["acervo"] = len(data["guias"])
@@ -204,6 +252,9 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
         result["agente"] = person["name"]
     result["opcoes"] = [opcao(data, item["identificador"], owners, levels if person else None)
                         for item in result.get("opcoes", [])[:3]]
+    signal = certainty(phrase, result["opcoes"], index, metodo is not None)
+    result["confianca_selecao"] = signal
+    result["revisar_selecao"] = signal in {"insuficiente", "ambigua"}
     return result
 
 
@@ -241,12 +292,22 @@ def main(load=carregar, read=ler, prefix="Guia do pacote · "):
     parser.add_argument("--metodo", help="Use o ID já confirmado nesta edição. Inclua o pedido com seus vetos.")
     parser.add_argument("--pagina", type=int, default=1, help="Liste oito títulos por página.")
     parser.add_argument("--ler", action="store_true", help="Abrir também o primeiro guia encontrado.")
+    parser.add_argument("--indexar-embeddings", action="store_true",
+                        help="Gere o índice offline com o E5 em ZAIP_EMBEDDINGS_DIR.")
     parser.add_argument("--trecho", type=int, help="Ler uma parte numerada do guia selecionado, a partir de 1.")
     args = parser.parse_args()
     if args.trecho is not None and (not args.ler or args.trecho < 1):
         parser.error("Use --trecho com --ler e um número positivo.")
     try:
         data = load()
+        if args.indexar_embeddings:
+            if args.pedido is not None or args.ler or args.metodo or args.agente or args.setor or args.pagina != 1:
+                parser.error("Use --indexar-embeddings isoladamente.")
+            try:
+                print(json.dumps(semantic_module().build(data), ensure_ascii=False))
+            except (ImportError, RuntimeError) as exc:
+                parser.exit(1, f"Confira as dependências locais do E5 ({type(exc).__name__}).\n")
+            return
         if args.pedido is None:
             if args.ler or args.metodo is not None:
                 parser.error("Informe o pedido para abrir um guia ou confirmar um método.")

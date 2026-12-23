@@ -32,7 +32,7 @@ Mantenha uma jornada principal por tarefa. Com `--secundaria J-2`, relacione out
 
 ### Corrigir a organização
 
-Use os comandos abaixo após `python -B .agents/tools/zaip.py jornadas`. O índice fica em `.agents/memories/journeys/index.json`. Correções no índice preservam IDs, recibos e conteúdo dos cartões. Use `listar --tarefa BUSCA-1` para retornar apenas o vínculo e as jornadas locais relacionadas, incluindo as raízes. Uma tarefa sem vínculo retorna uma lista vazia. Reserve `listar --completo`, sem filtros, para a revisão integral do índice e do histórico. Para condicionar uma alteração à versão consultada, passe `--revisao` com o valor de `revision`.
+Use os comandos abaixo após `python -B .agents/tools/zaip.py jornadas`. O índice fica em `.agents/memories/journeys/index.json`. Correções no índice preservam IDs, recibos e conteúdo dos cartões. Use `listar --tarefa BUSCA-1` para retornar apenas o vínculo e as jornadas locais relacionadas, incluindo as raízes. Uma tarefa sem vínculo retorna uma lista vazia. Use `listar --completo`, sem filtros, para revisar jornadas, vínculos, marcos e histórico. Os antigos eventos de regra e atualização permanecem no arquivo de origem e ficam fora da consulta. Para condicionar uma alteração à versão consultada, passe `--revisao` com o valor de `revision`.
 
 | Pedido | Comando |
 | --- | --- |
@@ -47,7 +47,7 @@ No painel, os ajustes começam como prévia local. Examine o JSON antes de impor
 
 ### Registrar um marco
 
-A conclusão da tarefa já aparece pela fila. Evite duplicá-la. Para outro marco durável explicitamente ligado à jornada, use `evento --jornada J-1 --tipo documentation --titulo "Guia do filtro publicado" --fonte docs/filtro.md`. Informe o caminho compartilhável no projeto ou `id:ID` da fonte conferida. São aceitas entregas (`delivery`), correções (`correction`), versões (`release`), documentação (`documentation`), decisões (`decision`) e regras (`rule`). Para decisão ou regra, confira a aprovação na fonte e acrescente `--aprovar`. Dúvidas, conversas, hipóteses e análises sem entrega ficam fora da linha do tempo. Não registre dados privados.
+A conclusão da tarefa já aparece pela fila. Evite duplicá-la. Para outro marco durável explicitamente ligado à jornada, use `evento --jornada J-1 --tipo documentation --titulo "Guia do filtro publicado" --fonte docs/filtro.md`. Informe o caminho compartilhável no projeto ou `id:ID` da fonte conferida. São aceitas entregas (`delivery`), correções (`correction`), versões (`release`), documentação (`documentation`) e decisões (`decision`). Para uma decisão, confira a aprovação na fonte e acrescente `--aprovar`. Dúvidas, conversas, hipóteses e análises sem entrega ficam fora da linha do tempo. Não registre dados privados.
 
 ## Preparar o trabalho
 

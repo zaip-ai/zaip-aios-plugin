@@ -20,7 +20,7 @@ BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
 SKILL_COUNT = 517
-INVENTORY_SHA256 = "3011813832d8cb5199cba9533440a0a5b4b9fab8e71c4f15f4ff471772fe3bc0"
+INVENTORY_SHA256 = "64348e48d672c8968cb199fcd731163031379c60245f7d55a2f5e574a6c8aeda"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -518,10 +518,1684 @@ DELIVERY_SIGNALS = {
 }
 
 
+# Vocabulário de entregas. Cada alternativa exige todos os grupos de sinais.
+# A consulta usa o pedido normalizado localmente e não carrega guias ou histórico.
+DOMAIN_CUES = {
+    "projetar-meta-semanal": (
+        (r"semana|semanal|por semana", r"dias uteis|restantes|faltam", r"conversao|contatos|leads|oportunidades|taxa", r"meta|objetivo|precisamos"),
+    ),
+    "configurar-autonomia-agentes": (
+        (r"agentes?|assistentes?", r"permissoes|autonomia|alcadas|limites", r"aprov\w*|sem pedir|aval|sozinhos|autoriza\w*|podem"),
+    ),
+    "estruturar-vendas-crm": (
+        (r"pre vendas|sdr|qualificacao", r"passagem|entregar|transferencia|passar|etapas", r"vendedor|closer|executivo de vendas|comercial"),
+    ),
+    "criar-roteiro-comercial": (
+        (r"roteiro|script", r"telefonema|ligacao|primeiro contato|primeira conversa|abordagem", r"vendas|prospects?|interessad\w*|lead\w*|clientes|negociacao|comercial"),
+    ),
+    "configurar-kommo-pelo-navegador": (
+        (r"kommo", r"navegador|interface web|pela tela|painel", r"configure|organize|ajuste|entre|personalize|monte"),
+    ),
+    "investigar-empresa": (
+        (r"empresa|companhia|organizacao", r"publico|publicas|fontes abertas|informacoes publicas|busca publica", r"investigue|levante|descubra|pesquise|visita|reuniao"),
+    ),
+    "atender-cliente-whatsapp": (
+        (r"whatsapp", r"responda|responder|atenda|de uma resposta", r"cliente|pessoa|pedido|aguard\w*|esperando|comprador\w*|paciente|alun\w*|passageir\w*|usuario"),
+    ),
+    "testar-pos-deploy": (
+        (r"ja foi publicad\w*|depois do deploy|apos a publicacao|pos deploy|acabou de subir|nova versao no ar", r"teste|smoke|valide|teste de fumaca", r"fluxo|login|endereco|funciona|cadastr\w*|cadastro|entrar|pedido|checkout|visitante"),
+    ),
+    "analisar-criativo-video": (
+        (r"criativ\w*|peca|video|filme", r"anuncio|publicidade|campanha|trafego pago", r"gancho|trecho|chamada|segundos|abertura|demonstracao|atencao|primeiros", r"avalie|analis\w*|critique|revise"),
+    ),
+    "triar-caixa-omnichannel": (
+        (r"caixa (?:unificada|de entrada)|mensagens de varios canais|pedidos misturados", r"triagem|priorize|ordene|separe|classifique|distribua", r"atendimento|chat|mensagens|whatsapp|e mail|messenger"),
+    ),
+    "gerenciar-expansao-receita": (
+        (r"clientes?|assinantes?|base atual", r"capacidad\w*|espaco|licencas?|usuarios|planos?|pacotes?|adicionais", r"extra|adicional|mais espaco|aumentar o plano|expansao|upgrade|venda adicional"),
+    ),
+    "analisar-vendas": (
+        (r"vendas|faturamento", r"balanco|desempenho|variacao|crescimento|mudanca", r"preco|unidades|volume|mix|vender mais"),
+    ),
+    "acompanhar-fluxo-de-caixa": (
+        (r"fluxo de caixa|movimento de caixa|saldo de caixa|caixa realizado|saldos? por conta", r"realizad\w*|fechamento|feche|ontem|passad\w*|recebidos|pagos|movimentacoes do dia|acompanh\w*|saldo final", r"saldo\w*|entradas?|saidas?|recebimentos?|pagamentos?|realizad\w*|contas bancarias|bancos?"),
+    ),
+    "adaptar-conteudo-multicanal": (
+        (r"blog|newsletter|artigo|material|conteudo", r"canais|linkedin|redes sociais", r"adapt\w*|versoes|reaproveit\w*|desdobr\w*|transforme"),
+        (r"adapte|transforme|converta|reaproveite|desdobre", r"texto|materia|post|artigo|nota", r"whatsapp|newsletter|instagram", r"linkedin|e mail|blog|facebook"),
+    ),
+    "analisar-atendimento-gravado": (
+        (r"gravac\w*|gravad\w*|video|audio", r"atendimento|suporte|sac|ligacao de suporte", r"escuta|clareza|resolucao|qualidade|tom de voz|avali\w*|encaminhamento|empatia|pontue"),
+    ),
+    "analisar-campanha-brevo": (
+        (r"brevo|sendinblue", r"abertur\w*|clique\w*|descadastro\w*|taxa\w*|desempenho|resultados|analise"),
+    ),
+    "analisar-campanha-de-influenciadores": (
+        (r"influenciador\w*|creators?|influencers?", r"resultado\w*|desempenho|cupons|retorno|alcance|engajamento|vendas", r"compar\w*|avali\w*|analis\w*|apur\w*"),
+    ),
+    "analisar-campanhas-google-ads": (
+        (r"google ads|rede de pesquisa", r"relat\w*|desempenho|resultados|gasto|cliques|termos de pesquisa|conjuntos|palavras chave", r"analis\w*|compar\w*|diagnosti\w*|identifi\w*|quais"),
+    ),
+    "analisar-campanhas-meta": (
+        (r"meta ads|facebook ads|gerenciador de anuncios", r"anuncio\w*|campanha\w*|conjuntos", r"menor preco|menor custo|melhor desempenho|maior retorno|mais vendas|mais conversas"),
+    ),
+    "analisar-dados-ga4": (
+        (r"ga4|google analytics(?: 4)?", r"relat\w*|origem|fontes?|dados|canais|trafego|paginas|sess\w*|visitantes|engajamento|aquisicao"),
+    ),
+    "analisar-demonstracao-produto": (
+        (r"demonstracao|demo", r"grav\w*|video|reuniao|produto|software|sistema", r"avali\w*|analis\w*|aponte|identifi\w*|sugira|melhor\w*"),
+    ),
+    "analisar-desempenho-vendedores": (
+        (r"vendedores|representantes|consultores|cada vendedor|equipe comercial", r"ranking|desempenho|compar\w*|produtividade|taxas?|metas?|resultados?"),
+    ),
+    "analisar-feedback-clientes": (
+        (r"opinioes|comentarios|sugestoes|depoimentos|avaliacoes", r"agrupe|classifique|organize|temas|frequentes", r"hospedes|clientes|pesquisa|consumidores|usuarios"),
+        (r"feedbacks?|reclamacoes|comentarios|depoimentos?|avaliacoes|relatos|sugestoes", r"clientes?|consumidores?|usuarios?|nps|pesquisa de satisfacao", r"temas?|padroes?|agrupe|classifi\w*|categor\w*|recorr\w*|fric\w*|analis\w*|identifi\w*|motivos?|principais|frequentes?|causas?"),
+        (r"comentarios|avaliacoes|resenhas|feedback\w*|reclamacoes", r"classifi\w*|agrup\w*|tema\w*|recorrent\w*|frequent\w*|padroes", r"clientes|usuarios|aplicativos|produto|loja|app"),
+    ),
+    "analisar-funil": (
+        (r"etapas|funil|estagios|pipeline", r"gargalos?|desist\w*|perd\w*|abandon\w*|quedas?|taxas? de passagem|conversao entre"),
+    ),
+    "analisar-incidente-producao": (
+        (r"producao|ambiente real|clientes afetados", r"incidente\w*|indisponibilidade|queda|fora do ar|interrupcao|falha generalizada|pico de erros", r"investig\w*|analis\w*|causa|impacto|diagnosti\w*|linha do tempo|post mortem"),
+    ),
+    "analisar-jornada-gravada": (
+        (r"gravac\w*|gravado|gravada|replay|video de tela", r"jornada|navegacao|sessao|fluxo do usuario|uso do produto|abandono|onde (?:trav\w*|desist\w*)|hesit\w*"),
+    ),
+    "analisar-ligacao-comercial": (
+        (r"ligacao|chamada|telefonema", r"vendas?|comercial|vendedor|negociacao", r"ouca|escute|gravacao|analise|avalie"),
+    ),
+    "analisar-midia-multicanal": (
+        (r"(?:google|youtube)(?: ads)?", r"meta|facebook|instagram|tiktok", r"compar\w*|custo|desempenho|retorno|investimento"),
+    ),
+    "analisar-retencao-por-coorte": (
+        (r"compare|agrupe|separe|acompanhe", r"mes|semana|trimestre", r"comecaram|cadastraram|ativaram|primeiro uso|data de entrada", r"voltaram|continuam|ainda|permanecem|retor\w*|retencao"),
+        (r"retencao|retorn\w*|volt\w* a usar|continu\w* (?:usando|ativos?)|permanec\w*", r"coortes?|safras?|grupos? de entrada|(?:mes|semana|data|periodo) de (?:cadastro|entrada|adesao|ativacao|inscricao|aquisicao)|d7|d30"),
+    ),
+    "analisar-retencao-video": (
+        (r"videos?|gravacao|youtube", r"desistem|abandon\w*|param de assistir|queda|retencao|perdemos|espectadores", r"segundos?|trechos?|minutos?|pontos?|momentos?|audiencia|curva"),
+    ),
+    "analisar-treinamento-gravado": (
+        (r"gravac\w*|gravad\w*|videos?|audios?|transcricao", r"treinamento|capacitacao|aula|workshop|curso", r"didatica|aprendizagem|aprendizado|exercicios|avaliacao|avali\w*|analis\w*|melhorias|conteudo|trilha|modulos"),
+    ),
+    "analisar-video-concorrente": (
+        (r"concorrent\w*|rival|concorrencia", r"video|comercial|filme|anuncio", r"gancho|atencao|roteiro|segundos|cenas|assista|narrativa"),
+    ),
+    "aplicar-identidade-de-marca": (
+        (r"identidade visual|brandbook|manual da marca|padrao visual|identidade da marca", r"apli\w*|adeq\w*|adapte|personaliz\w*|padroniz\w*|seguindo", r"materiais|material|apresentacao|pecas?|documentos?|posts?|artes?|slides?|propostas?|campanha"),
+        (r"identidade|marca|brandbook", r"cores|fontes|tipografia|paleta", r"aplique|adapte|padronize|adeque"),
+    ),
+    "apurar-receita-diaria": (
+        (r"receitas?|faturamento|faturamos|vendemos|vendas?|quanto entrou", r"ontem|hoje|do dia|diari[ao]s?|fechamento diario|dia anterior|ultimas 24 horas", r"apur\w*|descont\w*|estornos?|liquid\w*|quanto|feche|totalize|some|por produto|por canal|por moeda"),
+    ),
+    "atualizar-api-http": (
+        (r"api http|api rest\w*|endpoints?|rota (?:get|post|put|patch|delete)|contrato da api", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+        (r"alter\w*|modifi\w*|atualiz\w*|acrescente|adicione", r"rota|endpoint|requisicao", r"filtros?|parametros?|resposta|existente|paginacao|compatib\w*|http"),
+    ),
+    "atualizar-apresentacao-executiva": (
+        (r"apresentacao executiva|apresentacao da diretoria|power ?point|pptx?|slides|deck", r"atualiz\w*|revis\w*|refaca|substitua|ajuste|modifi\w*|inclua|troque|reorganize|corrij\w*|reformule|existente|aprovad[ao]s?"),
+    ),
+    "atualizar-brief-de-produto": (
+        (r"brief(?:ing)? (?:do|de) produto|brief(?:ing)? (?:do|de) recurso|brief(?:ing)? (?:da|de) funcionalidade", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+        (r"brief|briefing", r"ajuste|revise|altere|inclua|atualiz\w*|ja temos", r"produto|escopo|requisitos|funcionalidade|criterios"),
+    ),
+    "atualizar-calendario-editorial": (
+        (r"calendario|cronograma|grade", r"posts|publicacoes|pautas|editorial", r"reorganize|reagende|reprograme|altere|atualize|adiamento|remarque"),
+    ),
+    "atualizar-copy-anuncio-meta": (
+        (r"anuncio|criativo|publicidade|campanha", r"instagram|facebook|meta", r"reescreva|revise|altere|ajuste|atualize", r"chamada|texto|titulo|copy"),
+    ),
+    "atualizar-copy-site": (
+        (r"site|pagina inicial|home|pagina institucional|institucional", r"textos?|copy|titulos?|chamadas?|headline", r"reescre\w*|atualiz\w*|mud\w*|altere|adapte|reformul\w*|substitu\w*"),
+    ),
+    "atualizar-ensaio-fotografico": (
+        (r"ensaio fotografico|sessao de fotos|ensaio de fotos|serie de retratos", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+    ),
+    "atualizar-guia-de-arquitetura": (
+        (r"guia (?:da |de )?arquitetura|documentacao (?:da|de) arquitetura|architecture md|documente a arquitetura", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+    ),
+    "atualizar-guia-de-design-system": (
+        (r"guia (?:do |de )?(?:design system|sistema de design)|manual de componentes|documentacao (?:de|dos) (?:componentes|tokens)|design system md", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+        (r"design system|biblioteca de componentes", r"guia|documentacao|manual", r"acrescente|adicione|revise|ajuste|inclua|atualiz\w*"),
+        (r"sistema de design|design system", r"documentacao|guia|manual", r"inclua|revise|adicione|atualiz\w*|altere"),
+    ),
+    "atualizar-guia-de-stack": (
+        (r"guia (?:da |de )?stack|guia de tecnologias|documentacao da stack|stack md|inventario de tecnologias|documente a stack", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+    ),
+    "atualizar-imagem": (
+        (r"foto|imagem|fotografia", r"remova|apague|retire|substitua|edite|recorte", r"fundo|preserve|mantenha|anexo|anexada|original"),
+    ),
+    "atualizar-landing-page": (
+        (r"landing page|lp|pagina de captura|pagina de campanha|pagina de destino", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+        (r"landing page|pagina de (?:captura|conversao|campanha|destino|inscricao)", r"atualiz\w*|altere|mude|troque|existente|ja esta|atual|vigente|substitu\w*|modifi\w*"),
+    ),
+    "atualizar-manual-de-operacoes": (
+        (r"manual (?:de |da |das )?(?:operacoes|operacao|operacional|rotinas operacionais)|guia operacional|playbook operacional", r"atualiz\w*|revise|reorganize|reescreva|inclua|altere|corrij\w*|ajuste|vigente|existente|versao atual"),
+        (r"manual|procedimento operacional", r"vigente|ja usamos|ja temos|em uso|existente", r"ajuste|inclua|modifique|substitua|altere"),
+    ),
+    "atualizar-matriz-de-governanca": (
+        (r"matriz de (?:governanca|alcadas|aprovac\w*|autoridade|responsabilidades)|tabela de alcadas|matriz raci|alcadas de aprovacao", r"atualiz\w*|alter\w*|ajust\w*|revise|revej\w*|inclu\w*|mude|substitu\w*|vigente|aprovada"),
+    ),
+    "atualizar-mcp-local": (
+        (r"mcp", r"stdio|localmente|local|nesta maquina|no meu computador", r"atualiz\w*|adicione|altere|corrija|inclua|estend\w*|ja existente|nova ferramenta"),
+        (r"mcp", r"local|maquina|stdio|computador", r"acrescente|adicione|ja roda|atualize|modifique|altere"),
+    ),
+    "atualizar-plataforma-de-marca": (
+        (r"plataforma (?:da|de) marca|posicionamento (?:da|de) marca|estrategia de marca|fundamentos da marca", r"atualiz\w*|corrij\w*|corrig\w*|modifi\w*|alter\w*|ajust\w*|substitu\w*|inclua|acrescente|revis\w*|reformul\w*|edite|mude|reflita|ja existente|em vigor|vigente|ja aprov\w*|que ja temos|que ja existe|existente"),
+    ),
+    "atualizar-previsao-receita": (
+        (r"previsao|forecast|projecao", r"receitas?|faturamento|vendas", r"ajust\w*|revise|recalcule|atualiz\w*|reprojete|refaca|corrij\w*|reestime"),
+    ),
+    "atualizar-relatorio": (
+        (r"relatorio executivo|relatorio de desempenho|relatorio gerencial|relatorio de resultados|relatorio (?:atual|existente|mensal|trimestral|aprovado|anterior)", r"atualiz\w*|inclua|incorpore|ajuste|revis\w*|corrij\w*|substitua|recalcule|novos numeros|novos dados"),
+    ),
+    "atualizar-skill": (
+        (r"skill|arquivo skill md", r"skill (?:existente|atual|vigente|publicada)|atualiz\w* (?:a |uma )?skill|altere a skill|corrij\w* a skill|modifi\w* a skill|revise a skill|inclua .{1,60} na skill"),
+    ),
+    "auditar-arquitetura-projeto": (
+        (r"arquitetura|camadas?|estrutura de pastas|limites dos modulos", r"audite|avalie|revise|auditoria|desvios?|violac\w*|aderencia|inconsistencias?"),
+    ),
+    "auditar-cobertura-grafana": (
+        (r"grafana", r"cobertura|lacunas?|ausent\w*|faltam|faltando|sem monitoramento|pontos cegos", r"metricas?|monitoramento|paineis|dashboards?|alertas?|cobertura"),
+    ),
+    "auditar-fronteiras-dados": (
+        (r"schemas?|tabelas?|bancos?|camadas de dados", r"acessos?|leituras?|escritas?|gravac\w*|ler|gravar", r"audite|audit\w*|identifique|mapeie|quem|indevid\w*|fora da politica|fronteiras?"),
+        (r"modulos?|produtos?|servicos?", r"lendo|acessando|escrevendo|consultando|leitura|gravacao", r"tabelas|dados privados|banco de dados", r"privadas?|indevid\w*|fronteiras?|alheios|interfaces|direto"),
+    ),
+    "auditar-orquestracao-agentes": (
+        (r"subagentes?|orquestracao|agentes acionados|agentes chamados|delegac\w*", r"rota\w*|papeis|chamad\w*|encaminhamento|delegou|retornos|acionou|especialistas|quem participou", r"audit\w*|confir\w*|avali\w*|investig\w*|verifi\w*|analise|revis\w*|conversa"),
+    ),
+    "auditar-preenchimento-crm": (
+        (r"crm|oportunidades|negocios", r"campos?|registros?|cadastros?", r"incomplet\w*|falt\w*|vazios?|obrigatorios?|sem responsavel|pendencias|preench\w*"),
+    ),
+    "auditar-processo-gravado": (
+        (r"gravacao|gravad\w*|screencast|video", r"pop|checklist|procedimento|manual|processo padrao|norma operacional", r"desvios?|aderencia|conformidade|nao conformidades|audit\w*|compar\w*|confront\w*|descumpri\w*|etapas puladas|irregularidades"),
+    ),
+    "auditar-resultado-operacao-autonoma": (
+        (r"rotinas automaticas|execucoes automaticas|operacao autonoma|agentes autonomos", r"previst\w*|resultado\w*|conforme|limites|esperado", r"audite|confira|verifique|avalie|revise"),
+        (r"operacao autonoma|operacao automatica|rotinas autonomas|gestao autonoma", r"desempenho|custos|gastos|decisoes|resultados|intervencoes|falhas|painel administrativo", r"audit\w*|compar\w*|resum\w*|avali\w*|relatorio|revise|confira|verifi\w*|balanco"),
+    ),
+    "auditar-seguranca-repositorio": (
+        (r"repositorio|repo|codigo fonte", r"seguranca|segredos expostos|dependencias vulneraveis|credenciais expostas", r"audit\w*|confir\w*|revis\w*|verifi\w*|avali\w*"),
+    ),
+    "auditar-seo": (
+        (r"seo|busca organica|posicionamento organico|indexacao|aparecer no google", r"audite|auditoria|diagnosti\w*|analis\w*|revis\w*|avali\w*|confir\w*|verifi\w*|erros?|problemas?"),
+    ),
+    "auditar-sobreposicao-skills": (
+        (r"skills|metodos do catalogo|guias do catalogo", r"sobrepo\w*|concorre\w*|colis\w*|disput\w*|duplic\w*|conflit\w*|redund\w*|sobreposic\w*|ambigui\w*|mesmos pedidos|mesma demanda"),
+    ),
+    "auditar-tokens-instrucoes": (
+        (r"tokens?|janela de contexto|consumo de contexto", r"instrucoes|skills?|guias?|regras|prompts?|agents md|arquivos de orientacao", r"audit\w*|meca|mensur\w*|consumo|conte|contagem|estim\w*|quant\w*|compar\w*|avalie|custo|calcule"),
+        (r"janela de contexto|gasto de tokens|custo de tokens|tokens", r"agentes|orientacoes|instrucoes|agents md|regras", r"mec\w*|quant\w*|audite|avalie|revise|consum\w*"),
+    ),
+    "avaliar-qualidade-conversa": (
+        (r"chat|conversa|dialogo|transcricao", r"atendimento|venda|suporte|comercial|vendedor|atendente|com o cliente", r"pontu\w*|nota|avali\w*|qualidade|audit\w*|pontos fortes|empatia|clareza|escuta ativa"),
+    ),
+    "avaliar-qualidade-ia": (
+        (r"modelos de ia|llms?|prompts?|assistentes de ia|respostas da ia|respostas do modelo|respostas dos agentes|modelos de linguagem", r"qualidade|precisao|acerto|alucinac\w*|falhas criticas|taxa de erro|assertividade|latencia", r"avali\w*|compar\w*|mensur\w*|meca|classifi\w*|pontu\w*|benchmark|nota"),
+        (r"assistente|chatbot|agente|modelo|ia", r"respostas|alucin\w*|invent\w*|acertos|precisao", r"compar\w*|avalie|gabarito|teste\w*|qualidade|versoes"),
+    ),
+    "avaliar-rentabilidade-operacao": (
+        (r"operacao|unidade de negocio|unidade operacional|filial|linha de negocio", r"rentabil\w*|lucrativ\w*|da lucro|se paga|retorno financeiro|viabilidade economica", r"avali\w*|continu\w*|encerrar|expandir|encolher|manter|compensa|sustentavel|vale a pena"),
+        (r"faturamento|receita|custos", r"aluguel|despesas|equipe|fixos", r"vale manter|vale a pena|compensa|rentavel|rentabilidade|da lucro"),
+    ),
+    "avaliar-viabilidade-promocao": (
+        (r"descontos?|promocao|promocoes|cupons?|oferta promocional", r"margem|prejuizo|lucro|ponto de equilibrio|vendas adicionais|volume incremental|volume extra|rentabilidade", r"maxim\w*|sustentavel|viavel|viabilidade|quanto|compensa|preserv\w*|necessari\w*|simul\w*|pode\w*"),
+        (r"promocao|oferta|desconto|pelo preco de", r"se paga|viavel|viabilidade|sobra|compensa|prejuizo|margem|vale a pena"),
+    ),
+    "calcular-cac-ltv": (
+        (r"ltv|valor (?:vitalicio|do cliente)|vida (?:do cliente|util)|tempo de permanencia", r"cac|aquisicao|conquistar|adquirir"),
+    ),
+    "calcular-cpl-cpo-cpv": (
+        (r"cpl|cpo|cpv|leads?|oportunidades", r"custo por|quanto cust\w*|gasto|investimento", r"calcule|apure|descubra|quanto|divida"),
+    ),
+    "calcular-lucro-por-canal": (
+        (r"lucros?|lucrativ\w*|rentabilidade|resultado liquido|quanto sobra", r"por canal|cada canal|por origem|cada origem|canais de venda|qual canal|canal mais|por marketplace|entre canais|cada marketplace"),
+        (r"lucro|sobra|liquid\w*|quanto sobra|lucrativ\w*", r"canais|marketplace\w*|loja propria|lojas|revenda", r"comiss\w*|custos?|descont\w*|fretes?|despesas?|impostos?"),
+    ),
+    "calcular-margem-contribuicao": (
+        (r"quanto (?:sobra|fica)|margem de contribuicao", r"preco|vendid\w*|venda|diaria|unidade", r"variaveis|porcentagem|percentual|custos?|insumos?|comissao|descont\w*"),
+        (r"margem de contribuicao|contribuicao unitaria|contribuicao por venda|custos variaveis|despesas variaveis", r"calcul\w*|apure|determine|quanto sobra|por produto|por pedido|por unidade|preco de venda|margem unitaria|por servico|antes e depois"),
+        (r"cobrir|pagar|contribui\w*", r"custos fixos|despesas fixas|gastos fixos", r"quanto|calcule|sobra|descont\w*|fica"),
+    ),
+    "calcular-roas-equilibrio": (
+        (r"roas|retorno (?:da|sobre a|em) midia|cac maximo|retorno dos anuncios", r"equilibrio|empatar|cobrir os custos|sem prejuizo|nao perder|minimo|limite de aquisicao|pagar a conta|pagar por cliente|break even"),
+        (r"roas|retorno|anuncios?|midia", r"minimo|equilibrio|nao perder|empatar|zero a zero|sem prejuizo", r"receita|vendas?|margem|custo\w*|roas"),
+        (r"menor retorno|retorno minimo|quanto vender|quanto (?:tem|precisa) vender", r"midia|anuncios?|campanha|trafego", r"prejuizo|zero a zero|empate|custos?|equilibrio"),
+    ),
+    "checar-disponibilidade-kuma": (
+        (r"kuma", r"disponibilidade|uptime|monitores?|servicos?|indisponive\w*|fora do ar|alertas?"),
+    ),
+    "checar-pixel-meta": (
+        (r"pixel|fbevents|pixel helper", r"meta|facebook|instagram|fbq|pixel do site", r"confir\w*|chec\w*|audit\w*|verifi\w*|test\w*|valid\w*|dispar\w*|duplic\w*|recebendo|falhando|funcionando"),
+        (r"pixel|capi|conversions api", r"facebook|meta|instagram", r"audite|verifi\w*|cheque|confira|recebendo|dispar\w*|checagem|diagnosti\w*"),
+    ),
+    "checar-tagueamento-ga4": (
+        (r"ga4|google analytics|analytics 4", r"eventos?|disparos?|tags?|parametros?|tagueamento|debugview", r"verifi\w*|chec\w*|confir\w*|valid\w*|teste|audit\w*|duplic\w*|faltando|nao cheg\w*|recebendo"),
+        (r"ga4|analytics", r"tags?|tagueamento|eventos?|parametros?|debugview|dispar\w*", r"verific\w*|confir\w*|chequ\w*|duplic\w*|ausent\w*|errad\w*|falt\w*|audit\w*|falh\w*|cheg\w*"),
+    ),
+    "conciliar-movimentacoes-financeiras": (
+        (r"extratos?|repasses?|lancamentos? bancarios?|transacoes bancarias|movimentacoes financeiras", r"concil\w*|reconcil\w*|cruz\w*|bat\w*|sem vinculo|sem correspondencia|nao casam|divergenc\w*|diferencas?|compar\w*", r"pagamentos?|recebimentos?|contas? a (?:pagar|receber)|lancamentos?|financeiro|liquidac\w*|taxas?|banco|vendas?|sistema|recebiveis"),
+    ),
+    "conduzir-chamado-ate-resolucao": (
+        (r"chamado|ticket|incidente de suporte|caso de suporte", r"ate (?:o |a )?(?:fim|encerramento|resolucao|fechamento|solucao|aceite)|confirmacao (?:da|de) resolucao|confirmar a recuperacao|encerramento|fechar o chamado|acompanhe|acompanhar|evidencia de resolucao|confirmacao do cliente", r"suporte|cliente|resol\w*|responsavel|aceite|condu\w*|acompanh\w*|fechamento|organiz\w*"),
+        (r"chamados?|tickets?|solicitacoes de suporte", r"assum\w*|conduz\w*|acompanhe", r"solucao|resol\w*|confirm\w*|fechamento"),
+    ),
+    "conferir-rota-worker-cloudflare": (
+        (r"cloudflare|workers dev", r"workers?|rota\w* do worker", r"rota\w*|dominio\w*|encaminh\w*|direcion\w*|url|caminho"),
+    ),
+    "configurar-acesso-grafana": (
+        (r"grafana", r"acesso\w*|permissoes|permissao|usuarios?|credenciais|login|leitura", r"configur\w*|conced\w*|liber\w*|restring\w*|ajust\w*|prepar\w*"),
+    ),
+    "configurar-bull-board": (
+        (r"bull board|bullboard|painel de filas", r"bullmq|redis|bull board|bullboard", r"instale|configure|monte|integre|habilite|exiba"),
+    ),
+    "configurar-github": (
+        (r"github|repositorio git|git remoto|origin", r"vincul\w*|conect\w*|configure|clon\w*|associe|inicializ\w*|primeira vez", r"repositorio|pasta|projeto|remoto|git"),
+    ),
+    "configurar-supabase-por-ambiente": (
+        (r"supabase", r"ambientes?|homologacao|staging|producao", r"separ\w*|configur\w*|projetos distintos|isol\w*|variaveis|credenciais"),
+    ),
+    "consolidar-aprendizado-experimento": (
+        (r"experimentos?|teste a b|variante vencedora", r"licao|licoes|registr\w*|document\w*|aprend\w*|consolid\w*|reutiliz\w*"),
+    ),
+    "consultar-documentacao-tecnica": (
+        (r"documentacao oficial|docs oficiais|referencia oficial|manual tecnico|notas de versao", r"consulte|pesquise|confira|procure|verifique|compare|busque|localize|descubra|qual|como"),
+    ),
+    "consultar-status-template-whatsapp": (
+        (r"whatsapp", r"modelos?|templates?", r"liberou|situacao|aprovou|reprov\w*|motivo da rejeicao|status|foi aprovado"),
+    ),
+    "controlar-frequencia-contato": (
+        (r"frequencia|limites?|excesso|quantas vezes|intervalo|insistir", r"tentativas?|abordagens?|contatos?|mensagens?|ligacoes"),
+    ),
+    "coordenar-movimentacao-de-pessoas": (
+        (r"admissao|desligamento|mudanca de cargo|mudanca de area|movimentacao interna|troca de funcao|transferencia|transferir|promocao interna|offboarding|entrada de um novo", r"funcionari\w*|colaborador\w*|empregad\w*|gerente\w*|analistas?|profissional|rh|membro da equipe|pessoal|lider|coordenador\w*", r"checklist|transicao|acessos?|organiz\w*|planej\w*|responsaveis|prazos|data efetiva|coordene|permissoes|passagem"),
+    ),
+    "corrigir-conteudo-brain": (
+        (r"brain|memoria do projeto|contexto da empresa|registro de memoria", r"inconsisten\w*|informacao incorreta|dado incorreto|erro factual|informacao errada|referencia quebrada|dado errado|informacoes divergentes", r"corrij\w*|corrigir|repar\w*|correcao|ajust\w*|confira"),
+    ),
+    "criar-api-http": (
+        (r"api http|api rest\w*|endpoints?|rota (?:get|post|put|patch|delete)|contrato da api", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+    ),
+    "criar-apresentacao-executiva": (
+        (r"apresentacao executiva|apresentacao (?:da|para a) diretoria|power ?point|pptx?|slides|deck executivo", r"monte|elabor\w*|crie|gere|prepare|transform\w*|converta|produza|primeira versao|do zero"),
+    ),
+    "criar-automacao-carrinho-abandonado": (
+        (r"carrinho|checkout", r"abandon\w*|saiu|nao finaliz\w*|nao conclui\w*|desistiu", r"automatiz\w*|automatic\w*|fluxo|regua|sequencia"),
+    ),
+    "criar-automacao-comentario-conversao": (
+        (r"coment\w*", r"mensagem privada|direct|inbox|privado", r"automatic\w*|automaticamente|automatiz\w*", r"venda|compras?|pedidos?|conversao"),
+    ),
+    "criar-automacao-pos-compra": (
+        (r"pos compra|apos a compra|depois da compra|confirmacao da compra|pagamento aprovado|novos compradores|novo comprador", r"automac\w*|automatiz\w*|regua|sequencia de mensagens|fluxo automatico|cadencia de boas vindas", r"ativacao|primeiro resultado|boas vindas|orientac\w*|onboarding|acesso|primeiro uso|primeiros passos|comprador\w*"),
+    ),
+    "criar-automacao-reativacao": (
+        (r"reativ\w*|reengaj\w*|recuper\w*|trazer de volta|voltar a comprar|retomar contato", r"inativos?|clientes parados|base fria|leads frios|sem comprar|sem interagir|dormentes?|sem atividade|sem resposta", r"fluxo|automac\w*|regua|sequencia|cadencia|automatiz\w*"),
+        (r"nao entram|inativos|pararam de|nao voltam|sem acesso ha", r"trazer de volta|reativ\w*|voltar|retorn\w*", r"sequencia|automatic\w*|automatiz\w*|fluxo"),
+    ),
+    "criar-brief-de-produto": (
+        (r"brief(?:ing)? (?:do|de) produto|brief(?:ing)? (?:do|de) recurso|brief(?:ing)? (?:da|de) funcionalidade", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+        (r"brief|briefing", r"funcionalidade|produto|usuarios?|problema", r"primeir\w*|do zero|inicial|novo"),
+    ),
+    "criar-calendario-editorial": (
+        (r"posts?|publicacoes|conteudos|pautas|redes sociais|postagens", r"semanas?|mes|dias|datas?|quinzena|quando", r"grade|cronograma|calendario|distribu\w*|planej\w*|organiz\w*|pautas"),
+    ),
+    "criar-copy-site": (
+        (r"site|pagina inicial|home|pagina institucional", r"textos?|copy|headline", r"crie|escreva|redija|primeir\w*"),
+    ),
+    "criar-ensaio-fotografico": (
+        (r"ensaio fotografico|sessao de fotos|ensaio de fotos|serie de retratos", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+    ),
+    "criar-guia-de-arquitetura": (
+        (r"guia (?:da |de )?arquitetura|documentacao (?:da|de) arquitetura|architecture md|documente a arquitetura", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+    ),
+    "criar-guia-de-design-system": (
+        (r"guia (?:do |de )?(?:design system|sistema de design)|manual de componentes|documentacao (?:de|dos) (?:componentes|tokens)|design system md", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+    ),
+    "criar-guia-de-stack": (
+        (r"guia (?:da |de )?stack|guia de tecnologias|documentacao da stack|stack md|inventario de tecnologias|documente a stack", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+        (r"linguagens|tecnologias|stack", r"bibliotecas|ferramentas|frameworks|versoes", r"documente|primeir\w*|crie|escreva|monte", r"guia|referencia|documentacao"),
+    ),
+    "criar-ia-gestora-de-marca": (
+        (r"agente|assistente|ia|gpt", r"gestor\w* de marca|guardiao da marca|gerencia\w* a marca|cuid\w* da marca|identidade da marca|diretrizes de marca"),
+    ),
+    "criar-imagem-produto-higgsfield": (
+        (r"higgsfield", r"imagens?|imagem|foto\w*|produtos?|packshot"),
+    ),
+    "criar-kit-de-marca": (
+        (r"kit|pacote de arquivos|brand kit|conjunto de ativos", r"marca|logotipo|logo|identidade visual|brand kit"),
+    ),
+    "criar-landing-page": (
+        (r"landing page|lp|pagina de captura|pagina de campanha|pagina de destino", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+    ),
+    "criar-lp-com-template-padrao": (
+        (r"lp|landing page|pagina de captura|pagina de campanha", r"modelo (?:aprovado|padrao|da empresa)|template (?:oficial|padrao|aprovado)|template da (?:empresa|marca)|padrao de lp", r"crie|monte|gere|construa|prepare"),
+    ),
+    "criar-manual-de-operacoes": (
+        (r"manual (?:de |da |das )?(?:operacoes|operacao|operacional|rotinas operacionais)|guia operacional|playbook operacional", r"crie|escreva|monte|elabore|estruture|primeira versao|do zero|redija"),
+        (r"manual|procedimento padrao", r"primeiro|do zero|inicial|ainda nao tem", r"operacoes|abertura|turnos|procedimentos|rotinas|operacional"),
+    ),
+    "criar-matriz-de-governanca": (
+        (r"matriz de (?:governanca|alcadas|aprovac\w*|autoridade|responsabilidades)|tabela de alcadas|quem (?:aprova|autoriza|pode aprovar)|matriz raci", r"crie|desenhe|primeira versao|do zero|estruture|monte|defina|estabeleca"),
+        (r"alcadas?|governanca|quem (?:pode |deve )?(?:autorizar|aprova\w*)", r"matriz|tabela|limites?|faixas?|responsabilidades", r"crie|monte|defina|primeir\w*|estabele\w*"),
+    ),
+    "criar-mcp-local": (
+        (r"mcp", r"stdio|localmente|local|nesta maquina|no meu computador", r"crie|criar|transform\w*|monte|construa|implement\w*|exponha|desenvolv\w*"),
+        (r"mcp", r"na minha maquina|stdio|entrada e saida padrao|no meu computador", r"servidor|crie|implemente|construa"),
+    ),
+    "criar-mcp-remoto": (
+        (r"mcp", r"remoto|streamable http|https|via http|acessivel pela internet", r"crie|criar|transform\w*|monte|construa|implement\w*|exponha|desenvolv\w*"),
+    ),
+    "criar-mockups-de-marca": (
+        (r"marca|logo|simbolo|logotipo", r"bordad\w*|impress\w*|estampad\w*|aplicad\w*", r"simule|simulac\w*|visualiz\w*|mostre|realista"),
+        (r"mock ?ups?|simul\w*|visualiz\w*|como (?:fica|ficaria)\w*", r"marca|logo|logotipo|identidade visual", r"mock ?ups?|camisetas?|sacolas?|canecas?|fachadas?|embalagens?|embalagem|uniformes?|cartao|papelaria|aplicacoes|aplicacao|adesivos?|brindes?|produtos?"),
+        (r"simbolo|logo|logotipo|marca|identidade", r"simulac\w*|realist\w*|mockups?|aplicad\w*", r"fachada|embalage\w*|sacola\w*|camiseta\w*|papelaria|copos?|uniformes?"),
+    ),
+    "criar-modulo": (
+        (r"modulo|pacote interno", r"crie|novo|nova unidade|adicione|construa|implemente", r"contrat\w*|responsabilidade|estrutura|isolad\w*|independente|aplicacao|sistema|repositorio|projeto"),
+    ),
+    "criar-plataforma-de-marca": (
+        (r"plataforma (?:da|de) marca|posicionamento (?:da|de) marca|estrategia de marca|fundamentos da marca", r"crie|criar|escreva|monte|construa|desenvolva|elabore|gere|estruture|redija|primeir\w*|do zero"),
+    ),
+    "criar-previsao-receita": (
+        (r"previsao|forecast|projecao|estime|projete|preveja", r"receitas?|faturamento|vendas futuras", r"pipeline|oportunidades|funil|proximos meses|proximo trimestre|cenarios|premissas|do zero|primeira versao"),
+        (r"estimativa|previsao|projecao", r"faturamento|receita|vendas", r"primeira|ainda nao|do zero|inedita"),
+    ),
+    "criar-programa-indicacao": (
+        (r"indique e ganhe|indicacoes|indicacao|indicados|indicar amigos", r"desenhe|crie|estruture|conceba|proponha", r"programa|mecanica|regras|premios"),
+        (r"indicarem|indicacao|indicacoes|indique|indicar", r"amigos|familiares|conhecidos|novos clientes", r"bonific\w*|beneficio\w*|premi\w*|recompens\w*"),
+    ),
+    "criar-relatorio": (
+        (r"relatorio executivo|relatorio de desempenho|relatorio gerencial|relatorio de resultados", r"monte|elabore|crie|gere|prepare|produza|redija|primeira versao|do zero", r"periodo|resultados|indicadores|achados|desempenho|recomendacoes|executivo|mensal"),
+    ),
+    "criar-sequencia-nutricao": (
+        (r"nutrir|educar|aquec\w*|ainda nao|nao est\w* pront\w*|amadurec\w*|material|baix\w*", r"sequencia|serie|regua|cadencia", r"e ?mails?|mensagens?|leads?"),
+    ),
+    "criar-skill": (
+        (r"skill|metodo reutilizavel|habilidade reutilizavel", r"crie (?:uma |a )?(?:nova )?skill|nova skill|skill nova|skill reutilizavel|mont\w* uma skill|transform\w* .{1,60} em (?:uma )?skill|skill do zero"),
+    ),
+    "criar-storyboard-video": (
+        (r"story ?board|quadros? (?:de|do) video|cena a cena|sequencia de quadros", r"video|filme|comercial|animacao|cenas?|enquadramento|planos?"),
+    ),
+    "criar-template-whatsapp": (
+        (r"whatsapp|waba", r"template|modelo de mensagem|mensagem modelo|modelo transacional", r"redija|prepare|monte|escreva|elabore|crie|rascunh\w*|estruture"),
+    ),
+    "criar-thumbnail-youtube": (
+        (r"thumbnail|capa|miniatura", r"youtube|video", r"desenhe|crie|gere|proponha|monte"),
+    ),
+    "cruzar-vendas-competencia-e-caixa": (
+        (r"competencia|receita reconhecida|reconhecimento da receita", r"caixa|recebimentos?|efetivamente recebido|entrou no banco|dinheiro que entrou|valor recebido|dinheiro recebido", r"vendas?|faturas?|pedidos?|parcelas?|repasses?|descasamento"),
+        (r"vendas?|vendid\w*|competencia|faturamento", r"receb\w*|caixa|parcelas?|pagament\w*", r"cruze|compare|relacione|comparar|reconcili\w*|concil\w*|meses|diferenca|periodos"),
+    ),
+    "definir-cache": (
+        (r"cache|redis", r"expiracao|invalidac\w*|ttl|estrategia|politica|desatualiz\w*|tempo de vida|o que guardar|o que armazenar"),
+    ),
+    "definir-marco-de-ativacao": (
+        (r"ativacao|primeiro valor|primeira experiencia de valor|momento aha|usuario ativado", r"eventos?|marco|indicador|criteri\w*|defin\w*|consider\w*|sinal|quando|qual acao"),
+        (r"ativacao|comportamento inicial|primeira acao|primeiro uso", r"valor|proveito|beneficio|engajamento|sucesso", r"qual|identifique|defina|escolha|sinal"),
+    ),
+    "desenhar-arquitetura": (
+        (r"arquitetura|desenho tecnico|diagrama de componentes", r"desenh\w*|projete|defina|propon\w*|planej\w*|modele", r"aplicacao|sistema|plataforma|componentes?|servicos?|modulos?|integracoes|camadas?|software"),
+    ),
+    "desenvolver-alternativas-monetizacao": (
+        (r"receitas?|faturamento|monetiz\w*|rentabiliz\w*|ganhar dinheiro", r"novas? (?:formas?|fontes?|maneiras?|frentes?|modelos?|opcoes?|oportunidades?)|alternativas?|outras? formas?|novos? modelos?|diversific\w*|abaixo da meta|cobrir a diferenca|como cobrar"),
+    ),
+    "desenvolver-frontend": (
+        (r"frontend|front end|tela\w*|bot\w*|menu|componente visual|barra lateral|sidebar|modal|cabecalho|rodape|formulario|interface", r"implement\w*|ajust\w*|corrij\w*|corrig\w*|mude|alter\w*|adicione|remov\w*|centraliz\w*|alinhe|esconda|exiba|construa|crie|desenvolva", r"layout|css|responsiv\w*|mobile|celular|estados?|margens?|espacamento|posicao|alinhamento|visual|desktop|clique|botao|menu|frontend|front end"),
+        (r"painel web|pagina|interface|frontend", r"implemente|programe|adicione|construa", r"tabela|modal|paginacao|formularios?|estado vazio|botao|menu"),
+    ),
+    "design-system-maker": (
+        (r"design system|design md|sistema de design", r"maker|url|site publico|site de referencia|pagina publica", r"extra\w*|derive|inferir|gere|crie|maker|reconstru\w*"),
+    ),
+    "diagnosticar-saude-supabase": (
+        (r"supabase", r"saude|diagnost\w*|lentidao|conexoes|checkup|desempenho|gargalos?|instabilidade"),
+    ),
+    "diagramar-brandbook": (
+        (r"manual (?:da |de )?(?:marca|identidade)|brandbook|brand book", r"diagram\w*|paginacao|organize as paginas|monte o pdf|layout|projeto grafico"),
+    ),
+    "distribuir-orcamento-departamentos": (
+        (r"mil|milhao|milhoes|reais|orcamento|verba", r"divisao|reparticao|proponha um rateio|divida|distribua|rateio", r"pesquisa|atendimento|comercial|suporte|tecnologia|marketing|setores|areas"),
+        (r"dividir|repartir|distribuir|alocar|ratear", r"teto|gastos|orcamento|verba|mil|reais", r"equipes?|areas?|departamentos?|setores?|diretorias?"),
+    ),
+    "documentar-processo": (
+        (r"procedimento|passo a passo|pop|fluxo de trabalho|processo|rotina operacional|troca de turno|handoff", r"document\w*|formaliz\w*|padroniz\w*|transform\w*|descrev\w*|escrev\w*", r"responsaveis|excecoes|insumos|entradas|saidas|etapas|checklist|procedimento|pop|conferencia|passos|instrucoes|notas"),
+    ),
+    "documentar-processo-por-video": (
+        (r"gravacao de tela|screencast|video|demonstracao gravada|gravacao operacional|videoaula", r"passo a passo|procedimento|pop|manual de uso|tutorial|instrucoes de trabalho|checklist operacional", r"document\w*|converta|transform\w*|derive|extraia|monte|crie|gere|escrev\w*"),
+    ),
+    "elaborar-dre-gerencial": (
+        (r"dre|demonstrativo de resultado\w*|demonstracao d[oe] resultado\w*", r"elabore|feche|apure|crie|monte|prepare|gere|consolid\w*|gerencial|mensal|competencia|receita liquida|lucro operacional"),
+    ),
+    "ensaiar-restauracao-da-stack": (
+        (r"backups?|copia de seguranca", r"restaure|restauracao|recupere|recuperacao", r"descartavel|isolad\w*|cronometre|ensaio|simulacao|teste"),
+    ),
+    "escalar-campanhas-rentaveis": (
+        (r"escal\w*|aument\w*|ampli\w*", r"campanhas?|anuncios?|investimento", r"lucrativ\w*|rentave\w*|roas|margem|positiv\w*"),
+    ),
+    "especificar-tela-figma": (
+        (r"figma", r"tela\w*|frames?|interface\w*|componentes?|layout", r"especifi\w*|detalh\w*|handoff|estados?|medidas|interacoes|entrega (?:para|ao) (?:dev|desenvolvedor)"),
+        (r"figma", r"componentes|estados|espacamentos|medidas", r"desenvolvedor|handoff|especifi\w*|implementacao"),
+    ),
+    "estimar-folego-e-necessidade-de-capital": (
+        (r"runway|folego|quantos meses|quanto tempo|necessidade de capital|aporte|capital de giro", r"caixa|reserva financeira|queima mensal|burn rate|saldo atual|dinheiro em conta|capital necessario"),
+    ),
+    "executar-followup-comercial": (
+        (r"retome|retorne|acompanhe|follow up", r"propostas?|orcamentos?|cotacoes?", r"nao responderam|sem resposta|nao retornaram|pendente|sem retorno"),
+    ),
+    "executar-qa-entrega": (
+        (r"qa funcional|aceite funcional|criterios de aceite|fluxo alterado|entrega implementada", r"teste\w*|valid\w*|confer\w*|verifi\w*|exercite|execute|confira", r"evidencia\w*|entrega|fluxo|resultado esperado|funcionalidade|comportamento|cenarios"),
+    ),
+    "extrair-acoes-reuniao-tactiq": (
+        (r"tactiq|transcricao da reuniao|reuniao transcrita", r"encaminhamentos|tarefas|acoes|responsaveis|prazos|proximos passos|decisoes", r"extraia|extra\w*|transform\w*|separe|organiz\w*|identifi\w*|monte|resuma|recupere|liste"),
+    ),
+    "gerar-checkout-personalizado": (
+        (r"pagina de pagamento|checkout|link de pagamento", r"exclusiv\w*|personaliz\w*|orcamento|sob medida", r"sinal|entrad\w*|parcel\w*|saldo|desconto"),
+        (r"link|checkout", r"pagamento|pagar|compra", r"personaliz\w*|descont\w*|parcelamento|condicoes|valor combinado"),
+    ),
+    "gerar-legendas-dinamicas": (
+        (r"legendas?|subtitulos?", r"sincron\w*|fala|palavra por palavra|animad\w*|dinamic\w*"),
+    ),
+    "gerar-video-avatar-heygen": (
+        (r"heygen|apresentador virtual|avatar", r"videos?|gravacao|roteiro|falando"),
+    ),
+    "gerenciar-assinatura-cliente": (
+        (r"plano|assinatura", r"reduza|diminui\w*|aument\w*|trocar|migrar|mudar|alterar|ajuste", r"proxima (?:fatura|cobranca)|proximo ciclo|ciclo pago|renovacao|recorrencia"),
+        (r"assinatura|plano recorrente", r"cancele|suspenda|reative|encerre|altere", r"ciclo|recorrente|proxima cobranca|mensalidade|assinante|fim do periodo"),
+    ),
+    "gerenciar-consentimento-comunicacao": (
+        (r"permissao|consentimento|autorizacao|opt out", r"recus\w*|retir\w*|revog\w*|cancelou|nao quer mais", r"e mail|novidades|whatsapp|marketing|comunicacao"),
+    ),
+    "gerenciar-programa-indicacao": (
+        (r"indicacoes|indicacao|indicados", r"codigos|recompensas|premios|bonus|regulamento|ja existe|vigente|em curso", r"confir\w*|apure|valide|acompanhe|gerencie|verifi\w*|monitore"),
+    ),
+    "identificar-desvios-financeiros": (
+        (r"orcad\w*|orcamento|previst\w*|planejad\w*", r"realizad\w*|gasto real|gastamos|gastos efetivos|custos reais|despesas reais|desembolso efetivo", r"desvios?|variac\w*|diferenc\w*|estour\w*|estouros?|diverg\w*|compar\w*|explique|acima|abaixo|por que"),
+        (r"custos|despesas|orcamento", r"orcad\w*|previst\w*|planejad\w*", r"reais|efetiv\w*|realizad\w*|desvios|estouro|excedente"),
+    ),
+    "identificar-objecoes-comerciais": (
+        (r"vendas?|negociac\w*|compr\w*|propostas?|prospects?", r"objecoes|recus\w*|resistencias?|motivos|imped\w*", r"identifi\w*|liste|agrup\w*|classifi\w*|recorrent\w*"),
+        (r"resistencias?|objecoes|adiar|impedimentos|recusa\w*", r"contratacao|compras?|comerciais|propostas?|negociacao", r"frequencia|vezes|recorrent\w*|motivos|alegam|extraia|identifique"),
+    ),
+    "identificar-oportunidade-produto": (
+        (r"necessidades?|problemas?|dores?|demandas?|pedidos?|lacunas?|oportunidades?", r"nao atendid\w*|mal atendid\w*|sem solucao|nao resolve\w*|oportunidade de produto|proximo produto|hipotese comercial|virar (?:um )?produto|oportunidade de mercado"),
+        (r"produto|funcionalidade|usuarios", r"oportunidade|necessidade\w*|demanda\w*|problemas", r"nao atendid\w*|vale|prioriz\w*|investigar|explorar|resolver primeiro"),
+    ),
+    "implementar-backend": (
+        (r"backend|back end|lado do servidor|camada de servico|logica no servidor", r"implemente|adicione|programe|construa|desenvolva|crie", r"regra\w* de negocio|validac\w*|persistencia|permiss\w*|calculo|servico"),
+    ),
+    "iniciar-projeto-software": (
+        (r"projeto|aplicacao|app|sistema", r"do zero|estrutura inicial|primeiro commit|esqueleto|repositorio vazio|base inicial|novo projeto", r"inicie|inicializ\w*|crie|configure|prepare|monte|comece"),
+    ),
+    "integrar-apis-webhooks": (
+        (r"webhooks?|apis? externas?|sistemas? externos?", r"integr\w*|receb\w*|conect\w*|sincroniz\w*|assina\w*|process\w*", r"eventos?|notificacoes|servicos?|webhooks?|sistemas?|assinatura"),
+    ),
+    "investigar-bug-por-video": (
+        (r"video|gravacao de tela|gravacao|screencast|captura de tela gravada", r"erro|falha|bug|defeito|trav\w*|quebra|nao funciona", r"reprodu\w*|passos|diagnost\w*|isol\w*|investig\w*|recri\w*|resultado esperado|comportamento|teste de regressao"),
+        (r"gravacao|video|filmou|screencast", r"falha|erro|bug|fecha sozinho|trav\w*", r"reproduz\w*|diagnosti\w*|identifi\w*|investig\w*"),
+    ),
+    "isolar-acesso-por-conta": (
+        (r"contas?|tenants?|organizacoes|empresas|clientes", r"isol\w*|imped\w*|garant\w*|evit\w*|restrinj\w*", r"acess\w*|arquivos?|dados|enxerg\w*|visualiz\w*|leitura"),
+    ),
+    "ler-teste-ab": (
+        (r"teste a b|duas versoes|variantes", r"ganho|resultado|significancia|vencedor\w*|diferenca", r"interprete|leia|analise|incerteza|confianca"),
+    ),
+    "localizar-briefing-google-drive": (
+        (r"google drive|no drive|do drive|pasta compartilhada", r"briefing|brief|documento de requisitos", r"localiz\w*|encontr\w*|busqu\w*|ache|versao correta|versao aprovada|mais recente|confira"),
+    ),
+    "localizar-contato-google-contacts": (
+        (r"google contacts|contatos do google|agenda do google", r"ache|encontre|localize|busque|telefone|e mail|numero"),
+    ),
+    "manter-catalogo-produtos": (
+        (r"catalogo|portfolio de produtos|cadastro de produtos", r"produtos?|servicos?|ofertas?|modulos?", r"manten\w*|registre|atualiz\w*|exclu\w*|adicion\w*|retir\w*|corrij\w*|revis\w*|inclu\w*|cadastre|descontinu\w*|alter\w*|confira"),
+    ),
+    "mapear-dependencias-codigo": (
+        (r"dependencias?|importacoes|imports?|quem usa|quem chama|consumidores?", r"map\w*|grafo|identifi\w*|levant\w*|descubra|relacione", r"codigo|arquivos?|classes?|pacotes?|servicos?|modulos?|funcoes?|funcao|biblioteca"),
+    ),
+    "mapear-jornada-do-cliente-no-crm": (
+        (r"crm|kommo", r"caminho|jornada|percorre|trajeto|percurso|pontos de contato", r"desenhe|mapeie|descreva|represente|documente"),
+    ),
+    "medir-conversoes-google-ads": (
+        (r"google ads|adwords", r"convers\w*|compra\w*|vendas?|leads?|gclid", r"medir|rastre\w*|configur\w*|impl\w*|import\w*|atribui\w*|registr\w*|envi\w*|contabiliz\w*|offline|acompanhar"),
+        (r"google ads|adwords", r"convers\w*|pedidos?|compras?", r"valor|identificador|medicao|rastre\w*|tag|contabiliz\w*|conte|importe|configur\w*"),
+    ),
+    "medir-conversoes-meta": (
+        (r"meta|facebook", r"convers\w*|capi|events manager", r"implemente|integr\w*|configur\w*|envie|event id|identidade do evento|contrato de eventos|conversions api"),
+        (r"meta|facebook", r"convers\w*|pixel|capi", r"implemente|configure|contrato|integre|instrumente|envie"),
+        (r"meta|facebook", r"pixel|navegador", r"servidor|capi|api de conversoes", r"mesmo pedido|mesma venda|mesmo evento|event id|deduplic\w*|duplicidade"),
+    ),
+    "melhorar-formulario-lp": (
+        (r"formulario|campos? de cadastro", r"landing page|lp|pagina de captura|pagina de destino", r"melhor\w*|otimiz\w*|simplifi\w*|convers\w*|abandono|reduz\w*|atrito"),
+    ),
+    "migrar-banco": (
+        (r"banco de dados|schema|tabela\w*|banco|colunas?|sql", r"migr\w*|migration\w*|alter\w* o esquema|renomeie", r"prepare|crie|gere|implemente|escreva|migre|transforme|renomeie"),
+    ),
+    "modelar-dados": (
+        (r"model\w* de dados|modele|diagrama entidade relacionamento|erd|esquema relacional|estrutura do banco", r"tabelas?|entidades?|relacionamentos?|chaves?|atributos?|cardinalidade|dados|banco"),
+    ),
+    "modularizar-funcionalidade": (
+        (r"modulariz\w*|extrair|extraia|isol\w*|desacopl\w*|separ\w*|divid\w*|desmembr\w*|retir\w*", r"funcionalidade|recurso|monolito|codigo|tela|fluxo|logica", r"modulos?|pacote independente|componente independente|unidade independente|modulariz\w*"),
+        (r"extraia|separe|isole|tire|transforme|desacople", r"modulo|modulos|pacote independente", r"funcao|arquivo|codigo|funcionalidade|responsabilidade"),
+    ),
+    "monitorar-comentarios-instagram": (
+        (r"instagram|reels", r"comentarios|comentaram|comentou", r"monitore|identifique|pendentes|acompanhe|resuma|confira|revise|liste"),
+    ),
+    "monitorar-comentarios-youtube": (
+        (r"youtube|canal de videos", r"comentarios|comentaram|comentou", r"monitore|identifique|pendentes|acompanhe|resuma|confira|revise|liste"),
+    ),
+    "monitorar-custo-operacional-ia": (
+        (r"ia|llms?|inteligencia artificial|modelos generativos|agentes de ia|inferencia|modelos de linguagem|tokens", r"custos?|gastos?|despesa\w*|quanto custa|quanto gastamos|quanto estamos gastando|consumo financeiro", r"por (?:agente|tarefa|resultado|chamada|conversa|execucao|modelo|entrega|cliente)|operacional|mensal|diario|monitor\w*|fatura de ia|em reais|em dolares"),
+    ),
+    "monitorar-directs-instagram": (
+        (r"instagram|insta", r"mensagens privadas|mensagens diretas|directs?|dms?|caixa de entrada|inbox"),
+    ),
+    "monitorar-entregabilidade-email": (
+        (r"emails?|e mails?|dominio|remetente", r"spam|bounce\w*|rejeic\w*|devoluc\w*|entregabilidade|caixa de entrada|reputacao"),
+    ),
+    "monitorar-messenger-facebook": (
+        (r"facebook|messenger", r"inbox|mensagens|privad\w*|caixa de entrada|conversas"),
+    ),
+    "monitorar-qualidade-whatsapp": (
+        (r"whatsapp|waba", r"qualidade|saude|reputacao", r"numero|conta|mensagens|alertas?|limites?"),
+    ),
+    "montar-avaliacao-nine-box": (
+        (r"nine box|9 box|9box|ninebox|nove quadrantes|9 quadrantes|matriz de talentos", r"desempenho|potencial|calibrac\w*|avaliacao|classific\w*|talentos|competencias?|criterios|equipe|lideres|colaborador\w*"),
+    ),
+    "montar-canvas-da-validacao": (
+        (r"canvas|quadro", r"validacao de hipoteses|canvas de validacao|canvas da validacao|hipotese mais arriscada|suposicao mais arriscada"),
+    ),
+    "montar-canvas-proposta-de-valor": (
+        (r"canvas|mapa de valor|quadro", r"proposta de valor|value proposition|ganhos e dores|dores e ganhos"),
+    ),
+    "montar-diagrama-de-ishikawa": (
+        (r"ishikawa|espinha de peixe|causa e efeito|diagrama de causas|6 m|6m", r"diagrama|causa\w*|investig\w*|map\w*|mont\w*|estrutur\w*|organiz\w*|constru\w*|analise|elabor\w*|desenh\w*"),
+    ),
+    "montar-lean-canvas": (
+        (r"lean|enxut\w*", r"canvas|modelo de negocio em nove blocos"),
+    ),
+    "montar-mapa-da-empatia": (
+        (r"empatia|pensa e sente|ve e ouve", r"mapa|quadro|persona"),
+    ),
+    "montar-mvp-canvas": (
+        (r"mvp|produto minimo viavel", r"canvas|quadro"),
+    ),
+    "montar-pdi-de-lideranca": (
+        (r"desenvolvimento (?:individual|da lideranca|de lideres)|plano individual de desenvolvimento|pdi", r"lider\w*|coordenador\w*|gestor\w*|gerentes?|competencias?|evolucao|plano de acao|avaliacao|objetivos|acompanhamento|feedback"),
+    ),
+    "montar-pm-canvas": (
+        (r"pm canvas|project model|finocchio|treze blocos|13 blocos", r"canvas|quadro de projeto"),
+    ),
+    "organizar-design-system": (
+        (r"padroes?|componentes?|tokens?|estilos?", r"consolid\w*|organiz\w*|unifi\w*|extra\w*|padroniz\w*|catalog\w*", r"interfaces?|telas?|cores|tipografia|espacamentos?|design system|biblioteca visual"),
+    ),
+    "organizar-dia-de-trabalho": (
+        (r"meu dia|dia de trabalho|agenda (?:de hoje|do dia|de amanha)|prioridades (?:de hoje|do dia|para hoje)|minha agenda|minha rotina de hoje", r"monte|planej\w*|organiz\w*|prioriz\w*|ordene|distribu\w*|estruture|prepare|o que fazer primeiro"),
+        (r"tarefas|pendencias|trabalho", r"blocos|prioridades|encaixe|organize|distribua", r"hoje|dia|manha|tarde", r"reunioes|horarios?|agenda"),
+    ),
+    "otimizar-contexto-projeto": (
+        (r"contexto do projeto|arquivos de contexto|documentos de contexto|pasta de contexto|agents context|base de contexto", r"duplic\w*|redundan\w*|repet\w*|sobreposic\w*|reduz\w*|enxug\w*|economiz\w*|otimiz\w*|consolid\w*|similares"),
+    ),
+    "otimizar-decisoes-projeto": (
+        (r"decisoes|registros de decisao|historico de decisoes", r"redundant\w*|repetid\w*|duplicad\w*|conflit\w*|contraditori\w*|substituid\w*|sobrepostas|desatualizadas|obsolet\w*", r"identifi\w*|organiz\w*|consolid\w*|otimiz\w*|localiz\w*|encontre|elim\w*|reduz\w*|unifi\w*|compare|vigencia|indice"),
+    ),
+    "otimizar-imagens": (
+        (r"imagem|imagens|fotos?|png|jpeg|jpg", r"comprim\w*|compressao|otimiz\w*|webp|avif|menor peso|reduz\w*|dimin\w*|mais leves?|redimension\w*", r"site|pagina|tamanho|qualidade|peso|resolucao|webp|avif|bytes|mb|kb|carregamento"),
+    ),
+    "otimizar-instrucoes-pt-br": (
+        (r"instrucoes|regras|guia de uso|texto da skill|mensagens de uso|orientacoes", r"encurt\w*|enxug\w*|simplifi\w*|otimiz\w*|compact\w*|reescrev\w*|mais curt\w*|reduz\w*", r"portugues|pt br|sem perder|sem mudar|preserv\w*|sem alterar|mais clar\w*|linguagem simples|mais concis\w*|leigos"),
+    ),
+    "otimizar-performance-web": (
+        (r"site|pagina\w*|landing page|navegador|web|frontend", r"web vitals|lighthouse|lcp|inp|cls|fcp|pagespeed|tempo de carregamento|carreg\w* (?:mais )?rapid\w*|demora (?:para|pra|a) (?:abrir|carregar)|carregamento lento|lentidao no celular|primeira pintura"),
+        (r"lcp|cls|inp|core web vitals|renderizacao|lighthouse", r"melhore|otimiz\w*|reduza|acelere|diminu\w*"),
+    ),
+    "otimizar-site": (
+        (r"site|portal|website", r"otimiz\w*|melhor\w*|corrij\w*", r"seo e conversao|desempenho e seo|desempenho e conversao|velocidade e conversao|seo e desempenho|seo e experiencia"),
+    ),
+    "personalizar-jornada-conversao": (
+        (r"pagina|checkout|jornada de compra|experiencia de compra|fluxo de compra|landing page", r"personaliz\w*|adapt\w*|vari\w*|diferent\w*|mud\w* conforme", r"origem|recorrente\w*|retorn\w*|estagio|primeira visita|campanha de entrada|visitantes? nov\w*|ja visit\w*"),
+        (r"adapte|personaliz\w*|diferenci\w*", r"caminho|fluxo|jornada|pagina", r"visitantes?|perfil|segmento|primeira vez|recorrentes"),
+    ),
+    "planejar-entrevista-de-produto": (
+        (r"entrevist\w*|pesquisa qualitativa|conversas? de descoberta", r"roteiro|perguntas?|planej\w*|prepar\w*|participantes?|recrut\w*", r"usuarios?|clientes?|produto|descoberta|validacao|pesquisa"),
+        (r"perguntas|roteiro", r"entrevista\w*|conversar com|ouvir", r"descobrir|entender|investigar|explorar|validar"),
+    ),
+    "planejar-mensuracao": (
+        (r"plano|planeje|desenhe|estruture|mapa", r"mensuracao|metrificacao|tracking|medicao|como medir|quais eventos", r"funil|jornada|indicadores?|fontes?|eventos?|metricas?|conversoes?"),
+        (r"mapa|plano|planeje|especifique|defina", r"mensuracao|medicao|eventos", r"jornad\w*|metricas|acompanhar|rastrear|propriedades|parametros|funil"),
+    ),
+    "planejar-mudanca": (
+        (r"spec|especificacao funcional|especificacao da mudanca|especificacao de produto", r"mudanc\w*|requisitos?|criterios? de aceite|escopo|funcionalidade\w*|comportamento esperado|regras? de negocio"),
+    ),
+    "planejar-recuperacao": (
+        (r"recuperacao|desastre\w*|continuidade|indisponibilidade", r"plano|planej\w*|estrategia|objetivos?|rto|rpo", r"backup\w*|banco|dados|prazo de retorno|tempo de retorno|perda aceitavel|rto|rpo"),
+    ),
+    "planejar-reversao-release": (
+        (r"reversao|rollback|voltar (?:para |a )?a? ?versao anterior|desfazer a publicacao", r"release|publicacao|deploy|versao|implantacao", r"gatilhos?|plano|planej\w*|criterios?|roteiro|procedimento|como voltar"),
+    ),
+    "planejar-testes": (
+        (r"testes?|validacao|homologacao", r"plano|planej\w*|matriz|roteiro|cenarios?|casos de teste|cobertura necessaria|estrategia", r"falha\w*|fluxo\w*|regressao|criticos?|prioridade|cobertura|casos|criterios|testes?"),
+    ),
+    "preparar-ambiente-dev": (
+        (r"ambiente de desenvolvimento|ambiente local|setup local|rodar localmente|rodar na minha maquina|subir localmente|inicializacao local", r"prepare|configure|monte|instale|reproduz\w*|inici\w*|dependencias|projeto|aplicacao|rodar|subir"),
+    ),
+    "preparar-container": (
+        (r"dockerfile|containers?|docker|dockeriz\w*|conteiner\w*", r"crie|monte|prepare|empacote|containeriz\w*|dockeriz\w*|construa|imagem docker|gere|rodar"),
+    ),
+    "preparar-email": (
+        (r"e ?mail (?:comercial|de campanha|de apresentacao|de convite|operacional)|corpo do e ?mail|linha de assunto", r"redij\w*|escrev\w*|monte|prepare|rascunh\w*|elabore|crie", r"assunto|chamada para acao|texto|cta|destinatarios|corpo|pre cabecalho|saudacao"),
+        (r"(?:um |o )?e mail|email", r"redija|rascunhe|escreva|redigir|rascunho", r"inform\w*|comunic\w*|explic\w*|pedindo|solicitando|avisando|convidando"),
+    ),
+    "preparar-faturamento-de-servicos": (
+        (r"faturar|faturamento|cobrar|pre faturamento|memoria de cobranca|base de cobranca|preparar a cobranca", r"horas? (?:trabalhadas?|prestadas?|de consultoria|de suporte|apontadas?|faturaveis)|servicos? prestados?|apontamentos? de horas?|consultorias?|horas? e despesas|servicos? executados?|horas? contratadas?", r"prepare|mont\w*|organiz\w*|apur\w*|gere|consolid\w*|calcule|feche|quanto|valor|cliente"),
+        (r"aceite|medicao|contrato|servicos prestados|concluid\w*", r"fatur\w*|emitir\w*|nota fiscal", r"requisitos?|pend\w*|falta\w*|liberad\w*|pront\w*|separe|autorizad\w*"),
+    ),
+    "preparar-feedback-qoica": (
+        (r"feedback|devolutiva|conversa dificil", r"qoica|construtiv\w*|comportamento observado|colaborador\w*|subordinad\w*|liderad\w*|episodio|impacto e acao|sem julgamento", r"prepar\w*|estrutur\w*|roteiro|ensaie|organiz\w*|monte|planej\w*|formul\w*|revis\w*"),
+    ),
+    "preparar-pipeline-github": (
+        (r"github|github actions", r"pipeline|workflows?|ci cd|integracao continua|actions", r"monte|crie|prepare|automatiz\w*|configure|implemente"),
+    ),
+    "preparar-reuniao": (
+        (r"reuniao|encontro de alinhamento|comite|reuniao de alinhamento", r"pauta|agenda|topicos|perguntas|assuntos|decisoes a tomar|pontos para discutir|ordem do dia", r"planej\w*|monte|prepare|crie|organize|estruture|elabore|defina|sugira"),
+    ),
+    "priorizar-carteira": (
+        (r"carteira de clientes|carteira de contas|clientes da carteira|base de clientes|carteira de cs", r"priori[sz]\w*|ordene|ranking|ordem de contato|fila de acoes|quem abordar|quem atender|primeiro|ordem de atendimento"),
+    ),
+    "priorizar-contas-prospeccao": (
+        (r"prospeccao|prospects|outbound|empresas alvo", r"orden\w*|ranking|priori\w*|primeiro|antes das demais"),
+    ),
+    "priorizar-melhoria-produto": (
+        (r"mudancas|sugestoes|melhorias|pedidos|funcionalidades", r"priorizar|prioridade|primeiro|proximo ciclo", r"fila|impacto|beneficio|esforco|custo|risco"),
+        (r"backlog|melhorias?|funcionalidades?|features?|roadmap", r"escolh\w*|prior\w*|orden\w*|primeir\w*|qual atacar|maior (?:impacto|retorno|valor)|proxima entrega|custo beneficio"),
+        (r"sugestoes|melhorias|funcionalidades|backlog", r"prioridade|primeiro|priorize|priorizar|proximo ciclo", r"impacto|esforco|custo beneficio"),
+    ),
+    "processar-filas": (
+        (r"filas?|bullmq|rabbitmq|sqs|jobs?|tarefas? em segundo plano|processamento assincrono", r"tentativas?|repetir|repetic\w*|retry|retries|retentativas?|reprocess\w*|concorrencia|idempoten\w*|consumidor\w*|dead letter|dlq|workers?|backoff"),
+    ),
+    "processar-reembolso-autorizado": (
+        (r"reembolso|estorno", r"aprovou|autorizou|aprovad\w*|autorizad\w*", r"processe|faca|execute|realize|efetue"),
+        (r"estorne|reembolse|devolva", r"aprovad\w*|autorizad\w*", r"pagamento|transacao|cartao|valor"),
+    ),
+    "produzir-locucao-elevencreative": (
+        (r"narracao|locucao|narre|ler em voz alta", r"voz|audio|eleven\w*|entona\w*"),
+    ),
+    "projetar-caixa-e-cenarios": (
+        (r"saldo|caixa", r"cada mes|proximos meses|fim do mes|cenario\w*", r"se|caso|simule|projet\w*|preveja", r"transferencia\w*|transferir\w*|pagarem|receb\w*|atrasarem|despesas|custos"),
+        (r"caixa|saldo bancario|saldo diario|saldo em conta|disponibilidade financeira", r"projete|projec\w*|preveja|previsao|cenarios?|vai faltar|faltara|simule|saldo futuro|primeiro deficit|primeiro saldo negativo|proxim(?:as|os) \d+ dias", r"receb\w*|pagamentos?|entradas?|saidas?|atrasos?|parcelas?|a pagar|a receber|vencimentos?|inadimplencia|proxim(?:as|os)|deficit|falta de caixa"),
+    ),
+    "promover-variante-vencedora": (
+        (r"variante|versao|variacao", r"vencedor\w*|ganhou|venceu", r"adote|promova|padrao|todos os visitantes"),
+    ),
+    "qualificar-parceria-comercial": (
+        (r"parceiro|parceria|parceira|alianca", r"qualifi\w*|avalia\w*|avalie|vale a pena|potencial|compatibilidade|sinergia"),
+    ),
+    "reconciliar-infra-terraform": (
+        (r"terraform|tfstate", r"diverg\w*|reconcili\w*|drift|diferencas?|estado real|estado remoto|infraestrutura real|fora do codigo"),
+    ),
+    "redesenhar-interface": (
+        (r"redesenh\w*|reorganiz\w*|moderniz\w*|repens\w*|novo (?:layout|visual)|reformul\w*|redesign|melhor\w* a usabilidade|nova proposta visual", r"interfaces?|telas?|paineis|painel|ui|navegacao|dashboard|layout|fluxo visual|menu", r"hierarquia|navegacao|legibilidade|visual|usabilidade|layout|redesenh\w*|redesign|reformul\w*|moderniz\w*|prototipo"),
+        (r"visual|layout|desenho|design|prototipo", r"telas?|interface|painel", r"refaca|redesenhe|reorganize|repense|novo desenho"),
+    ),
+    "redistribuir-verba-midia": (
+        (r"verba|orcamento|investimento", r"redistribu\w*|realoc\w*|remanej\w*|repart\w*", r"canais?|campanhas?|anuncios?|midia"),
+    ),
+    "refatorar-decisoes-antigas": (
+        (r"decisoes antigas|decisoes legadas|registros antigos de decisao|historico de decisoes|decisao antiga|decisao legada|dec \d+", r"refator\w*|migr\w*|reescrev\w*|convert\w*|padroniz\w*|converta|adapt\w*|reformate|passe", r"modelo|padrao|ficha|formato|memorias?|conversas?|chats?|fontes originais"),
+    ),
+    "refatorar-projeto": (
+        (r"refator\w*|reorganiz\w*|reestrutur\w*", r"codigo|pastas|projeto|repositorio|estrutura|aplicacao", r"preserv\w*|sem (?:mudar|alterar)|comportamento|contratos?|duplic\w*|legibilidade|manutencao|divida tecnica"),
+    ),
+    "resolver-solicitacao-pos-venda": (
+        (r"pos venda|apos a compra|depois da compra|cliente ja comprou|comprador", r"reclamacao|solicitacao|cancelamento|problema|duvida de uso|pedido de troca|troca de produto|devolucao", r"organiz\w*|solucao|resolv\w*|resoluc\w*|encaminhamento|orientac\w*|plano de atendimento"),
+    ),
+    "responder-duvida-produto": (
+        (r"duvida do cliente|cliente perguntou|cliente quer saber|pergunta do cliente|duvida sobre o produto", r"funcionalidade\w*|limitac\w*|recursos?|plano inclui|produto|condicoes de uso", r"respond\w*|esclare\w*|resposta|orient\w*|explique"),
+    ),
+    "resumir-consumo-servidor": (
+        (r"servidor|vps|host", r"memoria|cpu|ram|disco|processador|recursos", r"resum\w*|consumo|quanto|utilizacao|relatorio|gastos?|uso atual"),
+    ),
+    "resumir-tarefas": (
+        (r"tarefas?|cards?|cartoes|kanban|fila de trabalho|fila do projeto", r"quant\w*|contagem|total|saldo|resumo|balanco|consolid\w*|panorama|relacao|resuma|liste", r"por status|por estado|iniciad\w*|abert\w*|concluid\w*|movimentad\w*|encerrad\w*|criad\w*|finalizad\w*|em andamento|nesta semana|no mes|por situacao"),
+    ),
+    "revisar-apresentacao-canva": (
+        (r"canva", r"apresentacao|slides?|deck", r"avalie|revise|corrija|revisao|analise|confira|melhor\w*"),
+    ),
+    "revisar-contrato-comercial": (
+        (r"minuta|contrato comercial|aditivo|contrato de (?:servico\w*|prestacao|fornecimento)|clausulas?", r"proposta|escopo aprovado|obrigacoes|versao aprovada|divergencias|prazos?|riscos juridicos|multas?|condicoes comerciais", r"compar\w*|revi\w*|analis\w*|identifi\w*|avalie|confira|aponte|verifi\w*|confronte"),
+    ),
+    "revisar-entrega-externa": (
+        (r"extern[ao]\w*|terceiri\w*|fornecedor\w*|freelancer\w*", r"entrega|codigo|pacote|implementacao|repositorio", r"revis\w*|avali\w*|confira|compare|aceite"),
+    ),
+    "revisar-pr-github": (
+        (r"pull request|pr (?:numero )?\d+|pr do github|este pr|esse pr|o pr", r"analise|revis\w*|avali\w*|parecer|confira|riscos?|regress\w*|merge"),
+    ),
+    "revisar-prontidao-site": (
+        (r"site|portal|website|landing page|paginas? publicas?", r"antes de (?:entregar|publicar|lancar|colocar no ar)|antes da (?:entrega|publicacao|estreia)|pront\w*|pode ir ao ar|liberar o site|pre lancamento", r"revis\w*|confir\w*|valid\w*|avali\w*|verifi\w*|audit\w*|teste|checklist|check list|rotas?|links?|acessibilidade"),
+    ),
+    "revisar-propostas-de-memoria": (
+        (r"memoria|brain|contexto da empresa", r"propostas?|pendente\w* de aprovacao|sugestoes de registro|antes de salvar|antes de gravar|o que sera salvo|o que pretende guardar", r"revise|liste|confira|mostre|avali\w*|verifi\w*|analise|aprovacao por item"),
+    ),
+    "revisar-testes-agente-elevenlabs": (
+        (r"eleven ?labs|eleven agents", r"testes?|execucoes|avaliacoes?|falhas?|cenarios?|casos de teste", r"revise|avali\w*|investig\w*|analise|examin\w*|verifi\w*|diagnosti\w*|confira"),
+    ),
+    "revisar-video-publicitario": (
+        (r"video|filme|spot|comercial gravado", r"publicitari\w*|campanha|anunci\w*|propaganda", r"revise|avalie|analise|confira|revisao|parecer|melhor\w*"),
+    ),
+    "revogar-acesso-produto": (
+        (r"acesso|permissao|licenca", r"expir\w*|venc\w*|encerrad\w*|cancelad\w*", r"retire|encerre|revogue|remova|desative|bloqueie"),
+        (r"acessos?|permiss\w*", r"revogue|retire|desabilite|bloqueie|remova", r"venc\w*|temporari\w*|encerramento|expir\w*|cancelad\w*"),
+    ),
+    "segmentar-base-contatos": (
+        (r"contatos|lista|listas|compradores|clientes|leads|base", r"segmentos?|grupos?|separ\w*|divida|classifique|segmente|agrupe", r"compr\w*|perfil|interesse|comportamento|recencia|engajamento"),
+    ),
+    "separar-comandos-consultas": (
+        (r"leitura|leituras|consultas?|queries|query", r"escrita\w*|comandos?|gravacao|alteracoes|cqrs", r"separ\w*|divid\w*|desacopl\w*|isol\w*|cqrs"),
+    ),
+    "sincronizar-documentos": (
+        (r"word|docx", r"markdown|arquivo md|versao md|fonte md|formato md", r"sincron\w*|reconcil\w*|concili\w*|diverg\w*|alinhe|mescle|igual\w*|mudancas|nos dois formatos|editei|edicao manual|esta faltando"),
+    ),
+    "sincronizar-lead-crm": (
+        (r"crm|kommo", r"leads?|contatos?|cadastros?", r"sincroniz\w*|replicar|dedupli\w*|sem duplicar|evitar duplic\w*|atualizar ou criar|upsert"),
+    ),
+    "sintetizar-conhecimento-empresa": (
+        (r"conhecimento da empresa|conhecimento corporativo|brain|fontes da empresa|informacoes da empresa|fontes internas", r"sintese|sintetiz\w*|consolid\w*|cruz\w*|resum\w*|reuna", r"novidades|divergencias|evidencias|aprendizados|fontes|o que mudou|mudancas"),
+    ),
+    "sintetizar-entrevistas": (
+        (r"entrevistas?|transcricoes de usuarios|relatos das conversas", r"agrupe|consolid\w*|sintetiz\w*|sintese|padroes?|achados?|temas?|resuma|evidencias?|aprendizados?"),
+    ),
+    "testar-capacidade-servidor": (
+        (r"teste de carga|stress test|teste de estresse|quant\w* (?:usuarios|acessos|requisicoes)|capacidade", r"servidor|vps|aplicacao|requisicoes por segundo|usuarios simultaneos|concorrencia"),
+    ),
+    "testar-usabilidade-prototipo": (
+        (r"usabilidade|teste com usuarios|testar com usuarios|navegacao", r"prototi\w*|wireframe|figma|participantes?|usuarios? reais|tarefas? de teste"),
+    ),
+    "transformar-conversas-em-melhorias": (
+        (r"conversas|atendimentos|chats|historico de suporte|historico de contatos", r"objecoes|duvidas recorrentes|reclamacoes|atritos|motivos de perda|padroes|friccoes", r"melhorias|mude|mudancas|ajustes|experimentos|testes|otimiz\w*|hipoteses"),
+        (r"conversas|atendimentos|dialogos|chats?", r"acoes|propostas|recomendacoes|sugestoes", r"melhorar|melhorias|corrigir|aprimorar|evitar"),
+    ),
+    "validar-elegibilidade-contato": (
+        (r"consentimento|autorizad\w*|opt in|permissao|aceitaram|preferencias|podem receber", r"campanha|receber|whatsapp|e ?mail|ofertas?|contat\w*"),
+    ),
+    "validar-instalacao-zaip-aios": (
+        (r"zaip aios|aios|plugin zaip|zaipaios", r"instalac\w*|instalado|instalada|setup|pos instalacao", r"confir\w*|chec\w*|check ?up|valid\w*|audit\w*|verifi\w*|qa|diagnostic\w*|corret\w*"),
+    ),
+    "validar-isolamento-modulo": (
+        (r"modul\w*", r"isolamento|isolad\w*|independente\w*|sem (?:o |os )?demais modulos|sem (?:o )?resto do sistema", r"test\w*|confir\w*|garant\w*|valid\w*|verifi\w*"),
+    ),
+    "validar-migracao-banco": (
+        (r"migracao|migration\w*", r"banco|schema|sql|tabelas?|colunas?|dados", r"revis\w*|valid\w*|test\w*|confir\w*|riscos?|chec\w*|verifi\w*|ensaie"),
+    ),
+    "validar-tracking-ponta-a-ponta": (
+        (r"tracking|rastreamento|rastreabilidade|atribuicao|utm\w*|origem", r"de ponta a ponta|ponta a ponta|do clique|ate (?:o |a )?(?:venda|compra|crm|pagamento|conversao)|todo o funil|do anuncio ao", r"valid\w*|teste|confir\w*|verifi\w*|acompanhe|audite|garant\w*|rastre\w*"),
+        (r"rastreamento|tracking|origem|utm\w*|atribuicao|identificador", r"ponta a ponta|ate (?:o |a )?(?:crm|pagamento|venda|pedido|compra)|perd\w* no caminho"),
+        (r"campanha|anuncio|clique|utm", r"crm|pagamento|compra|funil", r"cadastro de teste|origem|atribuicao|ponta a ponta|preservad\w*|perdemos"),
+    ),
+}
+
+
+# Um nome de plataforma isolado não determina a intenção. Os grupos
+# complementares exigem evidência do objeto e do resultado solicitado.
+RESULT_CUES = {
+    "priorizar-melhoria-produto": (r"prioriz\w*|vem primeiro|orden\w*|ranking", r"melhoria\w*|funcionalidades?|backlog", r"esforco|impacto|evidencias"),
+    "identificar-desvios-financeiros": (r"previsto|orcado|orcamento", r"realizado|gasto real", r"desvio\w*|rubrica\w*|diferencas?|variacoes"),
+    "preparar-fechamento-contabil": (r"fech\w*", r"contabilidade|contabil", r"documentos|notas|centros? de custo|pendencias|competencia"),
+    "criar-mockups-de-marca": (r"mock ?ups?", r"simbolo|logotipo|logo|marca|identidade", r"crie|faca|produza|monte|gere"),
+    "conectar-stripe": (r"stripe", r"vincule|ligue|integre|conecte|autorize", r"loja|conta|acesso|credenciais|sistema"),
+    "escalar-campanhas-rentaveis": (r"campanhas?|anuncios?", r"aument\w*|amplie|expand\w*|escal\w*", r"verba|orcamento|investimento",r"lucro|rentave\w*|roi|roas"),
+    "entender-projeto": (r"repositorio|projeto", r"o que faz|o que o projeto faz|como se organiza|por onde comecar", r"zaip aios|ambiente|setup|trabalhar"),
+    "preparar-faturamento-de-servicos": (r"contrat\w*|servicos?|medicao", r"faturar|faturamento|emitir a nota", r"aceit\w*|entreg\w*|aprovad\w*|horas"),
+    "gerenciar-consentimento-comunicacao": (r"preferencia\w*|cancelar inscricao|sair d[oa]|opt out", r"ofertas|boletim|newsletter|avisos|mensagens", r"registre|atualize|revogue|altere|remova"),
+    "monitorar-integridade-funil": (r"alertas?|avisos?|monitor\w*", r"cliques|funil|etapas|conversoes", r"queda|interromp\w*|pararam|falhas|anomalia\w*"),
+    "pausar-anuncios-deficitarios": (r"pause|pausar|interrompa|suspenda", r"anuncios?|campanhas?|conjuntos?", r"prejuizo|deficit\w*|regra de corte|nao rentave\w*"),
+    "liberar-acesso-produto": (r"libere|liberar|conceda", r"licencas?|acessos?|permissoes", r"aprovad\w*|elegibilidade|pagamento confirmado"),
+    "consultar-metricas-grafana": (r"grafana", r"series|metricas|latencia|cpu|memoria|picos?|promql", r"puxe|consult\w*|busque|traga|investig\w*|extra\w*"),
+    "configurar-gtm": (r"google tag manager|gtm", r"gatilhos?|tags?|camada de dados|data ?layer|conteiner|container", r"prepare|configur\w*|implement\w*|crie|defina"),
+    "testar-capacidade-servidor": (r"k6|locust|jmeter|simultane\w*|concorrentes", r"servidor|vps|aplicacao|latencia", r"carga|aguenta|suporta|limite|teste|ensaio"),
+    "preparar-ambiente-dev": (r"ambiente de desenvolvimento|ambiente local|rodar localmente", r"clon\w*|repositorio|dependencias|setup", r"prepare|configure|acerte|organize|mont\w*"),
+    "apurar-receita-diaria": (r"receita|faturamento|vendas", r"ontem|hoje|dia|diari\w*|domingo|segunda|terca|quarta|quinta|sexta|sabado", r"apur\w*|some|totalize|feche|quanto entrou"),
+    "recuperar-pagamento-pendente": (r"pix|boleto|pagamento|cobranca", r"expir\w*|pendente|vencid\w*|recusad\w*", r"concluir|finalizar|terminar|retomar|recuper\w*"),
+    "identificar-oportunidades-receita": (r"oportunidades? de receita|novas fontes de receita|receita adicional", r"quais|qual|prioriz\w*|identifi\w*|avalie|potencial"),
+    "identificar-oportunidade-produto": (r"hipotese de produto|oportunidade de produto|necessidade nao atendida", r"relatos?|entrevistas?|tecnicos?|usuarios?|clientes?|problema"),
+    "triar-caixa-omnichannel": (r"fila unica|caixa (?:de entrada|unificada)|omnichannel", r"mensagens|comentarios|conversas|chamados", r"separe|priorize|classifique|triagem|distribua"),
+    "conectar-facebook-messenger": (r"messenger", r"facebook|pagina", r"vincul\w*|conect\w*|integr\w*|autorize"),
+    "validar-elegibilidade-contato": (r"quem pode|quem podemos|podem receber|elegiveis", r"whatsapp|e ?mail|campanha|convite|oferta", r"contatos?|lista|base|clientes?|compradores"),
+    "personalizar-jornada-conversao": (r"personaliz\w*|adapte", r"caminho|jornada|fluxo", r"conversao|pagamento|compra|checkout"),
+    "planejar-estrategia-de-influenciadores": (r"criadores|influenciador\w*|creators", r"planeje|estrategia|plano|selecione", r"verba|orcamento|parceria|divulgacao|alcance"),
+    "monitorar-comentarios-youtube": (r"youtube", r"comentarios|perguntas", r"publico|respond\w*|duvidas|monitore|acompanhe"),
+    "revisar-video-publicitario": (r"comercial|publicitario|anuncio", r"cortes|sincronia|legendas|audio", r"confira|revis\w*|avalie|procure"),
+    "sincronizar-documentos": (r"word|docx", r"markdown|md", r"sincron\w*|acertar|conciliar|diverg\w*|versoes|preserv\w*"),
+    "monitorar-custo-operacional-ia": (r"ia|llm|inferencias|tokens", r"gasto\w*|gastando|custos?|despesa\w*", r"por hora|por uso|por tarefa|por chamada|por cliente|unitario|operacional"),
+    "avaliar-prontidao-aplicacao": (r"aplicacao|sistema|produto", r"pront[oa]|prontidao|go no go", r"lancamento|publico|producao|parecer|liberacao"),
+}
+
+
+@lru_cache(maxsize=1)
+def compiled_cues():
+    def group(pattern):
+        return re.compile(r"\b(?:" + pattern + r")\b")
+    rules = dict(DOMAIN_CUES)
+    for slug, extra in RESULT_CUES.items():
+        rules[slug] = (*rules.get(slug, ()), extra)
+    return tuple((slug, tuple(tuple(group(p) for p in rule) for rule in groups))
+                 for slug, groups in rules.items())
+
+
+def domain_intent(text, options):
+    """Exija evidências distintas. Em empate deixe o classificador normal decidir."""
+    strengths = {}
+    for slug, rules in compiled_cues():
+        if slug not in options or slug in EXTERNAL_ROUTES:
+            continue
+        for rule in rules:
+            positions = set()
+            for pattern in rule:
+                occurrence = pattern.search(text)
+                if not occurrence:
+                    break
+                positions.add(occurrence.start())
+            else:
+                if len(positions) >= 2:
+                    strengths[slug] = max(len(positions), strengths.get(slug, 0))
+    if not strengths:
+        return None
+    best = max(strengths.values())
+    matches = {slug for slug, score in strengths.items() if score == best}
+    if len(matches) > 1:
+        if "criar-lp-com-template-padrao" in matches:
+            matches -= {"criar-landing-page", "atualizar-landing-page"}
+        if re.search(r"\b(?:ja existe|ja roda|ja temos|vigente|reorganize|acrescente|atualize|reagende)\b", text):
+            matches -= {m for m in matches if m.startswith("criar-") and
+                        m.replace("criar-", "atualizar-", 1) in matches}
+        # Separe o pedido de criação inicial dos verbos que descrevem o conteúdo.
+        if re.search(r"\b(?:primeir[ao]|do zero|nunca tivemos)\b", text):
+            matches -= {m for m in matches if m.startswith("atualizar-") and
+                        m.replace("atualizar-", "criar-", 1) in matches}
+        if "redesenhar-interface" in matches and "desenvolver-frontend" in matches:
+            matches.discard("desenvolver-frontend")
+        action = operation_family(text)
+        narrowed = {slug for slug in matches if slug.partition("-")[0] in action}
+        if narrowed:
+            matches = narrowed
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+# Índice de pesquisa local por resultado. Os textos são descritores editoriais
+# dos métodos públicos. Nenhuma consulta, conversa ou resposta entra no índice.
+VOCABULARY = {
+    "acompanhar-fluxo-de-caixa": "Feche o fluxo de caixa realizado, confira saldos por conta, entradas recebidas, pagamentos efetuados, movimento do período e diferenças para a previsão anterior.",
+    "adaptar-conteudo-multicanal": "reaproveitar entrevista aprovada, transformar webinar em posts, desdobrar case para várias redes, adaptar mensagem por canal, formatos e públicos diferentes",
+    "adaptar-video-para-plataformas": "redimensionar vídeo pronto, exportar versões vertical horizontal quadrada, ajustar enquadramento duração resolução proporção, adaptar arquivo para feed stories reels plataformas",
+    "analisar-atendimento-gravado": "Ouça a gravação do suporte, avalie a ligação do atendente, escuta ativa, acolhimento, clareza, solução apresentada, encaminhamento e trechos do áudio.",
+    "analisar-campanha-brevo": "conferir disparo Brevo, boletim enviado, quantos abriram a newsletter, taxa de abertura, link mais clicado, destinatários únicos, descadastros e rejeições",
+    "analisar-campanha-de-influenciadores": "comparar influenciadores contratados, retorno das parcerias, resultado por criador, cupons usados, links rastreados, vendas atribuídas, entregas combinadas, cachês e estornos",
+    "analisar-campanhas-google-ads": "entender resultados Google Ads, termos pesquisados, intenção de busca, campanhas de pesquisa Performance Max, custo por conversão, qualidade após clique",
+    "analisar-campanhas-meta": "interpretar relatório Meta Ads, comparar conjuntos e anúncios, resultados Facebook Instagram por posicionamento, explicar queda no retorno, CPM alcance frequência",
+    "analisar-concorrencia": "pesquisar concorrentes diretos, alternativas do mercado, comparar preços e propostas rivais, diferenciais competitivos, posicionamento, público mal atendido, decidir segmento",
+    "analisar-criativo-video": "avaliar vídeo publicitário, primeiros segundos do anúncio, força do gancho, promessa clara, ritmo da edição, oferta convincente, chamada para comprar",
+    "analisar-dados": "explorar tabela enviada, analisar planilha CSV, calcular indicadores, cruzar colunas, agrupar registros, encontrar padrões e desvios, interpretar dados fornecidos",
+    "analisar-dados-ga4": "interpretar relatórios Google Analytics GA4, origem das visitas, canais de aquisição, sessões engajadas, páginas acessadas, caminho dos visitantes, eventos principais",
+    "analisar-demonstracao-produto": "Avaliar gravação da demonstração do produto, clareza da demo, benefícios percebidos, dúvidas do público, funcionalidades mostradas e pontos de melhoria",
+    "analisar-desempenho-vendedores": "comparar desempenho individual dos vendedores, produtividade por representante, carteira recebida, maturidade das oportunidades, taxa de fechamento, metas e capacidade comercial",
+    "analisar-feedback-clientes": "Agrupar reclamações e comentários de usuários por tema, analisar relatos dos clientes, identificar causas de insatisfação, dificuldades recorrentes e sugestões",
+    "analisar-funil": "descobrir onde perdemos clientes, gargalo do funil, passagem entre etapas, taxas de conversão, abandono, tempo até venda, oportunidades por coorte",
+    "analisar-impactos-brain": "O que muda se alterarmos uma decisão do Brain, registros afetados, dependências, consequências, tarefas ligadas, efeitos em cadeia, documentos dependentes",
+    "analisar-incidente-producao": "Sistema caiu em produção, indisponibilidade real, clientes afetados, falha generalizada, reconstruir linha do tempo, causa raiz, impacto, mitigação, pós-incidente",
+    "analisar-insights-brain": "interpretar painel Insights do Brain, matriz de atividade, calendário de eventos, padrões recorrentes, tendências, lacunas de cobertura, recomendações ligadas aos nós",
+    "analisar-jornada-gravada": "Assistir gravação de sessão do usuário, observar navegação real, localizar onde hesitou, travou ou abandonou o fluxo, evidências no vídeo",
+    "analisar-ligacao-comercial": "revisar gravação de ligação comercial, ouvir conversa de vendas, transcrição da chamada, perguntas do vendedor, objeções do cliente, próximo passo combinado",
+    "analisar-midia-multicanal": "comparar canais de mídia paga, reconciliar gastos Google e Meta, evitar dupla atribuição, vendas reais, mesma janela, qual canal trouxe clientes",
+    "analisar-pitch-gravado": "Assista ao vídeo do pitch para investidores, avalie a apresentação gravada da startup, narrativa, proposta de valor, tração e clareza do pedido de investimento.",
+    "analisar-retencao-por-coorte": "Comparar usuários por mês de cadastro, calcular quantos voltaram após sete dias, retenção por safra de entrada, retorno semanal e abandono",
+    "analisar-retencao-video": "descobrir onde o público abandona o vídeo, queda de audiência por minuto, curva de retenção, trechos revistos, picos e saídas",
+    "analisar-swot": "Monte matriz FOFA, identifique forças e fraquezas internas, oportunidades e ameaças externas, cruze fatores favoráveis e riscos na análise SWOT do negócio.",
+    "analisar-treinamento-gravado": "Revise a aula gravada, didática do instrutor, sequência das explicações, pontos confusos, exercícios práticos, trilha de aprendizado e avaliação da capacitação.",
+    "analisar-vendas": "explicar variação das vendas, faturamento caiu, comparar receita mensal, volume vendido, ticket médio, composição por produto, canal e carteira",
+    "analisar-video-concorrente": "estudar vídeo da concorrência, destrinchar anúncio rival, argumentos usados, demonstração do produto, promessa do concorrente, referências para diferenciar nossa abordagem",
+    "aplicar-effectuation": "Quero empreender mas ainda não sei com o quê, conduza oficina de Effectuation, recursos disponíveis, quem conheço, habilidades, perda aceitável e primeiros parceiros.",
+    "aplicar-identidade-de-marca": "Adaptar material existente à identidade visual da marca, aplicar cores, tipografia e logotipo oficiais, padronizar peças conforme manual aprovado",
+    "apoiar-decisao": "Ajude a escolher entre alternativas, compare opções usando critérios ponderados, riscos, benefícios, premissas e consequências, recomende qual caminho seguir com justificativa.",
+    "apurar-receita-diaria": "Quanto vendemos ontem, feche o faturamento do dia, calcule receita líquida diária descontando estornos, separe vendas por produto, moeda e canal.",
+    "atender-cliente-email": "Responda ao cliente por email, acompanhe a troca de mensagens do suporte, trate a reclamação recebida por correio eletrônico e confirme a solução.",
+    "atender-cliente-whatsapp": "Atenda o cliente pelo WhatsApp oficial, continue a conversa recebida no zap, consulte o histórico do contato, oriente e resolva a solicitação.",
+    "ativar-operacao-autonoma": "Ative o funcionamento autônomo recorrente da empresa, coloque os agentes para tocar o negócio sozinhos, rotinas automáticas de gestão com supervisão.",
+    "atualizar-api-http": "Alterar endpoint existente, incluir campo na resposta, aceitar parâmetro novo, modificar rota HTTP preservando clientes antigos, compatibilidade do contrato REST",
+    "atualizar-apresentacao-executiva": "Revise os slides existentes, ajuste o PowerPoint aprovado, troque números e gráficos no deck da diretoria, atualize o arquivo PPTX mantendo o visual.",
+    "atualizar-automacao": "Altere o horário da rotina existente, sincronize o agendamento anterior, mude a frequência da automação configurada mantendo o estado pausado ou ativo.",
+    "atualizar-brandbook": "Revisar manual de marca vigente, incorporar nova paleta e tipografia, sincronizar mudanças no Word e Markdown, regenerar PDFs interno e externo",
+    "atualizar-brief-de-produto": "Ajustar briefing de produto existente, atualizar público e objetivo, corrigir critérios de aceite, refletir mudança de escopo no documento aprovado",
+    "atualizar-calendario-editorial": "revisar calendário editorial existente, remanejar pautas aprovadas, trocar datas dos posts, atualizar programação mensal, incluir nova campanha na grade atual",
+    "atualizar-conteudo-instagram": "ajustar post orgânico do Instagram já escrito, revisar legenda pronta, refazer carrossel existente, trocar abertura do Reel, preservar tom aprovado",
+    "atualizar-conteudo-linkedin": "revisar publicação pronta do LinkedIn, melhorar post profissional existente, ajustar texto corporativo, reescrever primeira linha, atualizar dados do artigo aprovado",
+    "atualizar-copy-anuncio-meta": "reescrever anúncio atual do Facebook, melhorar texto patrocinado Instagram, trocar título da campanha Meta Ads, revisar descrição e chamada existente",
+    "atualizar-copy-conteudo": "revisar texto editorial existente, melhorar rascunho de conteúdo, encurtar introdução, reescrever artigo pronto, ajustar linguagem e preservar mensagem aprovada",
+    "atualizar-copy-site": "reescrever texto atual do site, melhorar título da página inicial, ajustar chamada do botão, revisar copy da landing page existente",
+    "atualizar-criativo-anuncio-instagram": "Alterar arte existente do anúncio patrocinado no Instagram, mudar composição visual, trocar imagem do criativo, adaptar peça aprovada para stories",
+    "atualizar-dependencias": "Subir versões das bibliotecas, atualizar pacotes desatualizados, dependências obsoletas, upgrade do framework, compatibilidade entre versões, gerenciador de pacotes, lockfile",
+    "atualizar-documento": "Edite o documento existente, incorpore alterações no arquivo aprovado, corrija a versão atual do texto, ajuste as seções preservando formato e conteúdo.",
+    "atualizar-ensaio-fotografico": "Revisar ensaio fotográfico existente, substituir fotos da campanha, corrigir série de retratos, preservar iluminação e direção visual do conjunto aprovado",
+    "atualizar-estrategia-de-growth": "revisar estratégia de crescimento vigente, repensar canais prioritários, atualizar hipóteses de aquisição, recalibrar retenção e expansão, ajustar direcionamento de growth",
+    "atualizar-guia-de-arquitetura": "Corrigir documentação de arquitetura vigente, registrar mudanças nas camadas, atualizar diagramas existentes e decisões técnicas após reorganização dos serviços",
+    "atualizar-guia-de-design": "Atualizar documentação de design de produto, rever princípios de interação, incorporar novas jornadas e regras de acessibilidade ao guia vigente",
+    "atualizar-guia-de-design-system": "Revisar manual de componentes existente, incluir tokens novos no guia do design system, corrigir estados e variantes da biblioteca visual",
+    "atualizar-guia-de-stack": "Revisar guia da stack atual, substituir tecnologias antigas, registrar versões novas das ferramentas, corrigir inventário técnico depois da migração",
+    "atualizar-imagem": "Editar foto enviada, retirar objeto da imagem, substituir fundo, corrigir iluminação, mudar enquadramento, preservar aparência original e detalhes da referência",
+    "atualizar-landing-page": "Ajustar página de captura existente, modificar LP publicada, trocar seção, deslocar formulário, mudar chamada para ação, página de destino atual",
+    "atualizar-manual-de-operacoes": "Revise o manual operacional vigente, inclua novos procedimentos, substitua regras antigas, atualize o guia de rotinas da equipe preservando capítulos aprovados.",
+    "atualizar-matriz-de-governanca": "Revise a matriz de governança vigente, atualize limites de aprovação, altere alçadas existentes, responsáveis e regras de escalonamento mantendo decisões aprovadas.",
+    "atualizar-mcp-local": "Estender servidor MCP local existente, adicionar ferramenta, alterar parâmetros de chamada, corrigir integração stdio já instalada nesta máquina",
+    "atualizar-memoria-empresa": "Atualize um dado já registrado da empresa, substitua a informação desatualizada na memória, corrija o material vigente, localize foto ou relatório anterior.",
+    "atualizar-plano-anual-growth": "replanejar ano de growth, revisar metas anuais existentes, redistribuir iniciativas entre trimestres, atualizar projeções mensais, ajustar prioridades do próximo semestre",
+    "atualizar-plano-cro": "revisar programa CRO existente, reordenar hipóteses de conversão, atualizar fila de otimizações, recalibrar prioridade dos testes do funil e site",
+    "atualizar-plano-de-analise": "ajustar plano analítico existente, revisar perguntas de pesquisa, substituir fonte de dados, corrigir recortes e indicadores, atualizar metodologia já definida",
+    "atualizar-plano-de-marketing": "reformular plano de marketing vigente, ajustar canais e campanhas previstos, revisar calendário promocional, atualizar verba e públicos do planejamento atual",
+    "atualizar-plano-de-vendas": "revisar plano comercial atual, recalibrar cotas de vendas, adequar metas à equipe disponível, redistribuir carteiras, corrigir projeções e cobertura comercial",
+    "atualizar-plano-testes-ab": "revisar desenho de teste A/B existente, alterar duração prevista, recalcular amostra, ajustar hipótese, critério de parada e métrica principal",
+    "atualizar-plataforma-de-marca": "Revisar posicionamento atual da marca, ajustar promessa e propósito, redefinir diferenciais para novo público, incorporar decisões à plataforma estratégica existente",
+    "atualizar-playbook-de-vendas": "modernizar manual de vendas existente, corrigir playbook comercial atual, incorporar novas objeções, atualizar regras de abordagem e exemplos para vendedores",
+    "atualizar-plugin": "Alterar manifesto existente, incluir componentes, atualizar pacote portátil de plugin, corrigir versão preservando identificador, compatibilidade e instalação anterior",
+    "atualizar-plugins-usados": "Registrar plugins usados pela equipe, recomendar extensões, consultar relação de integrações adotadas, documentar uso confirmado no repositório, atualizar lista compartilhada",
+    "atualizar-previsao-receita": "Recalcule a previsão comercial existente, revise o forecast de faturamento aprovado com oportunidades perdidas, novas vendas, mudanças de prazo e premissas atualizadas.",
+    "atualizar-processo-receita-previsivel": "revisar máquina de receita previsível, ajustar divisão atual entre prospecção e fechamento, corrigir passagem SDR vendedor, atualizar cadências outbound existentes",
+    "atualizar-relatorio": "Atualize o relatório mensal existente, acrescente os indicadores recentes, substitua dados do período anterior, revise conclusões e gráficos mantendo a estrutura aprovada.",
+    "atualizar-roteiro-comercial": "melhorar roteiro comercial pronto, reescrever abordagem de ligação existente, ajustar abertura e encerramento da conversa, atualizar falas da demonstração",
+    "atualizar-roteiro-spin-selling": "revisar roteiro SPIN existente, reformular perguntas de descoberta, aprofundar implicações do problema, ajustar sequência de diagnóstico e necessidade de solução",
+    "atualizar-skill": "Ajuste uma skill existente, altere instruções do método portátil, melhore a descrição de descoberta, revise SKILL.md e preserve integrações atuais.",
+    "auditar-arquitetura-projeto": "Confrontar arquitetura planejada com código real, verificar separação de camadas, responsabilidades misturadas, dependências circulares, desvios estruturais, componentes acoplados",
+    "auditar-automacoes": "Inventariar automações ativas, conferir rotinas em funcionamento, gatilhos duplicados, tarefas agendadas quebradas, integrações silenciosas, execuções repetidas, responsáveis e falhas",
+    "auditar-cobertura-grafana": "Quais serviços estão sem monitoramento no Grafana, lacunas de observabilidade, painéis incompletos, métricas ausentes, comparar backend com alertas existentes",
+    "auditar-fronteiras-dados": "Quem realmente lê ou grava cada tabela, acesso cruzado entre produtos, bancos compartilhados, permissões entre schemas, fronteiras violadas, gravações indevidas",
+    "auditar-orquestracao-agentes": "Confira quais agentes foram chamados nesta conversa, verifique delegações, subagentes acionados, diretoria responsável, rota prevista, retornos dos especialistas e desvios de orquestração.",
+    "auditar-preenchimento-crm": "verificar preenchimento do CRM, campos obrigatórios vazios, registros incompletos, atraso dos vendedores, negócios sem próxima ação, falhas de cadastro por etapa",
+    "auditar-processo-gravado": "Compare o vídeo da execução com o procedimento oficial, confira se seguiram o POP, localize etapas puladas, desvios e controles ausentes do checklist.",
+    "auditar-resultado-operacao-autonoma": "Analise o que a operação autônoma fez, resultados das rotinas, decisões automáticas, custos, falhas, intervenções necessárias e resumo do painel administrativo.",
+    "auditar-seguranca-repositorio": "Verificar riscos no repositório, segredos expostos, credenciais versionadas, bibliotecas vulneráveis, configuração insegura de arquivos, revisão preventiva de código fonte",
+    "auditar-seo": "Site não aparece no Google, visibilidade orgânica, rastreamento, indexação, resultados de busca, títulos duplicados, sitemap, metadados, diagnóstico SEO técnico",
+    "auditar-sobreposicao-skills": "Descubra quais skills competem pelos mesmos pedidos, métodos redundantes, descrições parecidas, conflito de intenção, sobreposição no catálogo e ambiguidade na escolha.",
+    "auditar-tokens-instrucoes": "Meça quantos tokens consomem as instruções, estime peso dos guias e regras, compare versões de prompts, trechos repetidos e economia de leitura.",
+    "avaliar-apresentacao-comercial": "avaliar apresentação comercial gravada, revisar pitch de vendas, sequência dos slides, clareza da fala, reação do comprador durante a demonstração",
+    "avaliar-prontidao-aplicacao": "Aplicação aguenta entrar em produção, avaliar prontidão operacional antes do lançamento, critérios de liberação, bloqueios, estabilidade, recuperação e suporte",
+    "avaliar-qualidade-conversa": "Dê uma nota ao diálogo transcrito, avalie a conversa comercial ou de suporte, abordagem, empatia, clareza, resolução e exemplos de respostas melhores.",
+    "avaliar-qualidade-ia": "Compare respostas de modelos, prompts e agentes de inteligência artificial, taxa de acerto, alucinações, erros críticos, precisão, custo por resposta e latência.",
+    "avaliar-rentabilidade-operacao": "Avalie se vale a pena manter essa operação, veja se a unidade dá lucro, compare rentabilidade, custos fixos, alternativas de expansão, redução ou encerramento.",
+    "avaliar-saude-da-conta": "Identifique risco de perder o cliente, sinais de cancelamento, baixa adoção, uso em queda, renovação próxima, churn, health score e plano de retenção.",
+    "avaliar-viabilidade-promocao": "Simule se a promoção compensa, calcule desconto máximo sustentável, limite do cupom, vendas extras necessárias para manter lucro e preservar a margem.",
+    "calcular-cac-ltv": "calcular CAC e LTV, quanto custa conquistar cliente, valor ao longo da vida, margem acumulada, relação entre aquisição e retorno",
+    "calcular-cpl-cpo-cpv": "calcular CPL CPO CPV, investimento dividido por volume, custo por lead captado, oportunidade gerada ou venda fechada em cada etapa",
+    "calcular-lucro-por-canal": "Descubra qual canal de vendas deixa mais dinheiro, calcule lucro líquido por origem, rentabilidade de cada marketplace, descontando comissões e custos atribuídos.",
+    "calcular-margem-contribuicao": "Quanto sobra por venda, calcule margem de contribuição unitária, preço líquido menos custos variáveis, impostos, comissões e despesas antes e depois da aquisição.",
+    "calcular-roas-equilibrio": "Qual retorno mínimo dos anúncios para empatar, calcule ROAS de equilíbrio, CAC máximo, quanto pagar por cliente sem prejuízo com mídia.",
+    "checar-deploy-producao": "Já publiquei, confirmar versão no ar, conferir se deploy chegou em produção, teste rápido após publicação, endereço público, revisão servida",
+    "checar-disponibilidade-kuma": "Verificar no Uptime Kuma quais monitores estão fora do ar, serviços indisponíveis, alertas recentes, tempo de resposta, histórico de quedas",
+    "checar-pixel-meta": "Auditar instalação do Pixel da Meta, conferir disparo do evento de compra no Facebook, verificar valor e moeda, parâmetros incorretos",
+    "checar-tagueamento-ga4": "auditar tags do Analytics, GA4 não registra eventos, conferir disparos no DebugView, propriedade errada, consentimento bloqueando coleta, parâmetros ausentes",
+    "checkup-infra": "Avaliar instalação da infraestrutura, checkup VPS única ou par ativo reserva, nota de segurança, diagnóstico geral, pontuar saúde dos servidores",
+    "comparar-campanhas-chatgpt-ads": "comparar resultados no ChatGPT Ads Manager, campanhas com poucos cliques, gasto concentrado, custo por clique, eficiência dos anúncios no mesmo período",
+    "comparar-fontes-brain": "Confrontar documentos do Brain, identificar divergências entre registros, fontes contraditórias, qual versão está vigente, inconsistências entre memória e decisão",
+    "compor-musica-suno": "criar jingle com Suno, compor trilha original da campanha, letra em português, refrão marcante, música instrumental, versões para escolher",
+    "conciliar-faturas-stripe": "Liste faturas abertas na Stripe, separe vencidas, pagas e a vencer por cliente e moeda, cruze invoices com pagamentos registrados e aponte divergências.",
+    "conciliar-movimentacoes-financeiras": "Bata o extrato bancário com lançamentos internos, concilie repasses, contas a pagar e receber, taxas descontadas, pagamentos parciais e movimentos sem vínculo.",
+    "conduzir-chamado-ate-resolucao": "Acompanhe o ticket aberto até fechar, identifique responsável pelo incidente, próximos passos, evidência de recuperação e confirmação do cliente antes do encerramento.",
+    "conduzir-implantacao-de-servico": "Organize a entrada de um novo cliente, kickoff do contrato fechado, plano de implantação do serviço vendido, cronograma, marcos, aceite e passagem para CS.",
+    "conduzir-venda-consultiva": "conduzir negociação consultiva, entender necessidade do comprador, orientar conversa em andamento, relacionar solução ao problema, combinar próximo passo com cliente",
+    "conectar-asaas": "Configure integração com Asaas, confira acesso à conta, valide credenciais da API em sandbox, consulte cobranças de teste e verifique conexão do provedor.",
+    "conectar-crm": "Integrar conta do CRM ao projeto, autorizar acesso à carteira comercial, testar leitura dos negócios, conexão com funil e contatos",
+    "conectar-email": "Vincular caixa postal, integrar correio eletrônico, autorizar consulta da caixa de entrada, conectar Gmail ou Outlook, testar acesso às mensagens",
+    "conectar-facebook-messenger": "Habilitar atendimento pelo Messenger de página do Facebook, conectar mensagens privadas, autorizar aplicativo, testar recebimento de conversas da página",
+    "conectar-ga4": "conectar conta Google Analytics, vincular propriedade GA4, testar acesso de leitura, conferir permissões do conector, verificar se retorna dados",
+    "conectar-google-ads": "conectar conta Google Ads pela API, testar acesso MCP, vínculo com conta administradora MCC, permissões do anunciante, consultar relatório autorizado",
+    "conectar-hotmart": "Vincular conta Hotmart ao projeto, integrar plataforma de cursos, autorizar consulta de produtos digitais, testar acesso às vendas de infoprodutos",
+    "conectar-instagram": "Vincular perfil profissional do Instagram, conta comercial ou criador, autorizar acesso às mídias, testar conexão com perfil empresarial",
+    "conectar-meta-ads": "integrar conta de anúncios Meta, conectar Marketing API ou MCP, listar contas acessíveis, testar permissões do gerenciador e leitura de campanhas",
+    "conectar-servico-api-mcp": "Ligar serviço externo ao agente, autorizar acesso via API ou conector MCP, configurar credenciais de integração disponível, testar primeira consulta",
+    "conectar-stripe": "Conecte a conta Stripe ao sistema, valide integração e permissões da API, confira ambiente de testes para checkout, cobranças e assinaturas.",
+    "conectar-whatsapp-cloud-api": "Ativar conexão oficial do WhatsApp Business pela Cloud API, vincular número comercial, registrar webhook, verificar recebimento de mensagens, WABA",
+    "conectar-youtube": "Associar canal do YouTube à equipe, conceder acesso ao canal, configurar autorização Google, testar consulta dos vídeos publicados",
+    "conferir-rota-worker-cloudflare": "Descobrir qual Worker da Cloudflare atende esta URL, conferir rota por caminho, domínio associado, endereço respondendo pelo serviço errado",
+    "configurar-acesso-grafana": "Permitir que agente consulte Grafana, configurar conta de serviço, credencial de leitura, acesso restrito aos painéis e fontes de dados",
+    "configurar-autonomia-agentes": "Defina até onde cada agente pode decidir sozinho, restrições por cargo e área, autonomia dos especialistas, ações permitidas e aprovação humana obrigatória.",
+    "configurar-bull-board": "Montar painel Bull Board para filas BullMQ, visualizar processamento Redis, tentativas pendentes, trabalhos travados, falhas definitivas, interface de acompanhamento",
+    "configurar-central-omnichannel": "Monte uma central integrada de atendimento, conecte canais de mensagens, contas e caixas de entrada, confira conectores disponíveis, permissões e testes por canal.",
+    "configurar-dominios-da-stack": "Vincular domínios próprios aos serviços da stack, configurar subdomínios, endereços públicos da aplicação, roteamento de entrada, proxy reverso e certificados",
+    "configurar-ga4": "implementar eventos no GA4, configurar Google Analytics no site, enviar parâmetros personalizados, medir clique no botão, marcar conversão como evento principal",
+    "configurar-github": "Conectar pasta local ao repositório vazio do GitHub, configurar Git pela primeira vez, clonar projeto, conferir origem remota e identidade",
+    "configurar-google-ads-mcp-no-chatgpt": "instalar Google Ads no ChatGPT Work usando Sites, cadastrar plugin MCP privado, autenticar pelo navegador, autorizar OAuth Google e testar integração",
+    "configurar-gtm": "preparar contêiner Google Tag Manager, revisar arquivo exportado GTM, configurar camada de dados dataLayer, variáveis, gatilhos, acionadores e regras de consentimento",
+    "configurar-kommo-pelo-navegador": "Ajustar Kommo pela interface web, abrir painel no navegador, configurar etapas do funil comercial, campos personalizados e automações visuais",
+    "configurar-meta-ads-mcp-no-chatgpt": "instalar MCP Meta Ads Gestão no ChatGPT Work ou Dot, cadastrar servidor de anúncios pelo navegador, retomar conexão na aba autenticada",
+    "configurar-supabase-por-ambiente": "Separar projetos Supabase de desenvolvimento, homologação e produção, usar URLs e chaves distintas, evitar apontar ambiente de teste para base real",
+    "confirmar-pagamento": "Confira se o cliente pagou de verdade, consulte o provedor, confirme quitação da cobrança, Pix recebido, valor e pedido correspondente antes da entrega.",
+    "consolidar-aprendizado-experimento": "documentar aprendizado do experimento, registrar conclusão reutilizável, guardar hipótese e resultado, condições de validade, limites para repetir o teste",
+    "consultar-documentacao-tecnica": "Conferir documentação oficial, pesquisar manual de referência, verificar comportamento da biblioteca nesta versão, notas de lançamento, recurso descontinuado, fonte técnica",
+    "consultar-metricas-grafana": "Consultar Grafana por intervalo, puxar série histórica, uso de CPU e memória ontem, gráficos de latência, requisições e erros do servidor",
+    "consultar-status-template-whatsapp": "Verifique se a Meta aprovou o modelo de mensagem do WhatsApp, consulte situação do template, rejeição, pausa, motivo e mudança de categoria.",
+    "controlar-frequencia-contato": "impedir mensagens excessivas ao mesmo contato, limitar frequência entre canais, intervalo mínimo, evitar sobreposição WhatsApp e email, respeitar período de descanso",
+    "coordenar-movimentacao-de-pessoas": "Organize entrada ou saída de funcionário, admissão, transferência interna, promoção, mudança de cargo, desligamento de colaborador, transição de responsabilidades e acessos de RH.",
+    "coordenar-trabalho": "Organize trabalho entre áreas, retome uma tarefa pelo identificador, coordene várias entregas, prepare PRD ou especificação, planeje execução longa em modo persistente.",
+    "corrigir-codificacao-texto": "Conserte letras estranhas no arquivo, acentos quebrados, caracteres ilegíveis, cedilha corrompida, texto embaralhado, problemas de codificação, mojibake, BOM e conversão para UTF-8.",
+    "corrigir-conteudo-brain": "Confira informação incorreta no Brain, encontre a fonte válida, repare inconsistência factual na memória, ajuste referências quebradas preservando o registro original.",
+    "criar-api-http": "Expor recurso novo por API REST, criar primeiro endpoint HTTP, implementar rotas de cadastro e consulta, definir respostas, validação e erros",
+    "criar-apresentacao-executiva": "Monte uma apresentação nova para diretoria, transforme o conteúdo em slides executivos, crie PowerPoint, deck de resultados em PPTX seguindo modelo visual.",
+    "criar-automacao": "Automatize uma atividade repetitiva, crie uma rotina agendada no Codex, execute periodicamente um processo manual com gatilho, frequência e resultado definidos.",
+    "criar-automacao-boas-vindas": "Montar fluxo automático de boas-vindas após cadastro, receber novos usuários, enviar primeira mensagem, orientar primeiros passos e estimular ativação",
+    "criar-automacao-carrinho-abandonado": "Recuperar compras interrompidas, sequência automática de lembretes para quem colocou produto no carrinho e saiu sem pagar, parar após conversão",
+    "criar-automacao-comentario-conversao": "Quem comentar palavra-chave recebe mensagem automática no privado, resposta ao comentário com link, enviar direct, transformar interação em lead",
+    "criar-automacao-pos-compra": "Monte sequência automática depois da compra, boas vindas ao comprador, confirmação do pedido, primeiros passos, orientações de acesso e ativação até o primeiro resultado.",
+    "criar-automacao-reativacao": "Crie fluxo para trazer clientes inativos de volta, régua automática de reengajamento, contatos sem interação, compradores parados e mensagens de retorno.",
+    "criar-brandbook": "Criar primeiro manual da marca, reunir identidade visual e verbal, regras de uso do logotipo, paleta, tipografia, tom de voz e aplicações",
+    "criar-brief-de-produto": "Escrever briefing de produto do zero, descrever público, problema, objetivo e escopo da nova funcionalidade, critérios de aceite para desenvolvimento",
+    "criar-calendario-editorial": "montar calendário editorial do zero, planejar pautas semanais, organizar datas de postagem, formatos por rede, temas do mês e responsáveis",
+    "criar-campanha-chatgpt-ads": "montar nova campanha no ChatGPT Ads Manager, preparar grupo de anúncios, definir audiência, orçamento, mensagem patrocinada e página de destino",
+    "criar-campanha-email-marketing": "criar campanha de email marketing no Brevo, montar newsletter, escrever assunto e prévia, selecionar lista de destinatários, enviar mensagem de teste",
+    "criar-campanha-google-ads": "montar nova campanha Google Ads pausada, criar grupos de anúncios de pesquisa, Display ou Performance Max, definir palavras negativas e orçamento",
+    "criar-campanha-meta-ads": "criar campanha pausada no gerenciador Meta Ads, montar conjuntos de anúncios Facebook Instagram, definir objetivo, público, verba, posicionamentos e peças",
+    "criar-conteudo-facebook": "escrever post orgânico para página do Facebook, criar publicação que gere conversa, contar história, convidar seguidores a comentar e compartilhar",
+    "criar-conteudo-instagram": "criar post orgânico Instagram, escrever legenda nova, montar carrossel slide por slide, ideia para Reel, preparar sequência de stories",
+    "criar-conteudo-linkedin": "escrever post novo para LinkedIn, transformar experiência profissional em publicação, artigo de liderança, carrossel corporativo para perfil pessoal ou empresa",
+    "criar-conteudo-tiktok": "criar conteúdo nativo TikTok, ideia de vídeo vertical, explorar tendência, abertura rápida, linguagem espontânea, descoberta na página Para Você",
+    "criar-conteudo-youtube": "criar pauta YouTube, planejar conteúdo do canal, escolher tema do próximo vídeo, promessa ao espectador, ideia para Short ou episódio",
+    "criar-copy-anuncio-meta": "escrever textos para anúncios patrocinados Meta Ads, variações de título, descrição e texto principal, chamadas para Facebook e Instagram",
+    "criar-copy-conteudo": "redigir conteúdo original a partir de tema, escrever artigo informativo, desenvolver texto editorial, introdução atraente, linguagem adequada ao leitor",
+    "criar-copy-site": "escrever textos do site do zero, criar copy para landing page, título principal, benefícios e botões por seção, layout aprovado",
+    "criar-criativo-anuncio-instagram": "Criar arte inédita para anúncio no Instagram, peça visual patrocinada para feed e stories, composição de imagem e chamada para ação",
+    "criar-documento": "Transforme estas anotações em um documento novo, redija uma primeira versão formal a partir do briefing, prepare arquivo editável com seções organizadas.",
+    "criar-ensaio-fotografico": "Produzir ensaio de fotos para marca, nova série fotográfica coerente, definir cenários, poses, iluminação, enquadramentos e direção de arte",
+    "criar-estrategia-de-growth": "desenhar estratégia de growth inicial, definir como crescer, escolher alavancas de aquisição, ativação, retenção e expansão, priorizar canais de crescimento",
+    "criar-guia-de-arquitetura": "Escrever primeiro documento de arquitetura do sistema, registrar camadas, fronteiras técnicas, responsabilidades dos componentes, fluxos e decisões estruturais",
+    "criar-guia-de-design": "Documentar princípios de design de produto, primeiro guia de interação, padrões de navegação, acessibilidade, jornadas e regras de experiência do usuário",
+    "criar-guia-de-design-system": "Criar documentação do design system, escrever manual de componentes, registrar tokens, variantes, estados dos botões, regras de uso da biblioteca visual",
+    "criar-guia-de-stack": "Documentar tecnologias adotadas do zero, inventariar linguagens e frameworks, montar guia da stack, dependências principais, ferramentas e versões utilizadas",
+    "criar-ia-gestora-de-marca": "Criar assistente de inteligência artificial guardiã da marca, personagem com avatar, orientar equipe, revisar materiais com base no brandbook e arquétipos",
+    "criar-imagem": "Gerar imagem inédita a partir da descrição, criar ilustração, fotografia realista ou cena visual do zero, composição, estilo e enquadramento",
+    "criar-imagem-produto-higgsfield": "Produzir fotografia de produto no Higgsfield, gerar imagem comercial da embalagem, cenário de estúdio, iluminação e fidelidade ao item de referência",
+    "criar-kit-de-marca": "Montar kit da identidade visual, pacote de arquivos da marca para equipe, versões do logo, paleta de cores, fontes e ativos gráficos",
+    "criar-landing-page": "Construir página de captura nova, montar LP para campanha, criar página de destino com oferta, formulário e botão de conversão",
+    "criar-lp-com-template-padrao": "Criar landing page usando template aprovado, reaproveitar modelo padrão de LP, seguir estrutura oficial da empresa para página de campanha",
+    "criar-manual-de-operacoes": "Crie do zero o manual operacional da equipe, reúna procedimentos, padrões de trabalho, responsabilidades, controles e exceções num guia de operações.",
+    "criar-matriz-de-governanca": "Defina quem pode aprovar o quê, monte a primeira matriz de responsabilidades e alçadas por valor, decisões, responsáveis, limites e fluxo de aprovação.",
+    "criar-mcp-local": "Transformar script em ferramenta MCP local, criar servidor stdio nesta máquina, expor operação local ao Codex, descoberta e chamada de ferramentas",
+    "criar-mcp-plugin-openai": "Criar MCP exclusivo de suporte do plugin ZAIP no diretório OpenAI, canal de erro com ferramenta única para reportar falha crítica",
+    "criar-mcp-remoto": "Criar servidor MCP remoto acessível por HTTPS, disponibilizar ferramentas configuráveis pela internet, endpoint compartilhado, Streamable HTTP e autenticação",
+    "criar-memoria-empresa": "Guarde pela primeira vez um fato permanente aprovado da empresa, crie memória institucional, registre informação duradoura para consulta em futuras conversas.",
+    "criar-mockups-de-marca": "Simular como fica o logotipo aplicado em camisetas, papelaria, embalagens, sacolas e fachada, criar mockups realistas com a identidade visual",
+    "criar-modulo": "Criar módulo novo dentro do sistema, adicionar unidade independente com responsabilidade definida, interface pública, organização inicial de pastas e contratos",
+    "criar-oferta-irresistivel": "montar oferta irresistível, avaliar proposta de valor Hormozi, aumentar desejo e confiança, reduzir esforço percebido, empilhar bônus, garantia e promessa",
+    "criar-plano-anual-growth": "montar plano anual de crescimento, desdobrar metas de growth em quatro trimestres, iniciativas mensais, orçamento e responsáveis para doze meses",
+    "criar-plano-cro": "estruturar programa de otimização de conversão CRO, levantar hipóteses de melhoria do funil, priorizar experimentos no site, definir métricas de sucesso",
+    "criar-plano-de-analise": "elaborar plano de análise dos dados, definir perguntas investigativas, fontes necessárias, dimensões, indicadores, períodos comparáveis, recortes e método de cálculo",
+    "criar-plano-de-marketing": "elaborar primeiro plano de marketing, definir público alvo, posicionamento, canais de divulgação, ações promocionais, cronograma de campanhas, orçamento e indicadores",
+    "criar-plano-de-vendas": "montar plano de vendas, transformar meta comercial em cotas por vendedor, estimar equipe necessária, dimensionar carteira e cobertura do funil",
+    "criar-plano-testes-ab": "planejar teste A/B antes de rodar, formular hipótese, dimensionar amostra, distribuir participantes, definir métrica principal, duração e regra de decisão",
+    "criar-plataforma-de-marca": "Construir estratégia de marca do zero, definir posicionamento, propósito, valores, personalidade, promessa central, diferenciais e público prioritário",
+    "criar-playbook-de-vendas": "criar playbook comercial, montar manual de vendas para treinar equipe, documentar etapas, argumentos, respostas a objeções, abordagens e boas práticas",
+    "criar-plugin": "Construir plugin portátil do zero, reunir skills e ferramentas em extensão reutilizável, gerar manifesto, pacote instalável e estrutura de distribuição",
+    "criar-plugin-kommo-crm": "Montar plugin privado Kommo CRM com API v4, integrar ChatGPT Work ou Codex via ChatGPT Sites, acesso aos negócios comerciais",
+    "criar-plugin-zaip": "Empacotar novo plugin da ZAIP para diretório da OpenAI, seguir padrão institucional, incluir skills locais, identidade visual, submissão e testes",
+    "criar-previsao-receita": "Projete quanto vamos faturar nos próximos meses, monte cenários de receita comercial a partir das oportunidades abertas, probabilidade de fechamento e ciclo de vendas.",
+    "criar-processo-receita-previsivel": "implantar modelo receita previsível, separar prospecção outbound de fechamento, especializar SDR e executivo, definir cadências e critérios de passagem",
+    "criar-programa-indicacao": "criar programa de indicação entre clientes, campanha indique um amigo, definir recompensas, códigos individuais, links rastreáveis, elegibilidade e regras antifraude",
+    "criar-promocao-comercial": "montar promoção comercial por tempo limitado, definir desconto máximo, cupom, validade, condições de participação, estoque e limite de margem",
+    "criar-relatorio": "Monte um relatório executivo de resultados, consolide o desempenho do período em indicadores, principais achados, conclusões, recomendações e próximos passos para gestão.",
+    "criar-roteiro-comercial": "escrever roteiro de conversa comercial, montar script para primeira ligação, preparar falas de abordagem, perguntas de descoberta e fechamento da reunião",
+    "criar-roteiro-spin-selling": "criar roteiro de diagnóstico SPIN Selling, formular perguntas de situação problema implicação e necessidade, explorar consequências e benefícios esperados pelo comprador",
+    "criar-roteiro-video-curto": "criar roteiro de vídeo curto, escrever falas para Reel ou Short, gancho inicial, cenas rápidas, uma ideia em poucos segundos",
+    "criar-roteiro-video-longo": "roteirizar vídeo longo, estruturar episódio completo, desenvolver narrativa por capítulos, escrever falas do apresentador, transições, demonstração detalhada e encerramento",
+    "criar-sequencia-nutricao": "criar régua de nutrição de leads, sequência educativa de emails, aquecer contatos até a oferta, intervalos, gatilhos e conteúdos progressivos",
+    "criar-skill": "Transforme uma rotina repetida em uma skill reutilizável, crie método portátil para agentes, escreva SKILL.md com instruções, exemplos e descrição de descoberta.",
+    "criar-storyboard-video": "Planejar vídeo quadro a quadro, montar sequência visual das cenas, descrever enquadramento, movimento de câmera, transições e duração de cada plano",
+    "criar-template-whatsapp": "Escreva um novo modelo de mensagem para WhatsApp Business, prepare template com variáveis, botões, exemplos de preenchimento e categoria de utilidade ou marketing.",
+    "criar-thumbnail-youtube": "criar thumbnail para YouTube, desenhar capa de vídeo, miniatura legível no celular, composição visual, contraste, imagem principal e texto curto",
+    "criar-variacao-oferta": "propor segunda versão da oferta atual, variar bônus ou garantia, alternativa de preço ou pacote, manter comparação com proposta original",
+    "cruzar-vendas-competencia-e-caixa": "Compare o que foi vendido, receita reconhecida por competência e dinheiro recebido em caixa, identifique diferenças por pedido, parcelas vencidas e repasses pendentes.",
+    "definir-cache": "Evitar consultas repetidas, decidir o que guardar temporariamente, tempo de validade, estratégia de cache, expiração TTL, invalidação de dados antigos",
+    "definir-marco-de-ativacao": "Quando considerar usuário ativado, escolher evento que comprova primeiro valor percebido, ação inicial significativa, critério de ativação e prazo esperado",
+    "definir-metas-empresariais": "Transforme objetivos estratégicos da empresa em metas mensuráveis, indicadores de sucesso, valor alvo, prazo, fonte de dados e responsável pelo resultado.",
+    "deploy-github": "Subir alterações para GitHub, publicar entrega no repositório remoto, fazer commit e push, enviar mudanças aprovadas, conferir branch publicada",
+    "desdobrar-metas-semanais": "Quebre a meta mensal em objetivos semanais, distribua pelas semanas úteis, calcule quantas vendas, oportunidades e leads precisamos por semana em cada etapa.",
+    "desenhar-arquitetura": "Propor desenho técnico da solução, escolher componentes, dividir responsabilidades entre serviços, definir comunicação, dependências e limites para nova funcionalidade",
+    "desenvolver-alternativas-monetizacao": "Explorar novas fontes de receita, outras formas de ganhar dinheiro, modelos de cobrança, diversificar faturamento abaixo da meta, monetizar produto",
+    "desenvolver-frontend": "Implementar tela no sistema, corrigir menu lateral, ajustar botão, alinhamento CSS, interface responsiva no celular, componentes visuais e estados de interação",
+    "design-system-maker": "Extrair sistema de design de site público pela URL, reconstruir padrões visuais da página, gerar DESIGN.md ou diagnóstico em PDF",
+    "detectar-fadiga-criativos": "detectar desgaste do anúncio, público cansou da mesma peça, frequência subiu e cliques caíram, saturação criativa, hora de trocar material",
+    "diagnosticar-cobranca-e-acesso": "Cliente pagou mas continua sem acesso, curso bloqueado mesmo após cobrança confirmada, investigue falha na liberação cruzando fatura, assinatura, pagamento e matrícula.",
+    "diagnosticar-performance-aplicacao": "Investigar por que sistema ficou lento, requisições demoram segundos, localizar gargalo da API, latência elevada, demora no processamento do backend",
+    "diagnosticar-saude-supabase": "Verificar saúde do projeto Supabase, diagnosticar conexões esgotadas, consultas lentas no Postgres, uso de recursos, instabilidade e limites da base",
+    "diagramar-brandbook": "Diagramar conteúdo já aprovado do manual de marca, organizar páginas, hierarquia tipográfica, acabamento editorial do brandbook e exportação em PDF",
+    "distribuir-orcamento-departamentos": "Reparta a verba disponível entre áreas e departamentos, planeje rateio do orçamento por centro de custo, limites por equipe e reserva para imprevistos.",
+    "documentar-api-swagger": "Gerar documentação interativa Swagger UI, especificação OpenAPI dos endpoints existentes, exemplos de respostas, contratos HTTP e parâmetros das rotas",
+    "documentar-processo": "Transforme anotações em procedimento operacional padrão, descreva o passo a passo do trabalho, responsáveis, entradas, exceções, critérios de conclusão e checklist.",
+    "documentar-processo-por-video": "Assista à gravação de tela e transforme a demonstração em tutorial escrito, documente cada clique do vídeo, passos, decisões e exceções do procedimento.",
+    "editar-video-automaticamente": "editar vídeo automaticamente, montar gravações brutas, remover silêncios e erros, juntar cenas, inserir transições e trilha, exportar arquivo final",
+    "elaborar-dre-gerencial": "Monte a demonstração de resultado do exercício, DRE gerencial mensal por competência, receita líquida, despesas operacionais, margens, lucro e diferenças em relação ao caixa.",
+    "encontrar-horarios-google-calendar": "Cruze as agendas dos participantes no Google Calendar, ache horários livres em comum, proponha janelas de reunião considerando duração, conflitos e fuso horário.",
+    "ensaiar-restauracao-da-stack": "Simular restauração completa da stack em ambiente isolado, recuperar backup de banco e arquivos, medir tempo de retorno, comprovar integridade",
+    "entender-projeto": "Conhecer este repositório, explicar estrutura da pasta, preparar projeto para agentes, iniciar configuração local do ZAIP-AIOS, identificar stack e comandos",
+    "escalar-campanhas-rentaveis": "aumentar investimento nas campanhas lucrativas, escalar anúncios vencedores, subir orçamento aos poucos, acompanhar retorno marginal, preservar rentabilidade durante expansão",
+    "escrever-copy": "transformar mensagem em texto persuasivo, escrever copy de venda, convencer leitor a agir, destacar benefícios, quebrar objeções, chamada para ação",
+    "especificar-tela-figma": "Detalhar tela do Figma para desenvolvimento, especificar medidas, estados, componentes e interações do frame, preparar passagem para implementação",
+    "estimar-folego-e-necessidade-de-capital": "Quanto tempo dura nossa reserva, quantos meses de caixa restam, calcule runway, queima mensal, quando acaba o dinheiro e qual aporte de capital necessário.",
+    "estruturar-vendas-crm": "estruturar pipeline de vendas no CRM, desenhar etapas e campos, qualificar oportunidades, definir roteiro de atendimento e encaminhamento ao vendedor",
+    "executar-campanha-whatsapp": "disparar campanha de WhatsApp autorizada, enviar mensagens em lote pela API oficial, usar modelo aprovado, conferir consentimento e status por destinatário",
+    "executar-ciclo-gestao-diario": "Faça a rodada diária da direção, abra o dia de gestão com números de ontem, indicadores, decisões prioritárias, responsáveis e impedimentos da operação.",
+    "executar-followup-comercial": "retomar contato com cliente após proposta, fazer follow up comercial, negociação parada, prospect sumiu, cobrar retorno apresentando informação útil",
+    "executar-qa-entrega": "Valide a entrega implementada, percorra o fluxo alterado, faça QA funcional, confira critérios de aceite, cenários de uso, resultados esperados e evidências.",
+    "executar-reuniao-semanal-diretoria": "Conduza o fechamento semanal da diretoria, reveja compromissos e resultados da semana, metas, bloqueios, decisões dos diretores e prioridades para a próxima semana.",
+    "executar-teste-ab-anuncios": "rodar teste A/B de anúncios, dividir audiência entre dois criativos, comparar versões patrocinadas, manter público e verba equivalentes, grupo controle",
+    "executar-teste-ab-atendimento": "testar duas abordagens de atendimento, distribuir conversas entre roteiros alternativos, preservar histórico do cliente, medir resolução e conversão por grupo",
+    "executar-teste-ab-email": "executar teste A/B de email, dividir lista de destinatários, experimentar dois assuntos ou botões, comparar grupos de envio e cliques",
+    "executar-teste-ab-landing-page": "rodar experimento na landing page, dividir tráfego entre duas versões da página, comparar formulários ou títulos, acompanhar conversão por visitante",
+    "executar-teste-ab-oferta": "testar duas ofertas comerciais, distribuir visitantes entre pacotes ou preços alternativos, comparar margem por visitante, preservar condições de cada proposta",
+    "executar-teste-ab-template-whatsapp": "executar teste A/B no WhatsApp, comparar dois templates aprovados pela Meta, separar destinatários em grupos, medir respostas e conversões por mensagem",
+    "extrair-acoes-reuniao-tactiq": "Leia a transcrição do Tactiq, extraia decisões da reunião, compromissos, quem ficou responsável por cada ação, prazos combinados e encaminhamentos pendentes.",
+    "extrair-aprendizados-brain": "Transformar resultados de jornadas do Brain em lições reutilizáveis, registrar o que funcionou ou falhou, evidências, exceções e recomendações futuras",
+    "extrair-cortes-video": "extrair melhores trechos de podcast, entrevista ou live, marcar minuto inicial e final, selecionar falas completas, recortar clipes para redes",
+    "gerar-checkout-personalizado": "Prepare um link de pagamento específico para o cliente, gere checkout personalizado da oferta aprovada, preço combinado, parcelamento e condições de compra.",
+    "gerar-legendas-dinamicas": "gerar legendas animadas, sincronizar texto com áudio do vídeo, destacar palavras conforme a fala, ajustar tempo de leitura e transcrição",
+    "gerar-video-avatar-heygen": "gerar vídeo falado no HeyGen, usar avatar escolhido como apresentador virtual, gravar roteiro aprovado, sincronizar voz e acompanhar renderização",
+    "gerenciar-assinatura-cliente": "Trate alteração de assinatura do cliente, troca de plano, renovação contratual, cancelamento da recorrência, mudança de mensalidade, upgrade ou downgrade e data efetiva.",
+    "gerenciar-calendario-multicanal": "coordenar execução do calendário multicanal, acompanhar publicações agendadas, resolver conflito de horários entre redes, controlar aprovações e pendências da equipe",
+    "gerenciar-campanha-autonoma": "coordenar campanha comercial autônoma, distribuir tarefas entre áreas, acompanhar rodadas de execução, retomar objetivo de vendas, verificar limites e resultados",
+    "gerenciar-comunidade-clientes": "moderar comunidade de clientes, acolher novos membros, estimular participação no grupo, organizar dúvidas frequentes, mediar conflitos e incentivar conversas",
+    "gerenciar-consentimento-comunicacao": "Registre autorização ou recusa para receber mensagens, atualize preferências de comunicação por finalidade e canal, descadastro, opt out e lista de supressão.",
+    "gerenciar-expansao-receita": "Identifique oportunidades de vender mais à base atual, expansão de contratos, aumento de ticket, planos superiores, produtos complementares, upsell e venda cruzada.",
+    "gerenciar-programa-indicacao": "administrar programa de indicações ativo, conferir convidados convertidos, conciliar prêmios devidos, identificar fraude, reverter bônus após cancelamento da compra",
+    "gerir-segredos": "Organizar credenciais e variáveis de ambiente, guardar chaves fora do código, separar configurações sensíveis, rotacionar segredos, arquivo de exemplo seguro",
+    "google-ads": "revisar estrutura Google Ads, conferir palavras chave e negativas, termos de pesquisa, correspondência dos anúncios, lances, orçamento e páginas de destino",
+    "identificar-desvios-financeiros": "Compare orçamento previsto com gasto realizado, explique por que as despesas passaram do limite, identifique variações financeiras por categoria e diferenças nos repasses.",
+    "identificar-gargalo-negocio": "Descubra o que impede a empresa de crescer, identifique a principal trava do negócio entre aquisição de clientes, vendas, capacidade de entrega e retenção.",
+    "identificar-objecoes-comerciais": "levantar objeções recorrentes em várias ligações, classificar motivos de recusa, contar resistência a preço ou prazo, comparar respostas dos vendedores",
+    "identificar-oportunidade-produto": "Descobrir necessidade ainda não atendida, transformar problema recorrente de clientes em hipótese comercial, qual dor pode virar próximo produto",
+    "identificar-oportunidades-receita": "encontrar oportunidades de receita adicional, ativos pouco explorados, clientes inativos, expansão de contratos, vendas complementares, priorizar novas fontes de faturamento",
+    "implementar-backend": "Programar regra de negócio no servidor, validar dados recebidos, implementar lógica interna de serviço, persistência, tratamento de erros no backend",
+    "implementar-uploads": "Permitir anexar arquivos, enviar documentos ao sistema, upload com limite de tamanho, validar formatos aceitos, acesso privado e download autorizado",
+    "iniciar-projeto-software": "Começar aplicação do zero, criar esqueleto de projeto novo, estruturar repositório vazio, preparar base de código inicial e primeira execução",
+    "instalar-plugins-do-projeto": "Instalar plugins recomendados neste repositório, preparar extensões da equipe nesta máquina, conferir quais integrações salvas ainda faltam na pasta",
+    "instalar-stack-1-vps": "Montar toda a stack em uma única VPS, hospedar aplicação e serviços no mesmo servidor Linux, instalação inicial de nó único",
+    "instalar-stack-2-vps": "Instalar infraestrutura em duas VPS, configurar servidor principal e reserva, topologia com contingência, montar par de nós ativo e passivo",
+    "instrumentar-aplicacao": "Adicionar telemetria ao serviço, registrar logs estruturados, métricas de requisições, rastrear erros e tempo de resposta, traces distribuídos e observabilidade",
+    "integrar-apis-webhooks": "Receber notificações de serviço externo, implementar webhook de eventos, integrar sistemas pela API, validar assinatura, tratar entregas repetidas e falhas",
+    "integrar-aplicacao-infra-compartilhada": "Encaixar nova aplicação na infraestrutura compartilhada, aproveitar VPS existente, integrar serviço ao proxy e rede sem afetar projetos vizinhos",
+    "integrar-entrega-externa": "Incorporar código aprovado do fornecedor, trazer pacote externo para branch interna, preservar mudanças paralelas, preparar homologação e encerrar acessos temporários",
+    "investigar-bug-por-video": "Veja a gravação de tela com erro, investigue o travamento mostrado no vídeo, identifique o instante da falha e passos para reproduzir o bug.",
+    "investigar-empresa": "Pesquise o negócio nos sites e documentos disponíveis, descubra o que a empresa faz, lacunas de informação e propostas para enriquecer o Brain.",
+    "investigar-no-brain": "Explicar origem de decisão no Brain, investigar nó específico, recuperar justificativa, consultar memória vinculada e verificar se entrega foi implementada",
+    "investigar-problema": "Algo parou de funcionar, reproduzir defeito, descobrir causa do erro, comparar comportamento esperado e observado, isolar bug intermitente antes de corrigir",
+    "investigar-qualidade-com-data": "investigar qualidade da base com Data, validar planilha antes do cálculo, conferir duplicatas, campos vazios, junções inconsistentes, denominador e confiabilidade",
+    "isolar-acesso-por-conta": "Impedir que cliente veja dados alheios, separar organizações, restringir acesso por conta, isolamento entre empresas, autorização por tenant no servidor",
+    "ler-teste-ab": "interpretar resultado de teste A/B, saber se houve vencedor, diferença significativa, efeito absoluto e relativo, intervalo de confiança, métricas de proteção",
+    "liberar-acesso-produto": "Conceda acesso depois da compra confirmada, ative a licença, libere matrícula do aluno, habilite o curso ou produto adquirido para o comprador.",
+    "localizar-briefing-google-drive": "Encontre o briefing na pasta compartilhada do Google Drive, identifique qual versão vale, confira conteúdo e extraia requisitos do documento correto.",
+    "localizar-contato-google-contacts": "procurar email profissional ou telefone no Google Contacts, consultar agenda por nome e empresa, distinguir homônimos, confirmar destinatário correto",
+    "manter-catalogo-produtos": "Atualizar catálogo de produtos e serviços no Brain, cadastrar nova oferta, corrigir descrição, retirar módulo descontinuado, conferir cobertura do portfólio",
+    "mapear-dependencias-codigo": "Descobrir quem usa esta função, mapear chamadas e importações, arquivos dependentes, grafo de módulos, identificar consumidores antes de alterar código",
+    "mapear-jornada-do-cliente-no-crm": "reconstruir jornada do cliente no CRM, visão 360 por conta, histórico de interações, linha do tempo desde aquisição até pós-venda",
+    "medir-conversoes-google-ads": "verificar conversões no Google Ads, configurar ação de conversão primária, distinguir tag direta e importação GA4, vendas offline, contagem duplicada",
+    "medir-conversoes-meta": "Meta Conversions API CAPI, mesmo pedido enviado pelo navegador e servidor, pareamento dos eventos, deduplicação por event_id, compra duplicada contada duas vezes",
+    "melhorar-formulario-lp": "Simplificar formulário da página de captura, reduzir campos obrigatórios, abandono no preenchimento, melhorar conversão da landing page e mensagens de validação",
+    "mensurar-impacto-brain": "medir impacto de decisão registrada no Brain, comparar indicadores antes e depois da aprovação, efeitos observados, período equivalente, limites de atribuição",
+    "meta-ads": "revisar estrutura Meta Ads, planejar conjuntos de anúncios Facebook Instagram, públicos e exclusões, posicionamentos, orçamento, objetivo de otimização e criativos",
+    "migrar-banco": "Escrever migração SQL, adicionar coluna à tabela, alterar esquema do banco, transformar registros existentes, preservar dados e preparar reversão",
+    "modelar-dados": "Desenhar modelo de dados, definir entidades, tabelas e relacionamentos, chaves primárias e estrangeiras, cardinalidade, diagrama relacional e restrições de unicidade",
+    "modularizar-funcionalidade": "Extrair funcionalidade do monólito, separar recurso em módulo independente, desacoplar lógica da tela, criar fronteira própria preservando interfaces atuais",
+    "monitorar-comentarios-instagram": "acompanhar comentários públicos no Instagram, listar respostas em posts e Reels, separar perguntas e reclamações, identificar interações pendentes sem repetir",
+    "monitorar-comentarios-youtube": "reunir comentários dos vídeos do YouTube, consultar respostas nas discussões do canal, agrupar dúvidas dos espectadores, identificar mensagens ainda sem retorno",
+    "monitorar-custo-aquisicao": "acompanhar evolução do CAC, alertar quando custo de aquisição sobe, comparar canais por semana, desvio da meta, encarecimento de clientes novos",
+    "monitorar-custo-operacional-ia": "Meça quanto gastamos com inteligência artificial, monitore custo por tarefa de cada agente, tokens cobrados, geração de mídia, ferramentas utilizadas e despesa mensal.",
+    "monitorar-directs-instagram": "organizar caixa de entrada do Instagram, verificar directs e DMs, mensagens privadas sem resposta, separar pedidos comerciais e suporte por urgência",
+    "monitorar-entregabilidade-email": "investigar emails caindo no spam, taxa de entrega baixa, devoluções e bounces, reputação do remetente, bloqueio do domínio, saúde da lista",
+    "monitorar-infraestrutura": "Montar dashboard de infraestrutura no Grafana, acompanhar CPU, memória, disco e rede, identificar serviço Docker responsável por pico de consumo",
+    "monitorar-integridade-funil": "verificar se funil parou de funcionar, leads sumiram, interrupção silenciosa entre anúncio formulário pagamento e acesso, identificar etapa quebrada",
+    "monitorar-messenger-facebook": "acompanhar mensagens privadas da página do Facebook, organizar caixa de entrada Messenger, recuperar contexto da conversa, encaminhar pendências ao atendimento",
+    "monitorar-qualidade-whatsapp": "Cheque a saúde do número de WhatsApp Business, classificação de qualidade da Meta, bloqueios, denúncias, limites de envio e falhas na entrega de mensagens.",
+    "montar-alpa-canvas": "Estruture uma startup pelo método Alpa Canvas de David Alpa, percorra nove etapas, hipótese do problema, MVP, validação de vendas e pitch para investidores.",
+    "montar-avaliacao-nine-box": "Organize avaliação de desempenho e potencial dos colaboradores, matriz de talentos Nine Box, nove quadrantes, critérios de classificação e calibração dos gestores.",
+    "montar-business-model-canvas": "Desenhe o modelo de negócios em nove blocos, Business Model Canvas, BMC, segmentos de clientes, proposta de valor, canais, parceiros, receitas e custos.",
+    "montar-canvas-da-validacao": "Montar Canvas da Validação de hipóteses, escolher suposição mais arriscada da startup, desenhar experimento e definir evidência mínima de sucesso",
+    "montar-canvas-proposta-de-valor": "Preencher Canvas da Proposta de Valor, mapear tarefas do cliente, dores e ganhos, relacionar benefícios da oferta às necessidades do público",
+    "montar-diagrama-de-ishikawa": "Investigue causas possíveis de problema recorrente com diagrama de causa e efeito, espinha de peixe, Ishikawa, fatores contribuintes e hipóteses por categoria.",
+    "montar-lean-canvas": "Estruturar modelo de negócio enxuto da startup em nove blocos, Lean Canvas, problema, solução, vantagem competitiva, custos e canais",
+    "montar-mapa-da-empatia": "Construir mapa da empatia da persona, o que pensa e sente, vê e ouve, fala e faz, dores e desejos",
+    "montar-mvp-canvas": "Planejar produto mínimo viável no MVP Canvas, selecionar funcionalidades essenciais da primeira versão, público inicial, jornadas e resultados esperados",
+    "montar-pdi-de-lideranca": "Crie plano de desenvolvimento individual para cada gestor, PDI de liderança com competências a desenvolver, metas de evolução, ações práticas e acompanhamento.",
+    "montar-pm-canvas": "Facilitar Project Model Canvas de Finocchio, preencher treze blocos do planejamento de projeto, justificativas, entregas, equipe, riscos, prazos e custos",
+    "operar-com-dot": "Executar tarefa no Dot ou Codex, usar aplicativos abertos, navegar pela interface, manipular arquivos locais e comprovar resultado da sessão",
+    "organizar-design-system": "Consolidar padrões extraídos das telas fornecidas, unificar cores e espaçamentos, transformar estilos repetidos em tokens e componentes visuais reutilizáveis",
+    "organizar-dia-de-trabalho": "Organize meu dia de trabalho, monte agenda pessoal de hoje, priorize pendências, compromissos, mensagens e tarefas, distribua blocos de tempo e intervalos.",
+    "otimizar-conteudo-por-desempenho": "identificar quais posts repetir, ajustar pauta pelos resultados, comparar formatos e temas, usar alcance retenção e vendas para melhorar conteúdo",
+    "otimizar-contexto-projeto": "Encontre documentos redundantes na pasta de contexto, identifique trechos duplicados entre arquivos do projeto, consolide fontes repetidas e estime a redução de tokens.",
+    "otimizar-conversao-lp": "melhorar conversão da landing page existente, muitos acessos e poucos cadastros, reduzir atrito no formulário, revisar promessa, oferta e botão",
+    "otimizar-decisoes-projeto": "Identifique decisões repetidas, conflitantes ou superadas, consolide regras ainda válidas, organize índice de vigência, referências e exceções sem perder o histórico.",
+    "otimizar-imagens": "Comprimir fotos para site, reduzir peso das imagens sem perder qualidade, converter PNG e JPEG para WebP ou AVIF, redimensionar arquivos",
+    "otimizar-instrucoes-pt-br": "Encurte instruções em português brasileiro, simplifique o texto das regras, torne orientações mais claras para leigos, elimine palavras desnecessárias preservando o comportamento.",
+    "otimizar-midia-paga": "otimizar tráfego pago, sugerir ajustes de campanhas, reduzir custo por resultado, melhorar retorno dos anúncios, rever segmentação, verba e criativos",
+    "otimizar-performance-web": "Acelerar carregamento da página, site demora para abrir no celular, melhorar Lighthouse e PageSpeed, Core Web Vitals, reduzir LCP e CLS",
+    "otimizar-script-comercial": "aprimorar script de vendas com base em perdas, corrigir abordagem que trava negociações, incorporar respostas às objeções observadas em ligações",
+    "otimizar-site": "Melhorar site inteiro, corrigir experiência de navegação, desempenho, SEO e conversão em conjunto, otimização geral das páginas e jornada de compra",
+    "otimizar-video-publicado": "melhorar vídeo já publicado, testar outro título e capa, aumentar taxa de cliques sem prejudicar retenção, recuperar desempenho no YouTube",
+    "pausar-anuncios-deficitarios": "interromper anúncios que dão prejuízo, pausar campanhas deficitárias, cortar gastos ao atingir limite de perda, conferir regra de parada aprovada",
+    "personalizar-jornada-conversao": "Adaptar página e passagem ao checkout conforme origem da campanha, visitante novo ou recorrente, estágio da compra e comportamento de retorno",
+    "pesquisar-perfis-disc-mbti": "Planeje pesquisa de perfis comportamentais dos líderes, interprete relatórios DISC e MBTI, estilos de comunicação, preferências individuais e acordos de convivência.",
+    "planejar-campanha": "montar proposta de campanha a partir do briefing, definir objetivo, público, oferta, conceito criativo, canais, peças necessárias e critério de sucesso",
+    "planejar-conteudo-cinco-niveis-consciencia": "planejar pautas pelos cinco níveis de consciência, público inconsciente, descoberta do problema, conhecimento da solução, produto e prontidão para compra",
+    "planejar-entrevista-de-produto": "Preparar roteiro de entrevista de descoberta com usuários, selecionar participantes, perguntas abertas para entender comportamento, necessidades e problemas com o produto",
+    "planejar-estrategia-de-influenciadores": "planejar parceria com influenciadores, selecionar criadores de conteúdo, estimar cachês, negociar entregas, briefing, direitos de uso e campanha piloto",
+    "planejar-growth-revops": "planejar experimento de crescimento em RevOps, resolver gargalo entre marketing vendas e receita, definir hipótese operacional, responsável e critério de sucesso",
+    "planejar-infraestrutura": "Escolher hospedagem, dimensionar servidores, comparar opções de nuvem, estimar capacidade e custo mensal, definir topologia de infraestrutura antes da implantação",
+    "planejar-integracao-ferramentas": "Planejar conexão com ferramenta externa, avaliar conector adequado, levantar recursos, definir permissões mínimas, pré-requisitos e teste inicial de integração",
+    "planejar-mensuracao": "desenhar plano de mensuração, definir o que medir, mapa de eventos e conversões por etapa, indicadores, fontes de dados e responsáveis",
+    "planejar-mudanca": "Escrever especificação curta da mudança, transformar pedido em SPEC, delimitar escopo, comportamento esperado, caminho normal, falha e critérios de aceite",
+    "planejar-outbound-whatsapp": "planejar prospecção ativa pelo WhatsApp, desenhar cadência outbound, público autorizado, abordagem inicial, limites de envio e critérios para interromper contato",
+    "planejar-recuperacao": "Elaborar plano de recuperação de desastre, definir frequência de backup, perda máxima de dados, prazo de retorno, objetivos RTO e RPO",
+    "planejar-reversao-release": "Preparar plano de rollback da versão, definir quando desfazer deploy, voltar ao código anterior, reverter configurações e banco em conjunto",
+    "planejar-rollback-brain": "Planejar retorno ao estado anterior no Brain, desfazer mudança de contexto, recuperar versão prévia de decisão ou memória, preservar histórico",
+    "planejar-testes": "Criar plano de testes, listar cenários críticos, casos de falha e regressão, preparar massa de dados fictícios, cobertura e critérios de aceite",
+    "preparar-ambiente-dev": "Fazer projeto existente rodar na minha máquina, configurar ambiente local de desenvolvimento, instalar requisitos, corrigir inicialização e reproduzir versões necessárias",
+    "preparar-cloudflare": "Configurar zona Cloudflare, registros DNS, regras de proxy, certificados TLS, apontamento do domínio, preparar borda e origem da aplicação",
+    "preparar-container": "Empacotar aplicação em contêiner, escrever Dockerfile, montar imagem Docker, configurar Compose, variáveis e portas para executar serviço isoladamente",
+    "preparar-email": "Redija um email a partir destas informações, escreva assunto, saudação, corpo da mensagem, pedido principal, chamada para ação e fechamento para o destinatário.",
+    "preparar-faturamento-de-servicos": "Prepare a cobrança pelos serviços prestados, feche horas de consultoria, confira apontamentos, etapas entregues e marcos aceitos pelo cliente antes de faturar.",
+    "preparar-fechamento-contabil": "Organize a documentação do mês para o contador, monte dossiê de fechamento contábil, notas fiscais, comprovantes, conciliações, documentos faltantes e pendências por responsável.",
+    "preparar-feedback-qoica": "Prepare uma conversa de feedback construtivo com o colaborador, devolutiva sobre comportamento observado, impacto do episódio, técnica QOICA e combinado de melhoria.",
+    "preparar-notas-de-versao": "Escreva notas de lançamento, changelog, o que mudou na nova versão para usuários, novidades, correções, compatibilidade, migração e limitações conhecidas.",
+    "preparar-pipeline-github": "Automatizar testes e entrega com GitHub Actions, criar fluxo de CI e CD, preparar pipeline de build por branch e versão",
+    "preparar-projeto-externo": "Separar parte do código para fornecedor ou IA externa, exportar recorte autorizado, montar repositório isolado sem histórico privado",
+    "preparar-resposta-gmail": "Leia o histórico da conversa no Gmail, prepare uma resposta à última mensagem recebida e deixe um rascunho no mesmo tópico sem enviar.",
+    "preparar-reuniao": "Monte pauta para a reunião, objetivos do encontro, tópicos de discussão, perguntas, tempo por assunto, decisões necessárias e compromissos dos participantes.",
+    "priorizar-carteira": "Ordene a carteira de clientes, escolha quais contas abordar primeiro, crie fila de contatos prioritários por urgência, compromisso, estágio e potencial.",
+    "priorizar-contas-prospeccao": "ordenar empresas para prospecção, definir quais contas abordar primeiro, aderência ao perfil ideal ICP, sinais recentes de compra, prioridade comercial",
+    "priorizar-melhoria-produto": "Ordenar melhorias do backlog, decidir qual funcionalidade fazer primeiro, comparar impacto, esforço e valor esperado, escolher próxima entrega do produto",
+    "processar-filas": "Implementar consumidor de fila, trabalho assíncrono em segundo plano, novas tentativas, falhas temporárias, mensagens esgotadas separadas, concorrência, idempotência e reprocessamento",
+    "processar-reembolso-autorizado": "Processe a devolução do dinheiro com aprovação registrada, confira pedido original, valor autorizado, saldo reembolsável, estorno integral ou parcial e comprovante do reembolso.",
+    "produzir-locucao-elevencreative": "gerar locução no ElevenCreative, transformar texto aprovado em áudio narrado, voz em português, ajustar pronúncia, ritmo, entonação e pausas",
+    "produzir-video-marketing": "produzir vídeo de marketing completo, transformar briefing em peça audiovisual, apresentar produto, combinar gravação de tela, apresentador ou avatar e demonstração",
+    "projetar-caixa-e-cenarios": "Projete o saldo futuro de caixa, simule quando vai faltar dinheiro, cenários de atraso nos recebimentos, entradas previstas, pagamentos e compromissos a vencer.",
+    "projetar-meta-semanal": "prever fechamento da semana, estimar se vamos bater a meta, ritmo diário de vendas, oportunidades abertas, projeção comercial e valor faltante",
+    "promover-variante-vencedora": "aplicar versão vencedora do teste, tornar variante validada padrão para todos, ampliar exposição gradualmente, monitorar resultado e preparar reversão",
+    "promover-vps-de-contingencia": "Assumir tráfego pelo segundo servidor, ativar VPS reserva, isolar nó principal antigo, executar troca manual por falha, recuperação de contingência",
+    "proteger-stack-1-vps": "Reforçar segurança de uma VPS Linux, restringir portas abertas, proteger acesso remoto SSH, firewall e permissões no servidor único",
+    "proteger-stack-2-vps": "Proteger dois servidores Linux, restringir comunicação entre nós ativo e reserva, revisar firewall e chaves SSH nas duas VPS de contingência",
+    "publicar-campanha-autorizada": "ativar campanha já aprovada, tirar anúncios da pausa, iniciar veiculação, colocar mídia no ar, conferir conta, período e orçamento autorizado",
+    "publicar-em-comunidades": "compartilhar contribuição em grupos autorizados, publicar na comunidade do YouTube, adaptar postagem às regras locais, participar da discussão com contexto",
+    "publicar-facebook": "agendar post pronto na página do Facebook, colocar publicação aprovada no ar, confirmar página de destino, horário e endereço publicado",
+    "publicar-instagram": "publicar carrossel aprovado no Instagram, postar Reel ou foto pronta na conta profissional, enviar mídia ao feed, confirmar publicação pelo identificador",
+    "publicar-linkedin": "postar material aprovado no LinkedIn, compartilhar publicação pronta no perfil profissional ou página da empresa, confirmar autoria e link publicado",
+    "publicar-tiktok": "subir vídeo pronto no TikTok, enviar arquivo como rascunho, publicar na conta autorizada, configurar visibilidade e conferir status da postagem",
+    "publicar-youtube": "enviar vídeo ao canal YouTube, subir Short pronto, agendar publicação do episódio, definir privacidade e confirmar processamento do arquivo",
+    "qualificar-lead-automaticamente": "classificar automaticamente lead recebido, pontuar potencial de compra, verificar perfil e interesse, definir próximo passo no CRM, encaminhar oportunidade qualificada",
+    "qualificar-parceria-comercial": "avaliar possível parceria comercial, complementaridade de públicos, capacidade do parceiro, viabilidade econômica, potencial de negócios conjuntos, encaminhar para vendas",
+    "reconciliar-infra-terraform": "Comparar infraestrutura real com Terraform, conciliar estado remoto e código, mudanças manuais fora do plano, detectar divergência e corrigir drift",
+    "recuperar-pagamento-pendente": "Ajude o cliente a concluir pagamento pendente, oriente sobre Pix expirado, boleto vencido, cartão recusado, nova tentativa e recuperação de mensalidade em atraso.",
+    "redesenhar-interface": "Refazer layout de tela existente, reproduzir interface de referência, reorganizar hierarquia visual, modernizar painel, simplificar navegação e melhorar usabilidade",
+    "redistribuir-verba-midia": "redistribuir orçamento entre campanhas, mover saldo de um canal para outro, realocar verba disponível, manter investimento total dentro do teto",
+    "refatorar-decisoes-antigas": "Migre decisões antigas para o novo padrão, reescreva fichas legadas recuperando cenário, justificativa, aprovação e fontes nas memórias e conversas originais.",
+    "refatorar-projeto": "Reorganizar código existente sem alterar comportamento, reduzir duplicação, melhorar legibilidade, reestruturar pastas por etapas, preservar contratos e consumidores",
+    "relatar-indicadores": "transformar dados fornecidos em relatório de indicadores, montar painel executivo, mostrar tendência, comparar metas e realizado, destacar desvios e decisões",
+    "remover-conteudo-brain": "Retirar registro obsoleto do Brain, excluir conteúdo incorreto, apagar memória selecionada, conferir vínculos antes de remover documento específico",
+    "reparar-referencias-brain": "Corrigir referências quebradas no Brain, reparar links internos, caminhos antigos após renomear arquivos, registros órfãos, reconectar fontes e evidências",
+    "replanejar-meta-em-risco": "Estamos atrasados na meta, recalcule o esforço necessário, desenhe plano de recuperação para atingir o objetivo no prazo restante com o orçamento disponível.",
+    "reportar-erro-zaip": "Prepare relato autorizado de falha crítica do plugin ZAIP-AIOS, informe o problema ao suporte da ZAIP, descreva reprodução e impacto sem dados sensíveis.",
+    "resolver-solicitacao-pos-venda": "Organize a solução de uma reclamação depois da compra, trate pedido de pós venda, cobrança, uso, acesso ou cancelamento solicitado pelo comprador.",
+    "responder-duvida-produto": "Esclareça uma pergunta do cliente sobre o produto, explique quais recursos o plano inclui, como funciona a ferramenta, condições de uso e limitações.",
+    "responder-interacao-canal": "redigir resposta a comentário ou mensagem recebida, escolher canal correto, tratar reclamação individual, preparar retorno público ou privado, confirmar destinatário",
+    "resumir-consumo-servidor": "Quanto o servidor está consumindo, resumo de uso da VPS, memória RAM disponível, espaço em disco, carga de CPU e capacidade restante",
+    "resumir-tarefas": "Mostre o resumo da fila de tarefas do projeto, quantos cartões foram criados, iniciados ou concluídos no período, contagem por situação do Kanban.",
+    "revisar-apresentacao-canva": "Revisar slides no Canva, conferir alinhamento, legibilidade, consistência visual e sequência da apresentação existente, apontar correções no arquivo",
+    "revisar-contrato-comercial": "Compare a minuta do contrato e aditivos com a proposta comercial aprovada, aponte cláusulas divergentes, prazos, multas, obrigações e diferenças de escopo.",
+    "revisar-decisao-brain": "Proponha alterar ou revogar uma decisão registrada no Brain, substitua a regra vigente, preserve aprovação anterior, motivo da mudança e vínculo com o histórico.",
+    "revisar-entrega": "Conferir alterações locais, revisar diff do código, comparar entrega com pedido original, apontar regressões, riscos e requisitos esquecidos antes de aceitar",
+    "revisar-entrega-externa": "Avaliar pacote devolvido por terceiro, revisar implementação do fornecedor, comparar entrega externa com escopo contratado, indicar pendências antes da integração",
+    "revisar-integracao-meta": "Diagnosticar integração Graph API da Meta, permissões do aplicativo, webhooks não recebidos, revisão de app, configuração e evidências para aprovação",
+    "revisar-pr-github": "Revisar pull request do GitHub, conferir mudanças propostas na branch, preparar comentários para o PR, identificar bloqueios antes do merge",
+    "revisar-prontidao-site": "Site pronto para entrar no ar, conferir páginas e links antes da publicação, rotas quebradas, acessibilidade, conteúdo, navegação e formulários",
+    "revisar-propostas-de-memoria": "Mostre sugestões pendentes de registro no Brain, revise o que será guardado na memória, aprove ou rejeite cada item antes de gravar.",
+    "revisar-seguranca-aplicacao": "Revisar controles de segurança da aplicação, autenticação, sessões, autorização, validação das entradas, privacidade de dados e acesso a recursos",
+    "revisar-testes-agente-elevenlabs": "Examine as execuções de teste do agente de voz no ElevenLabs, identifique quais cenários falharam e que comportamento da conversa precisa de ajuste.",
+    "revisar-video-publicitario": "Avaliar acabamento do vídeo de anúncio, verificar cortes, áudio, legendas, ritmo, enquadramento, identidade visual e qualidade final do comercial",
+    "revogar-acesso-produto": "Retire o acesso ao produto após cancelamento confirmado, encerre licença expirada, suspenda matrícula por estorno e confira fim do direito de uso.",
+    "segmentar-base-contatos": "dividir base de contatos em segmentos, criar listas por comportamento e perfil, definir filtros de inclusão e exclusão, remover sobreposição",
+    "separar-comandos-consultas": "Separar leitura e escrita, dividir comandos que alteram estado das consultas, aplicar padrão CQRS, modelos distintos para gravar e consultar",
+    "sincronizar-documentos": "Concilie as versões Word e Markdown, incorpore edições manuais do DOCX no arquivo MD, sincronize o par de documentos e identifique trechos divergentes.",
+    "sincronizar-lead-crm": "Enviar contatos para CRM sem duplicar, sincronizar leads e interações, atualizar cadastro existente, manter histórico comercial, vincular origem e negociação",
+    "sintetizar-conhecimento-empresa": "Consolide o conhecimento da empresa, compare fontes internas, reúna novidades, divergências e evidências numa síntese para revisão e atualização incremental do Brain.",
+    "sintetizar-entrevistas": "Consolidar achados de entrevistas já realizadas, agrupar transcrições por tema, identificar padrões entre participantes, evidências e necessidades recorrentes",
+    "submeter-template-aprovacao-meta": "Enviar modelo de mensagem do WhatsApp para análise da Meta, submeter template previamente revisado, solicitar aprovação oficial e registrar protocolo",
+    "testar-capacidade-servidor": "Quantos usuários simultâneos o servidor suporta, teste de carga controlado, medir requisições por segundo, limite de concorrência, estresse e saturação",
+    "testar-pos-deploy": "Rode testes depois da publicação, valide jornadas em produção após o deploy, confira erros, tempo de resposta e latência comparados à versão anterior.",
+    "testar-regressao": "Repita cenários que funcionavam antes da alteração, compare versões, verifique se algo quebrou, diferencie regressões novas de falhas antigas e testes instáveis.",
+    "testar-usabilidade-prototipo": "Avaliar protótipo com usuários, definir tarefas para participantes, observar erros de navegação, dificuldade para concluir ações, testar usabilidade antes de desenvolver",
+    "transferir-atendimento-humano": "Passe a conversa para um atendente humano, encaminhe o caso ao operador, transfira o histórico de suporte e pause as respostas do robô.",
+    "transformar-conversas-em-melhorias": "Agrupe objeções e dificuldades recorrentes nas conversas com clientes, transforme padrões de atendimento em propostas de melhoria e hipóteses de teste no funil.",
+    "transformar-video-longo-em-shorts": "transformar vídeo longo em Shorts verticais, adaptar episódio completo para clipes independentes, reenquadrar cenas, criar abertura e fechamento por trecho",
+    "triar-achados-daybreak": "Classificar resultados existentes do Daybreak, priorizar alertas por impacto, separar falsos positivos, definir ordem de correção dos achados de segurança",
+    "triar-caixa-omnichannel": "Reúna mensagens recebidas em vários canais numa fila única, classifique atendimentos por urgência, separe comentários, emails e chats, priorize o que responder primeiro.",
+    "validar-consumo-cobranca": "Confira se a fatura bate com o uso real de cada funcionalidade, valide franquia do plano, consumo de créditos, limites, excedentes cobrados e estornos.",
+    "validar-contratos-modulos": "Conferir compatibilidade entre produtor e consumidor, testar contratos dos módulos, formatos de eventos, campos obrigatórios e versões de interfaces",
+    "validar-elegibilidade-contato": "Verifique quem pode receber a campanha agora, filtre contatos elegíveis por canal, consentimento vigente, bloqueios, descadastros e autorização para enviar mensagens comerciais.",
+    "validar-instalacao-zaip-aios": "Verifique a instalação local do ZAIP-AIOS, faça checkup do setup, confirme arquivos do plugin nesta pasta, integridade dos agentes e pendências de instalação.",
+    "validar-isolamento-modulo": "Comprovar que o módulo funciona sozinho, executar testes independentes, identificar dependências escondidas, verificar isolamento sem inicializar o restante do sistema",
+    "validar-migracao-banco": "Testar migração de banco numa cópia isolada, comparar contagens antes e depois, conferir integridade dos registros e ensaiar reversão",
+    "validar-permissoes-produto": "Conferir direitos por funcionalidade e produto, testar matriz de perfis, acesso permitido ou negado conforme plano contratado, papel e recurso",
+    "validar-projeto-externo": "Verificar cópia antes de compartilhar com terceiros, conferir ausência de segredos, histórico privado, metadados e dados reais no projeto externo",
+    "validar-seguranca-release": "Conferir segurança da versão candidata, avaliar riscos residuais, verificar controles antes da liberação, decidir se a release pode seguir",
+    "validar-tracking-ponta-a-ponta": "rastrear evento de teste da origem ao destino, validar caminho completo do clique até conversão, descobrir onde o dado se perdeu",
+}
+
+
+# O verbo de revisão e o estado do documento distinguem guias com o mesmo
+# objeto. Um título citado como referência por si só não solicita sua edição.
+ARTIFACTS = {
+    "api-http": r"api http|endpoint|rota (?:da|de) api",
+    "apresentacao-executiva": r"apresentacao executiva|deck executivo",
+    "brandbook": r"manual (?:da|de) marca|brandbook",
+    "brief-de-produto": r"brief (?:do|de) produto|briefing (?:do|de) produto|brief",
+    "calendario-editorial": r"calendario (?:editorial|de posts|de publicacoes)",
+    "documento": r"arquivo (?:do |em )?word|documento|docx|termo (?:em|no) word|em word",
+    "estrategia-de-growth": r"estrategia de (?:growth|crescimento)",
+    "guia-de-arquitetura": r"guia (?:atual )?d[ae] arquitetura",
+    "guia-de-design-system": r"(?:guia|manual|documentacao) (?:atual )?d[oe] (?:design system|sistema de design)",
+    "guia-de-stack": r"guia (?:atual )?d[ae] stack|guia d[ae] tecnologias",
+    "manual-de-operacoes": r"manual (?:de operacoes|operacional|de procedimentos)",
+    "matriz-de-governanca": r"(?:quadro|tabela|matriz) (?:das? |de )?(?:aprovacoes|governanca|alcadas)",
+    "plano-cro": r"plano (?:de )?cro",
+    "plano-de-analise": r"plano de analise",
+    "plano-de-marketing": r"plano de marketing",
+    "plano-de-vendas": r"plano de vendas|plano comercial",
+    "plano-testes-ab": r"plano de testes? a b",
+    "plataforma-de-marca": r"plataforma (?:da|de) marca",
+    "playbook-de-vendas": r"playbook (?:de vendas|comercial)",
+    "previsao-receita": r"previsao (?:mensal |anual )?de (?:receita|faturamento|vendas)",
+    "processo-receita-previsivel": r"processo de receita previsivel",
+    "relatorio": r"relatorio (?:mensal|semanal|trimestral|anual|executivo|gerencial)",
+    "roteiro-comercial": r"roteiro (?:comercial|de vendas)",
+    "roteiro-spin-selling": r"roteiro (?:de )?spin selling",
+    "skill": r"skill|metodo reutilizavel",
+}
+
+
+def artifact_result(text):
+    create = re.search(r"\b(?:crie|escreva|prepare|gere|produza|monte|elabore|empacote|redija|construa)\b", text)
+    edit = re.search(r"\b(?:altere|atualize|mude|adicione|refaca|substitua|incorpore|troque|inclua|"
+                     r"enrique[cç]a|ajuste|revise|reveja|acrescente|reorganize|reescreva|recalcule|documente)\b", text)
+    if not (create or edit) or re.search(
+            r"\b(?:nao|sem) (?:editar|mudar|alterar|atualizar|corrigir|escrever|refazer|criar)\b", text):
+        return None
+    initial = re.search(r"\b(?:do zero|primeir[oa]|inedit[ao]|ainda nao (?:ha|tem|temos)|nov[ao])\b", text)
+    current = re.search(r"\b(?:atual|em uso|vigente|ja (?:esta|existe|usamos|temos)|que (?:montamos|usamos)|"
+                        r"existente|anterior|em vigor|dessa ficha|no guia|no documento)\b", text)
+    if edit and (current or not create) and not (initial and create and not current):
+        operation = "atualizar"
+    elif create and (initial or re.search(r"\b(?:numa|uma) skill\b", text)):
+        operation = "criar"
+    else:
+        return None
+    labels = [key for key, pattern in ARTIFACTS.items() if re.search(r"\b(?:" + pattern + r")\b", text)]
+    if len(labels) == 1:
+        return operation + "-" + labels[0]
+    return None
+
+
+def scoped_result(text):
+    """Diferencie a ocorrência no navegador do pareamento entre duas fontes."""
+    def has(pattern):
+        return re.search(r"\b(?:" + pattern + r")\b", text)
+
+    if has(r"operacao autonoma|modo autonomo") and has(
+            r"audite|avalie|revise|confira|verifique") and has(r"resultado\w*|evidencias|execucao|entregas|executad\w*"):
+        return "auditar-resultado-operacao-autonoma"
+    if has(r"mcp") and has(r"plugin") and has(r"openai|chatgpt") and has(
+            r"crie|prepare|monte|desenvolva|construa") and not has("google ads|meta ads"):
+        return "criar-mcp-plugin-openai"
+
+    if has("brain") and has(r"corrij\w*|correcao|retifi\w*") and has(r"trecho|paragrafo|redacao|texto incorreto"):
+        return "corrigir-conteudo-brain"
+
+    if has(r"pixel|capi|conversions api|api (?:de |das )?conversoes") and has(
+            r"meta|facebook|pixel|capi") and not has(r"tiktok|pinterest|linkedin|google ads|ga4"):
+        browser = has(r"pixel|navegador|front end|cliente")
+        server = has(r"servidor|capi|conversions api|api (?:de |das )?conversoes|backend")
+        pairing = has(r"deduplic\w*|desduplic\w*|duplic\w*|contad\w* duas vezes|dupla contagem|"
+                      r"event ?id|pare\w* entre|mesm[oa] (?:compra|evento|venda|pedido|conversao)")
+        if server and (pairing or (browser and has(r"contrato|integre|integra\w*|implemente|conecte|compare"))):
+            return "medir-conversoes-meta"
+        if browser and not server and has(r"confir\w*|verifi\w*|audit\w*|checar|cheque|"
+                                         r"instal\w*|repeti\w*|dispar\w*|moeda|valor|duplic\w*"):
+            return "checar-pixel-meta"
+    if has(r"caixa|capital|folego|reserva\w*|saldo|financiamento|dinheiro disponivel|aporte|burn rate") and (
+            has(r"quantos meses|quantas semanas|quanto tempo|ate quando|runway|sobreviv\w*|"
+                r"falta levantar|precis\w* (?:captar|levantar)|necessidade de capital|durar\w* o caixa")
+            and not has(r"parcelas?|simul\w* de emprestimo|prazo de pagamento")):
+        return "estimar-folego-e-necessidade-de-capital"
+    if has(r"caixa|saldo disponivel") and has(r"recebimentos?|contas a pagar|desembolsos?|entradas e saidas") and (
+            has(r"hoje|atualize|semana|vencem|acompanhe") and not has(r"cenarios?|projete|previsao")):
+        return "acompanhar-fluxo-de-caixa"
+    if has(r"stripe") and has(r"faturas?|boletos?|invoices?") and has(
+            r"em aberto|venceram|vencidas?|concili\w*|pagas?|pendentes?|diverg\w*"):
+        return "conciliar-faturas-stripe"
+    if has(r"boas vindas|bem vind[oa]s?|acabou de (?:se cadastrar|abrir conta)|novos cadastros?") and has(
+            r"automati\w*|sequencia|fluxo|regua|disparo"):
+        return "criar-automacao-boas-vindas"
+    if has(r"apos a compra|depois da compra|pos compra|pos venda|cada comprador") and has(
+            r"automati\w*|sequencia|fluxo|regua") and not has(r"cancel\w*|estorn\w*|reembols\w*"):
+        return "criar-automacao-pos-compra"
+    if has(r"automati\w*") and has(r"essa rotina|esse processo|toda vez|fluxo manual|essa tarefa") and has(
+            r"do zero|copia\w*|repetitiv\w*|manualmente|manual"):
+        return "criar-automacao"
+    if has(r"cache|caching") and has(r"expir\w*|invalid\w*|reduzir consultas|ttl|desatualiz\w*|dados antigos|organizar"):
+        return "definir-cache"
+    if has(r"(?:de|atribua|justifique) (?:uma |a )?nota|pontue|de zero a dez|avalie a qualidade") and has(
+            r"conversa|dialogo|chat|interacao") and not has(r"gravacao|ligacao|video|audio"):
+        return "avaliar-qualidade-conversa"
+    if has(r"ordem de abordagem|abordar primeiro|priorize|ordene") and has(
+            r"prospeccao|empresas|contas|prospects?") and has(r"porte|prospeccao|vendedores|afinidade|fit|outbound"):
+        return "priorizar-contas-prospeccao"
+    if has(r"assistente|agente|ia") and has(r"manual de marca|brandbook|identidade de marca") and has(
+            r"crie|programe|monte|treine|instrua|desenvolva"):
+        return "criar-ia-gestora-de-marca"
+    if has(r"criador\w*|influenciador\w*|cada creator") and has(r"cupom|cupons|divulgaram") and has(
+            r"retorno|resultado\w*|conversao|vendas"):
+        return "analisar-campanha-de-influenciadores"
+    if has(r"pagamento|cobranca|renovacao") and has(r"aprovad\w*|pag[oa]|quitad\w*") and has(
+            r"expirou|sem acesso|acesso negado|nao liber\w*|nao (?:entrou|consegue entrar)") and has(
+            r"investig\w*|descubr\w*|diagnosti\w*|por que|onde"):
+        return "diagnosticar-cobranca-e-acesso"
+    # Conectar uma conta existente precede a análise dos dados que ela disponibiliza.
+    if has(r"conecte|conectar|vincul\w*|autorize o acesso|integre") and not has(
+            r"campanhas?|mcp|whatsapp|modulos?|contratos?|nao (?:conecte|vincule)"):
+        if has(r"ga4|google analytics(?: 4)?") and has(r"propriedade|projeto|permiss\w*|acesso|conta"):
+            return "conectar-ga4"
+        if has(r"youtube") and has(r"conta|canal|projeto|permiss\w*"):
+            return "conectar-youtube"
+    if not has(r"triagem|classifique|priorize|separe") and has(r"atendimento|central|omnichannel|caixa unificada") and has(
+            r"unific\w*|reun\w*|num so lugar|centraliz\w*|mesma caixa|unica fila") and sum(
+            bool(has(channel)) for channel in ("whatsapp", "messenger", "instagram", "e ?mail", "chat")) >= 2:
+        return "configurar-central-omnichannel"
+    if has(r"plano|roteiro|cronograma") and has(r"testes? a b|experimentos? de conversao") and has(
+            r"reorganiz\w*|reordene|atualize|inclua|revise|substitua|replaneje"):
+        return "atualizar-plano-testes-ab"
+    if has(r"primeir\w*|ainda nao tem|do zero|inicial") and has(r"manual (?:da |de )?marca|brandbook") and has(
+            r"elabore|prepare|crie|monte|desenvolva|construa"):
+        return "criar-brandbook"
+    if has(r"instagram|linkedin") and has(r"carrossel|post|publicacao|artigo|legenda") and has(
+            r"adapte|atualize|revise|reescreva|altere|corrija") and not has(r"campanha|pago|anuncio|patrocinado") and (
+            bool(has("instagram")) != bool(has("linkedin"))):
+        return "atualizar-conteudo-" + ("instagram" if has("instagram") else "linkedin")
+    return None
+
+
+# As formas flexionadas e os pares de palavras ajudam a recuperar pedidos
+# indiretos. Não guarde consultas nem leia os guias durante a pesquisa.
+NOISE = set("tambem preciso gostaria queremos quero podemos agora pode poderia onde qual quais este esta esses essas "
+            "necessario seguir informacoes voce nosso nossa seus suas partir vamos sempre antes depois quem sem nao "
+            "sobre ate mais menos para ainda ja apenas assim quero todo todos pela como cada mesmo outra outro "
+            "alguns elas isso seja maneira usando entre deste dessa nesta desse nessa seguinte".split())
+
+
+RESULT_TERMS = {
+    "gtm": "google tag manager", "datalayer": "camada dados", "ga4": "google analytics",
+    "deploy": "publicacao", "rollback": "reversao", "vps": "servidor",
+    "k6": "teste carga", "onboarding": "primeira configuracao", "churn": "cancelamento",
+    "checkout": "pagamento", "estorno": "reembolso", "outbound": "prospeccao",
+    "brandbook": "manual marca", "docx": "word", "markdown": "md", "creator": "influenciador",
+    "whatsapp": "whats", "inadimplencia": "atraso pagamento", "faturamento": "receita",
+    "consentimento": "permissao", "ads": "anuncio", "budget": "orcamento", "verba": "orcamento",
+    "leads": "contatos", "coorte": "grupo entrada", "latencia": "tempo resposta",
+}
+
+
+def retrieval_tokens(text):
+    normalized = normalize(text)
+    normalized = re.sub(r"\be mail(s?)\b", r"email\1", normalized)
+    normalized = re.sub(r"\ba b\b", "ab", normalized)
+    for token in normalized.split():
+        if token in STOPWORDS or token in NOISE or len(token) < 2:
+            continue
+        word = singular(token)
+        word = ALIASES.get(word, SUBJECT_ALIASES.get(word, word))
+        if len(word) >= 7:
+            # Reduza apenas terminações regulares. Preserve siglas, números e nomes.
+            word = re.sub(r"(?:amento|imento|acoes|acao|ando|endo|indo|ada|ado|ar|er|ir)$", "", word)
+        if len(word) >= 2:
+            yield word
+
+
+@lru_cache(maxsize=1)
+def related_tokens():
+    return {token for phrase in RESULT_TERMS.values() for token in retrieval_tokens(phrase)}
+
+
+def retrieval_features(text):
+    words = list(retrieval_tokens(text))
+    features = set(words) | {a + "/" + b for a, b in zip(words, words[1:]) if a != b}
+    # Marcadores separados não aumentam o número de palavras independentes.
+    for word in normalize(text).split():
+        if word in RESULT_TERMS:
+            features.update("~" + t for t in retrieval_tokens(RESULT_TERMS[word]))
+    features.update("~" + t for t in words if t in related_tokens())
+    return features
+
+
+@lru_cache(maxsize=1)
+def retrieval_index():
+    postings = defaultdict(list)
+    sizes = {}
+    for slug, phrases in VOCABULARY.items():
+        heading = retrieval_features(slug)
+        evidence = retrieval_features(phrases)
+        terms = heading | evidence
+        sizes[slug] = len(terms)
+        for token in terms:
+            postings[token].append((slug, (1.32 if token in heading else 1.0)))
+    avg = sum(sizes.values()) / max(len(sizes), 1)
+    return postings, sizes, avg
+
+
+def eligible_suggestion(slug):
+    """O assunto sozinho não justifica sugerir ações de alto impacto."""
+    return (slug not in EXTERNAL_ROUTES and slug not in (
+        INSTALL_QA, "ativar-operacao-autonoma", "reportar-erro-zaip")
+        and not slug.startswith(("revogar-", "processar-reembolso", "liberar-acesso", "gerar-checkout",
+                                 "executar-", "submeter-", "pausar-", "cancelar-", "instalar-")))
+
+
+def rank_results(text, options):
+    """Classe de recuperação lexical. Abstenha-se sem indícios suficientes."""
+    postings, sizes, avg = retrieval_index()
+    tokens = retrieval_features(text)
+    actions = operation_family(text)
+    hits, scores, pairs = Counter(), Counter(), Counter()
+    for token in sorted(tokens):
+        rows = postings.get(token)
+        if not rows:
+            continue
+        weight = math.log1p((len(sizes) - len(rows) + .5) / (len(rows) + .5))
+        for slug, boost in rows:
+            if slug not in options or not eligible_suggestion(slug):
+                continue
+            if token.startswith("~"):
+                weight_factor = .45
+            elif "/" in token:
+                pairs[slug] += 1
+                weight_factor = .68
+            else:
+                hits[slug] += 1
+                weight_factor = 1
+            scores[slug] += weight * weight_factor * boost
+    result = []
+    for slug, score in scores.items():
+        if hits[slug] < 2:
+            continue
+        action = slug.partition("-")[0]
+        score /= .72 + .28 * sizes[slug] / avg
+        if action in actions:
+            score += 3.5
+        if action in ("atualizar", "criar") and re.search(
+                r"\b(?:ja temos|que usamos|ja existe|atual|vigente|existente|reorganize|reaproveite|revisar|revise|reescreva)\b", text):
+            score += 4 if action == "atualizar" else -4
+        result.append((score, slug, hits[slug], pairs[slug]))
+    return sorted(result, reverse=True)
+
+
+def natural_result(text, options):
+    rows = rank_results(text, options)
+    if not rows:
+        return None
+    score, slug, hits, pairs = rows[0]
+    next_best = rows[1][0] if len(rows) > 1 else 0
+    if score >= 9 and (hits >= 3 or (pairs and score >= 13)) and score >= next_best * 1.14:
+        return slug
+    return None
+
+
+def operation_family(text):
+    """Associe o primeiro verbo operacional a famílias de entregas compatíveis."""
+    for word in text.split()[:6]:
+        for pattern, family in (
+            (r"compar|analis|interpre|investig|diagnosti|descubr|avali|examin|apont",
+             {"analisar", "diagnosticar", "comparar", "identificar", "avaliar", "investigar"}),
+            (r"atualiz|modifi|altere|ajust|corrij|corrig|reescrev|substitu|reorgani",
+             {"atualizar", "corrigir", "revisar", "refatorar", "otimizar"}),
+            (r"calcul|apur|somar|mensur|quantifi|estim", {"calcular", "apurar", "mensurar", "estimar"}),
+            (r"concil|reconcil|cruz", {"conciliar", "reconciliar", "cruzar"}),
+            (r"audit|confir|confer|verifi|valid|test", {"auditar", "verificar", "validar", "testar", "checar"}),
+            (r"cri[ea]|escrev|redij|elabor|mont|produz|prepar", {"criar", "escrever", "elaborar", "preparar"}),
+            (r"planej|estrutur|desenh", {"planejar", "desenhar", "criar"}),
+            (r"configur|conect|integr|instal", {"configurar", "conectar", "integrar", "instalar"}),
+        ):
+            if re.match(pattern, word):
+                return family
+    return set()
+
+
 def delivery_intent(text):
     """Reconheça o resultado solicitado com indícios complementares, sem inferir autorização."""
     def has(pattern):
         return re.search(r"\b(?:" + pattern + r")\b", text) is not None
+
+    if has(r"google tag manager|gtm") and has(r"configur\w*|instal\w*|acionador\w*|dispar\w*|tags?") and not has(
+            r"audite|auditar|confira|verifique|diagnostic\w*|investig\w*"):
+        return "configurar-gtm"
+    # A ação distingue prontidão prévia de validação de uma publicação já feita.
+    if (has(r"prontidao|pront[ao]s?|condicoes|apt[ao]s?|pode ir|aguenta")
+            and has(r"producao|go live|lancamento|ir ao ar|entrar no ar")
+            and not has(r"ja publicad\w*|pos deploy|esta no ar|foi publicad\w*")):
+        return "avaliar-prontidao-aplicacao"
+    if (has(r"lentidao|lent[ao]s?|demor\w*|gargalos?|latencia|leva \w+ segundos")
+            and has(r"aplicacao|sistema|api|requisicoes?|tela|painel|servico|backend|processamento|carregamento")
+            and has(r"investig\w*|descubr\w*|identifi\w*|localiz\w*|diagnosti\w*|gargalos?|por que|causa")
+            and not has(r"gravacao|screencast|web vitals|lighthouse|grafana")):
+        return "diagnosticar-performance-aplicacao"
+    if (has(r"stripe") and has(r"faturas?|invoices?") and not has(r"sem acesso|nao liber\w*|bloquead\w*")
+            and has(r"concil\w*|reconcil\w*|cruz\w*|cruze|divergenc\w*|vencid\w*|em aberto|batem|pagas?")):
+        return "conciliar-faturas-stripe"
+    if (has(r"programacao|calendario|cronograma|grade|agenda")
+            and has(r"posts?|postagens|publicacoes|editorial|pautas?")
+            and not has(r"agende|publique|dispare|automatiz\w*")):
+        existing = has(r"vigente|atualiz\w*|existente|reorganize|remarque|ja aprov\w*|altere|revise|ajuste")
+        return ("atualizar" if existing else "criar") + "-calendario-editorial"
+    if (has(r"meta ads|facebook|instagram|gerenciador de anuncios")
+            and has(r"anuncios?|campanhas?|conjuntos?|midia paga|ads")
+            and has(r"compar\w*|analise|desempenho|resultados?|retorno|diagnost\w*")
+            and has(r"custo|convers\w*|roas|ctr|cpa|cpl|vendas?|desempenho|resultados?")
+            and not has(r"google ads|tiktok ads|multicanal|fadiga|saturacao|desgaste|copy|reescrev\w*|criativos?")):
+        return "analisar-campanhas-meta"
 
     # Um sinal cruzado cobre paráfrases. Conflitos seguem para a busca normal.
     signals = [slug for slug, patterns in DELIVERY_SIGNALS.items() if all(has(p) for p in patterns)]
@@ -851,12 +2525,14 @@ def brain_action(text):
             decision or re.search(r"\b(?:contexto|memoria|planej\w*)\b", text)):
         return "planejar-rollback-brain"
     if re.search(r"\b(?:impactos?|efeitos?|resultados?|desempenho|metricas?|indicadores?|taxas?|receita|conversao)\b", text) and (
-            re.search(r"\b(?:mensur\w*|medir|meca|quantifi\w*|antes e depois|dois periodos|variacao|evolucao)\b", text)
+            re.search(r"\b(?:mensur\w*|medir|meca|quantifi\w*|antes e depois|dois periodos|periodos equivalentes|"
+                      r"houve melhora|efeito observado|variacao|evolucao)\b", text)
             or re.search(r"\b(?:melhorou|piorou|mudou|aumentou|caiu|subiu)\b", text)
             and re.search(r"\b(?:depois|apos|desde|antes)\b", text)):
         return "mensurar-impacto-brain"
     if decision and re.search(r"\b(?:dependem|depende|dependentes|dependencias (?:diretas|indiretas)|"
-                              r"afetad[oa]s?|impactad[oa]s?|quem afeta|o que muda)\b", text):
+                              r"afetad[oa]s?|impactad[oa]s?|quem afeta|o que muda|alcance da mudanca|"
+                              r"ficariam incoerentes|podem ficar incoerentes)\b", text):
         return "analisar-impactos-brain"
     if re.search(r"\b(?:impactos?|efeitos?|resultados?)\b", text):
         if re.search(r"\b(?:analis\w*|avalie|mape\w*|qual|quais|estime|mostre|entend\w*)\b", text):
@@ -1342,6 +3018,10 @@ class Catalog:
         if not local:
             topics = catalog_topics(self.documents)
             roster = json.loads(self.documents["skills/entender-projeto/assets/organograma.json"].text)
+        for agent in roster["agents"]:
+            if "operational_tribe" in agent and agent["operational_tribe"] not in (
+                    "Growth", "Produto", "Tech", "Ops", "Finance"):
+                raise ValueError("Tribo operacional inválida no organograma.")
         self.aliases = {normalize(alias): agent["skill"] for agent in roster["agents"] for alias in agent["aliases"]}
         self.people = {normalize(a["name"]): a["skill"] for a in roster["agents"]}
         self.jobs = {role_title(a): a["skill"] for a in roster["agents"] if role_title(a)}
@@ -1408,7 +3088,8 @@ class Catalog:
         # A classificação de uma pergunta conceitual não demanda execução.
         if not confirmed and phrase.startswith(("como ", "qual ", "explique ", "o que ")) and re.search(r"\b(?:diferenca|difere de)\b", phrase):
             return {"estado": "sem_correspondencia", "total": 0, "opcoes": [], "efeitos_proibidos": blocked}
-        undefined_object = re.search(r"\b(?:ainda nao (?:defini|disse|decidi|escolhi) (?:se|qual)|de que mesmo|qual deles)\b", phrase)
+        undefined_object = (re.search(r"\b(?:ainda nao (?:defini|disse|decidi|escolhi) (?:se|qual)|de que mesmo)\b", phrase)
+                            or re.match(r"^(?:e )?qual deles\b", phrase))
         generic_artifact = re.fullmatch(r"(?:(?:quero|preciso de|monte|crie) (?:um )?)?(?:canvas|design system)", phrase)
         if not confirmed and (not phrase or unspecified_draft or undefined_object or generic_artifact):
             return {"estado": "precisa_contexto", "total": 0, "opcoes": [], "efeitos_proibidos": blocked,
@@ -1477,6 +3158,9 @@ class Catalog:
             matches = ["desenvolver-frontend"]
         elif draft_report:
             matches = ["reportar-erro-zaip"]
+        elif (re.search(r"\b(?:zaip aios|plugin zaip)\b", phrase) and re.search(r"\b(?:erro|falha) critic[oa]\b", phrase)
+              and re.search(r"\b(?:encaminhe|envie|reporte)\b.*\bsuporte\b", phrase)):
+            matches = ["reportar-erro-zaip"]
         elif simulation and re.search(r"\bdeploy\b", phrase) and not re.search(r"\b(?:pos deploy|rollback|incidente)\b", phrase):
             matches = ["deploy-github"]
         elif re.search(r"\b(?:atualiz\w*|revis\w*) (?:os )?plugins? (?:usados?|em uso|instalados?)\b", phrase):
@@ -1518,8 +3202,14 @@ class Catalog:
             matches = [self.titles[phrase]]
         elif remote_service(phrase) and "criar-mcp-remoto" in self.options:
             matches = ["criar-mcp-remoto"]
+        elif (scoped := scoped_result(phrase)) and scoped in self.options:
+            matches = [scoped]
+        elif (artifact := artifact_result(phrase)) and artifact in self.options:
+            matches = [artifact]
         elif (direct := explicit_method(head, self.options)):
             matches = [direct]
+        elif (candidate := domain_intent(phrase, self.options)):
+            matches = [candidate]
         elif (delivery := delivery_intent(phrase)) and delivery in self.options:
             matches = [delivery]
         elif (subject := subject_intent(phrase)) and subject in self.options:
@@ -1643,6 +3333,7 @@ class Catalog:
             requested = terms(query)
             subjects = requested - ACTIONS
             ranked = []
+            operation_hint = operation_family(phrase)
             corpus_size = len(self.options)
             # An action alone ("criar", "atualizar") doesn't establish a
             # subject. Longer briefs may also include context and timing.
@@ -1681,6 +3372,16 @@ class Catalog:
                 # explícitas, vetos e avisos continuam independentes da biblioteca.
                 affinity = self.priorities.get(identifier, 1.18 if identifier in self.preferred else 1.0)
                 operation = identifier.partition("-")[0]
+                # Desempate por ação e cobertura do objeto no título, com menor
+                # peso para coincidências incidentais no corpo da skill.
+                if operation_hint:
+                    if operation in operation_hint:
+                        score += 26
+                    elif operation in {"criar", "atualizar", "enviar", "publicar", "configurar"}:
+                        score -= 22
+                label = name - ACTIONS - {operation}
+                if label and subjects & label:
+                    score += 18 * len(subjects & label) / len(label)
                 if operation in {"criar", "atualizar"} and operation in requested:
                     score += 35
                 if phrase.startswith(("atualiz", "revis")) and "existente" in requested and operation == "criar":
@@ -1693,11 +3394,28 @@ class Catalog:
             matches = [identifier for _, _, _, identifier in sorted(ranked)]
             # Segunda leitura por ação e objeto quando o ranking lexical não
             # aponta o método específico. Só métodos disponíveis nesta edição.
+            # Uma descrição aproximada não substitui o tratamento especializado
+            # de acesso, pagamento ou transferência de valores.
+            transactional = matches and matches[0].startswith((
+                "liberar-acesso-", "revogar-acesso-", "processar-reembolso-",
+                "conciliar-", "confirmar-pagamento", "gerenciar-assinatura-"))
+            if not access_token and not recording and not transactional:
+                suggested = natural_result(phrase, self.options)
+                if suggested:
+                    matches = [suggested] + [item for item in matches if item != suggested]
             retry = business_intent(phrase) if not recording else None
             if retry in self.options and matches[:1] != [retry]:
                 matches = [retry] + [slug for slug in matches if slug != retry]
             if recording:
                 matches = [recording] + [slug for slug in matches if slug != recording]
+            # Apenas a recuperação livre usa o índice opcional. A filtragem de
+            # vetos abaixo permanece comum a todas as estratégias.
+            rerank = getattr(self, "semantic_rank", None)
+            protected = matches and matches[0].startswith(("conectar-", "gerenciar-consentimento-",
+                                                          "enviar-", "cobrar-", "ativar-"))
+            if (rerank and not (access_token or recording or transactional or simulation or protected)
+                    and len(subjects) >= 2 and (not matches or eligible_suggestion(matches[0]))):
+                matches = rerank(query, phrase, matches)
         # Um guia de prévia pode ser lido localmente. Preserve inclusive o veto
         # implícito de simulação para o consumidor que examina a lista de efeitos.
         preview = None
