@@ -9,7 +9,7 @@ Use `mapear-jornada-do-cliente-no-crm` para ligar o processo ao histórico do cl
 
 Teste uma perda com motivo, uma venda com pedido vinculado e uma oportunidade reaberta sem apagar a passagem anterior. Entregue as regras a `auditar-preenchimento-crm` com versão, vigência e aprovação. Mantenha propostas no plano interno até a validação.
 
-Planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
 Só se faltar uma regra vigente, consulte o trecho pertinente em `.agents/context/growth/sales/`, `.agents/context/operations/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 

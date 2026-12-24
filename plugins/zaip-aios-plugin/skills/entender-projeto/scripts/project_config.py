@@ -65,7 +65,7 @@ def carregar(raw, migrate=False):
 
 
 def codificar(dados):
-    return (json.dumps(external(dados), ensure_ascii=False, indent=2) + "\n").encode("utf8")
+    return (json.dumps(external(dados), ensure_ascii=False, indent=2 if dados["preferencias"] else None) + "\n").encode("utf8")
 
 
 def consultar(raiz):

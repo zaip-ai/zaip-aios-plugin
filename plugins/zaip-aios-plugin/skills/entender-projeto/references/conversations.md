@@ -34,7 +34,7 @@ Leia a fonte da área. Para uma decisão fora da fila, acrescente `--contexto RE
 
 ## Consulta seletiva
 
-Quando faltar uma regra vigente, procure na área correspondente com `python -B .agents/tools/context_index.py --area sales --find price --limit 1`. A busca rápida para ao alcançar o número de resultados ou 40 arquivos examinados. Ajuste o segundo limite com `--max-files`. Confira `coverage`, avisos e vigência. Uma busca parcial pode omitir resultados e contradições.
+Quando faltar uma regra vigente, procure na área correspondente com `python -B .agents/tools/context_index.py --area sales --find price --limit 1`. A busca rápida para ao alcançar o número de resultados ou 40 arquivos novos ou alterados lidos. Entradas válidas do índice da área dispensam releitura. Ajuste o segundo limite com `--max-files`. Confira `coverage`, avisos e vigência. Uma busca parcial pode omitir resultados e contradições.
 
 Use `--include-subareas` para pesquisar as subáreas. Somente com `--include-code` em projeto Git a consulta inclui código, dependências e referências, inclusive arquivos novos ainda sem commit. Com autorização de escrita, `--refresh` atualiza o índice descartável do recorte. Para verificar conflitos e duplicatas no recorte inteiro, use `--audit` sem `--max-files`. Confira os avisos de arquivos grandes ou incompletos.
 

@@ -11,7 +11,8 @@ import unicodedata
 LEVELS = ("Lite", "Default", "Critical")
 ENVIRONMENTS = ("local", "homologacao", "producao")
 HIGH_RISK = {"seguranca", "dados-criticos", "migracao", "cobranca", "autorizacao",
-             "irreversivel", "reversao-complexa", "producao", "acao-externa"}
+             "irreversivel", "reversao-complexa", "producao", "acao-externa",
+             "contingencia", "contrato-entre-repositorios", "fila-persistente"}
 CROSS_SCOPE = {"modulo", "modulos", "pacote", "areas"}
 MODES = {"inspecao", "teste", "revisao", "integracao", "regressao", "contrato",
          "seguranca", "reversao", "conciliacao", "acessibilidade", "comparacao"}
@@ -27,8 +28,11 @@ def inferred_signals(scope, criteria):
     migration = r"(?:migrar|migre|migracao|migracoes)"
     billing = r"(?:cobrar|cobre|estornar|estorne|debitar|debite|reembolsar|reembolse)"
     deploy = r"(?:publicar|publique|implantar|implante|subir|suba|(?:fazer|faca|executar|execute) (?:o )?deploy)"
-    commands = rf"(?:{action}|{migration}|{billing}|{deploy}|apague|apagar)"
-    editorial = r"(?:texto|copy|legenda|rotulo|titulo|mensagem|redacao|grafia|documentacao|manual|guia)"
+    retry = r"(?:reprocessar|reprocesse|reenfileirar|reenfileire|reexecutar|reexecute|repetir|repita|retentar|retente|reenviar|reenvie)"
+    promote = r"(?:promover|promova|acionar|acione|ativar|ative|assumir|assuma|comutar|comute|executar|execute)"
+    commands = rf"(?:{action}|{migration}|{billing}|{deploy}|{retry}|{promote}|apague|apagar)"
+    editorial = (r"(?:texto|copy|legenda|rotulo|titulo|mensagem|redacao|grafia|documentacao|manual|guia|"
+                 r"descricao|ortografia|erro de digitacao)")
     patterns = {
         "migracao": rf"\b{migration}\b.{{0,60}}\b(?:dados|base|banco|tabela\w*|registros|contas|clientes|schema\w*)\b",
         # “O teste cobre o botão” descreve cobertura, não uma ação de cobrança.
@@ -45,12 +49,26 @@ def inferred_signals(scope, criteria):
         "dados-criticos": r"dados (?:criticos|financeiros|pessoais|sensiveis|bancarios|de saude|de clientes)",
         "cobranca": r"cobrancas?|pagamentos?|faturamento|estornos?|reembolsos?|debitos?",
     }
+    # A mudança pode ocorrer em código local. O alcance do risco independe
+    # do ambiente em que a candidata será validada.
+    risk_change = rf"(?:{action}|{retry}|aplicar|aplique|adotar|adote|reprocessamento|alteracao|mudanca|ajuste|implementacao|correcao|troca|modificacao)"
+    persistence = r"(?:persistentes?|persistidas?|duravel|duraveis|redis|bullmq|rabbitmq|kafka|banco de dados|dlq|dead[ -]letter)"
+    retry_policy = rf"(?:{retry}|reprocessamento|retr(?:y|ies)|backoff|retentativas?|novas? tentativas?|tentativas? de reenvio)"
+    explanation = (r"^\s*(?:(?:por favor|apenas|so|somente|me|quero|preciso|entender|saber)\s+)*"
+                   r"(?:explique|explicar|descreva|descrever|documente|documentar|esclareca|"
+                   r"o que (?:e|significa)|como (?:funciona|fazer|posso|reprocessar|promover|alterar|configurar)|qual (?:a|o)|"
+                   r"exemplo|explicacao|documentacao|duvida|hipotese|e se)\b")
     for text in (scope, *criteria):
         plain = unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
         # O veto cobre infinitivos encadeados. Outro imperativo pode iniciar uma nova ordem.
         plain = re.sub(r"\be\s+(?=(?!\w+r\b)" + commands + r"\b)", ", ", plain)
-        plain = re.sub(r"\b(?:sem(?! reversao)|nao|nunca|nem)\b.*?(?=[,;.\n]|\b(?:mas|porem|depois)\b|$)", "", plain)
-        for part in re.split(r"[,;.\n]|\b(?:mas|porem|depois|e|ou)\s+(?=" + commands + r"\b)", plain):
+        plain = re.sub(r"\b(?:sem(?! reversao)|nao|nunca|nem|nenhum|nenhuma)\b.*?(?=[,;.!?\n]|\b(?:mas|porem|depois)\b|$)", "", plain)
+        # A intenção explicativa cobre os infinitivos coordenados na mesma
+        # oração. Uma segunda ordem afirmativa já está em segmento próprio.
+        segments = re.split(r"[,;.!?\n]|\b(?:mas|porem|depois)\s+(?=" + commands + r"\b)", plain)
+        parts = (part for segment in segments if not re.match(explanation, segment)
+                 for part in re.split(r"\b(?:e|ou)\s+(?=" + commands + r"\b)", segment))
+        for part in parts:
             if re.search(r"\b(?:" + action + r"|revise|revisar|edite|editar)\s+(?:(?:so|apenas|somente|o|a|um|uma)\s+)*" + editorial + r"\b", part):
                 continue
             for signal, pattern in patterns.items():
@@ -59,6 +77,20 @@ def inferred_signals(scope, criteria):
             for signal, target in objects.items():
                 if re.search(r"\b" + action + r"\b.{0,70}\b(?:" + target + r")\b", part):
                     signals.add(signal)
+            if re.search(rf"\b(?:{retry}|reprocessamento)\b.{{0,80}}\b(?:{objects['cobranca']}|faturas?|transacoes financeiras)\b", part):
+                signals.add("cobranca")
+            if re.search(rf"\b(?:{promote}|promocao|acionamento)\b.{{0,55}}\b(?:contingencia|failover|standby|replica secundaria|(?:servidor|vps|no|instancia) (?:de )?reserva)\b", part):
+                signals.add("contingencia")
+            change = re.search(rf"\b{risk_change}\b", part)
+            if (change and re.search(r"\b(?:contratos?|schemas?|esquemas? de eventos?|interfaces? de api)\b", part)
+                    and (re.search(r"\b(?:repositorios|repos|multi[ -]?repo|outro repositorio|inter[ -]?repositorios?)\b", part)
+                         or len(re.findall(r"\b(?:repositorio|repo)\b", part)) >= 2)):
+                signals.add("contrato-entre-repositorios")
+            if ((change or re.match(r"^\s*(?:retry|retentativas?|backoff)\b", part))
+                    and re.search(rf"\b{retry_policy}\b", part)
+                    and re.search(r"\b(?:filas?|queues?|bullmq|rabbitmq|kafka|dlq)\b", part)
+                    and re.search(rf"\b{persistence}\b", part)):
+                signals.add("fila-persistente")
     return signals
 
 
@@ -79,6 +111,29 @@ def plan(level, signals, environment, authorization=None):
     minimum = 1 if level == "Lite" else 3 if level == "Critical" or expanded else 2
     return {"nivel": level, "sinais": signals, "ambiente": environment, "autorizacao": authorization,
             "minimo": minimum, "modalidades": 2 if level == "Critical" else minimum}
+
+
+def proof_rules(policy):
+    """Expanda os pisos do plano real sem devolver a autorização nem carregar provas."""
+    level = policy["nivel"]
+    result = {key: policy[key] for key in ("nivel", "ambiente", "sinais", "minimo", "modalidades")}
+    result["teste_obrigatorio"] = level != "Lite"
+    result["revisao_independente"] = level == "Critical"
+    result["provas"] = (
+        "Cubra cada critério no ambiente autorizado. Em validacoes, informe tipo, criterios, referencia, "
+        "revisao SHA-256, ambiente, esperado, observado, resultado aprovado e lacunas. "
+        "Use observações distintas, sem dados privados. Nunca publique para obter prova.")
+    if level != "Lite":
+        result["teste"] = "Inclua teste no ambiente do plano."
+        if policy["ambiente"] != "local":
+            result["teste"] += " Cubra cada critério além de inspeção ou revisão nesse ambiente."
+    if level == "Critical":
+        result["revisao"] = (
+            "Cada referência e SHA-256 testados exigem revisão independente. Identifique revisor diferente "
+            "de todos os executores e inclua o parecer JSON correspondente nas referências.")
+    elif level == "Default" and policy["minimo"] == 2:
+        result["ampliacao"] = "Módulos, pacote ou áreas exigem três verificações de tipos distintos."
+    return result
 
 
 def normalized(value):

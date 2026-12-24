@@ -5,11 +5,11 @@ description: "Construa uma tela, componente ou fluxo de dados no frontend do pro
 
 # Implementar interfaces e fluxos de frontend
 
-Planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
 Só se faltar uma regra vigente, consulte o trecho pertinente em `.agents/context/technology/development/`, `.agents/context/product/design/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
-Aplique o método desta edição em [Stack e convenções de desenvolvimento](./references/zaip/desenvolvimento.md), [Design system](./references/zaip/sistema.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
+Aplique o método desta edição em [Convenções de frontend](./references/zaip/frontend.md), [Design system](./references/zaip/sistema.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
 
 Encontre a entrada usada pela aplicação, o componente responsável e a origem dos dados. Reaproveite as convenções do projeto para rotas, estado e estilo. Defina carregamento, vazio, sucesso, erro e nova tentativa. Separe estado de edição e dado persistido para preservar o que a pessoa digitou quando uma resposta chega atrasada.
 

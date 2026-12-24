@@ -91,7 +91,56 @@ def select_python(blocked=()):
                      "Execute zaip.py com um Python compatível ou confira o runtime do Codex.")
 
 
+SECTIONS = {
+    "prd": ("workflow", "Execução"), "spec": ("workflow", "Execução"),
+    "fila": ("queue", "Antes de criar uma tarefa"),
+    "nivel": ("queue", "Escolher a validação antes de aprovar"),
+    "aceite": ("queue", "Executar e comprovar"),
+    "retomada": ("queue", "Verificação e retomada"),
+    "decisao": ("decisions", "Registrar uma decisão aprovada"),
+    "alcada": ("decisions", "Encaminhar pelo resultado"),
+    "jornadas": ("workflow", "Jornadas de trabalho"),
+    "brain": ("workflow", "Prompts do Brain"),
+    "rotas": ("workflow", "Escolher a rota antes da skill"),
+    "selecao": ("workflow", "Seleção por entrega"),
+    "leitura": ("workflow", "Leitura do método"),
+    "continuidade": ("workflow", "Continuidade do mesmo objetivo"),
+    "delegacao": ("workflow", "Planejar a delegação"),
+    "equipe": ("workflow", "Atribuições por área"),
+    "cobertura": ("workflow", "Cobertura e evidências"),
+    "identidade": ("workflow", "Identidade na chamada nativa"),
+    "fast": ("workflow", "Velocidade do chat"),
+    "exemplo": ("workflow", "Exemplo de cobertura"),
+    "papeis": ("workflow", "Papéis e especialidades"),
+    "destinos": ("workflow", "Exemplos de entregas"),
+    "registro": ("workflow", "Registro e privacidade"),
+    "whatsapp": ("workflow", "WhatsApp não oficial"),
+}
+
+
+def section(folder, key):
+    filename, title = SECTIONS[key]
+    path = folder / (filename + ".md")
+    if path.resolve() != path.absolute() or not path.is_file():
+        raise SystemExit("Guia ausente ou redirecionado. Confira o setup.")
+    lines = path.read_text("utf-8-sig").splitlines()
+    start = "## " + title
+    if lines.count(start) != 1:
+        raise SystemExit("Seção ausente ou ambígua. Confira " + filename + ".md")
+    pos = lines.index(start)
+    end = next((i for i in range(pos+1, len(lines)) if re.match(r"^#{1,2} ",lines[i])),len(lines))
+    return "\n".join(lines[pos:end]).strip()
+
+
 def main(args):
+    if not PACKAGE and args[:1] == ["guia"]:
+        if len(args) == 1:
+            print(" ".join(SECTIONS))
+        elif len(args) == 2 and args[1] in SECTIONS:
+            print(section(ROOT / ".agents/zaip-aios/guide", args[1]))
+        else:
+            raise SystemExit("Use guia com um dos assuntos disponíveis.")
+        return
     if not args or args[0] not in (*COMMANDS, "python") or (args[0] == "python" and len(args) != 1):
         raise SystemExit("Uso: zaip.py {" + "|".join((*COMMANDS, "python")) + "} [argumentos]")
     blocked = []

@@ -16,6 +16,10 @@ SOURCE = {".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".rs", ".java", ".cs", ".r
 MANIFESTS = {"pyproject.toml", "package.json", "go.mod", "Cargo.toml", "requirements.txt", "pom.xml"}
 IMPORT = re.compile(r"""(?m)^\s*(?:from|import|require|use)\s*[( ]*['"]?([\w./@-]+)""")
 FACT = re.compile(r"^Fact: ([\w.-]+) \| ([^|]+) \| ([^|]+) \| ([^|]+)(?: \| ([^|]+))?$")
+SCRIPT = {".ts", ".tsx", ".js", ".jsx"}
+MODULE = re.compile(r"""\b(?:from\s+|import\s*(?:\(\s*)?|require\s*\(\s*)['"]([\w./@-]+)['"]""")
+SYMBOL = re.compile(r"^\s*(?:(?:export|default|declare|async|abstract)\s+)*"
+                    r"(?:function|class|interface|enum|type|const|let|var)\s+([\w$]+)")
 
 
 def fingerprint(s):
@@ -59,7 +63,7 @@ def files(root, area, *, include_code=False, include_subareas=False):
                 yield f, "code"
 
 
-def words(text):
+def words(text, *, ordered=False):
     import unicodedata
     text = unicodedata.normalize("NFKD", text.casefold()).encode("ascii", "ignore").decode()
     aliases = {"aceita":"aceitar", "aceitamos":"aceitar", "aceito":"aceitar", "permitido":"permitir",
@@ -70,7 +74,8 @@ def words(text):
                "maxima":"maximo", "minima":"minimo", "gratuita":"gratis", "gratuito":"gratis",
                "deve":"obrigatorio", "obrigatoria":"obrigatorio", "opcional":"obrigatorio"}
     ignore = set("o a as os no na nos nas do da dos das em por para de com pela pelo e sao um uma ao aos".split())
-    return sorted(aliases.get(t,t) for t in re.findall(r"[a-z0-9]+", text) if t not in ignore)
+    tokens = [aliases.get(t,t) for t in re.findall(r"[a-z0-9]+", text) if t not in ignore]
+    return tokens if ordered else sorted(tokens)
 
 
 def claims(content):
@@ -121,9 +126,26 @@ def claims(content):
             yield [kind, fingerprint(" ".join(tokens)), fingerprint(value), n, [fingerprint(t)[:16] for t in tokens]]
 
 
-def prose(content, item):
-    """Um ponteiro por termo. Conteúdo livre não vai ao índice nem à resposta."""
+def pointers(lines, item):
+    """Somente hashes e números de linha. Preserve a ordem local dos termos."""
     locations = {}
+    pairs = item["pairs"] = {}
+    for n, line in lines:
+        tokens = words(line, ordered=True)
+        for token in tokens:
+            if len(locations) >= 8192:
+                item["truncated"] = True
+                return locations
+            locations.setdefault(fingerprint(token)[:16], n)
+        for a, b in zip(tokens, tokens[1:]):
+            if len(pairs) >= 8192:
+                item["truncated"] = True
+                break
+            pairs.setdefault(fingerprint(a + " " + b)[:16], n)
+    return locations
+
+
+def prose_lines(content):
     fenced = False
     for n, line in enumerate(content.splitlines(), 1):
         if line.lstrip().startswith(("~~~", chr(96) * 3)):
@@ -131,12 +153,22 @@ def prose(content, item):
             continue
         if fenced or line.lstrip().startswith(("#", "Fact:", ">")):
             continue
-        for token in words(line):
-            if len(locations) >= 8192:
-                item["truncated"] = True
-                return locations
-            locations.setdefault(fingerprint(token)[:16], n)
-    return locations
+        yield n, line
+
+
+def script_lines(content):
+    """Importações e declarações, sem guardar nomes, literais ou corpos de função."""
+    for n, line in enumerate(content.splitlines(), 1):
+        if line.lstrip().startswith(("//", "/*", "*")):
+            continue
+        for module in MODULE.findall(line):
+            yield n, module
+        symbol = SYMBOL.match(line)
+        if symbol:
+            yield n, symbol[1]
+            split = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", symbol[1])
+            if split != symbol[1]:
+                yield n, split
 
 
 def parse(path, area, stamp):
@@ -149,7 +181,7 @@ def parse(path, area, stamp):
         if area != "code":
             item["digest"] = fingerprint(content)
             item["claims"] = list(claims(content))
-            item["prose"] = prose(content, item)
+            item["prose"] = pointers(prose_lines(content), item)
             item["facts"] = []
             for line, value in enumerate(content.splitlines(), 1):
                 if not value.startswith("Fact:"):
@@ -167,6 +199,8 @@ def parse(path, area, stamp):
                     continue
                 item["facts"].append([key, fingerprint(text), line, start, end])
         item["links"] = [v for v in re.findall(r"\]\(([^)#?]+)\)", content) if ":" not in v][:80]
+    elif area == "code" and path.suffix in SCRIPT:
+        item["prose"] = pointers(script_lines(content), item)
     elif path.name == "package.json":
         try:
             manifest = json.loads(content)
@@ -178,6 +212,11 @@ def parse(path, area, stamp):
     else:
         item["dependencies"] = sorted(set(IMPORT.findall(content)))[:80]
     return item
+
+
+def source_stamp(path):
+    stat = path.stat()
+    return [stat.st_mtime_ns, stat.st_size, stat.st_ctime_ns, stat.st_ino]
 
 
 def scan(root, area=None, refresh=False, *, include_code=False, include_subareas=False,
@@ -194,44 +233,60 @@ def scan(root, area=None, refresh=False, *, include_code=False, include_subareas
                 old = saved["entries"]
         except ValueError:
             pass
-    entries = {}
-    read = hits = 0
-    candidates = list(files(root, area, include_code=include_code, include_subareas=include_subareas))
-    if query:
-        terms = set(query.casefold().split())
-        candidates.sort(key=lambda pair: -sum(t in pair[0].relative_to(root).as_posix().casefold() for t in terms))
-    for p, kind in candidates:
-        if (max_files and len(entries) >= max_files) or (query and hits >= limit):
-            break
-        stat = p.stat()
-        stamp = [stat.st_mtime_ns, stat.st_size, stat.st_ctime_ns, stat.st_ino]
+    # O recorte atual determina os caminhos permitidos. Nunca abra um caminho
+    # vindo do cache nem reaproveite uma entrada alterada ou excluída.
+    entries, pending, upgrades = {}, [], []
+    for p, kind in files(root, area, include_code=include_code, include_subareas=include_subareas):
         name = p.relative_to(root).as_posix()
-        item = old.get(name, {})
-        if item.get("stamp") != stamp or item.get("area") != kind:
-            item = parse(p, kind, stamp)
-            if not item.get("skipped"):
-                read += 1
+        item = old.get(name)
+        # O índice anterior ainda permite buscar termos em Markdown. Enriqueça
+        # somente na atualização autorizada. Imports JS antigos podem ser aliases.
+        valid = isinstance(item, dict) and item.get("area") == kind and item.get("stamp") == source_stamp(p)
+        legacy = valid and "pairs" not in item and not item.get("skipped")
+        if valid and not (legacy and p.suffix in SCRIPT):
+            entries[name] = item
+            if legacy and refresh and kind != "code":
+                upgrades.append((name, p, kind))
+        else:
+            pending.append((name, p, kind))
+
+    # O orçamento limita leituras de conteúdo, não a cobertura do índice.
+    candidates = len(entries) + len(pending)
+    # Renove primeiro fontes novas ou alteradas. Uma atualização limitada
+    # mantém os ponteiros válidos que ainda não receberam os pares de termos.
+    pending.extend(upgrades)
+    read = hits = 0
+    if query and pending:
+        hits = len(search(entries, query, limit, complete_only=True))
+        terms = set(words(query))
+        pending.sort(key=lambda row: -len(terms.intersection(words(row[0]))))
+    for name, p, kind in pending:
+        if (max_files and read >= max_files) or (query and hits >= limit):
+            break
+        item = parse(p, kind, source_stamp(local(p)))
+        if not item.get("skipped"):
+            read += 1
         entries[name] = item
-        if query and search({name: item}, query, 1):
+        if query and search({name: item}, query, 1, complete_only=True):
             hits += 1
-    omitted = len(candidates) - len(entries)
+    omitted = candidates - len(entries)
     if coverage is not None:
         skipped = sum(bool(item.get("skipped") or item.get("truncated")) for item in entries.values())
+        skipped += sum("pairs" not in entries[name] for name, _, _ in upgrades)
         coverage.update(area=area, code=include_code, subareas=include_subareas or not area,
-                        candidates=len(candidates), omitted=omitted, incomplete=skipped,
+                        candidates=candidates, omitted=omitted, incomplete=skipped,
                         partial=bool(skipped or omitted))
     if refresh:
         from project_config import consultar
         if not consultar(root)["ativo"]:
             raise ValueError("Projeto pausado.")
-        merged = {**old, **entries} if omitted else entries
-        if old != merged:
+        if old != entries:
             cache.parent.mkdir(parents=True, exist_ok=True)
             try:
                 atomic(local(cache.parent / ".gitignore"), b"*\n", create=True)
             except FileExistsError:
                 pass
-            atomic(cache, json.dumps({"version": 3, "entries": merged}, sort_keys=True).encode(),
+            atomic(cache, json.dumps({"version": 3, "entries": entries}, sort_keys=True).encode(),
                    create=not cache.exists())
     return entries, read
 
@@ -281,27 +336,55 @@ def audit(root, entries):
     return issues
 
 
-def search(entries, query, limit):
-    hashes = {fingerprint(t)[:16] for t in words(query)}
-    terms = set(query.casefold().split())
+def search(entries, query, limit, *, complete_only=False):
+    tokens = words(query, ordered=True)
+    terms = set(tokens)
+    hashes = {fingerprint(t)[:16]: t for t in terms}
+    pairs = {fingerprint(a + " " + b)[:16]: (a, b) for a, b in zip(tokens, tokens[1:])}
+    phrase = " " + " ".join(tokens) + " "
     today = datetime.now(timezone.utc).date().isoformat()
     matches = []
     for name, row in entries.items():
         keys = [k for k, _, _, start, end in row.get("facts", []) if start <= today and (not end or end >= today)]
         labels = keys + row.get("titles", []) + row.get("dependencies", [])
-        tags = [v for v in labels if any(w in v.casefold() for w in terms)]
-        score = sum(3 for w in terms if w in name.casefold()) + len(tags)
-        for _, _, _, line, tokens in row.get("claims", []):
-            if hashes.intersection(tokens):
-                score += 1
-                tags.append("#" + str(line))
-        for line in sorted({row["prose"][h] for h in hashes if h in row.get("prose", {})}):
-            ref = "#" + str(line)
-            if ref not in tags:
-                score += 1
-                tags.append(ref)
-        if score:
-            matches.append((-score, name, tags[:3]))
+        covered, tags = set(), []
+        exact = False
+        together = 0
+        for label in [name, *labels]:
+            parts = words(label, ordered=True)
+            found = terms.intersection(parts)
+            if not found:
+                continue
+            covered.update(found)
+            together = max(together, len(found))
+            exact |= phrase in (" " + " ".join(parts) + " ")
+            if label != name:
+                tags.append(label)
+        lines = {}
+        for _, _, _, line, claim in row.get("claims", []):
+            for token in hashes.keys() & claim:
+                lines.setdefault(line, set()).add(hashes[token])
+        prose = row.get("prose", {})
+        for token in hashes.keys() & prose.keys():
+            lines.setdefault(prose[token], set()).add(hashes[token])
+        adjacent = {}
+        pointers = row.get("pairs", {})
+        for pair in pairs.keys() & pointers.keys():
+            line = pointers[pair]
+            adjacent[line] = adjacent.get(line, 0) + 1
+            lines.setdefault(line, set()).update(pairs[pair])
+        for line, found in lines.items():
+            covered.update(found)
+            together = max(together, len(found))
+        # Uma palavra repetida em várias linhas nunca supera dois termos
+        # distintos. Desempate por expressão, proximidade e fontes do sinal.
+        chain = max(adjacent.values(), default=0)
+        if not covered or (complete_only and (covered != terms or (not exact and chain < len(pairs)))):
+            continue
+        exact |= len(tokens) == 2 and chain == 1
+        tags.extend(f"#{n}" for n in sorted(lines, key=lambda n: (-adjacent.get(n, 0), -len(lines[n]), n)))
+        rank = (-len(covered), -exact, -chain, -together, -min(len(tags), 3))
+        matches.append((rank, name, tags[:3]))
     return [[name, tags] for _, name, tags in sorted(matches)[:limit]]
 
 
@@ -310,7 +393,7 @@ if __name__ == "__main__":
     cli.add_argument("--area", choices=AREAS)
     cli.add_argument("--include-code", action="store_true", help="Incluir fontes do projeto, mesmo fora do Git.")
     cli.add_argument("--include-subareas", action="store_true", help="Incluir as áreas subordinadas.")
-    cli.add_argument("--max-files", type=int, help="Limite de arquivos examinados. Busca rápida usa até 40.")
+    cli.add_argument("--max-files", type=int, help="Limite de leituras de fontes novas ou alteradas. Busca rápida usa até 40.")
     cli.add_argument("--refresh", action="store_true")
     cli.add_argument("--audit", action="store_true")
     cli.add_argument("--find")

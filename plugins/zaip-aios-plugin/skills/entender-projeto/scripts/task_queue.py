@@ -634,12 +634,58 @@ def execute(root, layout, args, card, previous, revision):
     # EOF/quebra: a tentativa continua aberta no record. Retomada explícita.
 
 
+GARANTIAS = (
+    "Para aprovar por `decidir`, declare `--somente-task` ou identifique a mudança de regra no card ou em `--mudanca-regra`.",
+    "A fila grava as decisões e as entregas aceitas no Markdown da conversa e verifica a gravação antes de confirmar a transição. Uma decisão de alcance local ao card preserva o contexto. Uma mudança de regra da área exige fonte, revisão esperada, trecho anterior, texto vigente e aprovação. Adiamentos e recusas permanecem no histórico.",
+    "Em caso de gravação parcial, o card conserva o estado anterior e o Kanban indica a pendência. Corrija a causa e execute `task_queue reconciliar ID` para retomar o mesmo registro. Só anuncie conclusão após o recibo da fila. Use `--resumo`. Para testes, partições e retomada, veja `.agents/zaip-aios/guide/queue.md`.",
+    "Cada task tem um ID estável, um record e critérios observáveis. Uma task avulsa dispensa spec. Um PRD pode referenciar várias specs, e várias tasks podem referenciar a mesma spec.",
+    "Um PRD descreve problema e resultado esperado. Uma spec registra escopo, requisitos, dependências, critérios de aceite e o PRD, quando houver. Só a aprovação explícita permite escrever a linha `Estado: Aprovada`. A inclusão de cada task na fila exige escopo autorizado.",
+    "O Kanban deriva dos records. Uma rodada assume no máximo uma task pronta, com dependências concluídas. Ciclos e IDs desconhecidos impedem a execução. Uma tentativa aberta requer inspeção e retomada explícita pelo mesmo ID.",
+    "Pronto vincula ID, área, escopo, critérios, dependências, ID e revisão da spec. A tomada por ID e a rodada automática conferem a mesma autorização. O backlog pode ser preparado durante a execução.",
+    "A abertura cria um Markdown por ID de chat. Decisão aprovada, entrega ou pendência de retomada atualizam o mesmo arquivo. O resumo tem até 4 KiB UTF-8. Atualize pela revisão lida. O índice do chat preserva os IDs e recibos de todas as tasks e entregas.",
+    "Enquanto o executor detém a trava do checkout, outro executor não assume a fila. Conclua com resultado, referências e evidência observada para cada critério. Bloqueie com o motivo e o próximo passo quando a verificação falhar.",
+    "Registre fonte, aprovação, regra e vigência. Localize contexto por `context_index.py --find TERMO`.",
+    "Uma auditoria registrada identifica o objeto examinado, a evidência de cada achado, os limites da verificação e as recomendações. Um relatório já entregue em arquivo próprio aparece por referência na conversa.",
+    "Ao criar, escolha `--nivel Lite` para ajuste delimitado, Default para trabalho usual ou Critical para alto risco. Declare cada `--sinal`. Antes de concluir, consulte o exemplo de `validacoes` em `.agents/zaip-aios/guide/queue.md`. Registre critérios, SHA-256, ambiente, resultado e lacunas. O padrão é local, sem homologação. Nunca publique para gerar prova. Cards antigos preservam os critérios anteriores.",
+    "O comando `task_queue recibo ID` cruza estado Concluído, ID do card, evento Entrega e entregável no Markdown da conversa. Use `--tipo Decisão` para conferir a última decisão enquanto for o recibo vigente.",
+)
+
+
+def regras(layout, args):
+    """Consulte apenas a política pedida. Não exponha escopo, parecer ou autorização."""
+    import evidence
+    result = {}
+    key = args.id or args.tarefa
+    if key is not None:
+        key = identifier(key)
+        # Apenas o record do ID solicitado. read_cards valida o plano persistido.
+        policy = read_cards(layout, only=key)[key].get("validacao")
+        result["id"] = key
+        if policy is None:
+            result.update(legado=True, orientacao="Preserve os critérios e as provas originais desta tarefa.")
+    elif args.nivel:
+        policy = evidence.plan(args.nivel, (), "local")
+    elif args.completo:
+        policy = None
+        result["niveis"] = [evidence.proof_rules(evidence.plan(level, (), "local")) for level in evidence.LEVELS]
+    else:
+        raise ValueError("Informe o ID da tarefa, --nivel Lite|Default|Critical ou --completo.")
+    if policy:
+        result.update(evidence.proof_rules(policy))
+    if args.completo:
+        result.update(garantias=GARANTIAS, tipos=sorted(evidence.MODES),
+                      alto_risco=sorted(evidence.HIGH_RISK), escopo_ampliado=sorted(evidence.CROSS_SCOPE))
+    return result
+
+
 def run(args):
     root = Path.cwd()
     tool = Path(__file__).resolve()
     if tool.parent.parts[-2:] == (".agents", "tools") and tool.parents[2] != root:
         raise ValueError(f"Execute a fila na raiz do projeto responsável: {tool.parents[2]}")
     layout = paths(root)
+    if args.acao == "regras":
+        return regras(layout, args)
     if args.acao in ("detalhes", "recuperar", "validar"):
         import evidence
         import recovery
@@ -684,6 +730,10 @@ def run(args):
     if args.acao == "mapa":
         if args.referencia:
             return {"arquivo": resolve_reference(args.referencia)}
+        if args.area is not None:
+            if args.area not in layout:
+                raise ValueError("Área desconhecida. Consulte mapa para listar os destinos.")
+            return {args.area: layout[args.area].relative_to(root).as_posix()}
         return {k: p.relative_to(root).as_posix() for k, p in layout.items()}
     if args.acao == "resumo":
         from kanban import summary
@@ -925,7 +975,16 @@ def main():
     lookup = sub.add_parser("caminho", help="Resolver o destino novo ou existente de um PRD ou spec por ID.")
     lookup.add_argument("tipo", choices=("prds", "specs"))
     lookup.add_argument("id")
-    sub.add_parser("mapa").add_argument("--referencia")
+    from evidence import LEVELS, ENVIRONMENTS, HIGH_RISK, CROSS_SCOPE
+    target = sub.add_parser("mapa").add_mutually_exclusive_group()
+    target.add_argument("--referencia")
+    target.add_argument("--area", type=str.casefold, help="Somente o destino desta área do mapa.")
+    rules = sub.add_parser("regras", help="Consultar as provas por nível ou ID sem alterar a fila.")
+    selection = rules.add_mutually_exclusive_group()
+    selection.add_argument("id", nargs="?")
+    selection.add_argument("--id", dest="tarefa")
+    selection.add_argument("--nivel", type=str.title, choices=LEVELS)
+    rules.add_argument("--completo", action="store_true", help="Incluir garantias e todos os sinais de risco.")
     sub.add_parser("kanban")
     receipt = sub.add_parser("recibo")
     receipt.add_argument("id")
@@ -944,7 +1003,6 @@ def main():
     add.add_argument("--sugerir", action="store_true", help="Registrar apenas uma hipótese de vínculo")
     add.add_argument("--partitions", type=Path, help="Plano de escrita por responsável")
     add.add_argument("--checks", type=Path, help="JSON de verificações locais por critério")
-    from evidence import LEVELS, ENVIRONMENTS, HIGH_RISK, CROSS_SCOPE
     add.add_argument("--nivel", type=str.title, choices=LEVELS, help="Padrão Default, elevado conforme risco")
     add.add_argument("--sinal", choices=sorted(HIGH_RISK | CROSS_SCOPE), action="append", default=[])
     add.add_argument("--ambiente", choices=ENVIRONMENTS, default="local")

@@ -7,7 +7,7 @@ description: Atualize MCP local já existente no projeto. Preserve seus consumid
 
 Nos MCPs gerados pelo [maker distribuído](../criar-mcp-local/references/maker.md), atualize o adaptador ou o módulo do provedor. Gere a nova saída em uma pasta temporária e aplique apenas as diferenças de código, contrato e configuração necessárias. Preserve o `.env` da pessoa e teste o pacote fora do checkout com uma API simulada.
 
-Planos e respostas pontuais ficam no chat, sem memória ou índice. Markdown só a pedido, para reúso necessário ou edição de arquivo existente. Planos em Word só a pedido ou por necessidade de leitura ou edição da equipe. Considere Word para brandbooks, manuais e relatórios. Respeite formatos pedidos e [reconcilie pares vigentes alterados](./references/PARES.md).
+Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
 Só se faltar uma regra vigente, consulte o trecho pertinente em `.agents/context/technology/development/`, `.agents/context/technology/architecture/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
@@ -19,9 +19,9 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 
 ## Escolher o modo uma única vez
 
-Identifique finalidade, projeto, empresa e eventual período ou versão. Confira primeiro caminho indicado, memória empresarial e fontes locais, inclusive sob outros nomes. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
+Identifique finalidade, projeto, empresa e eventual período ou versão. Confira caminho e fontes locais, inclusive com outros nomes. Memória somente a pedido ou por ID explícito. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
 
-Escolha a skill pelo estado verificado no mesmo chat. Preserve pedido, destino, evidência e restrições. Execute sem devolver o pedido. Antes de gravar, releia o destino, preserve e concilie mudanças concorrentes. Orientação é só leitura.
+Use o estado verificado neste chat. Preserve pedido, destino, evidência e limites. Antes de gravar, releia e concilie edições concorrentes. Orientação é só leitura.
 
 Confira o projeto do servidor, a ferramenta e o protocolo negociado. Se a ausência estiver confirmada, aplique `criar-mcp-local` diretamente em modo de criação no mesmo chat. Em presença do objeto, trabalhe na versão existente. Uma solicitação de versão paralela define outro destino.
 

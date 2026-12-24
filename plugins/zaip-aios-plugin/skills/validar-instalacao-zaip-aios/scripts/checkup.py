@@ -22,7 +22,7 @@ from velocidade import check_speed
 from identidades import check_duplicates
 from instalacao import BRAIN_SHELLS, brain_parts, brain_shell
 
-VERSION = "5.9.4"
+VERSION = "5.9.6"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",

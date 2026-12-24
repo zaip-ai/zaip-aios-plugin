@@ -22,6 +22,7 @@ PRIVATE_RULES = b"*\n"
 
 # Interfaces oficiais anteriores da série 5.9, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "72b0c2796fb51d83e6d81bde60787c46ad89ab1a766cf60083304f86eb26f5ea",  # 5.9.4
     "39e0a9451e6de6d5ed940dc56e22c0d810be820739608b3453e6071670b83c0b",  # 5.9.3
     "e3e2d6f6152a73503531673f5364491ff096cf4944eb01dafdd9eb705358ec3e",  # 5.9.2
     "e059423df5b341f7326209b9ee74d48e8a078c163d9966f6b8974dcdc3b4b980",

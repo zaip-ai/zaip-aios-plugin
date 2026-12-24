@@ -20,7 +20,7 @@ BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
 SKILL_COUNT = 517
-INVENTORY_SHA256 = "64348e48d672c8968cb199fcd731163031379c60245f7d55a2f5e574a6c8aeda"
+INVENTORY_SHA256 = "7fd0f532726edf11f51222afd8d80256e5c1f1484524a29f885e04fe279038bd"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -196,9 +196,13 @@ _STAGING = r"(?:homologacao|homolog|staging|hml|beta)"
 _PLAN = (rf"\b{_ONLY} (?:(?:quero|preciso|de|prepare|preparar|monte|montar|elabore|mostre|faca|fazer|a|o|um|uma|em) )*"
          r"(?:plano|planejamento|proposta|diagnostico|analise|leitura|previa|simulacao)\b"
          r"|\b(?:em leitura exclusiva|modo de leitura|leitura local|sem executar nada)\b")
+_CHANGE = r"(?:alter(?:ar|e)|edit(?:ar|e)|mud(?:ar|e)|atualiz(?:ar|e)|revog(?:ar|ue)|revis(?:ar|e)|refator(?:ar|e)|reescrev(?:er|a)|escrev(?:er|a)|mex(?:er|a)|tocar|toque|modifi(?:car|que))"
+_RECORD_CHANGE = (rf"{_CHANGE}(?: (?:ou|e|nem) {_CHANGE})* "
+                  r"(?:(?:a|o|as|os|em|n[oa]s?|nenhuma?|qualquer|ess[ae]s?|est[ae]s?|minhas?|meus?|noss[oa]s?|suas?|seus?) ){0,3}(?:memorias?|decisao|decisoes|"
+                  r"dec \d+|registros?|contexto|documentos?)")
 _VETOES = {
     "hooks": r"(?:(?:usar|ativar|instalar|criar) )?hooks?",
-    "gravar": (r"escrita|gravacoes|gravacao|edicao|alteracoes|mudancas|"
+    "gravar": (_RECORD_CHANGE + r"|escrita|gravacoes|gravacao|edicao|alteracoes|mudancas|"
                r"(?:mud(?:ar|e)|mex(?:er|a)|tocar|toque|alter(?:ar|e)|edit(?:ar|e)|modifi(?:car|que)) "
                r"(?:(?:em|no|nos|os|o|nenhum|qualquer|meus|meu) ){0,3}(?:nada|arquivos?|codigo|repositorio|projeto|fontes?)"),
     "executar": r"execut(?:ar|e)(?! (?:o )?deploy\b)|execucao|aplicar|aplique|rodar|rode|acoes reais|acao real",
@@ -219,7 +223,7 @@ _VETOES = {
 # Preserve pontuação para não propagar uma negativa a outra instrução.
 _LIST_ITEM = re.compile(
     r"(?:(?:usar|use|instalar|instale|ativar|ative|ligar|ligue|habilitar|habilite|fazer|executar) )?"
-    r"(?:(?:o|a|os|as) )?(?:(?:modo )?(?P<fast>fast)(?! food\b)|(?P<hooks>hooks?)|"
+    r"(?:(?:o|a|os|as) )?(?:(?:modo )?(?P<fast>(?:ultra ?)?fast)(?! food\b)|(?P<hooks>hooks?)|"
     r"(?P<publicar>deploy|publicar|publicacao)|(?P<push>push)|(?P<commit>commit)|"
     r"(?P<rede>rede|internet)|(?P<delegar>subagentes?|delegar)|(?P<producao>producao|prod)|"
     r"(?P<homologacao>homologacao|homolog|staging))\b")
@@ -268,6 +272,28 @@ def restricoes(pedido: str) -> list[str]:
         if re.search(r"\bdeploy\b", text):
             blocked.update(("commit", "push"))
     return sorted(blocked)
+
+
+def github_with_app_veto(original, blocked):
+    """Permita consultar o guia do GitHub apenas com destinos inequívocos."""
+    if "publicar" not in blocked or {"push", "commit", "rede", "enviar", "gravar", "executar"}.intersection(blocked):
+        return False
+    # O veto final deve nomear o aplicativo ou seu ambiente. Outro veto,
+    # uma publicação genérica ou o próprio GitHub como destino não servem.
+    target = r"(?:app|aplicativo|aplicacao|sistema|site|servico)"
+    environment = r"(?:servidor|producao|prod|homologacao|staging)"
+    end = re.search(
+        rf"\b{_DENY} (?:(?:fazer|faca|executar|execute) )?(?:o |a )?"
+        rf"(?:deploy|publicar|publique|publicacao) "
+        rf"(?:(?:(?:o|a|do|da) )?{target}(?: (?:no|na|em|para o|para a) {environment})?"
+        rf"|(?:no|na|em|para o|para a) {environment})$", original)
+    if not end:
+        return False
+    positive = original[:end.start()].strip()
+    if re.search(rf"\b(?:{_DENY}|antes de|antes do|antes da)\b", positive):
+        return False
+    return bool(re.search(r"\b(?:faca|execute|realize|de|rode) (?:o |um )?(?:git )?(?:deploy|push) "
+                          r"(?:no|via|pelo|para o|para) github\b", positive))
 
 
 # Vocabulário das atribuições, separado dos verbos de execução dos métodos.
@@ -3367,9 +3393,9 @@ class Catalog:
         notice = _guards["whatsapp_notice"](query)
         original = normalize(query)
         blocked = restricoes(query)
-        query, _ = limits(query)
         # Vetos e avisos vêm do pedido original, nunca do texto usado na classificação.
-        query = positive_request(search_subject(query))
+        subject = getattr(self, "assunto", None)
+        query = subject(query) if subject else positive_request(search_subject(limits(query)[0]))
         phrase = normalize(query)
         access_token = re.search(r"\b(?:tokens? (?:de |da |do )?(?:acesso|api|autenticacao|oauth)|oauth|credencia(?:l|is))\b", phrase)
         unspecified_draft = blocked and not (terms(query) - ACTIONS - {"so", "apena", "somente", "rascunho", "leitura", "modo"})
@@ -3395,6 +3421,7 @@ class Catalog:
             return {"estado": "sem_correspondencia", "total": 0, "opcoes": [], "efeitos_proibidos": blocked,
                     "mensagem": "Use os requisitos da vaga e as fontes de RH. A ficha interna descreve um agente."}
         local_commit = "commit" not in blocked and re.search(r"\b(?:faca|crie|registre|prepare|quero) (?:um |o )?commit\b", phrase)
+        github_review = "deploy-github" in self.options and github_with_app_veto(original, blocked)
         draft_report = ("reportar-erro-zaip" in self.options and re.search(r"\b(?:zaip|plugin)\b", phrase)
                         and re.search(r"\b(?:falha|erro|defeito)\b", phrase)
                         and re.search(r"\b(?:redija|prepare|escreva|rascunho|minuta)\b.*\b(?:relato|relatorio)\b", phrase))
@@ -3472,6 +3499,8 @@ class Catalog:
         elif ("cloud api" in phrase and re.search(r"\b(?:whatsapp|baileys|wppconnect)\b", phrase)
               and re.search(r"\b(?:migr\w+|conect\w+|conexao)\b", phrase)):
             matches = ["conectar-whatsapp-cloud-api"]
+        elif github_review:
+            matches = ["deploy-github"]
         elif re.fullmatch(r"(?:faca|execute|realize) (?:o )?deploy(?: da versao(?: fechada| vigente)?|"
                           r"(?: d[aeo])?(?: versao| release| tag)? v?\d+(?: \d+){1,3}(?: (?:rc|beta|alpha)\d*)?)?"
                           r"(?: no github| em producao| em homologacao)?(?: com (?:analise |qualificacao )?100 100)?", phrase):
@@ -3740,8 +3769,10 @@ class Catalog:
         if not preview:
             matches = [slug for slug in matches if EXTERNAL_ROUTES.get(slug) not in blocked
                        or (slug == "deploy-github" and local_commit)]
-            if "publicar" in blocked and not local_commit:
+            if "publicar" in blocked and not (local_commit or github_review):
                 matches = [slug for slug in matches if slug != "deploy-github"]
+            if github_review and matches and matches[0] == "deploy-github":
+                preview = "Confira o destino no GitHub. O veto de publicação continua vigente."
         if not matches:
             return {"estado": "sem_correspondencia", "efeitos_proibidos": blocked, "total": 0, "opcoes": [],
                     "mensagem": "Nenhum método encontrado. Tente outro nome ou assunto em português."}

@@ -13,7 +13,7 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local
 from velocidade import chat_policy, check_speed
 
-VERSION = "5.9.4"
+VERSION = "5.9.6"
 CATALOG = {
   "zaip-agent-marketing-analyst": {
     "name": "Lucia",
@@ -934,7 +934,11 @@ def plan(config, kind, roles, *, explicit=False, no_delegate=False, host="sequen
             for name in path[1:]:
                 result["papeis"][names[name]] = {"name": name} if compact else CATALOG[names[name]]
     if config["delegar"] and "delegar" not in blocked and host != "chat" and result["papeis"]:
-        if mode != "Direct" or explicit or kind != "simples" or len(groups) > 1:
+        # Uma consulta simples de um único método no chat raiz pode usar o
+        # próprio guia. Preserve diretores nomeados e o modo Hierarchical.
+        local_method = (kind == "simples" and mode == "Executive" and method and
+                        not explicit and len(result["papeis"]) == 1 and len(groups) == 1)
+        if not local_method and (mode != "Direct" or explicit or kind != "simples" or len(groups) > 1):
             result["execucao"] = host
             result["chamadas_planejadas"] = [
                 {"agent_type": role, "task_name": CATALOG[role]["task_name"]} for role in result["papeis"]

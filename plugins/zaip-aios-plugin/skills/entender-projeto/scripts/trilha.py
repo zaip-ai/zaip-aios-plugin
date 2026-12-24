@@ -1,6 +1,8 @@
 """Prévia de escopo. Não carrega histórico, não executa e não aprova efeitos."""
 import argparse
+import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -20,6 +22,7 @@ TRACKS = {
 PREVIEW = {"gravar", "commit", "remover", "implementar", "abrir-tarefa", "executar"}
 EXTERNAL = {"publicar", "push", "abrir-pr", "ativar", "enviar", "cobrar"}
 SUMMARY_LIMIT = 512
+INLINE_LIMIT = 24
 SECTORS = ("Tech", "Finance", "Growth", "Produto", "Ops", "Geral")
 DELIVERY_LABELS = {
     "configurar-meta-ads-mcp-no-chatgpt": "Cadastrar o conector MCP do Meta Ads no ChatGPT Work ou Dot",
@@ -75,7 +78,7 @@ ANALYSIS = (r"analis(?:e|ar)|avali(?:e|ar)|revis(?:e|ar)|compar(?:e|ar)|investig
             r"revisite|detalhe|recolha|mensure|quantifique|rastreie|observe|relacione|"
             r"conte|explore|valide|consolide|isole|examine|procure|"
             r"(?:ach|orient|localiz|monitor|pesquis|aconselh|recomend)(?:e|em|ar)|"
-            r"(?:mape|pontu|cot|inspecion|levant|contabiliz|dimension)(?:e|ar)|catalogue|catalogar|checar|"
+            r"mape(?:ie|iem|ar)|(?:pontu|cot|inspecion|levant|contabiliz|dimension)(?:e|ar)|catalogue|catalogar|checar|"
             r"(?:de|dar|atribua|atribuir) (?:uma? |a |o )?(?:nota|parecer|diagnostico|avaliacao|pontuacao)|"
             r"trac(?:e|ar)|prioriz(?:e|ar) riscos|"
             r"devolv(?:a|am|er)|retorn(?:e|em|ar)|mostr(?:em|ar)|rastrear|trazer|"
@@ -172,12 +175,12 @@ SOURCE = (r"\b(?:(?:n[oa]s?|d[oa]s?|pel[oa]s?|(?:segundo|conforme|diz|dizem|most
           r"indica|indicam|vence|vencem|revela|revelam) [oa]s?) "
           r"(?:arquivos?|planilhas?|extratos?|gravac(?:ao|oes)|relatorios?|contratos?|crm|logs?|"
           r"transcric(?:ao|oes)|video|painel|chamados?|repositorio|documentos?|conversas?|faturas?)|"
-          r"anex[oa]s?|enviad[oa]s?|noss[oa]s?|registrad[oa]s?|"
+          r"anex(?:ad)?[oa]s?|enviad[oa]s?|noss[oa]s?|registrad[oa]s?|"
           r"(?:saldo|caixa|estoque|credito|dinheiro|orcamento) (?:disponivel|atual|restante)|"
           r"(?:(?:n?ess[ea]|n?est[ea]|mesm[oa]) (?:ritmo|patamar|volume|media|taxa)|"
           r"(?:ritmo|patamar|volume|media|taxa) atual)|"
-          r"hoje|ontem|(?:n?est[ae]|ultim[ao]|passad[ao]) (?:mes|ano|semana|trimestre)|"
-          r"(?:semana|mes|ano|trimestre) passad[oa])\b")
+          r"hoje|ontem|(?:n?est[ae]|n?ess[ae]|ultim[ao]|passad[ao]) (?:mes|ano|semana|quinzena|(?:bi|tri|se)mestre)|"
+          r"(?:semana|mes|ano|quinzena|(?:bi|tri|se)mestre) passad[oa])\b")
 INQUIRY = (r"(?:(?:por|em|de|com|a|para|ate|durante) )?"
            r"(?:qual|quais|quant[ao]s?|que|quem|onde|quando)|como|ha|da pra|ja|ainda")
 
@@ -191,10 +194,26 @@ def clause_track(text, context=""):
     # negativa. Conceitos, instruções genéricas e hipóteses dispensam fontes.
     if re.match(r"(?:retom(?:e|ar|ada)|continu(?:e|ar)|prossiga|onde paramos)\b", text):
         return "retomada"
+    if re.match(r"^(?:consulta|consultar|consulte|releia|leia|mostre|recupere|explique|resuma|busque|"
+                r"localize|relembre|recorde|lembre)(?: me)? (?:sobre |a |as |uma |da |das )*decis(?:ao|oes)\b", text):
+        return "analise"
+    if re.match(r"^(?:decisao (?:tomada|vigente|registrada|anterior)|qual (?:a |foi a )?decisao|"
+                r"(?:o que |como )?(?:foi decidido|decidimos)|quem decidiu)\b", text):
+        return "analise"
+    if re.match(r"^(?:decida|escolha|tome uma decisao) (?:por (?:nos|mim) )?entre\b", text):
+        return "decisao"
+    if re.match(r"^consulta (?:sobre |a |ao |d[ao] )?(?:arquivo|relatorio|histori\w+|"
+                r"dados|crm|situacao|saldo|contrato|status|extrato|base|cadastro|agenda)\b", text):
+        return "analise"
     if re.fullmatch(r"(?:(?:isso|isto) )?(?:esta|ta) (?:cert[oa]|corret[oa]|bem|bom|ok)", text):
         return "conversa"
     if re.match(r"(?:e se|suponha|imagine|hipoteticamente|como (?:se |eu )?(?:faz|faco)|"
                 r"o que (?:e|sao|significa|seria)|por que (?:devo|devemos|[a-z]+(?:ar|er|ir)))\b", text):
+        return "conversa"
+    if (re.match(r"^(?:como (?:se )?[a-z]+(?:ar|er|ir)|qual (?:a |e a )?formula|"
+                 r"o que significa|como funciona|quando (?:usar|utilizar|vale a pena))\b", text)
+            and not re.search(SOURCE, context or text)
+            and not re.search(r"\b(?:\d+|entre .+ e|por (?:canal|etapa|grupo|dia)|com base)\b", context or text)):
         return "conversa"
     if (re.match(r"(?:o que|por que|porque|onde|quando|em que|qual|quais|quant[ao]s?)\b", text)
             and re.search(SOURCE, context or text)):
@@ -259,6 +278,10 @@ def clause_track(text, context=""):
         return "analise"
     if re.match(r"^(?:faca|realize|fazer) (?:uma? |a )?(?:analise|auditoria|revisao|diagnostico)\b", text):
         return "analise"
+    if re.match(r"^(?:abra|acesse) .+ (?:e|para) (?:configur|ajust|cri|instal|atualiz)(?:e|ar)\b", text):
+        return "tarefa"
+    if re.match(r"^(?:realize|realizar|rode|de) (?:o |um )?(?:git )?(?:deploy|push)\b", text):
+        return "tarefa"
     if re.match(rf"(?:{TASK})\b", text):
         return "tarefa"
     # Um resultado solicitado em linguagem indireta merece uma prévia.
@@ -266,6 +289,13 @@ def clause_track(text, context=""):
     if re.match(r"(?:atenda|percorra|poste|dispare|inspecione|extraia|estorne|"
                 r"abra (?:o |a )?(?:material|apresentacao|documento)|"
                 r"use (?:a mesma amostra|o canvas)|(?:envie|mande) automaticamente)\b", text):
+        return "analise"
+    # Verbos de resultado também podem pedir uma proposta ou preparação.
+    # Confira o escopo antes de conceder acesso, alterar ou publicar algo.
+    if re.match(r"^(?:desdobre|delimite|resolva|recorte|reforce|fixe|comece|solte|conduza|"
+                r"toque (?:a|o|uma?|os|as)|conceda|informe) \w+ \w", text):
+        return "analise"
+    if re.match(r"^de (?:(?:ao|a|para) .+ )?(?:o |a |um |uma )?(?:acesso|permissoes|permissao)\b", text):
         return "analise"
     if re.match(r"responda\b", text) and re.search(
             r"\b(?:comentarios?|mencoes?|mensagem|chamado|cliente|e mail)\b", text):
@@ -321,19 +351,99 @@ def indirect_delivery(request):
     )
 
 
+def inquiry_with_evidence(request):
+    """Perguntas sobre um resultado observável ou uma comparação com objeto definido."""
+    if "?" not in request:
+        return False
+    text = normalize(re.sub(r"^\s*@?\w+\s*,\s*", "", request.split("?", 1)[0]))
+    if re.match(r"^(?:nao|e se|se|suponha|imagine|hipoteticamente|exemplo|o que (?:e|significa|sao)|"
+                r"como (?:funciona|posso|faco|se faz|seria)|por que (?:devo|devemos|[a-z]+(?:ar|er|ir))|"
+                r"qual (?:e )?a diferenca entre|quais (?:sao )?as diferencas entre)\b", text):
+        return False
+    # Indicadores de ocorrência e estado, não palavras de domínio isoladas.
+    occurred = re.search(
+        r"\b(?:ficou|houve|mudou|mudaram|caiu|cairam|subiu|subiram|piorou|melhorou|perdeu|perderam|"
+        r"aument(?:ou|aram)|diminui(?:u|ram)|desisti(?:u|ram)|deixaram|pararam|renderam|gerou|geraram|faltou|faltam|"
+        r"vence|vencem|expira|expiram|custou|gastou|rendeu|trouxe|trouxeram|sobrou|aconteceu|"
+        r"vende(?:u|ram)|fatur(?:ou|aram)|cresce(?:u|ram)|super(?:ou|aram)|falt(?:ou|aram)|"
+        r"continuam|permanece|consta|constam|nao (?:bate|fecha|confere|funciona|aparece)|"
+        r"foi (?:pago|aprovado|registrado|alterado|feito|o resultado|o custo|o impacto))\b", text)
+    evidence = re.search(SOURCE, text)
+    if occurred and (evidence or re.search(r"\b(?:qual|quais|quanto|quant[ao]s|quando|onde|por que|"
+                                           r"em que|como|quem)\b", text)):
+        return True
+    if re.search(r"\b(?:em geral|de modo geral|teoricamente|exemplo|hipotetic[oa]|conceito)\b", text):
+        return False
+    # A oferta recebida ou o critério para comparar alternativas concretas
+    # pede uma análise. Uma opinião genérica não basta para abrir o catálogo.
+    if (re.search(r"\b(?:recebemos|recebi|ofereceu|ofereceram|propos|propuseram)\b", text)
+            and re.search(r"\b(?:parceria|proposta|contrato|comissao|oferta|orcamento)\b", text)
+            and re.search(r"\b(?:faz sentido|vale a pena|compensa|devemos) "
+                          r"(?:aceitar|seguir|prosseguir|avancar|fechar|assinar|negociar)\b", text)):
+        return True
+    if (re.match(r"^(?:que|quais) (?:formas|alternativas|opcoes|modelos|maneiras) (?:de|para) \w+ ", text)
+            and re.search(r"\b(?:respeitam|preservam|atendem|cumprem|cabem|sao viaveis|sem comprometer) "
+                          r"\w+ \w", text)):
+        return True
+    if (re.search(r"\b(?:que|qual|quais|quem)\b", text)
+            and re.search(r"\b(?:[nd]ess[ae]s? |[nd]est[ae]s? |n[ao]s? |d[ao]s? )"
+                          r"(?:relatos?|entrevistas?|depoimentos?|respostas?|listas?|registros?)\b", text)
+            and re.search(r"\b(?:padroes|discordancias|oportunidades?|evidencias?|autorizacao|"
+                          r"permissao|consentimento|elegiveis|motivos?|sinais)\b", text)):
+        return True
+    if re.search(r"\b(?:foi|foram) (?:definid|decidid|combinad|acordad|aprovad)[oa]s?\b", text):
+        return True
+    if evidence and re.search(r"\b(?:confere|bate|cobre|inclui|esta|estao|corresponde|indica|"
+                              r"pode|tem|vale|diz|mostra|pagou|existe|sao|permite)\b", text):
+        return True
+    if re.search(r"\b(?:qual|quais|quanto|como|que|onde|por que)\b", text):
+        if (re.search(r"\b(?:prioridade|priorizar|primeir[ao]|melhor|mais urgente)\b", text)
+                and re.search(r"\b(?:ou|entre|dentre|dess[ae]s|dest[ae]s|impacto|esforco|"
+                              r"(?:qual|quais) d[ao]s \w+)\b", text)):
+            return True
+        if (re.search(r"\b(?:margem|custo|lucro|receita|preco|conversao|desconto|retorno|despesa|saldo)\b", text)
+                and re.search(r"\b\d+\b", text)):
+            return True
+    # Relação concreta entre alternativas, fases ou unidades. Um pedido para
+    # escolher entre elas é diferente de perguntar qual se saiu melhor.
+    return bool(re.search(r"\b(?:qual|quais|quem|como|quanto|onde|em que)\b", text)
+                and re.search(r"\b(?:entre|por (?:canal|grupo|origem|etapa|mes|periodo)|"
+                              r"em relacao|em comparacao|mais|menos|maior|menor|minim[oa]|maxim[oa]|"
+                              r"primeir[oa]|priorizar|atingir|compensa|empatar)\b", text)
+                and re.search(r"\b(?:propostas?|fornecedores?|opcoes|alternativas?|melhorias?|contas?|"
+                              r"jornadas?|conversoes|vendas?|pedidos?|projetos?|clientes?|investimentos?|"
+                              r"canais|campanhas?|custos?|margem|metas?|roas|retorno|gastos?|receita)\b", text))
+
+
+def conditional_flow(request):
+    """Regra de automação com evento e ação. A intenção é planejar, sem disparar."""
+    if re.search(r'[?"“«\n]', request):
+        return False
+    condition = re.sub(r"^\s*@?[\w-]+\s*,\s*", "", request)
+    event, comma, action = condition.partition(",")
+    if not comma or not re.match(r"^(?:quando|assim que|logo que|sempre que|toda vez que|se|ao) \w+ ",
+                                 normalize(event)):
+        return False
+    # O mecanismo precisa estar na própria instrução, não em uma negativa
+    # posterior, em outro exemplo ou em uma pergunta sobre o gatilho.
+    action = normalize(re.split(r"[.!;:]|,|\b(?:sem|não|nao|nem)\b", action, 1, flags=re.I)[0])
+    return bool(re.match(r"^(?:por favor )?(?:(?:eu )?(?:quero|preciso|gostaria de) que |"
+                         r"(?:dispare|envie|mande|responda|registre|notifique|avise|encaminhe|"
+                         r"crie|configure|inicie|acione|programe|gere|abra|agende|automatize) )", action)
+                and re.search(r"\b(?:automaticamente|automatic[ao]s?|automac(?:ao|oes)|automatize)\b", action))
+
+
 def classify(request):
     if re.match(r"^\s*zaip brain\s*\|", request, re.I):
         return "analise"
-    if self_contained(request):
-        return "conversa"
     # Uma pergunta pode introduzir uma entrega na sentença seguinte. Não
     # transforme uma dúvida, citação, negação ou hipótese em autorização.
     lead, mark, tail = request.partition("?")
-    if (mark and not re.search(r'["“«:\n]', lead) and not re.search(r'["”»]', tail)
+    if (mark and tail.strip() and not re.search(r'["“«:\n]', lead) and not re.search(r'["”»]', tail)
             and not re.match(r"^(?:e se|suponha|imagine|hipoteticamente|simule|nao|sem|exemplo)\b",
                              normalize(re.sub(r"^\s*@?\w+,\s*", "", lead)))):
         follow = normalize(tail)
-        if ("?" not in tail and not self_contained(tail)
+        if ("?" not in tail.rstrip().rstrip("?") and not self_contained(tail)
                 and not re.match(r"^(?:nao|sem|nem|nunca|se|suponha|imagine)\b", follow)):
             # Uma segunda frase pode solicitar uma entrega concreta. Só a
             # intenção afirmativa participa, sem promover a pergunta a execução.
@@ -344,21 +454,40 @@ def classify(request):
                     or re.match(r"^use .+ para (?:sugerir|recomendar|identificar|avaliar|calcular|comparar|propor|estimar) ", follow)
                     or indirect_delivery(tail)):
                 return "analise"
-            if re.match(rf"^(?:{ANALYSIS}|mapeie|extraia|inclua|formule|prepare uma sintese|quero um parecer|use (?:a mesma |uma )?amostra) ", follow):
+            if re.match(rf"^(?:{ANALYSIS}|informe|traga|extraia|inclua|formule|prepare uma sintese|quero um parecer|use (?:a mesma |uma )?amostra) ", follow):
                 return "analise"
             if re.match(r"^(?:planeje|proponha um plano|monte um plano|elabore um plano)\b", follow):
                 return "planejamento"
+            if re.match(rf"^(?:{POLITE_REQUEST}|por favor |me )+(?:{TASK}|{ANALYSIS})\b", follow):
+                return "analise"
             if (re.match(rf"^(?:{TASK})\b", follow) and len(follow.split()) >= 3
                     and not re.match(r"^(?:e se|se eu|suponha|imagine|hipoteticamente)\b",
                                      normalize(re.sub(r"^\s*@?\w+,\s*", "", lead)))):
                 # Um artefato pedido após uma pergunta habilita só a seleção.
                 # A autorização para alterar arquivos ou ambientes é separada.
                 return "analise"
+    if self_contained(request):
+        # Uma explicação pode ser seguida por um pedido independente. Não
+        # interprete instruções citadas nem o texto fornecido para edição.
+        if not re.search(r'["“«:\n]', request):
+            first, _, rest = request.partition(".")
+            if (rest and re.search(r"\b(?:explique|como funciona|o que e|opiniao)\b", normalize(first))
+                    and re.match(rf"^(?:{POLITE_REQUEST}|por favor |me )*(?:{ANALYSIS}|{TASK})\b",
+                                 normalize(rest)) and not self_contained(rest)):
+                return "analise"
+        return "conversa"
     # Especificação declarativa de um fluxo condicional. O sinal de
     # automação exige condição, resultado explícito e mecanismo.
     condition = re.sub(r"^\s*@?\w+\s*,\s*", "", request)
-    if mark and re.match(r"^se ", normalize(condition)) and not re.search(SOURCE, normalize(lead)):
-        return "conversa"
+    if conditional_flow(request):
+        return "planejamento"
+    if mark and not re.search(SOURCE, normalize(lead)):
+        if re.match(r"^se ", normalize(condition)):
+            return "conversa"
+        if (re.match(r"^(?:quando|assim que|sempre que|ao) ", normalize(condition))
+                and re.match(r"^(?:devo|devemos|posso|e melhor|faz sentido|vale a pena)\b",
+                             normalize(condition.partition(",")[2]))):
+            return "conversa"
     # Um cenário concreto antes da pergunta pode fornecer o objeto e a
     # restrição. Não deduza um projeto de uma pergunta didática isolada.
     scenario, _, question = lead.rpartition(".")
@@ -367,13 +496,6 @@ def classify(request):
             and not re.match(r"^(?:nao|sem|suponha|imagine|e se|se|hipoteticamente)\b", normalize(condition))
             and re.match(r"^como [a-z]+(?:ar|er|ir) .+ (?:para|sem|com) ", normalize(question))):
         return "analise"
-    if (not mark and re.match(r"^(?:quando|assim que) ", normalize(condition))
-            and re.search(r",\s*(?:envie|mande|responda|registre|notifique) automaticamente\b", condition, re.I)):
-        return "planejamento"
-    if ("?" not in condition and re.match(r"^quando ", normalize(condition))
-            and re.search(r",\s*(?:eu )?(?:quero|preciso|gostaria de) que ", condition, re.I)
-            and re.search(r"\b(?:automaticamente|automatic[ao]|automacao)\b", normalize(condition))):
-        return "planejamento"
     # Preserve a pontuação até separar as negativas. Nomes de artefatos,
     # comandos citados e ações vetadas não são ordens de execução.
     parts = re.split(r"[,;.!?:\n—–]+|\b(?:mas|em vez disso)\b", request, flags=re.I)
@@ -410,7 +532,7 @@ def classify(request):
         if (not choice and mark and re.search(r"\b(?:impacto|esforco|prioridade|custo|evidencias)\b", context)
                 and re.search(r"\b(?:qual vem primeiro|qual priorizar|por onde comecar)\b", context)):
             return "analise"
-    if (not choice or choice == "conversa") and indirect_delivery(request):
+    if (not choice or choice == "conversa") and (indirect_delivery(request) or inquiry_with_evidence(request)):
         return "analise"
     if choice:
         return choice
@@ -454,12 +576,104 @@ def entregas(data, setor=None, *, exclude=()):
     return sorted({label for slug, label, _ in _delivery_labels(data) if slug in permitidas})
 
 
+def _title_index(titles):
+    # Um cursor só vale na mesma lista ordenada. Não grave o pedido ou estado de sessão.
+    return hashlib.sha256("\n".join(titles).encode()).hexdigest()[:16]
+
+
+def remaining_deliveries(data, cursor):
+    titles = entregas(data)
+    fingerprint, _, indices = cursor.partition(".")
+    # Os índices de três dígitos evitam um separador por título. Aceite
+    # também os cursores anteriores, ainda vinculados ao mesmo catálogo.
+    if indices.startswith("d"):
+        if len(indices) > INLINE_LIMIT*3+1 or not re.fullmatch(r"d(?:[0-9]{3})+",indices):
+            raise ValueError("Continuação inválida.")
+        indices = ",".join(indices[i:i+3] for i in range(1,len(indices),3))
+    if (fingerprint != _title_index(titles) or len(indices) > INLINE_LIMIT * 6
+            or not re.fullmatch(r"[0-9]{1,5}(?:,[0-9]{1,5})*", indices)):
+        raise ValueError("Use a continuação retornada por --triagem para esta edição.")
+    seen = {int(index) for index in indices.split(",")}
+    if len(seen) > INLINE_LIMIT or max(seen) >= len(titles):
+        raise ValueError("Índices fora da prévia.")
+    return [title for i, title in enumerate(titles) if i not in seen]
+
+
+def _inline_choices(answer, data, labels, match, ranking):
+    """Combine candidatos de várias áreas sem confundir cobertura com confiança."""
+    answer.pop("ampliacao", None)
+    answer.pop("restante", None)
+    all_titles = sorted(set(labels.values()))
+    seen = set(answer["titulos"])
+    options = list(dict.fromkeys(slug for _, slug, *_ in ranking if slug in labels))
+    teams = data["setores"]
+    sectors = list(dict.fromkeys(s for s in [match.get("setor_sugerido"), *match.get("setores", ())]
+                                 if s in teams))
+    # A área de quem foi chamado não limita a escolha. Reserve lugar para os
+    # melhores sinais de outros setores antes de completar a primeira página.
+    pools = {s: set(slugs) for s, slugs in teams.items()}
+    for slug in options[:INLINE_LIMIT]:
+        for s in pools:
+            if slug in pools[s] and s not in sectors:
+                sectors.append(s)
+    leads = []
+    for sector in sectors:
+        first = next((key for key in options if key in pools[sector]), None)
+        if first:
+            leads.append(first)
+    catalog = []
+    for slug in [*leads, *options]:
+        if len(seen) >= INLINE_LIMIT:
+            break
+        if labels[slug] not in seen:
+            catalog.append(labels[slug])
+            seen.add(labels[slug])
+    # Sem sinal lexical, a expansão continua disponível, inclusive para o
+    # catálogo inteiro. Não invente um primeiro título por ordem alfabética.
+    answer.update(catalogo=catalog, setores=sectors, ampliar=False,
+                  escopo_catalogo="parcial" if len(seen) < len(all_titles) else "todos")
+    if len(seen) < len(all_titles):
+        numbers = [i for i,title in enumerate(all_titles) if title in seen]
+        answer["restante"] = "--entregas"
+        if numbers:
+            indices = ("d"+"".join(f"{i:03}" for i in numbers) if len(all_titles)<=1000
+                       else ",".join(map(str,numbers)))
+            answer["restante"] += " --exceto-indices " + _title_index(all_titles) + "." + indices
+
+
+def _more_matches(request, data):
+    import buscar
+    if not hasattr(buscar, "ranking_textual"):
+        return rank_results(normalize(request), data["indice"])
+    _, query, _ = buscar.intencao(buscar.equipe(data)[0], request)
+    return buscar.ranking_textual(buscar.assunto_positivo(query), data["indice"])
+
+
+def _consultation(request):
+    """Só a triagem explícita recupera títulos para um caso concreto ainda sem rota."""
+    if self_contained(request) or re.search(r'["“«:\n]', request):
+        return False
+    subject = normalize(re.sub(r"^\s*@?\w+,\s*", "", request))
+    if len(subject.split()) < 9 or re.match(
+            r"^(?:nao|nunca|sem|nem|oi|ola|obrigad[oa]|traduza|resuma|explique|explicar|"
+            r"suponha|hipotese|exemplo|simule|imagine|pretendo|e se|se|o que e|o que significa|"
+            r"como funciona|como se|como posso|qual a diferenca|qual e a diferenca|qual a formula|"
+            r"quanto e|por que|voce acha|o que acha|na sua opiniao)\b", subject):
+        return False
+    # Um pedido de diagnóstico aplicado pode começar com uma pergunta ou
+    # expor o problema antes do verbo. Não mude a trilha nem autorize efeitos.
+    return bool(re.search(r"[?.!,]", request) or re.search(
+        r"\b(?:para|com|sobre|usando|pelo|pela|nossa|nosso|empresa|equipe|projeto|dados)\b", subject))
+
+
 def suggestions(request, vetoes=(), *, inline=False):
     """Opções curtas para o modelo do chat. Não carregue guias ou memórias."""
     result = scope(request, vetoes=vetoes)
     answer = dict(trilha=result["trilha"], efeitos_proibidos=result["efeitos_proibidos"],
                   autoriza_efeitos=False, titulos=[], ampliar=False)
-    if result["trilha"] == "conversa" or re.match(r"^\s*zaip brain\s*\|", request, re.I):
+    consultation = result["trilha"] == "conversa"
+    if (re.match(r"^\s*zaip brain\s*\|", request, re.I)
+            or (consultation and not (inline and _consultation(request)))):
         return answer
     from orchestration import consultar as configuration
     if not configuration(Path.cwd())["ativo"]:
@@ -468,24 +682,54 @@ def suggestions(request, vetoes=(), *, inline=False):
     data = carregar()
     match = consultar(data, request)
     labels = {slug: label for slug, label, _ in _delivery_labels(data)}
-    answer["titulos"] = [labels[o["skill"]] for o in match["opcoes"] if o["skill"] in labels]
+    if not consultation:
+        answer["titulos"] = list(dict.fromkeys(labels[o["skill"]] for o in match["opcoes"] if o["skill"] in labels))
     answer["efeitos_proibidos"] = sorted(set(answer["efeitos_proibidos"]) |
                                          set(match.get("efeitos_proibidos", ())))
     if match.get("indisponivel"):
-        return dict(answer, motivo=match["mensagem"])
+        return dict(answer, titulos=[], motivo=match["mensagem"])
+    if not answer["titulos"]:
+        answer["motivo"] = "Nenhum método confirmado. Confira a entrega e o catálogo desta edição."
     answer["ampliar"] = not answer["titulos"] or match["revisar_selecao"]
+    ranking = None
     # A triagem pode oferecer alternativas de análise sem mudar a seleção do motor.
     if (answer["ampliar"] and len(answer["titulos"]) == 1 and not match.get("efeitos_proibidos")
             and not match.get("embeddings") and not vetoes):
         if eligible_suggestion(match["opcoes"][0]["skill"]):
-            for score, slug, hits, pairs in rank_results(normalize(request), data["indice"]):
+            ranking = _more_matches(request, data)
+            for score, slug, hits, pairs in ranking:
                 if len(answer["titulos"]) == 3 or score < 10:
                     break
                 if (slug in labels and (hits >= 3 or pairs)
                         and slug.split("-")[0] in {"analisar", "auditar", "diagnosticar", "comparar", "avaliar", "revisar"}
                         and labels[slug] not in answer["titulos"]):
                     answer["titulos"].append(labels[slug])
-    if answer["ampliar"]:
+    if inline and answer["ampliar"]:
+        if ranking is None:
+            ranking = _more_matches(request, data)
+        # O índice de descoberta pode mostrar um título sem promovê-lo a ação.
+        # A primeira página reúne sinais do texto e da descrição da edição.
+        import buscar
+        if hasattr(buscar, "descoberta"):
+            _, query, _ = buscar.intencao(buscar.equipe(data)[0], request)
+            phrase = buscar.assunto_positivo(query)
+            # A lista é um índice, não uma recomendação. Mantenha todos os
+            # bloqueios de execução acima, inclusive os implícitos da prévia.
+            restrictions = set(restricoes(request)) | set(match.get("efeitos_proibidos", ()))
+            restrictions.update([vetoes] if isinstance(vetoes, str) else vetoes)
+            supplement = buscar.descoberta(phrase, data["indice"], labels, restrictions)
+            if supplement:
+                # Não expanda uma coincidência forte entre os dois rankings como
+                # se não houvesse pista. Conserve a continuação sem repetição.
+                score, slug, hits, _ = supplement[0]
+                runner = supplement[1][0] if len(supplement) > 1 else 0
+                aligned = (answer["titulos"] and labels[slug] == answer["titulos"][0])
+                if aligned and hits >= 2 and score >= 15 and score >= 1.65 * runner:
+                    ranking = [*supplement[:4], *ranking[:3]]
+                else:
+                    ranking = [*supplement[:5], *ranking[:4], *supplement[5:20], *ranking[4:]]
+        _inline_choices(answer, data, labels, match, ranking)
+    elif answer["ampliar"]:
         sector = match.get("setor_sugerido")
         answer["ampliacao"] = "--entregas" + (" " + sector if sector else "")
         if sector and {o["skill"] for o in match["opcoes"]} - set(data["setores"][sector]):
@@ -493,13 +737,6 @@ def suggestions(request, vetoes=(), *, inline=False):
             answer["ampliacao"] = "--entregas"
         elif sector:
             answer["restante"] = "--entregas --exceto-setor " + sector
-    if inline and answer["ampliar"]:
-        # Um único retorno ao chat. Preserve as candidatas e envie cada título só uma vez.
-        _, _, sector = answer.pop("ampliacao").partition(" ")
-        seen = set(answer["titulos"])
-        answer["catalogo"] = [t for t in entregas(data, sector or None) if t not in seen]
-        answer["ampliar"] = False
-        answer["escopo_catalogo"] = sector or "todos"
     return answer
 
 
@@ -518,6 +755,32 @@ def resolve_delivery(data, title):
     return next(iter(found))
 
 
+NEW_GOAL = re.compile(
+    r"^(?:(?:agora|por favor|vamos|quero|preciso de|uma?) )*"
+    r"(?:outr[oa] (?:assunto|objetivo|pedido|tarefa|coisa|demanda|entrega)|"
+    r"nov[oa] (?:assunto|objetivo|pedido|tarefa|demanda|entrega)|"
+    r"muda(?:ndo|r|mos|nca) (?:de |do |da |o |a )?(?:assunto|objetivo|foco|tarefa)|"
+    r"(?:mude|troque) (?:de |o |a )?(?:assunto|objetivo|foco|tarefa)|"
+    r"(?:esqueca|ignore|deixe de lado|desconsidere|cancele) (?:o |a )?"
+    r"(?:(?:objetivo|tarefa|pedido|assunto|contexto|metodo) )?anterior|"
+    r"em vez disso|no lugar disso|(?:em|ao) (?:vez|inves) de [a-z]+(?:ar|er|ir))\b")
+
+
+def changed_goal(request):
+    """Exija uma troca afirmativa na instrução, fora de citações e de material fornecido."""
+    if self_contained(request) or re.match(r"^\s*zaip brain\s*\|", request, re.I):
+        return False
+    text = re.sub(r"^\s*(?:@\w+|[A-ZÀ-Ý][\w-]+)\s*,\s*", "", request)
+    head = normalize(re.split(r'["“«:\n]', text, maxsplit=1)[0])
+    if re.match(r"^(?:vamos (?:trocar|mudar) de (?:assunto|tema|objetivo)|"
+                r"(?:nao (?:use|reutilize|mantenha|siga)|descarte|ignore|esqueca) "
+                r"(?:(?:a|o) )?(?:metodo|skill|tarefa|assunto|contexto|objetivo) anterior)\b", head):
+        return True
+    if re.match(r"^(?:nao|sem|se|exemplo|suponha|imagine|e se|o que|como)\b", normalize(text)):
+        return False
+    return bool(NEW_GOAL.match(head))
+
+
 def preview(request, kind, track=None, method=None, host="chat", *, context=None, read=False,
             delivery=None, vetoes=()):
     """A rota depende de uma escolha defensável. Não inicie nenhuma execução."""
@@ -532,7 +795,12 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
         previous = scope(context, track)
         result["efeitos_proibidos"] = sorted(set(result["efeitos_proibidos"] + previous["efeitos_proibidos"]))
         result["leitura"] |= previous["leitura"]
-        result["continuidade"] = "resumo explícito do mesmo objetivo"
+        if changed_goal(request):
+            # O resumo antigo pode restringir o escopo, nunca selecionar o novo método.
+            context = method = None
+            result["continuidade"] = "objetivo alterado, método anterior descartado"
+        else:
+            result["continuidade"] = "resumo explícito do mesmo objetivo"
     if result["trilha"] == "conversa":
         if track == "conversa" or self_contained(request) or not (delivery or method):
             return result
@@ -554,7 +822,16 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
         method = resolve_delivery(data, delivery)
         result["selecao"] = "entrega identificada pelo agente"
     if context is None:
-        match = search(data, request, metodo=method)
+        query = request
+        if result.get("continuidade") == "objetivo alterado, método anterior descartado":
+            # O escopo e os vetos já foram capturados no enunciado integral.
+            # Somente um comando inicial isolado de descarte sai do ranking.
+            query = re.sub(
+                r"^(?P<actor>\s*(?:@?[\w-]+,\s*)?)"
+                r"(?:n[ãa]o (?:use|reutilize|mantenha|siga)|descarte|ignore|esqueça) "
+                r"(?:(?:a|o) )?(?:m[eé]todo|skill|tarefa|assunto|contexto|objetivo) anterior"
+                r"[.,;:]\s*(?=\w)", r"\g<actor>", request, count=1, flags=re.I)
+        match = search(data, query, metodo=method)
     else:
         # O resumo fornecido contém ação e objeto. Não mesclar termos de uma
         # correção curta com o índice, nem perder os vetos do turno atual.
@@ -568,7 +845,7 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
     result["efeitos_proibidos"] = blocked
     result["confianca_selecao"] = match.get("confianca_selecao", "indeterminada")
     result["revisar_selecao"] = match.get("revisar_selecao", False)
-    if not options:
+    if not options or match.get("indisponivel"):
         return dict(result, motivo=match.get("mensagem") if match.get("indisponivel") else "refine ação e objeto", opcoes=[])
     chosen = options[0]
     if method is not None and chosen["skill"] != method:
@@ -586,6 +863,21 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
         people.append(owner)
     route = plan(config, kind, people, explicit=bool(named), compact=True, host=host,
                  method=chosen["skill"], prohibitions=blocked, index_data=data)
+    # Uma indicação textual ainda incerta não libera chamadas nativas.
+    # A rota é uma prévia. Uma nova seleção por ID ou título recompõe as chamadas.
+    # Um método confirmado não confirma o gatilho de envio nem amplia o
+    # destino autorizado. Mesmo com ID explícito, mantenha a revisão no chat.
+    review_flow = conditional_flow(request) or bool(context and conditional_flow(context))
+    review_github = chosen["skill"] == "deploy-github" and "publicar" in blocked
+    if review_flow or review_github or (result["revisar_selecao"] and not method):
+        route = dict(route, execucao="chat", chamadas_planejadas=[])
+        if review_flow or review_github:
+            result.update(revisar_selecao=True, confianca_selecao="revisar")
+        result["pendencia"] = "Confirme a entrega antes de delegar."
+        if review_github:
+            result["pendencia"] = "Confira o destino GitHub e o veto de publicação antes de delegar."
+        elif review_flow:
+            result["pendencia"] = "Confirme o gatilho e a ação antes de delegar."
     verify(root, config, route)
     if read:
         from buscar import ler
@@ -599,12 +891,45 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
                 chamadas_realizadas=0)
 
 
+def reuse_guide(result, args, request):
+    """Recibo de leitura, nunca de autorização. Recalcule o plano e confira o guia antes de omitir texto."""
+    if not (args.emitir_recibo or args.recibo is not None):
+        return
+    thread = os.environ.get("CODEX_THREAD_ID", "").strip()
+    purpose = args.contexto if args.recibo is not None else request
+    if (not thread or not purpose or len(purpose) > SUMMARY_LIMIT or not result.get("_guia")
+            or not args.trilha or result.get("revisar_selecao") or result.get("autoriza_efeitos")
+            or re.search(r"(?im)^\s*zaip brain\s*\|", purpose)):
+        return
+    if args.recibo is not None and (
+            result.get("metodo") != args.metodo or changed_goal(request)
+            or not re.fullmatch(r"(?:(?:pode|por favor) )?(?:continuar|continue|prossiga|retome|siga)", normalize(request))):
+        return
+    project = Path.cwd().resolve()
+    inputs = [project / item for item in ("AGENTS.md", ".agents/zaip-aios/setup.json",
+              ".agents/rules/zaip-workflow.md", ".agents/requirements/zaip-queue.md")]
+    inputs.extend(Path(__file__).resolve().with_name(name) for name in (
+        "trilha.py", "buscar.py", "orchestration.py", "busca_motor.py"))
+    fingerprint = [hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None for p in inputs]
+    from buscar import carregar
+    state = [thread, str(project), carregar()["versao"], fingerprint, purpose, args.tipo,
+             args.trilha, args.host, sorted(args.veto),
+             {k:result.get(k) for k in ("metodo","_guia","titular","rotas","efeitos_proibidos",
+                                        "leitura","trilha","execucao","destinatario")}]
+    proof = hashlib.sha256(json.dumps(state, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    if args.emitir_recibo:
+        result["recibo_guia"] = proof
+    elif args.recibo == proof:
+        result.pop("_guia")
+        result["guia_reutilizado"] = True
+
+
 def compact_preview(result):
     """Reduza apenas a apresentação, sem mudar o plano nem a leitura do guia."""
     omit = {"_guia", "orcamento_contexto", "origem"}
     if result.get("trilha") in ("conversa", "analise", "planejamento", "tarefa"):
         omit.add("instrucao")
-    if result.get("memoria") == "nenhuma automática":
+    if result.get("memoria") == "nenhuma automática" and not result.get("metodo"):
         omit.add("memoria")
     if result.get("metodo"):
         omit.add("motivo")
@@ -622,8 +947,12 @@ if __name__ == "__main__":
                         help="Listar só títulos para o agente interpretar o resultado pedido.")
     parser.add_argument("--exceto-setor", action="append", default=[], choices=SECTORS,
                         help="Com --entregas, omitir os métodos de um setor já consultado. Pode repetir.")
-    parser.add_argument("--compacto", action="store_true",
-                        help="Encurtar a prévia JSON sem suprimir vetos, recomendações de revisão ou chamadas.")
+    parser.add_argument("--exceto-indices", help="Continuar a lista parcial de --triagem sem repetir títulos.")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--compacto", action="store_true",
+                        help="Prévia curta com vetos, revisão e chamadas (padrão).")
+    output.add_argument("--completo", action="store_true",
+                        help="Incluir origem, instrução e orçamento de contexto na prévia JSON.")
     parser.add_argument("--entrega", help="Título de entrega escolhido pelo agente, sem alterar o pedido.")
     parser.add_argument("--sugestoes", action="store_true", help="Títulos candidatos para desempate no próprio chat.")
     parser.add_argument("pedido",nargs="?",help="Resumo sanitizado ou - para stdin.")
@@ -632,11 +961,21 @@ if __name__ == "__main__":
                         help="Simular também a seleção e o retorno de uma única área.")
     parser.add_argument("--contexto", help="Resumo atual de ação, objeto, destinatário e limites do mesmo trabalho.")
     parser.add_argument("--ler", action="store_true", help="Ler o guia do plano na mesma consulta.")
+    receipt = parser.add_mutually_exclusive_group()
+    receipt.add_argument("--emitir-recibo", action="store_true", help="Identificar leitura válida no chat atual.")
+    receipt.add_argument("--recibo", help="Evitar repetir o guia numa continuação do mesmo pedido.")
     parser.add_argument("--metodo", help="ID confirmado, para uso com --tipo.")
     parser.add_argument("--veto", action="append", default=[], help="Preservar uma restrição por ID. Pode repetir.")
     parser.add_argument("--host", choices=("chat","sequencial","aninhado"),default="chat")
     parser.add_argument("--triagem", action="store_true", help="Sugestões com ampliação no mesmo retorno, se necessária.")
     args=parser.parse_args()
+    if args.emitir_recibo or args.recibo is not None:
+        if not args.ler or not args.trilha:
+            parser.error("Recibo exige --ler e --trilha.")
+        if args.emitir_recibo and args.contexto is not None:
+            parser.error("Emita o recibo no pedido inicial.")
+        if args.recibo is not None and not (args.contexto and args.metodo):
+            parser.error("Para reutilizar, informe --contexto original e --metodo confirmado.")
     if args.triagem:
         if args.sugestoes:
             parser.error("Escolha --triagem ou --sugestoes.")
@@ -646,13 +985,21 @@ if __name__ == "__main__":
                 or args.contexto is not None or args.entrega is not None or args.ler or args.veto or args.sugestoes):
             parser.error("Use --entregas separadamente.")
         from buscar import carregar
-        titles = entregas(carregar(), None if args.entregas == "todos" else args.entregas,
-                          exclude=args.exceto_setor)
+        if args.exceto_indices is not None:
+            if args.entregas != "todos" or args.exceto_setor:
+                parser.error("Use a continuação sem filtro de setor.")
+            try:
+                titles = remaining_deliveries(carregar(), args.exceto_indices)
+            except ValueError as exc:
+                parser.error(str(exc))
+        else:
+            titles = entregas(carregar(), None if args.entregas == "todos" else args.entregas,
+                              exclude=args.exceto_setor)
         if titles:
             print("\n".join(titles))
         sys.exit(0)
-    if args.exceto_setor:
-        parser.error("Use --exceto-setor com --entregas.")
+    if args.exceto_setor or args.exceto_indices is not None:
+        parser.error("Use as exclusões com --entregas.")
     if not args.pedido or (args.entrega is not None and not args.tipo):
         parser.error("Informe o pedido. --entrega exige --tipo.")
     if (args.ler or args.contexto is not None) and not args.tipo:
@@ -669,8 +1016,9 @@ if __name__ == "__main__":
         result = (preview(text, args.tipo, args.trilha, args.metodo, args.host, context=args.contexto,
                           read=args.ler, delivery=args.entrega, vetoes=args.veto) if args.tipo
                   else scope(text, args.trilha, vetoes=args.veto))
+        reuse_guide(result, args, text)
         guide = result.pop("_guia", None)
-        if args.compacto:
+        if not args.completo:
             print(json.dumps(compact_preview(result), ensure_ascii=False, separators=(",", ":")))
         else:
             print(json.dumps(result, ensure_ascii=False))
