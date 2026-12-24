@@ -189,7 +189,14 @@ def proof_summary(card):
     last = card["tentativas"][-1]
     rows = last["validacoes"]
     policy = card["validacao"]
-    return {"nivel": policy["nivel"], "ambiente": policy["ambiente"], "verificacoes": len(rows),
+    signals = list(policy["sinais"])
+    if policy["ambiente"] == "producao":
+        signals.append("produção")
+    reason = ", ".join(signals) if signals else {
+        "Lite": "escopo delimitado", "Default": "validação padrão",
+        "Critical": "revisão crítica solicitada"}[policy["nivel"]]
+    return {"nivel": policy["nivel"], "ambiente": policy["ambiente"],
+            "motivo_nivel": reason, "verificacoes": len(rows),
             "modalidades": sorted({row["tipo"] for row in rows}),
             "lacunas": sorted({gap for row in rows for gap in row["lacunas"]}),
             "alcance": {"local": "Local, sem homologação", "homologacao": "Homologação",

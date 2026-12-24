@@ -8,7 +8,8 @@ import re
 import sys
 
 from busca_motor import (Catalog, SKILL_COUNT, PLUGIN_ID, limits, normalize, positive_request,
-                         role_title, search_subject, terms, operation_family, ACTIONS)
+                         role_title, search_subject, terms, operation_family, ACTIONS,
+                         specific_deliveries, compiled_cues, rank_results, eligible_suggestion, subject_matches)
 
 KEYWORDS = {
     "Tech": r"backend|frontend|deploy|api|codigo|banco de dados|supabase|infraestrutura|repositorio|refator\w*|modulos?",
@@ -31,7 +32,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "07631b56e7ce166ad10ad12291a22a7783d5683210deec46b9fa64e9b8ac05cd":
+    if sha256(raw).hexdigest() != "8991c87e7932f95afddbd33268ced448bf242ec3199b5187884b776505402074":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
@@ -183,8 +184,9 @@ def certainty(phrase, options, index, confirmed):
     best = options[0]["skill"]
     if confirmed or phrase in (normalize(best), normalize(options[0]["titulo"])):
         return "confirmada"
-    if len(options) == 1:
-        return "unica"
+    if (not eligible_suggestion(best)
+            or best.startswith(("executar-", "processar-", "revogar-", "publicar-", "deploy-", "confirmar-pagamento"))):
+        return "revisar"
     # Segunda análise só entre alternativas já filtradas por limites e edição.
     objects = terms(phrase) - ACTIONS
     family = operation_family(phrase)
@@ -196,8 +198,45 @@ def certainty(phrase, options, index, confirmed):
         return (2 * len(objects.intersection(title)) + len(objects.intersection(description))
                 + 2 * (action in family))
 
+    # Compare com o índice inteiro mesmo quando uma regra encerrou a busca cedo.
+    # Duas palavras do objeto no título ou evidência lexical independente.
+    if eligible_suggestion(best):
+        title = index[best][1][0]
+        anchors = objects.intersection(title) - {best.partition("-")[0]}
+        if len(anchors) >= 2 and best.partition("-")[0] in family and len(options) == 1:
+            return "provavel"
+        ranked = rank_results(phrase, index)
+        if ranked and ranked[0][1] == best:
+            score, _, hits, pairs = ranked[0]
+            second = ranked[1][0] if len(ranked) > 1 else 0
+            if (hits >= 3 and score >= 14 and score >= 1.45 * second
+                    and (pairs or anchors) and (not family or best.partition("-")[0] in family or hits >= 4)):
+                return "provavel"
+    if len(options) == 1:
+        # Uma única saída pode ser apenas o primeiro ramo de uma heurística.
+        # Exija uma ação compatível e dois indícios do objeto, ou uma intenção
+        # específica. Descrições extensas não substituem um indício no título.
+        title, description = index[best][1][:2]
+        relevant = objects.intersection(title) - {best.partition("-")[0]}
+        evidence_terms = relevant | objects.intersection(description)
+        # Reaproveite apenas a regra do candidato. Não execute outra busca.
+        rules = next((group for slug, group in compiled_cues() if slug == best), ())
+        def supported(rule):
+            if len(rule) < 3:
+                return False
+            matches = [pattern.search(phrase) for pattern in rule]
+            return all(matches) and len({m.start() for m in matches}) >= 3
+
+        if (best.partition("-")[0] in family and relevant and len(evidence_terms) >= 2
+                or specific_deliveries(phrase, index) == [best]
+                or subject_matches(phrase, index) == best
+                or relevant and any(supported(rule) for rule in rules)):
+            return "provavel"
+        return "revisar"
     scores = [evidence(item) for item in options]
-    return "provavel" if scores[0] >= 4 and scores[0] >= max(scores[1:]) + 2 else "ambigua"
+    strong = (best.partition("-")[0] in family and scores[0] >= 6
+              and scores[0] >= max(scores[1:]) + 3)
+    return "provavel" if strong else "ambigua"
 
 
 def semantic_module():
@@ -206,6 +245,19 @@ def semantic_module():
     else:
         import semantica
     return semantica
+
+
+def unavailable_action(phrase, index):
+    """Nas edições de diagnóstico, não substitua ordens transacionais por guias sem relação."""
+    commands = (
+        ("processar-reembolso-autorizado", r"estorne|reembolse|devolva o valor|processe (?:o |um )?reembolso"),
+        ("liberar-acesso-produto", r"(?:libere|conceda|habilite) (?:o )?acesso (?:ao|a) (?:curso|produto|assinatura|plano)"),
+        ("revogar-acesso-produto", r"(?:revogue|corte|encerre|retire) (?:o )?acesso (?:ao|a) (?:curso|produto|assinatura|plano)"),
+        ("gerar-checkout-personalizado", r"(?:crie|gere|monte) (?:o |um |uma )?(?:checkout|link de pagamento|pagina de pagamento)"),
+        ("gerenciar-assinatura-cliente", r"(?:cancele|altere|suspenda|renove) (?:a )?assinatura"),
+    )
+    return any(slug not in index and re.match(r"^(?:por favor )?(?:" + pattern + r")\b", phrase)
+               for slug, pattern in commands)
 
 
 def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
@@ -252,9 +304,18 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
         result["agente"] = person["name"]
     result["opcoes"] = [opcao(data, item["identificador"], owners, levels if person else None)
                         for item in result.get("opcoes", [])[:3]]
+    if (metodo is None and not profile_owner and unavailable_action(phrase, index)):
+        result.update(estado="sem_correspondencia", total=0, opcoes=[], indisponivel=True,
+                      mensagem="A edição oferece apenas análise local para essa operação.")
     signal = certainty(phrase, result["opcoes"], index, metodo is not None)
     result["confianca_selecao"] = signal
-    result["revisar_selecao"] = signal in {"insuficiente", "ambigua"}
+    result["revisar_selecao"] = signal not in {"confirmada", "provavel"}
+    if result["revisar_selecao"]:
+        # O vocativo fixa a rota, nunca o domínio da entrega.
+        subjects = [name for name, pattern in KEYWORDS.items()
+                    if re.search(r"\b(?:" + pattern + r")\b", phrase)]
+        if len(subjects) == 1:
+            result["setor_sugerido"] = subjects[0]
     return result
 
 

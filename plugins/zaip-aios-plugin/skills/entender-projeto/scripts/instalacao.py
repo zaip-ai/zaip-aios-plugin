@@ -20,8 +20,10 @@ OLD_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"
 PRIVATE_RULES = b"*\n"
 
 
-# Interfaces oficiais de 5.9.0 e 5.9.1, inclusive as variantes da mesma edição.
+# Interfaces oficiais anteriores da série 5.9, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "39e0a9451e6de6d5ed940dc56e22c0d810be820739608b3453e6071670b83c0b",  # 5.9.3
+    "e3e2d6f6152a73503531673f5364491ff096cf4944eb01dafdd9eb705358ec3e",  # 5.9.2
     "e059423df5b341f7326209b9ee74d48e8a078c163d9966f6b8974dcdc3b4b980",
     "444a14c9d2d94d27f8909475320abdda5acdf94f75bbaf26de1534c0626ed237",
     "b56e6aed63f5788a2d3706f8222992abdb79c5b7edb1abfbab69cea9db56c6fb",

@@ -14,3 +14,4 @@ __pycache__/
 /tools/*
 !/tools/release_integrity.py
 !/tools/release.allowed_signers
+!/tools/release-v594.allowed_signers

@@ -207,6 +207,7 @@ _VETOES = {
                      r"(?:uma? |a |as |novas? )*(?:tasks?|tarefas?|cards?|fila)"),
     "delegar": r"delegar|delegue|delegacao|delegacoes|(?:usar |chamar |acionar )?(?:outros? )?subagentes?",
     "rede": r"(?:usar |acessar )?(?:a )?(?:rede|internet)",
+    "servidor": _SCOPE + r"servidor",
     "producao": _SCOPE + r"(?:prod|producao)",
     "homologacao": _SCOPE + _STAGING,
     "backend": _SCOPE + r"back ?end",
@@ -215,9 +216,33 @@ _VETOES = {
 }
 
 
+# Preserve pontuação para não propagar uma negativa a outra instrução.
+_LIST_ITEM = re.compile(
+    r"(?:(?:usar|use|instalar|instale|ativar|ative|ligar|ligue|habilitar|habilite|fazer|executar) )?"
+    r"(?:(?:o|a|os|as) )?(?:(?:modo )?(?P<fast>fast)(?! food\b)|(?P<hooks>hooks?)|"
+    r"(?P<publicar>deploy|publicar|publicacao)|(?P<push>push)|(?P<commit>commit)|"
+    r"(?P<rede>rede|internet)|(?P<delegar>subagentes?|delegar)|(?P<producao>producao|prod)|"
+    r"(?P<homologacao>homologacao|homolog|staging))\b")
+_LIST_JOIN = re.compile(r"(?: *, *(?:(?:e|ou|nem) )?| (?:e|ou|nem) )")
+
+
+def _negative_list(request):
+    for clause in re.split(r"[.!?;:\n]", request):
+        line = ",".join(normalize(part) for part in clause.split(","))
+        for start in re.finditer(rf"\b{_DENY} ", line):
+            pos = start.end()
+            while item := _LIST_ITEM.match(line, pos):
+                yield item.lastgroup
+                join = _LIST_JOIN.match(line, item.end())
+                if not join:
+                    break
+                pos = join.end()
+
+
 def restricoes(pedido: str) -> list[str]:
     """Restrições do pedido integral para busca e planejamento. Nunca concedem autorização."""
     blocked = set(limits(pedido)[1])
+    blocked.update(_negative_list(pedido))
     text = normalize(pedido)
     for effect, pattern in _VETOES.items():
         if re.search(rf"\b{_DENY} (?:{pattern})\b", text):
@@ -1910,6 +1935,229 @@ ARTIFACTS = {
 }
 
 
+# Um resultado específico pode compartilhar palavras com uma ação acessória.
+# Cada linha exige operação, objeto e, quando necessário, finalidade ou formato.
+# Se houver duas entregas plausíveis, a seleção deve ser revista no chat.
+DELIVERY_CUES = {
+    # Ação e objeto em conjunto. A edição filtra métodos ausentes antes de ranquear.
+    "criar-plugin-kommo-crm": (r"crie|criar|desenvolva|monte|construa|prepare", r"plugin", r"kommo"),
+    "auditar-arquitetura-projeto": (r"arquitetura|modulos|camadas", r"limites|fronteiras|separacao|dependencias|conformidade", r"verifi\w+|confi\w+|audit\w+|respeit\w+|segue|avali\w+"),
+    "auditar-sobreposicao-skills": (r"skills?|metodos?", r"redund\w+|competem|duplic\w+|sobrepo\w+|mesm[ao]s? (?:pedidos?|tarefas?|funcao|objetivo|demanda|entrega)"),
+    "diagnosticar-cobranca-e-acesso": (r"pag[ao]|quitado|aprovad[ao]|cobrad[ao]|pagamento", r"travado|bloquead[ao]|sem acesso|nao (?:entra|consegue acessar|liberou)|acesso negado", r"causa|motivo|por que|investig\w+|descubr\w+|diagnosti\w+|verifi\w+"),
+    "analisar-retencao-por-coorte": (r"turmas?|safras?|coortes?|grupos? de entrada", r"permanencia|retencao|volt\w+|continu\w+|ficaram|ativos", r"semanas?|mes(?:es)?|dias?|compar\w+"),
+    "atualizar-copy-site": (r"ajust\w+|reescrev\w+|alter\w+|substitu\w+|atualiz\w+|revise", r"texto|copy|redacao|chamada", r"site|pagina de precos|homepage|pagina institucional"),
+    "diagnosticar-performance-aplicacao": (r"lent[ao]|lentidao|demora|latencia", r"aplicativo|aplicacao|app|sistema", r"causa|meca|diagnosti\w+|gargalo|investig\w+|descubr\w+"),
+    "responder-duvida-produto": (r"responda|esclareca|explique", r"lojista|cliente|consumidor", r"documentacao|manual|base de conhecimento"),
+    "calcular-lucro-por-canal": (r"canais|canal", r"lucro|lucratividade|resultado liquido", r"compare|maior|melhor|mais|menos|calcule"),
+    "analisar-desempenho-vendedores": (r"vendedores?|equipe comercial|time de vendas", r"converte\w*|conversao|vendeu|vendas|metas?", r"compare|quem|desempenho|melhor|ranking"),
+    "calcular-roas-equilibrio": (r"roas", r"minimo|equilibrio|empatar|prejuizo|nao perder"),
+    "analisar-campanha-de-influenciadores": (r"influenciador\w*|creators?", r"campanha|cupons?|links?", r"retorno|trouxe|investido|conversoes|compare"),
+    "configurar-meta-ads-mcp-no-chatgpt": (r"meta ads", r"mcp", r"chatgpt|chat gpt", r"cadastre|adicione|instale|configure|configurar|registre"),
+    "configurar-google-ads-mcp-no-chatgpt": (r"google ads", r"mcp", r"chatgpt|chat gpt", r"cadastre|adicione|instale|configure|configurar|registre"),
+    "implementar-backend": (r"implemente|codifique|desenvolva", r"servidor|backend", r"concorrencia|simultane\w*|duplicidade|transacao|confirmacoes|bloqueio"),
+    "migrar-banco": (r"crie|escreva|prepare|aplique", r"migracao|migration", r"campos?|registros?|banco|tabelas?|colunas?"),
+    "criar-api-http": (r"implemente|crie|construa|desenvolva", r"servico novo|nova api|do zero|novos endpoints", r"http|rest|endpoints?"),
+    "configurar-github": (r"prepare|configure|proteja|defina", r"github", r"protecao|protegid\w*|permissoes|revisao obrigatoria"),
+    "otimizar-performance-web": (r"desempenho|velocidade|lentidao|web vitals", r"navegador|carregamento|pagina|site", r"meca|otimize|melhore|acelere|reduza"),
+    "testar-pos-deploy": (r"apos o deploy|depois da publicacao|acabamos de publicar|pos deploy|apos a publicacao", r"teste\w*|verifique|valide|confira", r"fluxos?|jornadas?|funciona\w*|cenarios?"),
+    "planejar-reversao-release": (r"retornar|voltar|voltamos|reverter|rollback|reversao", r"versao|release|deploy", r"plano|planeje|criterios|sinais|defina"),
+    "avaliar-qualidade-ia": (r"modelos|agentes|prompts", r"ia|llm|inteligencia artificial", r"erros|acertos|acuracia|qualidade|precisao", r"compare|avalie|qual|melhor"),
+    "analisar-dados": (r"planilha|csv|base de dados|dataset", r"relacao entre|correlacao|distribuicao|tendencia", r"mostre|analise|investigue|calcule"),
+    "priorizar-melhoria-produto": (r"priorize|ordene|priorizacao", r"produto|funcionalidades?|features?", r"entre|backlog|impacto|esforco"),
+    "montar-mvp-canvas": (r"canvas", r"mvp|produto minimo viavel"),
+    "design-system-maker": (r"design md", r"portal|site|pagina|navegador", r"extraia|derive|gere|inspecione"),
+    "criar-manual-de-operacoes": (r"manual de operac\w*|manual operacional", r"primeiro|do zero|nunca teve|crie|criar"),
+    "criar-skill": (r"transforme|converta|empacote", r"numa skill|em uma skill|em skill", r"metodo|rotina|processo|procedimento"),
+    "atualizar-landing-page": (r"pagina de captacao|pagina de conversao|landing page", r"existente|ja existe|em uso|atual", r"atualize|altere|substitua|troque"),
+    "otimizar-conversao-lp": (r"pagina|landing page|lp", r"visitas?|trafego|visitantes?", r"conver\w*|quase ninguem|poucos leads", r"revise|otimize|melhore|ajuste"),
+    "extrair-cortes-video": (r"gravacao|video|podcast", r"cortes|trechos|clipes", r"extraia|recorte|separe|selecione"),
+    "revisar-apresentacao-canva": (r"canva", r"slides?|apresentacao", r"revise|correcoes|sugira|avalie"),
+    "criar-plataforma-de-marca": (r"defina|crie|estruture", r"marca", r"posicionamento", r"promessa|crencas|proposito|valores"),
+    "criar-kit-de-marca": (r"monte|reuna|prepare|crie", r"assinaturas visuais|logotipos?|logos?", r"fontes|tipografia", r"cores|paleta"),
+    "adaptar-conteudo-multicanal": (r"adapte|transforme|desdobre", r"mesmo material|mesmo conteudo|texto original", r"instagram|linkedin|redes sociais", r"site|e mail|whatsapp|blog"),
+    "sincronizar-lead-crm": (r"crm", r"sincron\w*|aliment\w*|unifi\w*|duplic\w*", r"origens|formulario|leads?|contatos?"),
+    "otimizar-midia-paga": (r"campanhas?|anuncios?", r"lances|segmentacao|orcamentos?", r"ajuste|otimize|redistribua"),
+    "executar-teste-ab-email": (r"dispare|execute|rode", r"teste|experimento", r"assuntos|variantes|versoes", r"email|e mail"),
+    "criar-automacao-comentario-conversao": (r"coment\w*", r"automaticamente|automacao", r"privado|direct|mensagem privada|dm"),
+    "criar-automacao-pos-compra": (r"compra|venda|pedido", r"confirmad\w*|aprovad\w*|finalizad\w*", r"comprador|cliente", r"automaticamente|dias depois|pos compra"),
+    "atender-cliente-whatsapp": (r"whatsapp", r"atenda|responda|atender", r"escreveu|chamado|cliente|solicitacao|problema"),
+    "planejar-outbound-whatsapp": (r"whatsapp", r"planeje|planejar|estruture", r"abordar|abordagem|prospeccao|cadencia"),
+    "gerenciar-assinatura-cliente": (r"assinatura|mensalidade", r"pausar|suspender|reativar|retomar", r"programe|agende|ajuste|altere"),
+    "confirmar-pagamento": (r"confira|consulte|verifique|confirme", r"operadora|gateway|banco|provedor", r"paga|pago|pagamento recebido|quitad\w*"),
+    "criar-previsao-receita": (r"estimar|projete|preveja|previsao", r"receita|faturamento", r"primeira vez|primeira previsao|do zero"),
+    "atualizar-previsao-receita": (r"rever|revise|recalcule|reestime|corrija|atualize", r"estimativa|previsao|projecao", r"receita|faturamento"),
+    "estimar-folego-e-necessidade-de-capital": (r"quantas (?:semanas|quinzenas|meses)|quantos meses|quanto tempo", r"reservas?|saldo|caixa", r"pagam|sustent\w*|dur\w*|cobr\w*|aguent\w*"),
+    "acompanhar-fluxo-de-caixa": (r"controle de caixa|fluxo de caixa", r"registre|lance|acompanhe", r"entradas?|entrou|saidas?|saiu"),
+    "avaliar-viabilidade-promocao": (r"meia entrada|desconto|preco promocional", r"compens\w*|viavel|viabilidade|equilibrio", r"vendas|publico|clientes|volume"),
+    "criar-criativo-anuncio-instagram": (r"(?:crie|criar|produza|monte|desenhe) (?:a |o |um |uma )?(?:arte|visual|imagem|criativo|peca)", r"anuncio\w*|patrocinad\w*", r"instagram|stories"),
+    "criar-imagem": (r"quero|crie|gere|desenhe|produza", r"ilustracao|aquarela|gravura|desenho original"),
+    "atualizar-ensaio-fotografico": (r"ensaio|sessao de fotos", r"refeita\w*|refazer|refaca|atualize|substitua", r"foto\w*|camera|iluminacao|enquadramento"),
+    "aplicar-identidade-de-marca": (r"aplique|aplicar|adeque|padronize", r"identidade visual|identidade da marca|padrao da marca", r"aprovad\w*|vigente|existente|brandbook"),
+    "criar-lp-com-template-padrao": (r"template padrao|modelo padrao|template do projeto", r"landing page|lp|pagina de captura", r"crie|monte|montar|use|construa|gere"),
+    "criar-roteiro-video-curto": (r"roteiro|script", r"segundos|reels?|shorts?|tiktok", r"tela|cenas?|fala\w*|video|narracao"),
+    "criar-copy-conteudo": (r"redija|escreva|elabore", r"artigo|materia|texto editorial", r"convite|convenca|persuasiv\w*|chamada para acao"),
+    "criar-oferta-irresistivel": (r"crie|criar|estruture|monte|formule", r"oferta|proposta de valor", r"promessa|garantia|bonus", r"valor|beneficios|objecoes"),
+    "otimizar-script-comercial": (r"melhore|otimize|aperfeicoe|aprimor\w*", r"roteiro|script", r"ligacao|vendedores|prospeccao|vendas"),
+    "gerenciar-calendario-multicanal": (r"reorganiz\w*|reagend\w*|sincroniz\w*|redistribu\w*|ajust\w*", r"datas|agenda|calendario", r"e mail|email|newsletter|whatsapp", r"posts?|videos?|redes sociais|instagram"),
+    "otimizar-conteudo-por-desempenho": (r"desempenho|metricas|engajamento", r"posts?|pautas?|conteudos publicados|formatos?", r"propor|replicar|repetir|otimize|recomende|melhorar"),
+    "executar-teste-ab-anuncios": (r"execute|rode|inicie|realize", r"teste a b|experimento a b", r"anuncios?|criativos?|campanhas?"),
+    "gerenciar-campanha-autonoma": (r"campanha\w*", r"autonom\w*|piloto automatico", r"limites?|tetos?|orcamento|paus\w*|parar"),
+    "conectar-hotmart": (r"conect\w*|integre|vincule|autentique", r"hotmart"),
+    "atualizar-automacao": (r"fluxo automatico|automacao|workflow", r"altere|troque|atualize|modifique", r"gatilho|condicao|trigger|etapa"),
+    "revogar-acesso-produto": (r"retire|revogue|remova|cancele", r"licencas?|permissoes|direitos de acesso", r"produto|concedid\w*|assinatura|plano"),
+    "revisar-contrato-comercial": (r"coteje|compare|confronte|revise", r"minuta|contrato", r"proposta|versao aprovada|escopo aprovado"),
+    "montar-pdi-de-lideranca": (r"monte|crie|elabore|estruture|prepar\w*", r"pdi|plano (?:individual de desenvolvimento|de desenvolvimento individual)", r"lider\w*|gestor\w*|chef\w*|delegar|gerente\w*"),
+    "transformar-conversas-em-melhorias": (r"conversas?|chamados?|mensagens?", r"converta|extraia|transforme|derive", r"melhorias?|acoes de melhoria", r"suporte|atendimento|clientes?"),
+    "responder-interacao-canal": (r"responda|responder|retorne", r"comentarios?|mencoes?|mensagem direta"),
+    "preparar-email": (r"redija|escreva|prepare|rascunhe", r"e mail|email", r"assunto|rascunho|destinatario|saudacao"),
+    "gerenciar-consentimento-comunicacao": (r"registre|atualize|documente|revogue", r"consentimento|opt in|opt out", r"e mail|email|whatsapp|mensagens|marketing"),
+    "validar-elegibilidade-contato": (r"separe|filtre|verifique|valide", r"autorizacao|consentimento|permissao", r"receber|contatar|escrever|enviar", r"email|e mail|whatsapp|ofertas"),
+    "gerenciar-expansao-receita": (r"avalie|identifique|mapeie|priorize", r"expansao|upsell|cross sell", r"carteira|por conta|renovacao|clientes atuais"),
+    "recuperar-pagamento-pendente": (r"recus\w*|falhou|falha|vencid\w*", r"pagamento|cobranca|fatura", r"regulariz\w*|recuper\w*|quitar|nova tentativa"),
+    "preparar-faturamento-de-servicos": (r"prepare|apure|separe|calcule", r"faturar|faturamento", r"contrato|parcelas?|entregas?|servicos?|modulos"),
+    "monitorar-custo-operacional-ia": (r"gasto\w*|cust[ao]\w*|despesa\w*|pagando", r"ia|inteligencia artificial|llm|tokens?", r"acompanhe|monitore|por (?:chamada|arquivo|requisicao|modelo|tarefa|cliente|execucao)"),
+    "identificar-desvios-financeiros": (r"diferenca|desvio|variacao", r"previst\w*|orcado|plano|orcamento", r"preco|volume|quantidade", r"custos?|valor|gastos?"),
+    "cruzar-vendas-competencia-e-caixa": (r"cruze|reconcilie|concilie|compare", r"contratad\w*|vendas?|competencia", r"recebid\w*|repasse\w*|caixa|pagamentos?|pago em", r"mes|periodo|data\w*|competencia"),
+    "relatar-indicadores": (r"monte|redija|prepare|elabore|gere", r"relatorio de (?:indicadores|kpis)|boletim de indicadores"),
+    "criar-documento": (r"crie|gere|monte|elabore", r"word|docx", r"ficha|formulario|campos preenchiveis|termo"),
+}
+
+
+@lru_cache(maxsize=1)
+def delivery_patterns():
+    return tuple((slug, tuple(re.compile(r"\b(?:" + p + r")\b") for p in cues))
+                 for slug, cues in DELIVERY_CUES.items())
+
+
+def requested_effect(query, options):
+    """Só reconhecer o método de uma ordem explícita. Aprovação é verificada fora da busca."""
+    text = normalize(query)
+    if (re.search(r'["“«:\n?]', query)
+            or re.search(r"\b(?:nao|sem|nunca|nem|se|caso|exemplo|hipotese|simule|explique)\b", text)):
+        return None
+    commands = (
+        ("executar-followup-comercial", r"retome|retomar|faca", r"contato comercial|follow up", r"combinado|agendado|acordado"),
+        ("executar-qa-entrega", r"teste|verifique|valide", r"criterios de aceite|criterios de aceitacao", r"pront[oa]|recebemos|entregue"),
+        ("gerar-checkout-personalizado", r"crie|monte|gere", r"pagina de pagamento|checkout", r"aprovad\w*|autorizad\w*"),
+        ("submeter-template-aprovacao-meta", r"encaminhe|submeta", r"modelo de whatsapp|template de whatsapp", r"meta para aprovacao"),
+        ("executar-campanha-whatsapp", r"execute (?:a |uma )?campanha", r"whatsapp", r"aprovad\w*|autorizad\w*"),
+        ("publicar-instagram", r"(?:coloque no ar|publique|poste)", r"instagram", r"aprovad\w*|autorizad\w*"),
+        ("publicar-campanha-autorizada", r"publique", r"campanha", r"aprovad\w*|autorizad\w*"),
+        ("processar-reembolso-autorizado", r"estorne|reembolse", r"valor|pagamento|lancamento", r"aprovamos|aprovad\w*|autorizad\w*"),
+    )
+    candidates = [slug for slug, action, subject, status in commands
+                  if slug in options and re.search(r"(?:^|[.!;,]\s*)" + rf"(?:{action})\b", query.casefold())
+                  and re.search(rf"\b(?:{subject})\b", text) and re.search(rf"\b(?:{status})\b", text)]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+# Famílias de entregas sem verbo canônico. Cada grupo exige indícios distintos.
+# As edições públicas oferecem diagnóstico em vez de operação comercial.
+SUBJECT_CUES = {
+    "desenhar-arquitetura": ("dividir|separar|desenhar|propor", "arquiteturas|arquitetura", "contratos|fronteiras|modulos"),
+    "refatorar-projeto": ("codigo|implementacao", "simplifique|simplificar|refatore", "sem mudar|preservar|sem alterar|mantendo"),
+    "planejar-recuperacao": ("servidor|infraestrutura|servico", "indisponivel|desastre|interrupcao", "recuperar|restaurar", "prazos|prioridades|plano"),
+    "sincronizar-lead-crm": ("crm", "atualize|sincronize|mescle", "lead|interessado", "duplicar|duplicado|sem criar|historico"),
+    "projetar-caixa-e-cenarios": ("caixa", "saldo|projecao", "cenario|cenarios|semana a semana", "compare|simule|projete"),
+    "atualizar-guia-de-design": ("atualize|revise|corrija|inclua", "guia de experiencia|guia de ux|guia de design de produto"),
+    "personalizar-jornada-conversao": ("personalize|personalizar", "pagina|inscricao|cadastro", "origem|anuncio|campanha"),
+    "gerenciar-expansao-receita": ("plano maior|plano superior|upgrade", "contas?|carteira", "quais|potencial|oportunidades"),
+    "recuperar-pagamento-pendente": ("pix|boleto|pagamento", "retoma|retomar|recuperar", "compra|pedido|carrinho"),
+    "conduzir-venda-consultiva": ("conduza|conduzir", "conversa|reuniao", "interessado|prospect|comprador", "oferecer|necessidade|descubra"),
+    "gerenciar-programa-indicacao": ("programa de recomendacoes|programa de indicacoes", "padrinhos|recompensas|premios", "confira|verifique|gerencie"),
+    "confirmar-pagamento": ("sinal|pagamento|deposito", "banco|extrato bancario", "caiu|recebido|entrou", "confira|verifique|confirme"),
+    "diagnosticar-extrato-stripe": ("stripe", "extrato|exportacao|csv", "saldo|moedas?|taxas?|conversao|lancamentos?"),
+    "diagnosticar-relatorio-hotmart": ("hotmart", r"relatorios?|export\w+|csv|planilha", r"assinaturas?|renovacoes|comissoes|divergencia|vendas?|matriculas?|diferencas?"),
+    "diagnosticar-relatorio-asaas": ("asaas", r"relatorios?|export\w+|csv|planilha", r"cobrancas?|pagamentos?|boletos?|taxas?|divergencia|diferencas?"),
+    "conciliar-estornos": (r"estornos?|reembolsos?|devolvid[ao]s?", "extrato|devolucoes|conciliacao|fatura|adquirente", "quais|compare|confira|concilie|bata|cruze|reconcilie|faltam|aparecem"),
+    "conciliar-recebimento": ("repasses?|depositos?|recebimentos?", "extrato|recibo|registros|comprovante", "confira|compare|concilie|divergencia"),
+    "analisar-retencao-receita": ("receita recorrente|mrr|arr|mensalidades", "mantivemos|retida|retencao|preservamos|perdemos|reter|mantido|conservamos|encolheu"),
+    "analisar-pendencias": ("pendencias", "conciliacao|conciliar|conciliacoes", "separe|classifique|analise|agrupe"),
+    "revisar-pendencias-crm": ("crm|funil comercial", "oportunidades|negocios", "esperando|sem acao|parados|pendentes"),
+    "revisar-escuta-comercial": ("vendedor|consultor|vendas", "reuniao|conversa|transcricao|dialogo", "ouviu|escuta|explorar|interrompeu"),
+    "comparar-propostas-internas": ("compare|contraste|confronte", "propostas", "equipe|internas|time|internamente"),
+    "analisar-abandono": ("desistencia|abandonam|largam|desistem|abandono", "etapa|processo|confirmacao|passo", "qual|mais|onde|quando|compare"),
+    "analisar-inatividade": ("assinantes|usuarios|clientes", "sem abrir|deixou de usar|inativos|nao acessam|sem uso"),
+    "analisar-pos-venda": ("depois da venda|pos venda|apos a venda", "solicitacao|chamados|reclamacao", "mais|tempo|frequencia"),
+    "revisar-expiracao": ("permissoes|acessos|credenciais|direitos", r"temporari\w*|validade", r"expir\w+|venceram|vencimento"),
+    "revisar-sazonalidade": ("sazonalidade|outono|inverno|verao|primavera", "movimento|pedidos|vendas|demanda", "compare|confira|verifique|queda"),
+    "revisar-experimento-comercial": ("revise|confira|avalie", "experimento|teste a b", "comercial|venda|oferta"),
+    "analisar-indicacoes": ("recomendacao|recomendacoes|indicacoes", "trouxe|vieram|geraram|quantas|quantos", "pacientes|alunos|clientes|unidade|matriculas|reservas"),
+    "planejar-medicao-indicacoes": ("indicacoes|indicacao de clientes", "medir|mensurar|acompanhar", "como|plano|proponha"),
+    "analisar-jornada-por-origem": ("quem vem|visitantes|origem|vieram", "caminho|etapas|percurso", "mesmas|diferente|compare|comparar"),
+    "consultar-vigencia": (r"ate que data|ate quando|vigencia|validade|ainda vale|quando vence|quando expira|ultimo dia", "contrato|assinatura|plano|aditivo", r"incluid\w+|direito|cobertura|prazo|confira|consult\w+|cobert[oa]|data|vale"),
+    "consultar-direitos": ("plano|assinatura", "da direito|inclui|incluidos", "quais|consulte|consultar"),
+    "avaliar-proposta-valor": ("proposta de valor|promessa de valor", "convincente|faz sentido|avaliar|avalie|valide"),
+    "revisar-pedido": ("pedido", "comprador|cliente", "ja existe|divergencia|nao confere|diferente"),
+    # Tecnologia e produto
+    "criar-brief-de-produto": ("brief|briefing", "funcao|funcionalidade|produto|recurso", "inicial|primeiro|do zero|novo"),
+    "configurar-ga4": ("ga4|google analytics", "propriedade|fluxo de dados", "configure|crie|instale|configurar"),
+    "analisar-dados-ga4": ("ga4|google analytics", "paginas|visitas|trafego|conversoes|sessoes", "quais|quantas|analise|compare"),
+    "preparar-pipeline-github": ("github actions|github", "esteira|pipeline|ci cd", "configure|prepare|monte|crie"),
+    "configurar-github": ("github", "repositorio", "permissoes|revisao obrigatoria|protecao de branch"),
+    "validar-migracao-banco": ("migracao", "chaves|vinculos|registros|tabelas", "conservou|preservou|confira|valide"),
+    "modelar-dados": ("tabelas|entidades", "relacoes|relacionamentos|cardinalidade", "registrar|modele|preciso|desenhe"),
+    "implementar-uploads": ("envio de fotos|upload|anexos", "implemente|desenvolva|programar", "fotos|arquivos|anexos|imagens"),
+    "isolar-acesso-por-conta": ("conta|tenant|inquilino", "restricao|isolamento|isole", "acesso|consultar|dados"),
+    "integrar-apis-webhooks": ("webhooks?", "api", "integre|receba|integrar"),
+    "implementar-backend": ("backend|servidor", r"simultane\w+|concorrencia|duplicidade", "garanta|implemente|codifique"),
+    "desenvolver-frontend": ("implemente|desenvolva|codifique", "interface web|frontend|componente visual"),
+    "gerir-segredos": ("segredos|credenciais", "cofre|vault", "passe|migre|rotacione|transfira"),
+    "criar-guia-de-stack": ("pilha de tecnologias|stack", "documente|escreva|registre", "tecnologias|ferramentas|stack"),
+    "criar-guia-de-arquitetura": ("documente|descreva|escreva", "arquitetura", "ainda nao|primeiro|do zero"),
+    "criar-plugin-zaip": ("plugin", "linha zaip|padrao zaip|familia zaip", "faca|crie|monte|desenvolva"),
+    "testar-capacidade-servidor": ("k6|jmeter|teste de carga", r"simultane\w+|limite|capacidade|concorrencia"),
+    "diagnosticar-performance-aplicacao": ("tela|aplicacao|aplicativo", "segundos|demora|lentidao", "descubra|diagnostique|investigue"),
+    "configurar-autonomia-agentes": ("agentes?", "autonomia", "limite|defina|configure|restrinja"),
+    "monitorar-custo-operacional-ia": ("ia|inteligencia artificial|llm", "custa|custo|gasto|despesa", "por|cada|hora|unidade"),
+    "atualizar-automacao": (r"automati\w+|automacao", "fluxo atual|fluxo existente|rotina atual", "ajuste|corrija|altere"),
+    "planejar-entrevista-de-produto": ("entrevistar|entrevistas", "decidir|validar|descobrir", "como|roteiro|plano"),
+    "identificar-oportunidade-produto": ("dores|problemas|necessidades", r"sem solucao|nao tem solucao|nao atendid\w+", "qual|identifique|priorize"),
+    "priorizar-melhoria-produto": ("o que fazer primeiro|qual priorizar", "aplicativo|produto|funcionalidades", "ou|entre"),
+    "desenvolver-alternativas-monetizacao": ("como faturar|sustentar financeiramente|monetizar", "sem cobrar|alternativas|formas|possibilidades"),
+    "montar-mapa-da-empatia": ("quadrantes|mapa da empatia", "entrevistas|sente|pensa|ouve", "monte|organize|preencha"),
+    "montar-pm-canvas": ("pm canvas|project model canvas", "facilite|monte|preencha|elabore"),
+    # Comunicação, vendas, operações e finanças
+    "analisar-campanhas-google-ads": ("google ads", "campanhas?|grupos?", "geraram|trouxeram|desempenho|compare"),
+    "analisar-campanhas-meta": ("meta|facebook ads", "conjuntos?|campanhas?", "trouxe|gerou|resultados|desempenho"),
+    "redistribuir-verba-midia": ("verba|orcamento", "midia|campanhas|anuncios", "transfira|redistribua|realoque"),
+    "distribuir-orcamento-departamentos": ("orcamento", "reparta|distribua|divida", "entre|departamentos|areas"),
+    "sincronizar-documentos": ("word|docx", "markdown", "versoes|alinhe|sincronize|revisoes"),
+    "resumir-tarefas": ("resumo|sintese", "fila|tarefas|cartoes", "me de|faca|prepare|gere"),
+    "documentar-processo": ("passe para o papel|documente|registre", "processo|procedimento", "etapas|processo de|passo a passo"),
+    "revisar-propostas-de-memoria": ("sugestoes de memoria|propostas de memoria", "revise|quais|confira|avalie"),
+    "analisar-demonstracao-produto": ("gravacao|video", "apresentamos|demonstracao", "recursos|produto|funcionalidades"),
+    "criar-mockups-de-marca": ("simule|mockup|visualize", "emblema|logotipo|logomarca", "camiseta|embalagem|uniforme|copo"),
+    "criar-plataforma-de-marca": ("marca", "posicionamento", "essencia|proposito", "defina|crie|monte"),
+    "aplicar-identidade-de-marca": ("padrao visual|tipografia oficial|cores e a tipografia|identidade visual", "aplique|vista|adapte", "mantendo|oficiais|marca|padrao"),
+    "atender-cliente-whatsapp": ("whatsapp", "atenda|responda", "perguntando|duvida|cliente|conversa"),
+    "melhorar-formulario-lp": ("formulario", "pagina de captacao|landing page|pagina de captura", "melhore|corrija|ajuste"),
+    "auditar-preenchimento-crm": ("crm|kommo", r"preenchid\w+|preenchimento|campos?", "sem|faltando|vazios|incompletos"),
+    "criar-variacao-oferta": ("outra versao|variacao|versao alternativa", "oferta", "mudando|mantendo|crie|monte"),
+    "criar-matriz-de-governanca": ("quem pede|quem solicita", "quem confere|quem aprova", "defina|monte|crie"),
+    "identificar-desvios-financeiros": ("planejado|orcado", "gastou|gastos|despesas", "desvios|diferencas|variacoes"),
+    "revisar-contrato-comercial": ("contrato", "oferta|proposta|escopo", "recebemos|confira|compare|verifique"),
+}
+
+
+@lru_cache(maxsize=1)
+def subject_patterns():
+    return tuple((slug, tuple(re.compile(r"\b(?:" + p + r")\b") for p in patterns))
+                 for slug, patterns in SUBJECT_CUES.items())
+
+
+def subject_matches(text, options):
+    """Só especializar quando uma única oferta da edição satisfaz todos os indícios."""
+    hits = [slug for slug, rules in subject_patterns() if slug in options
+            and eligible_suggestion(slug) and all(p.search(text) for p in rules)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def specific_deliveries(text, options):
+    return [slug for slug, cues in delivery_patterns()
+            if slug in options and slug not in EXTERNAL_ROUTES and all(cue.search(text) for cue in cues)]
+
+
 def artifact_result(text):
     create = re.search(r"\b(?:crie|escreva|prepare|gere|produza|monte|elabore|empacote|redija|construa)\b", text)
     edit = re.search(r"\b(?:altere|atualize|mude|adicione|refaca|substitua|incorpore|troque|inclua|"
@@ -1937,6 +2185,10 @@ def scoped_result(text):
     def has(pattern):
         return re.search(r"\b(?:" + pattern + r")\b", text)
 
+    if (has(r"adapte|converta|transforme|desdobre|reaproveite")
+            and has(r"versoes|formatos|canais|publicos")
+            and len(set(re.findall(r"\b(?:whatsapp|instagram|linkedin|facebook|tiktok|youtube|e ?mail|mural|blog|newsletter)\b", text))) >= 2):
+        return "adaptar-conteudo-multicanal"
     if has(r"operacao autonoma|modo autonomo") and has(
             r"audite|avalie|revise|confira|verifique") and has(r"resultado\w*|evidencias|execucao|entregas|executad\w*"):
         return "auditar-resultado-operacao-autonoma"
@@ -2072,11 +2324,44 @@ def retrieval_features(text):
     return features
 
 
-@lru_cache(maxsize=1)
-def retrieval_index():
+# Mesmo conjunto de objetos, mas a entrega pública é uma consulta ou análise.
+# O filtro antecede a contagem de frequência para não enviesar o peso dos termos.
+DIAGNOSTIC_TERMS = {
+    "consultar-vigencia": "contrato assinatura aditivo cobertura prazo validade vigente término renovação vencimento data limite duração quando acaba até vale expira",
+    "consultar-direitos": "plano contratado licença pacote assinatura benefício direitos incluídos acesso permitido cobertura recurso habilitado disponível",
+    "revisar-expiracao": "permissões temporárias credenciais acesso deveria ter cessado vencido expirado prazo encerrado ainda ativo",
+    "diagnosticar-extrato-stripe": "Stripe extrato exportado CSV tarifas taxas repasse saldo relatório divergência recebível líquido depósito diferenças",
+    "diagnosticar-relatorio-asaas": "Asaas boletos arquivo baixado relatório exportado divergência cobranças vencimento liquidação recebido status tarifas",
+    "diagnosticar-relatorio-hotmart": "Hotmart relatório exportado arquivo planilha divergência matrícula venda aprovada curso assinaturas renovação comissão produtores",
+    "conciliar-estornos": "estorno devolução reembolso crédito extrato fatura adquirente aparece devolvido diferença confrontar bater conferir",
+    "conciliar-recebimento": "pagamento recebimento repasse venda depósito comprovante extrato transação conferir divergência líquido creditado recebido",
+    "analisar-pendencias": "conciliação pagamento pendente falha transação incompleta pendências cobrança atraso separar motivos em aberto",
+    "revisar-pedido": "pedido existente recebido itens quantidade divergente preço registrado comprador revisar detalhe histórico",
+    "analisar-inatividade": "inativos tempo sem acesso uso deixou de abrir login último abandono usuários clientes retorno frequência",
+    "analisar-retencao-receita": "receita recorrente mensalidade base expansão contração redução cancelamento reter manteve perda carteira retenção clientes atuais mrr nrr",
+    "analisar-abandono": "abandono desistência saída etapa interrompida desistiu formulário carrinho largou parou inscrição onde desistem checkout",
+    "analisar-jornada-por-origem": "trajeto caminho etapas percorridas jornada origem canal comparar visitantes públicos diferentes aquisição",
+    "analisar-pos-venda": "depois compra venda solicitações posteriores suporte frequência atendimento reclamações devoluções pós venda",
+    "analisar-indicacoes": "indicações convidados recomendação trouxeram vieram origem clientes padrinhos convites quantos referidos",
+    "planejar-medicao-indicacoes": "planejar como medir atribuição acompanhar métricas indicadores indicações recomendações origem rastrear convites",
+    "revisar-sazonalidade": "sazonalidade movimento histórico épocas estações comparar períodos queda pico ano datas vendas variação meses",
+    "revisar-experimento-comercial": "revisar teste experimento oferta comercial vieses grupos comparação preço resultado validade controle",
+    "revisar-escuta-comercial": "escuta transcrição vendedor comprador ouviu reunião consultor entender necessidade perguntas negociação conversa comercial",
+    "revisar-pendencias-crm": "crm negócio oportunidade sem retorno aguardando ação comercial parada pendente próxima atividade atrasada prazo",
+    "comparar-propostas-internas": "comparar alternativas propostas internas versões diferenças condições comerciais vantagens desvantagens equipe time",
+    "avaliar-proposta-valor": "avaliar clareza promessa diferenciação benefício valor público problema convincente proposta necessidade cliente",
+}
+
+
+@lru_cache(maxsize=8)
+def retrieval_index(available=None):
     postings = defaultdict(list)
     sizes = {}
-    for slug, phrases in VOCABULARY.items():
+    vocabulary = VOCABULARY if available is None else {
+        slug: VOCABULARY.get(slug, DIAGNOSTIC_TERMS.get(slug))
+        for slug in sorted(available) if slug in VOCABULARY or slug in DIAGNOSTIC_TERMS
+    }
+    for slug, phrases in vocabulary.items():
         heading = retrieval_features(slug)
         evidence = retrieval_features(phrases)
         terms = heading | evidence
@@ -2097,7 +2382,7 @@ def eligible_suggestion(slug):
 
 def rank_results(text, options):
     """Classe de recuperação lexical. Abstenha-se sem indícios suficientes."""
-    postings, sizes, avg = retrieval_index()
+    postings, sizes, avg = retrieval_index(frozenset(options))
     tokens = retrieval_features(text)
     actions = operation_family(text)
     hits, scores, pairs = Counter(), Counter(), Counter()
@@ -2148,13 +2433,13 @@ def operation_family(text):
     """Associe o primeiro verbo operacional a famílias de entregas compatíveis."""
     for word in text.split()[:6]:
         for pattern, family in (
-            (r"compar|analis|interpre|investig|diagnosti|descubr|avali|examin|apont",
+            (r"compar|analis|interpre|investig|diagnosti|descubr|avali|examin|apont|cotej|confront|identifi|descobri|entend",
              {"analisar", "diagnosticar", "comparar", "identificar", "avaliar", "investigar"}),
             (r"atualiz|modifi|altere|ajust|corrij|corrig|reescrev|substitu|reorgani",
              {"atualizar", "corrigir", "revisar", "refatorar", "otimizar"}),
             (r"calcul|apur|somar|mensur|quantifi|estim", {"calcular", "apurar", "mensurar", "estimar"}),
             (r"concil|reconcil|cruz", {"conciliar", "reconciliar", "cruzar"}),
-            (r"audit|confir|confer|verifi|valid|test", {"auditar", "verificar", "validar", "testar", "checar"}),
+            (r"audit|confir|confer|verifi|valid|test|chequ|chec|inspecion|fiscaliz", {"auditar", "verificar", "validar", "testar", "checar"}),
             (r"cri[ea]|escrev|redij|elabor|mont|produz|prepar", {"criar", "escrever", "elaborar", "preparar"}),
             (r"planej|estrutur|desenh", {"planejar", "desenhar", "criar"}),
             (r"configur|conect|integr|instal", {"configurar", "conectar", "integrar", "instalar"}),
@@ -2408,16 +2693,19 @@ def interface_change(phrase: str) -> bool:
                        r"aument\w*|reduz\w*|alinhe|alinhar|reposicion\w*|arrum\w*|consert\w*|"
                        r"renome\w*|substitu\w*|centraliz\w*|redimension\w*)\b", positive)
     component = re.search(r"\b(?:botoes|botao|formulario|inputs?|campo|menu|cabecalho|rodape|modal|"
-                          r"barra lateral|abas?|tela|interface|componente|layout|front ?end|css|tsx|jsx|vue)\b", phrase)
+                          r"barra lateral|abas?|tela|interface|componente|layout|front ?end|css|tsx|jsx|vue)\b", positive)
     visual = re.search(r"\b(?:espacamento|margens?|margem|padding|gap|alinhamento|altura|largura|tamanho|"
                        r"icone|rotulo|label|texto|cor|cores|fonte|placeholder|quebra de linha|cortad[oa]|sobreposicao|"
-                       r"transbord\w*|desalinhad[oa]|responsiv\w*|mobile|celular|\d+ ?px|css|tsx|jsx|vue)\b", phrase)
+                       r"transbord\w*|desalinhad[oa]|responsiv\w*|mobile|celular|\d+ ?px|css|tsx|jsx|vue)\b", positive)
     return bool(change and component and visual and not re.search(
         r"\b(?:roteiro|video|anuncio|campanha|figma|mockup|prototipo|brief|copy|auditoria|revise|code review)\b", phrase))
 
 
 def workflow_request(phrase: str, query: str) -> bool:
     """Planejamento do trabalho e retomadas de cards, inclusive por identificador."""
+    if re.search(r"\b(?:pos deploy|depois da publicacao|acabamos de publicar)\b", phrase) and re.search(
+            r"\b(?:testes?|testar|verifique|valide|confira)\b", phrase):
+        return False
     if (re.search(r"\b(?:subjornadas?|jornadas? (?:de trabalho|do projeto|do brain)|jornadas? e subjornadas?)\b", phrase)
             or (re.search(r"\bjornadas?\b", phrase) and re.search(r"\b(?:tarefas?|tasks?|cards?|fila)\b", phrase))):
         return True
@@ -3130,6 +3418,9 @@ class Catalog:
             matches = ["conectar-whatsapp-cloud-api"]
         elif "refatorar-decisoes-antigas" in self.options and reformat_decisions(phrase):
             matches = ["refatorar-decisoes-antigas"]
+        elif ("sintetizar-conhecimento-empresa" in self.options and re.search(r"\bbrain\b", phrase)
+              and re.search(r"\b(?:sintetize|consolide) (?:as |os )?(?:atas|documentos|relatorios|fontes)\b", phrase)):
+            matches = ["sintetizar-conhecimento-empresa"]
         elif (special := brain_action(phrase)) and special in self.options:
             matches = [special]
         elif self.profile and self.profile in self.options:
@@ -3152,6 +3443,12 @@ class Catalog:
               and re.search(r"\b(?:audite|auditoria|avalie|avaliar|revise)\b", phrase)
               and re.search(r"\b(?:pront[ao]s?|prontidao) (?:pra|para|em) (?:a )?producao\b", phrase)):
             matches = ["avaliar-prontidao-aplicacao"]
+        elif (not simulation and not blocked and (effect := requested_effect(query, self.options))):
+            matches = [effect]
+        elif ("resumir-tarefas" in self.options and re.search(r"\b(?:resuma|sintetize|faca um resumo)\b", phrase)
+              and re.search(r"\b(?:tarefas?|fila|cartoes|backlog)\b", phrase)
+              and not re.search(r"\b(?:retome|continue|abra|execute|registre|mova)\b", phrase)):
+            matches = ["resumir-tarefas"]
         elif "coordenar-trabalho" in self.options and workflow_request(phrase, query):
             matches = ["coordenar-trabalho"]
         elif "desenvolver-frontend" in self.options and interface_change(phrase):
@@ -3202,8 +3499,16 @@ class Catalog:
             matches = [self.titles[phrase]]
         elif remote_service(phrase) and "criar-mcp-remoto" in self.options:
             matches = ["criar-mcp-remoto"]
+        elif ("deploy-github" in self.options and not {"push", "publicar", "commit"}.intersection(blocked)
+              and re.search(r"\b(?:faca|execute|realize) (?:o )?deploy (?:via|pelo|no) github\b", phrase)
+              and re.search(r"\b(?:branch|commit|tag|release|repositorio)\b", phrase)):
+            matches = ["deploy-github"]
         elif (scoped := scoped_result(phrase)) and scoped in self.options:
             matches = [scoped]
+        elif (specific := specific_deliveries(phrase, self.options)):
+            matches = specific
+        elif (domain := subject_matches(phrase, self.options)):
+            matches = [domain]
         elif (artifact := artifact_result(phrase)) and artifact in self.options:
             matches = [artifact]
         elif (direct := explicit_method(head, self.options)):
