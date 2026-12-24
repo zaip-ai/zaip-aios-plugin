@@ -1,6 +1,6 @@
 {
   "name": "zaip-aios-plugin",
-  "version": "5.9.6",
+  "version": "6.0.0",
   "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 517 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
   "author": {
     "name": "Zaip Tecnologia Estratégica LTDA",
@@ -18,7 +18,7 @@
   "skills": "./skills/",
   "mcpServers": "./mcp.json",
   "interface": {
-    "displayName": "ZAIP-AIOS v5.9",
+    "displayName": "ZAIP-AIOS v6.0",
     "shortDescription": "Review project blockers",
     "longDescription": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 517 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
     "developerName": "Zaip Tecnologia Estratégica LTDA",

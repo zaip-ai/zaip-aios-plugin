@@ -37,12 +37,13 @@ DELIVERY_LABELS = {
     "investigar-no-brain": "Investigar o histórico e a origem de informações no Brain com evidências",
     "revisar-decisao-brain": "Revisar uma decisão registrada no Brain e propor alteração",
     "analisar-funil": "Comparar conversão e perdas entre as etapas do funil completo",
-    "analisar-abandono": "Diagnosticar onde e por que pessoas interrompem uma jornada",
+    "analisar-abandono": "Medir abandono e identificar desistências por etapa da jornada",
     "consultar-vigencia": "Consultar datas e validade de contrato, plano ou assinatura existente",
     "conciliar-estornos": "Conferir estornos e devoluções já registrados contra o extrato",
     "analisar-retencao-receita": "Medir receita recorrente retida na base inicial, expansão e cancelamentos",
 }
 DELIVERY_ALIASES = {
+    "analisar-abandono": ("Diagnosticar onde e por que pessoas interrompem uma jornada",),
     "checar-pixel-meta": ("Checar Pixel do Facebook e Conversions API",
                           "Auditar Pixel Meta, valores e eventos duplicados"),
     "medir-conversoes-meta": ("Conferir Pixel e Conversions API",
@@ -724,7 +725,8 @@ def suggestions(request, vetoes=(), *, inline=False):
                 score, slug, hits, _ = supplement[0]
                 runner = supplement[1][0] if len(supplement) > 1 else 0
                 aligned = (answer["titulos"] and labels[slug] == answer["titulos"][0])
-                if aligned and hits >= 2 and score >= 15 and score >= 1.65 * runner:
+                specific = (hasattr(buscar, "_facet") and slug == buscar._facet(phrase, labels))
+                if aligned and (specific or (hits >= 2 and score >= 15 and score >= 1.65 * runner)):
                     ranking = [*supplement[:4], *ranking[:3]]
                 else:
                     ranking = [*supplement[:5], *ranking[:4], *supplement[5:20], *ranking[4:]]

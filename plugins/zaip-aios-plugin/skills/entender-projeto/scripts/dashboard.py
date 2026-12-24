@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=5.9.6-cdcf6d0531ffdd47">
-<a href=".agents/dashboard/index.html?v=5.9.6-cdcf6d0531ffdd47">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.0.0-cdcf6d0531ffdd47">
+<a href=".agents/dashboard/index.html?v=6.0.0-cdcf6d0531ffdd47">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"

@@ -1,12 +1,18 @@
-# ZAIP-AIOS v5.9
+# ZAIP-AIOS v6.0
 
 O **ZAIP-AIOS** é um sistema operacional de agentes de IA para planejar e executar ações em todas as áreas da empresa pelo Codex. A equipe reúne **42 agentes em 5 setores e 20 squads**. Entre eles estão **6 diretores** — o CEO e os líderes de Growth, Produto, Operações, Finanças e Tecnologia.
 
-## Próxima versão
+## Novidades da v6.0
+
+A busca local combina o que você quer fazer com o assunto e a entrega. Ela diferencia, por exemplo, uma análise de abandono por etapa de uma análise geral de conversão. Quando os sinais concordam, a lista inicial pode ser mais curta. O chat mantém os limites do pedido ao revisar a sugestão. Os embeddings continuam opcionais e desativados por padrão.
+
+Na atualização de um projeto com uma cópia anterior do pacote em `.agents`, o instalador confere o inventário e os arquivos locais. Se encontrar uma personalização que não reconhece, indica o conflito antes de substituir a cópia. Projetos sem essa cópia continuam usando apenas os componentes necessários.
+
+### Jornadas no Brain
 
 Nas **Jornadas** do Brain local, “Regra” e “Atualização” deixam de aparecer como eventos, marcos ou opções de reprodução. O gerador deixa de criar esses eventos e a demonstração mantém os critérios nas tarefas. Índices antigos continuam válidos. O Brain ignora esses dois tipos ao contar e reproduzir eventos, preservando os arquivos originais, o histórico, os bloqueios e as datas de atualização.
 
-## Novidades da v5.9
+## Recursos da série anterior
 
 A [versão 5.9.0 para Codex](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.0) mantém os mesmos arquivos assinados da homologação. A indicação de candidata no guia interno corresponde à data de preparação do ZIP.
 
@@ -54,15 +60,15 @@ A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive
 
 ### Instalação e busca
 
-Para conferir a versão 5.9.0, escolha o pacote conforme o destino em `dist/5.9.0/`. A tabela mostra os endereços declarados pelos manifestos. Confira a conexão antes de distribuir.
+Para conferir a versão 6.0.0, escolha o pacote conforme o destino em `dist/6.0.0/`. A tabela mostra os endereços declarados pelos manifestos. Confira a conexão antes de distribuir.
 
 | Destino | Arquivo | Identificador e chave MCP | Endereço do suporte |
 | --- | --- | --- | --- |
-| Portal, edição versionada | `ZAIP-AIOS v5.9.zip` | `zaip-aios-v5-9` | `https://plugin.zaip.com.br/mcp-zaip-aios-v5-9` |
-| Portal, cadastro inicial ZAIP-AIOS (3.5.1) | `ZAIP-AIOS v5.9 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
-| Codex CLI, marketplace local | `ZAIP-AIOS v5.9 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
+| Portal, edição versionada | `ZAIP-AIOS v6.0.zip` | `zaip-aios-v6-0` | `https://plugin.zaip.com.br/mcp-zaip-aios-v6-0` |
+| Portal, cadastro inicial ZAIP-AIOS (3.5.1) | `ZAIP-AIOS v6.0 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
+| Codex CLI, marketplace local | `ZAIP-AIOS v6.0 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
 
-Preserve cada cadastro e sua rota. A versão do novo cadastro muda o nome e o caminho no domínio compartilhado. Consulte o [roteiro de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md). Novos projetos permitem escolher Fast pelo chat do Codex. A instalação preserva a velocidade atual.
+Preserve cada cadastro e sua rota. A versão do novo cadastro muda o nome e o caminho no domínio compartilhado. Consulte o [roteiro de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). Novos projetos permitem escolher Fast pelo chat do Codex. A instalação preserva a velocidade atual.
 
 A busca local separa o assunto dos limites de execução. Se a primeira opção não for pertinente, confira as alternativas e refine o pedido. Em tarefas com várias áreas, a equipe confere as evidências de cada responsável e preserva os critérios de aceite na recomendação final.
 
@@ -76,7 +82,7 @@ O setup instala uma busca local pelos **517 guias**. Mesmo se o Codex omitir par
 
 **Contexto e decisões.** No projeto atualizado, execute `python -B .agents/tools/zaip.py otimizar contexto --area product` ou troque `contexto` por `decisoes`. O relatório aponta repetições e diferenças com referências às fontes. Confira exceções e vigência antes de consolidar. Use `--sintese` para uma prévia e `--orcamento 1500` para limitar a saída em bytes. Só use `--atualizar` com autorização para guardar o índice privado. O [ensaio com 600 arquivos](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/auditoria-contexto-552.md) explica as medições.
 
-**Nomes dos subagentes sem hooks.** A rota e a calibração fornecem o perfil e o título completo, por exemplo, **Rafa Diretor de Tecnologia Zaip Agent**. A atualização retira a proteção de títulos da v5.5.1 e preserva configurações de terceiros. Confira a [identidade da chamada](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#identidade-e-teste-de-delegação) em uma conversa nova.
+**Nomes dos subagentes sem hooks.** A rota e a calibração fornecem o perfil e o título completo, por exemplo, **Rafa Diretor de Tecnologia Zaip Agent**. A atualização retira a proteção de títulos da v5.5.1 e preserva configurações de terceiros. Confira a [identidade da chamada](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md#identidade-e-teste-de-delegação) em uma conversa nova.
 
 Na raiz do projeto atualizado, teste a busca com `python -B .agents/tools/zaip.py buscar --ler "Separe receita própria e GMV dos clientes"`. O guia esperado é `validar-consumo-cobranca`. O resultado não autoriza cobrar ou publicar. Para conferir o ambiente, execute `python -B .agents/tools/zaip.py python` e `python -B .agents/tools/zaip.py confianca`. Confira a origem da pasta antes de decidir se confia nela. Abra uma conversa nova após atualizar e confirme os perfis reais pelas chamadas e pelos retornos.
 
@@ -98,15 +104,15 @@ Com **517 habilidades (skills)**, a equipe pode criar campanhas de marketing, ac
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
-[Baixar o plugin](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) · [Primeiros passos](#comece-pelo-projeto-aberto-no-codex) · [Retomar e conferir uma entrega](#fila-evidência-e-retomada) · [Orquestração](#modos-de-orquestração) · [Perfis](#qual-perfil-usar) · [Guias do projeto](./guide/README.md) · [Catálogo de skills](manual/CATALOGO.md) · [Kanban](#acompanhar-o-trabalho) · [Painel administrativo](#painel-administrativo-e-governança) · [Plugins da equipe](#preparar-os-plugins-da-equipe)
+[Baixar o plugin](https://github.com/zaip-ai/zaip-aios-plugin/releases/latest) · [Primeiros passos](#comece-pelo-projeto-aberto-no-codex) · [Retomar e conferir uma entrega](#fila-evidência-e-retomada) · [Orquestração](#modos-de-orquestração) · [Perfis](#qual-perfil-usar) · [Guias do projeto](./guide/README.md) · [Catálogo de skills](manual/CATALOGO.md) · [Kanban](#acompanhar-o-trabalho) · [Painel administrativo](#painel-administrativo-e-governança) · [Plugins da equipe](#preparar-os-plugins-da-equipe)
 
 ## Comece pelo projeto aberto no Codex
 
-Para testar a versão 5.9.0 no Codex CLI, use `dist/5.9.0/ZAIP-AIOS v5.9 - Codex CLI.zip` em um perfil isolado. Para usar uma versão publicada, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin-creator/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, confira a versão e escolha o arquivo com o sufixo **Codex.CLI.zip**. Os arquivos **Source code** contêm o código do repositório.
+Para testar a versão 6.0.0 no Codex CLI, use `dist/6.0.0/ZAIP-AIOS v6.0 - Codex CLI.zip` em um perfil isolado. Para usar uma versão publicada, abra a [release mais recente](https://github.com/zaip-ai/zaip-aios-plugin/releases/latest) com uma conta que tenha acesso ao repositório. Em **Assets**, confira a versão e escolha o arquivo com o sufixo **-codex.zip**. Os arquivos **Source code** contêm o código do repositório.
 
 Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar decisões e retomar o trabalho em outras conversas, abra a pasta do projeto no Codex e siga os passos abaixo.
 
-**Na v5.9**, comece pela prévia em leitura. A atualização preserva instruções personalizadas. Para começar do zero, confirme os itens que sairão de uso. O instalador arquiva `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `ZAIP-AIOS Brain.html`, `.local/dashboard/` e `.local/zaip-aios/` em `.local/zaip-aios-backups/ID/anterior/` antes de recriá-los. A troca abrange também perfis e regras de terceiros dessas pastas. Preserve o backup privado. Só aplique com Python 3.11 ou superior e permissão de escrita.
+**Na v6.0**, comece pela prévia em leitura. A atualização preserva instruções personalizadas. Para começar do zero, confirme os itens que sairão de uso. O instalador arquiva `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `ZAIP-AIOS Brain.html`, `.local/dashboard/` e `.local/zaip-aios/` em `.local/zaip-aios-backups/ID/anterior/` antes de recriá-los. A troca abrange também perfis e regras de terceiros dessas pastas. Preserve o backup privado. Só aplique com Python 3.11 ou superior e permissão de escrita.
 
 1. Peça **“Instale o ZAIP-AIOS neste projeto”**. A aplicação já confere a configuração, as instruções e ferramentas, o contexto e a memória, os 42 perfis e o painel. Cada grupo vale 20 pontos. O painel mostra **100/100** quando a instalação local está íntegra. A nota independe de plugins, rotinas e conversas de teste.
 
@@ -116,9 +122,9 @@ Com o plugin habilitado, você já pode usar os métodos no chat. Para guardar d
 
 **Pode personalizar os arquivos do projeto.** Edite os `README.md` e guarde decisões e fontes em `.agents/context/` e `.agents/memories/`. A atualização preserva esses textos. O check-up verifica as pastas e a integridade dos arquivos técnicos. Personalizar o conteúdo mantém a nota da instalação.
 
-**Já usa o ZAIP-AIOS?** Para ensaiar a atualização da 5.8.4, preserve uma cópia privada do projeto e das configurações do cliente. Carregue a versão 5.9.0 em ambiente isolado, abra a cópia e peça **“Atualize o ZAIP-AIOS neste projeto e confira a instalação.”** O instalador verifica os arquivos gerenciados e aponta conflitos. As preferências de orquestração, perfil, velocidade, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
+**Já usa o ZAIP-AIOS?** Para ensaiar a atualização da 5.9.6, preserve uma cópia privada do projeto e das configurações do cliente. Carregue a versão 6.0.0 em ambiente isolado, abra a cópia e peça **“Atualize o ZAIP-AIOS neste projeto e confira a instalação.”** O instalador verifica os arquivos gerenciados e aponta conflitos. As preferências de orquestração, perfil, velocidade, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
 
-[Guia de instalação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#check-up-de-instalação) · [Configuração do projeto](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md#velocidade-e-orquestração) · [Política de privacidade do ZAIP-AIOS](https://zaip.com.br/zaip-aios/privacidade/)
+[Guia de instalação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md#check-up-de-instalação) · [Configuração do projeto](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md#velocidade-e-orquestração) · [Política de privacidade do ZAIP-AIOS](https://zaip.com.br/zaip-aios/privacidade/)
 
 Sem uma pasta acessível, inclusive em chats no Dot, você pode continuar a conversa com os recursos disponíveis. A memória deste projeto exige uma pasta preparada e acesso de escrita. Para saber o que está disponível, peça **“Confira se posso guardar decisões neste projeto”**.
 
@@ -173,7 +179,7 @@ O check-up confere os 42 perfis, as identidades duplicadas e a correspondência 
 
 ## Qual perfil usar
 
-**Orquestração, perfil e velocidade são independentes.** Na v5.9, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `allow-fast-mode-via-chat` permite escolher Fast.
+**Orquestração, perfil e velocidade são independentes.** Na v6.0, `Executive` distribui o trabalho, `Balanced` ajusta o esforço e `allow-fast-mode-via-chat` permite escolher Fast.
 
 **Na dúvida, comece com o Balanced.** Ele já vem ativo na primeira instalação. O perfil define como o ZAIP-AIOS escolhe o modelo e o esforço de raciocínio dos agentes que recebem tarefas. Os mesmos 42 especialistas e suas skills continuam disponíveis nos três perfis.
 
@@ -663,7 +669,7 @@ O botão abaixo do logo da Zaip recolhe ou expande o menu lateral. Com o menu re
 - **Busca global** (Ctrl+K) consulta o período atual. Digite `#T-2281` para buscar um ID exato, respeitando maiúsculas e minúsculas. Consultas por trecho podem ler muitas páginas. Reduza o período para acelerar.
 - **Desempenho** agrupa tarefas, tentativas, evidências, entregas e ações por agente, squad ou área. O tempo médio inclui somente tentativas com início e fim. O traço indica ausência de dados. Os cartões de tarefas, entregas e conversas comparam intervalos consecutivos de mesma duração quando há duas datas.
 - **Pendências** reúne bloqueios, falhas, verificações e recibos pendentes. Abra as seções para consultar atrasos, conclusões sem prova ou entregas sem tarefa. O **Mapa de vínculos** mostra a sequência de movimentações, tentativas e memórias da tarefa.
-- **Configurar projeto** mostra a revisão e permite verificar as páginas locais ou localizar resumos repetidos e arquivos antigos. A revisão de conteúdo é consultiva. O setup da v5.9 preserva as páginas antigas. Veja [método e limites do ensaio de escala](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/ensaio-v5.1.0.md).
+- **Configurar projeto** mostra a revisão e permite verificar as páginas locais ou localizar resumos repetidos e arquivos antigos. A revisão de conteúdo é consultiva. O setup da v6.0 preserva as páginas antigas. Veja [método e limites do ensaio de escala](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/ensaio-v5.1.0.md).
 
 Com a aba visível, o navegador procura mudanças a cada 10 segundos. A fila, os registros de memória e os comandos de operação atualizam os arquivos locais. Após editar documentos à mão, peça “Atualize o painel” ou execute `python -B .agents/tools/dashboard.py` na raiz para reler o quadro e as memórias. A leitura de saldo e pausas tem horário próprio.
 
@@ -823,16 +829,16 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 ## Preparar o ZIP de envio
 
-No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v5.md). O comando `preparar-v590` monta os três pacotes locais em `dist/5.9.0/`. Preserve a distribuição anterior. Se alterar o frontend, recompile-o antes de montar os ZIPs, conforme o [roteiro de homologação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/homologacao-v5.9.md).
+No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v600` monta os três pacotes locais em `dist/6.0.0/`. Preserve a distribuição anterior. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r tests/requirements54.txt
 .\.venv\Scripts\python.exe tools/pacote.py inventario
-.\.venv\Scripts\python.exe tools/pacote.py preparar-v590
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.0/ZAIP-AIOS v5.9.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.0/ZAIP-AIOS v5.9 - cadastro original.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/5.9.0/ZAIP-AIOS v5.9 - Codex CLI.zip" --codex --offline
+.\.venv\Scripts\python.exe tools/pacote.py preparar-v600
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.0.0/ZAIP-AIOS v6.0.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.0.0/ZAIP-AIOS v6.0 - cadastro original.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.0.0/ZAIP-AIOS v6.0 - Codex CLI.zip" --codex --offline
 .\.venv\Scripts\python.exe -B -m unittest tests.test_upgrade590 tests.test_cli_orquestracao59 tests.test_atribuicoes590
 ```
 

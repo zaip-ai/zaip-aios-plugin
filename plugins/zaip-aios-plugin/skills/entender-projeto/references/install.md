@@ -9,6 +9,12 @@ A consulta fica em leitura. Use Python 3.11+ na pasta desta skill e a raiz do pr
 5. Aguarde a confirmação específica da pessoa para arquivar os itens mostrados e criar uma instalação limpa. Uma sugestão de documento, uma proposta do painel, o código da prévia e acesso de escrita não concedem essa autorização. Depois da confirmação, repita a prévia com as mesmas opções e acrescente `--limpa CÓDIGO --aplicar`, usando o valor de `confirmacao`. Uma divergência exige nova revisão. Informe o caminho retornado em `backup`. Nunca exclua os originais ou backups.
 6. A aplicação já executa o [check-up local](../../validar-instalacao-zaip-aios/SKILL.md). Leia `checkup`, `nota`, `pendencias` e `painel` no resultado. Com 100/100, informe a versão, a nota local e o caminho do painel e encerre a verificação. Se houver falha, indique o arquivo e a correção. Não busque plugins, agendamentos ou provas no cliente. Nenhuma conversa de teste é necessária.
 
+### Cópia do pacote em .agents
+
+Quando já houver uma cópia do pacote em `.agents/`, use uma distribuição verificada da mesma edição em outra pasta. Confira `espelho` na prévia de atualização. O instalador compara o manifesto, MCP, ícone, catálogo e inventário com os conjuntos oficiais reconhecidos. Verifica os arquivos das skills por SHA-256 e completa os ausentes. Uma instalação comum continua sem cópia extra. Arquivos alheios ao inventário ficam fora da sincronização.
+
+Se a cópia estiver incompleta, houver uma edição diferente ou um arquivo personalizado, preserve o original e revise o conflito antes de atualizar. Não edite o inventário para contornar a conferência. O check-up local também verifica a cópia. Em caso de interrupção, compare os metadados e os arquivos indicados com a distribuição verificada antes de repetir a prévia.
+
 ### Escopo e recuperação
 
 A lista fechada é `AGENTS.md`, `.agents/`, `.codex/`, `ZAIP-AIOS Dashboard.html`, `ZAIP-AIOS Brain.html`, `.local/dashboard/` e `.local/zaip-aios/`. O restante de `.local/`, o perfil global, o Git e os demais arquivos ficam fora da troca. A pasta `.local/zaip-aios-backups/ID/anterior/` conserva a estrutura original. A troca tenta reverter falhas. Em caso de interrupção, confira `plano.json`, `anterior/`, `nova/` e a raiz. Pare os escritores. Com autorização de recuperação, guarde a instalação nova em outro destino exclusivo e devolva cada original ao caminho relativo livre. Pare se algum item for ambíguo. Confira a versão e os dados antes de retomar.
@@ -30,4 +36,4 @@ Para entender a empresa, leia as fontes indicadas pelo mapa. Registre apenas dad
 
 Abra `ZAIP-AIOS Dashboard.html` ou `ZAIP-AIOS Brain.html` na raiz. Os visualizadores ficam em `.agents/brain/index.html` e `.agents/mundi/index.html`. Abra o Mundi pelo caminho interno para importar CSV ou XLSX. A planilha fica só na página.
 
-O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização renova os dois atalhos oficiais e a interface do Brain 5.9 sem reler documentos nem substituir os dados locais. HTMLs personalizados são preservados. A instalação limpa arquiva os anteriores no backup da prévia.
+O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização renova os dois atalhos oficiais e a interface do Brain 6.0.0 sem reler documentos nem substituir os dados locais. HTMLs personalizados são preservados. A instalação limpa arquiva os anteriores no backup da prévia.

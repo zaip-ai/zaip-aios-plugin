@@ -276,7 +276,7 @@ def migrate_paths(root, layout, baseline, created):
             atomic(note, new)
 
 
-def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=None):
+def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=None, mirror=None):
     from velocidade import CONFIG, permission, plan_speed, save_settings
     root = local(root.absolute(), True).resolve(strict=True)
     if not root.is_dir() or root == Path.home() or any(root.is_relative_to(p.resolve()) for p in
@@ -681,6 +681,11 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 created.append(PANEL+"index.html")
         hashes.pop("AGENTS.md", None)
         hashes["AGENTS.md#zaip-aios"] = sha256(BLOCK.encode()).hexdigest()
+        if mirror is not None and not (pending or conflicts):
+            from instalacao import apply_mirror
+            apply_mirror(root, mirror, created)
+            hashes[".agents/assets/inventory.json"] = sha256(
+                (skills.parent / "assets/inventory.json").read_bytes()).hexdigest()
         version = previous if pending or conflicts else target_version
         record = render_record(version, target_version, hashes, squads, preferences, bool(pending or conflicts), modo)
         if raw_marker != record:

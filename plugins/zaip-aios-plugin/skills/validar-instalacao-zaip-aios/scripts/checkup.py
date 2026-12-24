@@ -20,9 +20,9 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local, paths
 from velocidade import check_speed
 from identidades import check_duplicates
-from instalacao import BRAIN_SHELLS, brain_parts, brain_shell
+from instalacao import BRAIN_SHELLS, brain_parts, brain_shell, mirror_plan
 
-VERSION = "5.9.6"
+VERSION = "6.0.0"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -104,6 +104,13 @@ def inspect(root, *, panel=False):
         check_speed(root, settings["allow_fast"])
 
     def instructions():
+        mirror, changes = mirror_plan(root)
+        components["mirror"] = mirror
+        if ".agents/assets/inventory.json" in hashes:
+            verified(".agents/assets/inventory.json")
+        if changes:
+            raise ValueError(f"Espelho do pacote desatualizado em {changes[0][0].relative_to(root)}. "
+                             f"Confira {len(changes)} alterações com --atualizar.")
         guide = read("AGENTS.md").decode("utf-8-sig").replace("\r\n", "\n")
         block = re.search(r"<!-- zaip-aios:projeto:inicio -->.*?<!-- zaip-aios:projeto:fim -->", guide, re.S)
         require(block and guide.count("<!-- zaip-aios:projeto:") == 2 and
@@ -115,6 +122,7 @@ def inspect(root, *, panel=False):
             data = verified(f".agents/tools/{name}")
             if name == "busca.json":
                 components["catalog"] = json.loads(data)["versao"]
+                require(components["catalog"] == VERSION, "Catálogo de métodos de outra versão.")
             require(data == (SETUP / "scripts" / name).read_bytes(),
                     f"Reinstale o componente de busca {name}.")
         for tool in (*TOOLS, "trilha", "journeys", "semantica"):
@@ -155,13 +163,16 @@ def inspect(root, *, panel=False):
         shell = read(dashboard.BASE + "index.html").decode("utf8")
         require(dashboard.valid_shell(shell),
                 "Restaure o painel local pelo instalador.")
+        team = shell.partition("const publicTeam=")[2]
+        require(team and json.JSONDecoder().raw_decode(team)[0].get("version") == VERSION,
+                "Atualize a versão do painel pelo instalador.")
         cache = local(root / ".local/dashboard", True)
         require(local(cache / "revision.css").is_file() and "projectView" in dashboard_pages.read_snapshot(cache),
                 "Reconstrua os dados do painel pelo instalador.")
         writable_panel = True
         components["brain"] = brain_components(read(".agents/brain/index.html"),
                                                 SETUP / "assets/frontends/brain", read)
-        require(components["brain"]["matches"],
+        require(components["brain"]["matches"] and components["brain"]["version"] == VERSION,
                 "Interface do Brain divergente. Confira .agents/brain/index.html e dist antes de atualizar.")
 
     checks = {"Configuração": config, "Instruções e ferramentas": instructions, "Contexto e memória": memory,

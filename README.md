@@ -1,8 +1,8 @@
-# ZAIP-AIOS v5.9 para Codex
+# ZAIP-AIOS v6.0 para Codex
 
 O ZAIP-AIOS reúne **517 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 5.9.6](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.6)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 6.0.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.0.0)
 
 ## Instalar no Codex
 
@@ -17,13 +17,13 @@ codex plugin marketplace add https://github.com/zaip-ai/zaip-aios-plugin --ref m
 codex plugin add zaip-aios-plugin@zaip-aios
 ```
 
-Abra uma nova conversa para carregar o ZAIP-AIOS v5.9.6.
+Abra uma nova conversa para carregar o ZAIP-AIOS v6.0.0.
 
 No Windows, se o Git exibir `Filename too long`, confira se `CODEX_HOME` aponta para uma pasta muito profunda. Prefira um caminho curto para uma instalação nova. Se já usa o Codex, preserve a pasta de configuração existente.
 
 ## Atualizar uma instalação existente
 
-A v5 usa o identificador **`zaip-aios-plugin@zaip-aios`**. A v4.5.1 permanece disponível na [release anterior](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v4.5.1). Se você usa a v4, faça uma cópia dos arquivos do projeto conforme as instruções abaixo e desative a entrada `zaip-aios-plugin-mcp` no Codex para evitar skills duplicadas.
+A v6 mantém o identificador **`zaip-aios-plugin@zaip-aios`**. A v4.5.1 permanece disponível na [release anterior](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v4.5.1). Se você usa a v4, faça uma cópia dos arquivos do projeto conforme as instruções abaixo e desative a entrada `zaip-aios-plugin-mcp` no Codex para evitar skills duplicadas.
 
 Para atualizar o marketplace já cadastrado e instalar a v5, execute os comandos abaixo.
 
@@ -100,7 +100,11 @@ Para mudar a velocidade na conversa, peça **“Ative o Fast”** ou **“Desati
 
 Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mode-via-chat` estiver como `false`, você ainda pode pedir para desligar o Fast. Para permitir a ativação pelo chat, execute `python -B .agents/tools/zaip.py project_config permitir-fast` na raiz do projeto atualizado e reabra o projeto.
 
-## Busca e contexto na v5.9.6
+## Mudanças da v6.0
+
+O chat compara a ação, o assunto e o resultado esperado. A busca reconhece melhor solicitações de revisão de arquivos, permissões e integração de contatos. A edição do portal oferece métodos de análise em lugar de algumas operações comerciais disponíveis no Codex. Para avaliar abandono por etapa, diferencie a desistência de uma análise geral do funil.
+
+Se o projeto já contém uma cópia instalada dos arquivos do plugin em `.agents`, a atualização confere os metadados e o conteúdo antes de sincronizar a cópia. Se o instalador indicar uma personalização, preserve os arquivos e revise a divergência antes de continuar. Projetos sem essa cópia não precisam de uma instalação extra.
 
 A primeira lista de sugestões usa títulos, descrições e termos relacionados e adapta o tamanho da lista ao pedido. O chat pode comparar as opções e continuar a busca sem repetir os títulos já apresentados. Se souber o identificador da skill, use a busca direta. O diretor solicitado mantém a responsabilidade pelo encaminhamento.
 
@@ -123,16 +127,16 @@ Depois de [atualizar o plugin no Codex](https://github.com/zaip-ai/zaip-aios-plu
 
 ## Qual ZIP baixar
 
-| Uso | Arquivo da v5.9.6 | Nome do pacote e chave MCP |
+| Uso | Arquivo da v6.0.0 | Nome do pacote e chave MCP |
 | --- | --- | --- |
-| Instalar no Codex | [`zaip-aios-5.9.6-codex.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.6/zaip-aios-5.9.6-codex.zip) | `zaip-aios-plugin` |
-| Atualizar a ficha inicial ZAIP-AIOS da OpenAI, publicada como 3.5.1 | [`zaip-aios-plugin-mcp-5.9.6.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v5.9.6/zaip-aios-plugin-mcp-5.9.6.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [`zaip-aios-6.0.0-codex.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.0.0/zaip-aios-6.0.0-codex.zip) | `zaip-aios-plugin` |
+| Atualizar a ficha inicial ZAIP-AIOS da OpenAI, publicada como 3.5.1 | [`zaip-aios-plugin-mcp-6.0.0.zip`](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.0.0/zaip-aios-plugin-mcp-6.0.0.zip) | `zaip-aios-plugin-mcp` |
 
 A edição da ficha inicial preserva o nome público **ZAIP-AIOS**, o endereço `https://plugin.zaip.com.br/mcp-codex` e a conexão sem autenticação. Antes de reenviar o rascunho, confira **Package name**, **MCP key** e **MCP URL** na ficha. O envio para revisão na OpenAI é uma etapa separada.
 
 ## Conferir os pacotes
 
-Os dois ZIPs e suas assinaturas estão na [release 5.9.6](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v5.9.6). O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
+Os dois ZIPs e suas assinaturas estão na [release 6.0.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.0.0). O [diretório instalado pelo Codex](plugins/zaip-aios-plugin/) contém o ZIP extraído e um [manifesto adicional](plugins/zaip-aios-plugin/.codex-plugin/plugin.json). Use o link público desta página para baixar a edição CLI, inclusive se o guia interno citar o repositório de origem. Os arquivos **Source code** contêm o repositório completo.
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
@@ -150,8 +154,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-5.9.6-codex.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.0.0-codex.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-5.9.6.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.0.0.zip"
 ```

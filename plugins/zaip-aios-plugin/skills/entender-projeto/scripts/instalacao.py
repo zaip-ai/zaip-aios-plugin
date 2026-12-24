@@ -22,6 +22,8 @@ PRIVATE_RULES = b"*\n"
 
 # Interfaces oficiais anteriores da série 5.9, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "89fe35a850a6043f4cd291e70428b4ea47d676494c4cef180f4ce30cfd0b39c4",  # 5.9.6 e RC3
+    "73f13ac71c315bf836f1d629a17d0c5cbc14038ae674c3bc5d813a668d458a62",  # 5.9.5
     "72b0c2796fb51d83e6d81bde60787c46ad89ab1a766cf60083304f86eb26f5ea",  # 5.9.4
     "39e0a9451e6de6d5ed940dc56e22c0d810be820739608b3453e6071670b83c0b",  # 5.9.3
     "e3e2d6f6152a73503531673f5364491ff096cf4944eb01dafdd9eb705358ec3e",  # 5.9.2
@@ -171,6 +173,126 @@ def retirar_controle_551(root, baseline, created, preserved):
             return "Script da 5.5.1 personalizado ou referenciado. Confira as regras locais preservadas."
         tool.unlink()
         created.append(script)
+
+
+# As edições 5.9 inventariam apenas skills. Fixe o conjunto de metadados
+# públicos na ordem abaixo para que um inventário editado no projeto não
+# possa autorizar a substituição de conteúdo personalizado.
+MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
+               "assets/skills.json", "assets/inventory.json")
+MIRROR_BASES = {
+    "9d52fd90e7597d0c5d827fc2d2ea88e215c5d45822bb77c40a6b7a4bd5223451",  # 5.9.0 cadastro
+    "5b01f5780e347afa50d45a5a1fe6dd05ceb4ddd75f33aded08ba9725be20c8d5",  # 5.9.0 CLI
+    "5a071e028d1a171549c1516a59a5c4b81a43cd04c9930775f10b76b29857b6c4",  # 5.9.0 portal
+    "c629810ca69ca6b0a43452a4a356eac781bd82108922160ce343601e3a1bc935",  # 5.9.1 cadastro
+    "9090b2a2f094d5b911cd5fa25940c1985e36a422f3d51d3d342bb0db7457a6a8",  # 5.9.1 CLI
+    "c0176154e829adc9983b15a4ec6cfba8537a2f22fa5b4fd126409316e80a124d",  # 5.9.1 portal
+    "b478c38c031aa56c59c1677b8be3ec8a2c4ec64d6e77247392740a1119ae8928",  # 5.9.2 cadastro
+    "eedb9f4dd9436416caf8d780b670f7458c92f7784618bbe9977b8a0f89e5870e",  # 5.9.2 CLI
+    "775824e42670ee428f07beecd6a77e652e3616bd0b953a1a432afdb52f4a2c4b",  # 5.9.2 portal
+    "4b13336f661d380db7ecfea2a291ce3debaa58ce218232312f3b7a5f99a26502",  # 5.9.3 cadastro
+    "736afd6104a27c2b0bd05b6e7ef1c64668ff5c4c4968e3c559021c0cc04c9003",  # 5.9.3 CLI
+    "1c70791330405fb0c11e6fdf75a889aade8993cb0a20b83f9f743dd61ea36022",  # 5.9.3 portal
+    "77b39987d6d8de33adcecce294a1db1397a0e5bc3d116d02d4f3c97e467cf43a",  # 5.9.4 cadastro
+    "be739b8f1576b965a67318b96fa43865c71b0262c1f32adb049f2d5bde1f3dc7",  # 5.9.4 CLI
+    "f171b0edb11af744f96f7ca175a691854aca8ba3403c23305ef1e16dc5d13a1a",  # 5.9.4 portal
+    "faf571ceb77fe2b6bb270234acb75122466662bbc0c7236807afc1ebb04e764a",  # 5.9.5 cadastro
+    "8cf5d1b3415643ea97c329980bef283d4bfa642d14b62bdff9d48fc67a1447cf",  # 5.9.5 CLI
+    "0c93e2a1227bcf7f2ca0847185a7c851d70569795b3ec507a5c33abf1354c662",  # 5.9.5 portal
+    "1abfa898eea588c1b0ea19df3d6874a09b527c084b4e1a10f8bef833a5529a84",  # 5.9.6 cadastro
+    "2f805845056b5aea6d383d2321df19b649a06999763e0df9a0c3f7daca30ece9",  # 5.9.6 CLI
+    "fc868a8ac4ee83679fede534c935dd4fb7cc162e39fdaffc5402ed4980b9429f",  # 5.9.6 portal
+    "2a21b19a5a954be81273c4958010b5fc447783afc7518d885aeec4f50bf0706b",  # 5.9.6-RC3 cadastro
+    "13985fb80f4cb785ebd4f72a9b820934a052c0a2ea28a2c3b800be161b80bcfd",  # 5.9.6-RC3 CLI
+    "a58a150f04e59cdf7eb608b69242f2046b5b9a5debc789841f28ef01949644c0",  # 5.9.6-RC3 portal
+}
+
+
+def mirror_index(directory):
+    from project_config import sem_duplicatas
+
+    def load(name):
+        return local(directory / name).read_bytes()
+
+    meta = {name: load(name) for name in MIRROR_META}
+    identity = sha256(b"".join(sha256(data).digest() for data in meta.values())).hexdigest()
+    manifest = json.loads(meta["plugin.json"], object_pairs_hook=sem_duplicatas)
+    index = json.loads(meta["assets/inventory.json"], object_pairs_hook=sem_duplicatas)
+    if not isinstance(manifest, dict) or not isinstance(index, dict) or not index:
+        raise ValueError("Confira o manifesto e o inventário do espelho ZAIP-AIOS.")
+    seen = set()
+    for name, digest in index.items():
+        if (not re.fullmatch(r"skills/(?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+", name)
+                or any(part in {".", ".."} or part.endswith(".") for part in name.split("/"))
+                or name.casefold() in seen or not isinstance(digest, str)
+                or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ValueError("Entrada inválida em assets/inventory.json.")
+        seen.add(name.casefold())
+    return manifest, identity, index, meta
+
+
+def mirror_plan(root):
+    """Compare apenas os destinos oficiais. Nunca interprete scripts do projeto."""
+    agents = root / ".agents"
+    markers = ("plugin.json", "assets/inventory.json", "assets/skills.json")
+    if not any(local(agents / name).exists() for name in markers):
+        return {"estado": "ausente"}, []
+    source = Path(__file__).resolve().parents[3]
+    new, identity, index, meta = mirror_index(source)
+    try:
+        old, previous, baseline, originals = mirror_index(agents)
+    except (OSError, ValueError, RecursionError) as exc:
+        raise ValueError(f"Espelho incompleto em .agents. Confira os metadados do pacote. {exc}") from exc
+    if previous not in MIRROR_BASES and previous != identity:
+        raise ValueError("Metadados de .agents personalizados ou desconhecidos. Confira plugin.json, mcp.json e assets.")
+    before, after = old.get("name"), new.get("name")
+    if before != after and not (before == "zaip-aios-v5-9" and after == "zaip-aios-v6-0"):
+        raise ValueError("Edições diferentes em .agents/plugin.json e no instalador. Use o mesmo canal.")
+    if baseline.keys() - index.keys():
+        raise ValueError("O espelho anterior inclui arquivos retirados. Preserve-os e revise o inventário.")
+    changes = []
+    for name, digest in index.items():
+        target = local(agents / name)
+        current = target.read_bytes() if target.exists() else None
+        actual = sha256(current).hexdigest() if current is not None else None
+        if actual == digest:
+            continue
+        if current is not None and actual != baseline.get(name):
+            raise ValueError(f"Arquivo personalizado no espelho. Preserve e revise .agents/{name}.")
+        fresh = local(source / name).read_bytes()
+        if sha256(fresh).hexdigest() != digest:
+            raise ValueError(f"Arquivo de origem divergente do inventário em {name}.")
+        changes.append((target, current, fresh))
+    # Grave os metadados por último. O inventário antigo continua a reconhecer
+    # as versões anteriores durante a cópia dos arquivos geridos.
+    changes.extend((agents / name, originals[name], data)
+                   for name, data in meta.items() if originals[name] != data)
+    return dict(estado="atualizar" if changes else "conferido", anterior=old["version"],
+                alvo=new["version"], arquivos=len(index) + len(meta), alteracoes=len(changes)), changes
+
+
+def apply_mirror(root, changes, created):
+    """Aplique sob a trava do setup. Recoloque só bytes desta execução em caso de falha."""
+    saved = []
+    try:
+        for path, old, fresh in changes:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if (local(path).read_bytes() if path.exists() else None) != old:
+                raise ValueError(f"O espelho mudou durante a atualização. Confira {path.relative_to(root)}.")
+            atomic(path, fresh, create=old is None)
+            saved.append((path, old, fresh))
+        for path, _, fresh in saved:
+            if local(path).read_bytes() != fresh:
+                raise ValueError(f"Falha ao atualizar o espelho em {path.relative_to(root)}.")
+    except BaseException:
+        for path, old, fresh in reversed(saved):
+            if local(path).read_bytes() == fresh:
+                if old is None:
+                    path.unlink()
+                else:
+                    atomic(path, old)
+        raise
+    created.extend(path.relative_to(root).as_posix() for path, _, _ in saved)
 
 
 def search_targets(agents):
@@ -355,6 +477,7 @@ def prepare(args, proposal, setup):
     if args.painel and not args.atualizar:
         raise ValueError("A proposta do painel exige atualização.")
     if args.atualizar:
+        mirror, changes = mirror_plan(root)
         if not args.aplicar:
             from project_config import ARQUIVO, ROUTES, carregar, inicial
             config = local(root / ARQUIVO)
@@ -370,11 +493,15 @@ def prepare(args, proposal, setup):
                     raise ValueError("Confira orchestration e allow-fast-mode-via-chat na proposta.")
             plan_speed(root, desired)
             return dict(somente_leitura=True, projeto=str(root), destinos=list(ITEMS), **{KEY: desired}, orchestration=route,
-                        criar_se_ausente=".local/.gitignore",
+                        criar_se_ausente=".local/.gitignore", espelho=mirror,
                         operacao="Atualizar componentes do ZAIP-AIOS sem arquivar pastas.")
         if not local(root / ".agents/zaip-aios/version.md").exists():
             raise ValueError("Falta o registro da instalação. Confira a prévia antes de instalar.")
-        return setup(root, prefs, args.perfil, proposal, fast=fast, orchestration=route)
+        result = setup(root, prefs, args.perfil, proposal, fast=fast, orchestration=route,
+                       mirror=changes if mirror["estado"] != "ausente" else None)
+        if changes:
+            mirror["estado"] = "pendente" if result["pendencias"] or result["perfis_pendentes"] else "atualizado"
+        return dict(result, espelho=mirror)
     plan = preview(root, options)
     if not args.aplicar:
         return dict(plan, **{KEY: permission({}) if fast is None else fast}, orchestration=route or "Executive")

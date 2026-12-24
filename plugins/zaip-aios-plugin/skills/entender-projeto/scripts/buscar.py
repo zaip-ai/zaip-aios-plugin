@@ -216,6 +216,59 @@ _DISCOVERY = (
 )
 
 
+# Indícios independentes de ação e objeto. Nunca carregue um guia por esta tabela.
+# Uma regra pode propor uma alternativa, mas não confirma a seleção do usuário.
+_FACETS = {
+    "corrigir-codificacao-texto": (
+        r"arquivo|texto|csv|planilha|caracteres|acentos|acentuacao",
+        r"codificacao|mojibake|utf 8|latin 1|ilegivel|grafia|caracteres (?:estranhos|quebrados|trocados)|acentos (?:quebrados|errados)",
+        r"recuper\w+|corrij\w*|consert\w+|restaur\w+|normaliz\w+|repar\w+"),
+    "confirmar-pagamento": (
+        r"pix|transferencia|deposito|comprovante|pagamento",
+        r"creditad[oa]|entrou|caiu|recebid[oa]|liquidad[oa]|transacao|extrato",
+        r"confir\w+|verifi\w+|chec\w+|valid\w+|certifi\w+"),
+    "executar-followup-comercial": (
+        r"comercial|venda[s]?|prospect[s]?|cliente[s]?|proposta[s]?|lead[s]?",
+        r"resposta|retorno|sem responder|sem resposta|follow up|followup",
+        r"cobre|cobrar|retome|retomar|envie|escreva|acompanhe|contate|insista"),
+    "criar-copy-conteudo": (
+        r"materia|artigo|texto|conteudo|coluna|editorial",
+        r"convencer|persuadir|chamada para acao|persuasiv[ao]|conscientizar|incentivar",
+        r"escreva|escrever|redija|redigir|crie|criar|produza|elabore"),
+    "revisar-pedido": (
+        r"pedido[s]?|encomenda[s]?|ordem de compra",
+        r"fornecedor|contratad[oa]|itens|quantidades|especificacoes|entrega|mercadoria",
+        r"confir\w+|revis\w+|verifi\w+|chec\w+|compar\w+"),
+    "validar-permissoes-produto": (
+        r"permissoes|permissao|papel|papeis|perfis|usuarios|usuario|acesso|rbac",
+        r"so (?:o|a|quem)|apenas (?:o|a|quem)|pode[m]? (?:ver|editar|alterar|atualizar|acessar)|restrit[oa]|privilegios|negad[oa]|proibid[oa]",
+        r"confir\w+|valid\w+|test\w+|verifi\w+|garant\w+"),
+    "analisar-inatividade": (
+        r"contas|base|clientes|usuarios|assinantes|sessoes|aplicativo",
+        r"inativ\w+|nao (?:faz|us\w+|acess\w+|entr\w+)|sem (?:uso|acesso|atividade|login)|deixaram de usar|pararam de",
+        r"dias|semanas|mes|meses|desde|ultimo acesso|nunca|ultimo login"),
+    "sincronizar-lead-crm": (
+        r"crm|kommo|hubspot|pipedrive",
+        r"contato[s]?|lead[s]?|prospect[s]?|conversa[s]?|interac\w+",
+        r"sincroniz\w+|atualizar|duplic\w+|unific\w+|integr\w+|cadastrar de novo|import\w+|cheguem|chegarem"),
+    "analisar-abandono": (
+        r"abandono[s]?|desistencia[s]?|desist\w+|larg\w+|interromp\w+",
+        r"etapa[s]?|fase[s]?|passo[s]?|jornada|formulario|fluxo",
+        r"quant\w+|medir|meca|identifi\w+|onde|maior|taxa|percentual"),
+}
+_FACET_RULES = tuple((slug, tuple(re.compile(r"\b(?:" + term + r")\b") for term in patterns))
+                      for slug, patterns in _FACETS.items())
+
+
+def _facet(phrase, index):
+    """Abstenha-se diante de vários objetivos ou enunciados sobre outras ações."""
+    if re.search(r"\b(?:skill|plugin|exemplo|simule|suponha|hipotese|tutorial|traduza|explique)\b", phrase):
+        return None
+    candidates = [slug for slug, rules in _FACET_RULES
+                  if slug in index and all(rule.search(phrase) for rule in rules)]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def _radical(word):
     return word[:5] if len(word) >= 6 else word
 
@@ -292,6 +345,10 @@ def descoberta(phrase, index, labels, blocked):
     for left,right in sorted(set(zip(tokens,tokens[1:]))):
         for slug,boost in postings.get(left+"/"+right,{}).items():
             points[slug] += 3*boost
+    # A continuação e os vetos continuam sob controle do chamador.
+    facet = _facet(phrase, labels)
+    if facet:
+        points[facet] += 24
     options=[]
     for slug,score in points.items():
         if (EXTERNAL_ROUTES.get(slug) in blocked
@@ -374,6 +431,12 @@ def _refinar(phrase, result, index, signal, lexical):
                                               "Nenhum método encontrado. Tente outro nome ou assunto em português.")
             or (best and (not eligible_suggestion(best) or best.startswith(("conectar-", "ativar-", "enviar-", "cobrar-"))))):
         return None
+    # Só reordene métodos locais sujeitos a revisão. Não promova contatos,
+    # cobranças ou mutações com base em uma inferência de assunto.
+    facet = _facet(phrase, index)
+    if (facet and eligible_suggestion(facet) and not result.get("efeitos_proibidos")
+            and not re.search(r"\b(?:nunca|nao (?:quero|faca|use|execute|confirme|altere|sincronize))\b", phrase)):
+        return facet
     # Em um pedido de construção, o propósito é conteúdo da skill.
     # O pedido de uso de uma skill existente não passa por esta regra.
     creation = re.match(
@@ -471,7 +534,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "3c6b750de85ee7b8c33a17768d703c01a1811fdc36a39dbd3a9b1b5eae8e0129":
+    if sha256(raw).hexdigest() != "7a8321429115ca082b4dab8d7cdda86908f2875c390c0cfaac1050b5a6c6b72a":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
