@@ -421,6 +421,17 @@ def _consulta_decisao(phrase):
             and brain_action(phrase) in (None, "investigar-no-brain"))
 
 
+def _setup_request(phrase):
+    """O link indica a origem. A ação e o produto identificam o instalador."""
+    return bool(re.match(
+        r"^(?:(?:por favor|me|pode|poderia|quero que|preciso que) )*"
+        r"(?:instale|instalar|atualize|atualizar|reinstale|reinstalar) "
+        r"(?:o |a )?(?:(?:ultima|mais recente|nova) versao (?:de |do )?|versao mais recente (?:de |do )?)?"
+        r"(?:plugin )?zaip aios(?: plugin)?\b", phrase)
+        and re.search(r"\b(?:projeto|repositorio|pasta|codex)\b", phrase)
+        and not re.search(r"\b(?:nao|nunca|simule|exemplo|traduzir|explique|exceto|apenas analise)\b", phrase))
+
+
 def _refinar(phrase, result, index, signal, lexical):
     """Reordene somente sugestões locais. Conserve as recusas e os avisos do motor."""
     options = result["opcoes"]
@@ -826,7 +837,15 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
     lexical = [] if confirmed or not result["opcoes"] else rank_results(phrase, index)
     signal = certainty(phrase, result["opcoes"], index, confirmed, lexical=lexical)
     if not confirmed and not profile_owner and not BRAIN_PREFIX.match(query):
-        candidate = _refinar(phrase, result, index, signal, lexical if result["opcoes"] else None)
+        if ("entender-projeto" in index and result.get("estado") in ("resultados", "sem_correspondencia")
+                and not result.get("indisponivel") and not result.get("efeitos_proibidos")
+                and _setup_request(phrase)):
+            result.update(estado="resultados", total=1, opcoes=[opcao(data, "entender-projeto", owners, levels if person else None)],
+                          mensagem="Confira a prévia da instalação na pasta solicitada.")
+            signal = "provavel"
+            candidate = None
+        else:
+            candidate = _refinar(phrase, result, index, signal, lexical if result["opcoes"] else None)
         if not candidate and not result["opcoes"] and not result.get("embeddings"):
             candidate = _suggest_readonly(data, phrase, result)
         if candidate and (not result["opcoes"] or result["opcoes"][0]["skill"] != candidate):

@@ -181,6 +181,7 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "ae3c26cf18812811a0e2c32f3f0ef61dc3e73457bf92c3e641fbb09a1b9c1dc5",  # CLI 6.0.0 original
     "9d52fd90e7597d0c5d827fc2d2ea88e215c5d45822bb77c40a6b7a4bd5223451",  # 5.9.0 cadastro
     "5b01f5780e347afa50d45a5a1fe6dd05ceb4ddd75f33aded08ba9725be20c8d5",  # 5.9.0 CLI
     "5a071e028d1a171549c1516a59a5c4b81a43cd04c9930775f10b76b29857b6c4",  # 5.9.0 portal
@@ -349,8 +350,23 @@ def revision(root, options):
     return names, digest
 
 
+def personal_guide(data):
+    """Aceite só instruções UTF-8 sem vestígios de um bloco gerenciado."""
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return False
+    return "\x00" not in text and not re.search(r"zaip-aios\s*:\s*projeto\b", text, re.I)
+
+
 def preview(root, options):
     names, digest = revision(root, options)
+    if (names == ["AGENTS.md"] and not local(root / "AGENTS.override.md").exists()
+            and personal_guide(local(root / names[0]).read_bytes())):
+        # A operação limpa continua exigindo a confirmação específica da prévia.
+        merge = True
+    else:
+        merge = False
     base = local(root / ARCHIVES, True)
     index = 1
     while local(base / f"{digest[:12]}-{index}", True).exists():
@@ -358,9 +374,10 @@ def preview(root, options):
     dest = f"{ARCHIVES}/{digest[:12]}-{index}"
     return dict(projeto=str(root), somente_leitura=True, destinos=list(ITEMS),
                 criar_se_ausente=".local/.gitignore",
-                existentes=names, backup=dest if names else None,
+                existentes=names, preservar_agents=merge, backup=dest if names else None,
                 confirmacao=sha256((digest + dest).encode()).hexdigest() if names else None,
-                aviso="A instalação limpa arquiva os itens existentes por inteiro, incluindo regras, "
+                aviso=("A instalação preserva AGENTS.md e acrescenta somente o bloco ZAIP-AIOS. "
+                       if merge else "") + "A instalação limpa arquiva os itens existentes por inteiro, incluindo regras, "
                       "memórias e configurações locais. Eles deixam de ficar ativos. "
                       "Preserve o backup em sigilo. A atualização mantém os dados no projeto.")
 
@@ -507,6 +524,6 @@ def prepare(args, proposal, setup):
         return dict(plan, **{KEY: permission({}) if fast is None else fast}, orchestration=route or "Executive")
     if args.limpa:
         return clean(root, options, plan, args.limpa, lambda path: setup(path, prefs, args.perfil, fast=fast, orchestration=route))
-    if plan["existentes"]:
+    if plan["existentes"] and not plan["preservar_agents"]:
         raise ValueError("Itens existentes. Use --atualizar ou confirme a prévia com --limpa CÓDIGO.")
     return setup(root, prefs, args.perfil, fast=fast, orchestration=route)
