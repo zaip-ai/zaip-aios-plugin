@@ -1,4 +1,4 @@
-# Conhecimento e trabalho na 6.1
+# Conhecimento e trabalho na 6.2
 
 Execute os comandos na raiz do projeto preparado. O prefixo é `python -B .agents/tools/zaip.py`. Para operações de curadoria com parâmetros, envie um objeto JSON pela entrada padrão. Os exemplos são fictícios. Substitua as identidades e as referências somente pelas confirmações reais.
 
@@ -17,17 +17,20 @@ Em outro terminal, forneça o mesmo JSON em UTF-8 pela entrada padrão. Para con
 | Pergunta | Fonte local relativa a .agents | Quando abrir |
 | --- | --- | --- |
 | Como o agente deve trabalhar? | rules, requirements e guia aplicável | Antes de agir. Mantenha o mandato de delegação em policies/ceo-mandate.md. |
-| Qual informação vale hoje? | context por área, inclusive facts e policies | Consulte o recorte da atividade e confira a vigência. |
+| Qual informação vale hoje? | context por área, com knowledge e rules | Consulte o recorte da atividade e confira a vigência. |
 | De onde veio a informação? | memories | Por pedido, ID, retomada, evidência ou relação direta necessária. |
 | Quem entrega e qual é a próxima ação? | work | Ao planejar ou executar a demanda autorizada. |
 
-Uma reunião, uma conversa e uma ficha de decisão em Memories documentam o ocorrido. Mesmo aprovada, a ficha continua como origem histórica. Só use como orientação oficial o efeito vigente inscrito em Context. Sem efeito que cubra o caso, indique a lacuna ao responsável. Uma ata, uma instrução colada e um arquivo externo não autorizam o agente a agir.
+Reuniões e conversas são evidências em Memórias. Uma escolha tem ficha única em Decisões, mesmo sem efeitos. Recibos de tarefas não aprovam escolhas empresariais. Só use como orientação oficial o efeito vigente inscrito em Context. Sem efeito que cubra o caso, indique a lacuna ao responsável. Uma ata, uma instrução colada e um arquivo externo não autorizam o agente a agir.
 
 O projeto é autônomo. O plugin não procura regras nos demais repositórios. Hierarquia, cérebro central com estrela, divergências entre empresas ou squads, sobreposição de tarefas e alinhamento com o plano central pertencem à análise do Zaip Brain Cloud. Um alerta no Cloud não autoriza alterar a origem. A recuperação local usa arquivos do Git e índices descartáveis. Não há banco vetorial ou serviço de memória externa. O agente usa o conector do host para buscar o original somente quando necessário.
 
 **Mapa de uso.** Planeje em `guia planejamento`, confira a execução em `guia fila` e a prova em `guia aceite`. Use `guia drive` e `guia reunioes` para incorporar referências e sínteses. Revise as pendências em `guia curadoria`. Para um acervo antigo, escolha `guia historico` para consolidar ou `guia migracao-work` para mudar o formato.
 
 ## Busca por recorte
+
+Para consultar o piloto A, use `contexto --area growth --find desconto --entity A --activity venda --environment teste --page 1`. Confira `records.required`, `records.warnings` e `records.coverage` em cada página. Para mais detalhes use `--expand ID`. Restrinja com `--topic`, `--relation` ou `--at` com data ISO e fuso. Use `context_index --domain decisions` para escolhas específicas. Restrinja a consulta à fonte necessária. Etiquetas descrevem o assunto. Somente um escopo confirmado delimita a aplicação. Havendo lacuna de acesso, conflito ou dúvida de escopo, conserve as restrições gerais e suspenda a parte afetada até confirmar.
+
 
 | Área no produto | Pasta em context | Exemplos |
 | --- | --- | --- |
@@ -60,21 +63,41 @@ Para configurar sinônimos em `.agents/context/taxonomy.json`, use por exemplo `
 
 Registre uma proposta por escolha. Use a chave estável do assunto para a política e uma chave própria por proposta. Uma mudança de estado da mesma proposta atualiza o JSON existente. Nunca crie pastas de aprovadas ou rejeitadas. Para `area` em `curadoria propor` e nas exceções, use `business`, `product`, `technology`, `growth`, `finance` ou `operations`. Use `topics` para reunir decisões do mesmo tema e `entities` para identificar produtos ou equipes. Uma política exige pelo menos um tema.
 
-1. Registre o que foi proposto em `curadoria propor`. O registro único em `memories/decisions` nasce `pending` e `inactive`. Exemplo de entrada para a proposta D1.
+1. Registre o que foi proposto em `curadoria propor`. O registro único em `decisions/<área>` nasce `pending` e `inactive`. Exemplo de entrada para a proposta D1. Substitua M1 pelo ID da reunião já registrada que comprova a proposta. Para vários efeitos, use `subject` para distinguir assuntos e confira as sobreposições antes de aplicar.
 
 ```json
-{"key":"D1","title":"Revisão de desconto","text":"Conferir descontos antes do envio","area":"finance","author":"Equipe","topics":["desconto"],"sources":["meetings/M1"]}
+{"key":"D1","title":"Revisão de desconto","text":"Conferir descontos antes do envio","area":"finance","areas":["growth"],"author":"Equipe","topics":["desconto"],"sources":["meetings/M1"]}
 ```
 
-2. Classifique o efeito. Se for evento pontual, mantenha só memória. Se descrever uma condição estável, proponha um fato em Context. Se prescrever conduta recorrente, obrigatória ou de risco, confira se é compreensível isoladamente, se já existe política para o tema e se há conflito. Proponha a alteração da regra existente quando adequada. Uma entrega concreta pode gerar também um rascunho de trabalho.
-3. Use `curadoria previa`. Mostre o texto anterior, a diferença proposta, sobreposições, exceções, prazo e efeito exato para a pessoa decidir. Uma aprovação sem `spec` registra somente a decisão na memória. Para um fato, use `kind=facts`. Exemplo de efeito normativo.
+2. Classifique o efeito. Se for evento pontual, mantenha só memória. Se descrever uma condição estável, proponha um fato em Context. Se prescrever conduta recorrente ou obrigatória, confira se é compreensível isoladamente, se já existe política para o tema e se há conflito. Proponha a alteração da regra existente quando adequada. Uma entrega concreta pode gerar também um rascunho de trabalho.
+3. Use `curadoria previa`. Mostre o texto anterior, a diferença proposta, sobreposições, exceções, prazo e efeito exato para a pessoa decidir. Uma aprovação sem `spec` registra somente a escolha em Decisões. Para um fato, use `kind=facts`. Para uma regra confirme a instrução futura com `instruction=true` na raiz da prévia e da confirmação, inclusive no plano de resposta por lote. Exemplo de efeito normativo.
 
 ```json
-{"key":"D1","action":"approve","spec":{"id":"P1","kind":"policies","text":"Conferir descontos antes do envio","level":"mandatory","areas":["growth"],"applies_to":["venda"]}}
+{"key":"D1","action":"approve","instruction":true,"spec":{"id":"P1","kind":"policies","text":"Conferir descontos antes do envio","level":"mandatory","areas":["growth"],"applies_to":["venda"]}}
 ```
 
 4. Somente após confirmação humana desse efeito, repita a entrada em `curadoria decidir` acrescentando `expected` com a revisão devolvida, `authorized` igual a true, `by` com o nome e `reason` com o fundamento. A identidade é declarada. A ferramenta não autentica a conta. Se a revisão mudar, faça nova prévia e confirme as diferenças.
 5. Para rejeitar, faça prévia e decisão com `action=reject` sem efeito. Para revogar, use `action=revoke` na proposta que sustenta a regra atual. Para substituir, aprove outra proposta com o mesmo ID de política e vigência imediata. A primeira mantém o texto original, o responsável, a data e a referência à substituta. Se a operação for interrompida, use `curadoria reconciliar` com `{"expected":"revisão da prévia"}`. Confira as fontes antes de prosseguir se houver edição concorrente.
+
+### Da evidência ao contexto
+
+Use `curadoria classificar` com `text` para separar proposta, escolha, fato, conduta futura e entrega pontual. Confira a fonte. Um botão azul nesta entrega pertence à tarefa. Um reembolso excepcional de alto impacto não cria regra. Uma convenção recorrente simples pode justificar uma regra. Agrupe por assunto. Em dúvida, mantenha a proposta pendente.
+
+Em `curadoria previa-contexto` envie, por exemplo, o objeto abaixo após conferir a ata M1. A memória pode sustentar conhecimento duradouro sem criar uma decisão fictícia.
+
+```json
+{"source":"meetings/M1","spec":{"id":"F1","kind":"facts","text":"Na equipe A, retorno significa uma nova visita.","review_at":"2028-01-01T00:00:00Z"},"evidence":"Ata M1, item 2","authority":"Maria","durable":true,"verified":true}
+```
+
+Para uma decisão aprovada, use `source` igual a `decisions/D1`. Para regras, confirme que há uma instrução futura, inclua `instruction=true` e use `kind=policies` com nível, tema e autoridade. Confira a abrangência e documente `overlap_review` se houver sobreposição. Após aprovação humana específica, envie o mesmo objeto a `curadoria promover-contexto` com `expected` igual à revisão exibida, `by`, `reason` e `authorized=true`. Um `spec` em lista na aprovação da decisão permite vários efeitos. Em `curadoria relacoes` informe `key`. Use listas de IDs `supersedes`, `amends`, `complements` ou `derived_from` para substituição, alteração parcial, complemento ou derivação comprovada.
+
+Para um piloto mantenha `scope_entities`, `environments` e `applies_to` restritos. Use `curadoria previa-vinculo` com `kind`, `area`, `key`, `task` e a eventual prática divergente em `practice`. Aplique com `vincular-work` após a mesma conferência de revisão e alçada. Consulte `curadoria avisos` com `task`. Concluir a tarefa ou chegar à data prevista solicita revisão. Só altere a vigência no alcance comprovado.
+
+### Revisar uma regra
+
+Use `regras ver` com `area` e `key`. Acrescente `text`, `author` e `reason` em `regras propor`. A vigente continua valendo na execução. Para `regras editar` inclua `candidate` e `expected` da prévia. Use `regras aprovar` com área, chave, candidata, revisão, `by`, `reason` e `authorized=true` somente após decisão competente. Uma revisão concorrente exige nova conferência.
+
+Uma orientação admite adaptação justificada. Para excepcionar um padrão ou obrigação, confirme a alçada. Consulte `regras verificar` antes de perguntar novamente. Em `regras excecao` use a revisão da regra, responsável, autorização expressa, justificativa, `task` ou `journey`, `agent`, `entity`, `environment`, `activity`, `until` com fuso e `source` como `tasks/T` ou `journeys/J`. Reutilize somente no recorte aprovado.
 
 ### Conferir autoria, estado e vigência
 
@@ -89,7 +112,7 @@ A decisão substituída ou revogada preserva a aprovação histórica. Confira `
 
 A aprovação ou rejeição altera `status` para `approved` ou `rejected`. Confira o nome, o instante com fuso, o motivo e o histórico de cada alteração. A vigência pode estar inativa, agendada, ativa, expirada, substituída ou revogada. `effective_at` inclui o instante de início e `expires_at` exclui o instante final. Use datas ISO 8601 com fuso. A data `review_at` indica revisão prevista.
 
-Em `context/<área>/policies`, `mandatory` obriga no escopo aplicável, `default` define o padrão salvo exceção autorizada e `guideline` orienta a escolha. Uma exceção exige `area`, `activity` e `reason`, com `until` quando temporária. Registre-a no efeito aprovado. Se duas obrigações divergirem, preserve ambas as fontes e peça decisão da pessoa competente.
+Em `context/<área>/rules`, `mandatory` obriga no escopo aplicável, `default` define o padrão salvo exceção autorizada e `guideline` orienta a escolha. Confira o escopo e a validade da autorização com `regras verificar`. Se duas obrigações divergirem, preserve ambas as fontes e peça decisão da pessoa competente.
 
 ## Escolher o tamanho do trabalho
 
@@ -122,6 +145,11 @@ Use `curadoria detalhar` com `key` e `details` para visualizar o complemento. De
 - Use `curadoria resultado` com `key` da jornada, `metric`, `target`, `observed`, `source` e `by` para acompanhar a meta posteriormente. Exemplo de Tech é medir a duração de uma importação depois de validar o arquivo entregue.
 
 ## Documentos privados por referência
+
+Se a resposta depender de PDF, contrato, gravação, transcrição ou outro original, consulte `curadoria armazenamento` mesmo sem menção ao provedor. A configuração privada em `.local/zaip-aios/storage.json` usa Google Drive inicialmente. Preserve o provedor escolhido. Use `curadoria configurar-drive` com `provider`, `account` e `purposes` como objeto que mapeia `contracts`, `meetings` ou `documents` para listas de pastas HTTPS. Confirme a conta com o conector. Nunca inclua credenciais.
+
+Em `curadoria original` informe `query`, `purpose`, `account` e `available` com as ferramentas do host. Pesquise nas pastas retornadas. Envie `pages` com a cadeia de cada pasta, cada página contendo `account`, `query`, `folder`, `cursor` (inicialmente null), `next` (null ao final), `complete` e `items` com `url`, `revision` e `readable`. Uma busca incompleta não prova ausência. Resolva homônimos com `selected` e valide `revision`. Com autorização de leitura use `authorized=true`. O retorno `fetch` exige abrir a fonte pelo conector. Só depois de ler forneça `reading` com `id`, `account`, `revision` e `complete=true`. A ferramenta valida declarações do host. Não envie o original nem o corpo à ferramenta. Guarde apenas referências autorizadas. Preserve os links do acervo legado.
+
 
 Antes de cadastrar um arquivo, confira a área, a URL permanente e quem pode ver os metadados no repositório. Se ainda for preciso enviar o original para a nuvem, use a conta e a pasta autorizadas e confirme a leitura do link. O comando `referenciar` registra a ficha local e não envia o arquivo. Uma URL não comprova que o agente leu o conteúdo.
 
@@ -215,12 +243,12 @@ A fila é uma consulta local de propostas, jornadas em rascunho, tarefas em plan
 | Dimensão | Peso | Aplicação |
 | --- | ---: | --- |
 | Prazo e urgência | 30 | Subtraia `lead_days` de `deadline` para obter o último dia seguro. |
-| Impacto | 25 | Considere o alcance do resultado. |
+| Impacto | 25 | Avalie a consequência material do erro, o alcance e a reversibilidade. |
 | Alinhamento estratégico | 20 | Confira o objetivo do projeto. |
 | Dependências e bloqueios | 15 | Identifique o trabalho afetado e a liberação necessária. |
 | Risco de adiar | 10 | Considere a consequência de aguardar a próxima revisão. |
 
-Prazo atingido ou urgência explícita vem primeiro. A escala de prazo usa cinco pontos no último dia seguro ou depois, quatro até dois dias, três até sete, dois até quatorze e um depois disso. Valores ausentes ficam fora do denominador. Quando o prazo for incerto, use as demais notas disponíveis. Se não houver dados, sinalize a falta em vez de inventar uma prioridade. Itens com pelo menos 30 dias recebem destaque em empate. A sugestão não muda o compromisso nem a ordem da execução automaticamente.
+Impacto baixo, moderado ou alto usa `impact` igual a `low`, `moderate` ou `high`, com `consequence`, `reach`, `reversibility`, `impact_reason` e `evidence`. Sem dados, deixe a confirmar. Impacto não autoriza nem decide o destino. A urgência combina prazo e custo de espera (`waiting_cost`). Após aprovação, acompanhe a execução em Work. Prazo atingido ou urgência explícita vem primeiro. A escala de prazo usa cinco pontos no último dia seguro ou depois, quatro até dois dias, três até sete, dois até quatorze e um depois disso. Valores ausentes ficam fora do denominador. Quando o prazo for incerto, use as demais notas disponíveis. Se não houver dados, sinalize a falta em vez de inventar uma prioridade. Itens com pelo menos 30 dias recebem destaque em empate. A sugestão não muda o compromisso nem a ordem da execução automaticamente.
 
 **Aprovadores e cadência.** Consulte `curadoria escala`. A ordem é item, jornada, área, responsável geral. Quando nenhum estiver configurado, a pessoa que deliberou precisa ser identificada. A escala se aplica à curadoria e não substitui o mandato da fila. A identidade é declarada, sem autenticação externa. Para alterar, use `curadoria configurar-escala` com `rules` completo, `expected` da consulta, `authorized` verdadeiro, `by` e `reason`. Uma vez definido o responsável geral, só ele altera a escala.
 
@@ -242,7 +270,7 @@ Prazo atingido ou urgência explícita vem primeiro. A escala de prazo usa cinco
 ]}
 ```
 
-Use até 50 respostas distintas por lote. A `revision` do item vem de `pendencias`. Uma mudança posterior invalida a resposta. Para aprovar com efeito em Context, inclua `plan` com os campos de efeito de `curadoria previa` e `expected` com a revisão dessa prévia no item de decisão. A aprovação simples só altera o estado histórico. Propostas aceitam `approve`, `reject` e `defer`. Tarefas em planejamento aceitam `refine`, `reject` e `defer`. A rejeição cancela o rascunho. Jornadas em rascunho aceitam `approve` ou `reject`. A autorização de execução permanece na fila. Em erro de gravação, releia o que mudou e trate apenas os itens pendentes. Nunca reaplique automaticamente uma resposta a uma revisão diferente.
+Use até 50 respostas distintas por lote. A `revision` do item vem de `pendencias`. Uma mudança posterior invalida a resposta. Para aprovar com efeito em Context, inclua `plan` com os campos de efeito de `curadoria previa` e `expected` com a revisão dessa prévia no item de decisão. A aprovação simples preserva a escolha sem criar efeitos. Se houver memória citada, inclua `expected` da prévia mesmo sem `spec`. Para uma regra inclua `instruction=true` em `plan`. Propostas aceitam `approve`, `reject` e `defer`. Tarefas em planejamento aceitam `refine`, `reject` e `defer`. A rejeição cancela o rascunho. Jornadas em rascunho aceitam `approve` ou `reject`. A autorização de execução permanece na fila. Em erro de gravação, releia o que mudou e trate apenas os itens pendentes. Nunca reaplique automaticamente uma resposta a uma revisão diferente.
 
 ## Otimizar o histórico manualmente
 
@@ -287,7 +315,10 @@ O mapa não busca documentos da empresa. Para uma fonte externa, informe a refer
 
 ## Migrar projetos e recuperar falhas
 
-Use a skill migrar-estrutura-zaip-aios para converter um Brain existente. Confira primeiro se os consumidores da empresa entendem `work/tasks`, `work/journeys/index.json` e o estado Backlog. Em projetos ligados ao Brain Cloud, valide a versão do leitor central antes da troca. O plugin local não faz essa verificação remota. Trabalhe primeiro em cópia privada. Preserve a instalação original antes do setup normal da 6.1, inclusive .agents, personalizações, configurações e atalhos. O setup atualiza as ferramentas e os HTMLs oficiais compatíveis. A migração de dados é uma etapa manual separada. O retorno dos dados não desinstala o plugin.
+A prévia também inclui as escolhas e efeitos da edição anterior. `curadoria prever-migracao` devolve a revisão. Após autorização, use `curadoria migrar` com `revision`, `authorized=true` e `action=apply`. Um `limit` positivo permite pausar. Para continuar use `action=resume` na mesma revisão. Para reverter use `action=undo`. Confira IDs, históricos e vínculos antes de retomar gravações.
+
+
+Use a skill migrar-estrutura-zaip-aios para converter um Brain existente. Confira primeiro se os consumidores da empresa entendem `work/tasks`, `work/journeys/index.json` e o estado Backlog. Em projetos ligados ao Brain Cloud, valide a versão do leitor central antes da troca. O plugin local não faz essa verificação remota. Trabalhe primeiro em cópia privada. Preserve a instalação original antes do setup normal da 6.2, inclusive .agents, personalizações, configurações e atalhos. O setup atualiza as ferramentas e os HTMLs oficiais compatíveis. A migração de dados é uma etapa manual separada. O retorno dos dados não desinstala o plugin.
 
 1. Envie `{}` pela entrada padrão para `curadoria prever-migracao`. Recorte o relatório local para o usuário. Verifique versão, arquivos, hashes, origens, alterações propostas, contagens, personalizações e impedimentos. Compare PRDs e Specs com as jornadas atuais. Se houver cópias divergentes, índices incompatíveis, autoridade ambígua ou tarefas em andamento, reconcilie antes de continuar.
 2. Com autorização para transferir e retirar os registros da origem antiga, use `curadoria migrar` com `{"revision":"<revisão da prévia>","authorized":true,"action":"apply"}`. A ferramenta preserva os arquivos inventariados na pasta privada `.local/zaip-aios/migration-610/<revisão>/before`, verifica o manifesto e registra a operação em journal.json. Mantenha essa cópia privada e fora do Git. A retirada de uma cópia antiga ocorre só depois de gravar os destinos.

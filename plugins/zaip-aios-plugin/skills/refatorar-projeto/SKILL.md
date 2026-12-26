@@ -26,6 +26,6 @@ Para separar uma capacidade inteira, siga [modularizar funcionalidade](../modula
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
 
-## Acervo 6.1
+## Acervo 6.2
 
 Para migrar o acervo e os visualizadores do ZAIP-AIOS, selecione migrar-estrutura-zaip-aios. Use este roteiro para refatoração do código do projeto.

@@ -13,6 +13,6 @@ Separe três possibilidades. Para regra de negócio, proponha decisão sucessora
 
 Monte uma sequência com pré-condição, salvaguarda, responsável, teste isolado, sinal de sucesso, limite para interromper, observação e recuperação se a reversão falhar. Compare com corrigir para frente. Destaque passos irreversíveis e como preservar dados novos. Entregue apenas o plano, sem restaurar arquivos, trocar versões, executar Git destrutivo ou publicar.
 
-## Acervo 6.1
+## Acervo 6.2
 
-Para a migração 6.1, use o manifesto e o diário da revisão autorizada. Preserve edições posteriores e confira a fila após a reversão pelo guia migracao-work.
+Para a migração 6.2, use o manifesto e o diário da revisão autorizada. Preserve edições posteriores e confira a fila após a reversão pelo guia migracao-work.

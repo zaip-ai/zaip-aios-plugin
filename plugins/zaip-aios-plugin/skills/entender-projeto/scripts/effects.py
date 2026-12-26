@@ -8,7 +8,7 @@ from retrieval import normalize
 
 def suggest(*, durable=False, recurring=False, obligation=False, risk=False, standalone=True, work=False):
     effects = ["memory"]
-    if standalone and (recurring or obligation or risk):
+    if standalone and (recurring or obligation):
         effects.append("policy")
     elif standalone and durable:
         effects.append("context")
@@ -19,11 +19,15 @@ def suggest(*, durable=False, recurring=False, obligation=False, risk=False, sta
 
 def candidates(root, decision):
     topics = {normalize(t) for t in decision.get("topics", [])}
-    for _, item in records(root, ["policies"]):
-        if (item.get("scope") == "company" or decision["area"] in [item["area"], *item.get("areas", [])]):
-            if topics.intersection(normalize(t) for t in item.get("topics", [])):
-                yield dict(id=item["id"], area=item["area"], title=item["title"], text=item["text"],
-                           current=item.get("current"), validity=item["validity"])
+    areas = {decision["area"], *decision.get("areas", [])}
+    for _, item in records(root, ["policies","facts"]):
+        if (item.get("scope") == "company" or decision.get("scope")=="company"
+                or areas.intersection([item["area"], *item.get("areas", [])])):
+            if (topics.intersection(normalize(t) for t in item.get("topics", []))
+                    or normalize(decision.get("title","")) == normalize(item["title"])):
+                yield dict(id=item["id"], kind=item["kind"], area=item["area"], title=item["title"],
+                           text=item["text"], current=item.get("current"), validity=item["validity"],
+                           revision=revision(item))
 
 
 def revision(value):

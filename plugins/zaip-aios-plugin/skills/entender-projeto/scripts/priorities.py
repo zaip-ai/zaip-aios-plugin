@@ -1,21 +1,33 @@
-"""Ordenação explicável de pendências. Valores declarados vão de zero a cinco."""
+"""A urgência da execução passa a Work depois da escolha."""
 from datetime import date, timedelta
 from pending_items import items, groups, similarities
 
 WEIGHTS={"urgency":30,"impact":25,"alignment":20,"dependencies":15,"risk":10}
+POINTS={"low":1,"moderate":3,"high":5,"unconfirmed":None}
 
 
 def rank(row,today):
     safe=None
     urgency=None
-    if row.get("deadline"):
+    decided = row.get("kind")=="decisions" and row.get("status")=="approved"
+    if row.get("deadline") and not decided:
         lead=row.get("lead_days",0)
         if type(lead) is not int or lead<0:
             raise ValueError("Antecedência inválida")
         safe=date.fromisoformat(row["deadline"])-timedelta(days=lead)
         days=(safe-today).days
         urgency=5 if days<=0 else 4 if days<=2 else 3 if days<=7 else 2 if days<=14 else 1
+    cost = row.get("waiting_cost") if not decided else None
+    if cost is not None:
+        if cost not in ("low","moderate","high"):
+            raise ValueError("Custo de espera inválido")
+        urgency=max(urgency or 0,POINTS[cost])
     scores={k:row.get(k) for k in WEIGHTS}
+    level = row.get("impact")
+    if isinstance(level,str):
+        from decisions import assessed
+        level=assessed(row)
+        scores["impact"]=POINTS[level]
     scores["urgency"]=urgency
     if row.get("blocked"):
         scores["dependencies"]=5
@@ -26,8 +38,15 @@ def rank(row,today):
     denominator=sum(WEIGHTS[k] for k in present)
     score=round(20*sum(WEIGHTS[k]*v for k,v in present.items())/denominator,2) if present else None
     age=(today-date.fromisoformat(row["created_at"][:10])).days if row.get("created_at") else None
-    return dict(row,score=score,scores=scores,safe_date=safe.isoformat() if safe else None,
-                critical=bool(row.get("urgent") or (safe and safe<=today)),aged=age is not None and age>=30)
+    label=(level if isinstance(level,str) else "unconfirmed" if level is None
+           else "high" if level>=4 else "moderate" if level>=2 else "low")
+    return dict(row,score=score,scores=scores,impact_level=label,
+                basis=dict(weights={k:WEIGHTS[k] for k in present},denominator=denominator,
+                           urgency="work" if decided else "max(deadline,waiting_cost)",waiting_cost=cost,
+                           missing=[k for k in WEIGHTS if k not in present]),
+                safe_date=safe.isoformat() if safe else None,
+                critical=bool(not decided and (row.get("urgent") or (safe and safe<=today))),
+                aged=age is not None and age>=30)
 
 
 def prioritize(rows, today):

@@ -15,6 +15,6 @@ Use para reduzir a leitura de muitos arquivos. Para decidir qual regra continua 
 
 Sem ferramentas locais, examine só as fontes autorizadas e declare a cobertura. Sem setup, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
 
-## Acervo 6.1
+## Acervo 6.2
 
 Preserve a autoridade, o escopo, exceções, vigência e origem das policies por área. Consolidação de histórico em Work e Memories exige pedido manual separado.

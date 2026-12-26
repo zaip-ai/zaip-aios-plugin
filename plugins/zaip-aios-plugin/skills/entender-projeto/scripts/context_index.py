@@ -43,6 +43,10 @@ def files(root, area, *, include_code=False, include_subareas=False):
     layout = paths(root)
     boundaries = {layout[k] for k in AREAS}
     for name in AREAS:
+        # Documentos são referências históricas. A busca comum não abre
+        # nem o acervo legado de originais nem a coleção em Memórias.
+        if name in ("documents", "media"):
+            continue
         if area and name != area and not (include_subareas and layout[area] in layout[name].parents):
             continue
         for p in markdown_sources(layout[name], boundaries):
@@ -406,8 +410,15 @@ if __name__ == "__main__":
     cli.add_argument("--topic")
     cli.add_argument("--entity")
     cli.add_argument("--relation")
+    cli.add_argument("--environment")
+    cli.add_argument("--agent")
+    cli.add_argument("--task")
+    cli.add_argument("--journey")
+    cli.add_argument("--at", help="Simulação da vigência em ISO 8601 com fuso")
+    cli.add_argument("--expand", help="Exibir o texto e os vínculos do registro indicado")
+    cli.add_argument("--page", type=int, default=1)
     if not scoped:
-        cli.add_argument("--domain", choices=("context", "memories", "work"), default="context")
+        cli.add_argument("--domain", choices=("context", "memories", "work", "decisions"), default="context")
     cli.add_argument("--limit", type=int, default=4, choices=range(1, 51))
     opt = cli.parse_args(sys.argv[2:] if scoped else sys.argv[1:])
     if scoped and not words(opt.find):
@@ -416,11 +427,20 @@ if __name__ == "__main__":
     records = None
     domain = getattr(opt, "domain", "context")
     from task_queue import ROUTES
+    if opt.page < 1:
+        cli.error("Indique uma página a partir de 1.")
+    if opt.area in ("documents", "media"):
+        cli.error("Para originais, consulte o armazenamento configurado. Referências ficam em Memórias.")
     if opt.area and ROUTES[opt.area].split("/")[0] not in ("documents", "media"):
         from search_records import query_records
-        records = query_records(root, domain, opt.area, opt.find or "", refresh=opt.refresh,
-                                activity=opt.activity, topic=opt.topic, entity=opt.entity,
-                                relation=opt.relation, limit=opt.limit)
+        try:
+            records = query_records(root, domain, opt.area, opt.find or "", refresh=opt.refresh,
+                                    activity=opt.activity, topic=opt.topic, entity=opt.entity,
+                                    environment=opt.environment, relation=opt.relation,
+                                    limit=opt.limit, at=opt.at, page=opt.page, expand=opt.expand,
+                                    task=opt.task, journey=opt.journey, agent=opt.agent)
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            cli.error(f"Consulta incompleta. Confira a fonte, o escopo e a vigência. {exc}")
     elif domain != "context":
         cli.error("Indique uma das seis áreas para consultar registros.")
     if domain != "context":
@@ -430,16 +450,25 @@ if __name__ == "__main__":
         cli.error("Use --max-files positivo.")
     quick = opt.find and not (opt.audit or opt.refresh)
     coverage = {}
-    data, count = scan(root, opt.area, opt.refresh, include_code=opt.include_code,
-                       include_subareas=opt.include_subareas, max_files=opt.max_files or (40 if quick else None),
-                       query=opt.find if quick else None, limit=opt.limit, coverage=coverage)
+    try:
+        data, count = scan(root, opt.area, opt.refresh, include_code=opt.include_code,
+                           include_subareas=opt.include_subareas, max_files=opt.max_files or (40 if quick else None),
+                           query=opt.find if quick else None, limit=opt.limit * opt.page, coverage=coverage)
+    except OSError:
+        if opt.refresh:
+            cli.error("Acesso incompleto. Não foi possível atualizar o índice.")
+        data, count, coverage = {}, 0, dict(partial=True, incomplete=1)
     summary = {"files": len(data), "read": count, "coverage": coverage}
     if records is not None:
         summary["records"] = records
+        if records["coverage"].get("partial"):
+            coverage["partial"] = True
+    if opt.at:
+        summary["simulation"] = "Somente registros estruturados. Não autoriza execução."
     if coverage["partial"]:
         summary["warning"] = "Busca parcial. Confira as fontes omitidas e os limites antes de concluir. Para ampliar, use --audit."
     if opt.find:
-        summary["matches"] = search(data, opt.find, opt.limit)
+        summary["matches"] = search(data, opt.find, opt.limit * opt.page)[(opt.page-1)*opt.limit:]
     if opt.audit or opt.find:
         issues = audit(root, data)
         if opt.find and not opt.audit:
@@ -450,5 +479,5 @@ if __name__ == "__main__":
             issues = [i for i in issues if i[0] in ("expired", "future", "invalid", "large", "truncated")
                       or (i[0] == "conflict" and i[1].casefold() in opt.find.casefold())
                       or (i[0] == "possible_conflict" and lines.intersection(i[2:]))]
-        summary.update(issues=issues[:opt.limit], total=len(issues))
+        summary.update(issues=issues, total=len(issues))
     print(json.dumps(summary, separators=(",", ":")))

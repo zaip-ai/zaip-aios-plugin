@@ -16,6 +16,6 @@ Se uma correção aprovada mudar a vigência, o escopo ou a disponibilidade de p
 
 Sem ferramenta, compare manualmente o recorte autorizado e informe as lacunas. Sem setup, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
 
-## Acervo 6.1
+## Acervo 6.2
 
-Para a estrutura 6.1 use o guia policies e gerenciar-politicas. Mostre a alteração consolidada e a origem. Exija confirmação humana, data e responsável antes de alterar texto vigente.
+Para a estrutura 6.2 use o guia policies e gerenciar-politicas. Mostre a alteração consolidada e a origem. Exija confirmação humana, data e responsável antes de alterar texto vigente.

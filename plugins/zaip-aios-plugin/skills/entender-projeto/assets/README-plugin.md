@@ -6,7 +6,7 @@ O **ZAIP-AIOS** reúne **42 agentes em 5 setores e 20 squads** para planejar, ex
 
 ## Central de ajuda local
 
-Em Configurações do Dashboard, abra **Central de ajuda** para conhecer o ZAIP-AIOS. No Brain, use a central no menu lateral para explorar Context, Memories e Work. No Mundi, abra a central junto de Importar planilha para consultar o percurso do mapa. Cada central inclui as oito referências técnicas numeradas e os canais do Jira.
+Em Configurações do Dashboard, abra **Central de ajuda** para conhecer o ZAIP-AIOS. No Brain, use a central no menu lateral para explorar Contexto, Memórias, Decisões e Work. No Mundi, abra a central junto de Importar planilha para consultar o percurso do mapa. Cada central inclui as oito referências técnicas numeradas e os canais do Jira.
 
 Para consultar uma transcrição de reunião, conecte o Google Drive privado e confira a pasta **Google Meet** na raiz ou configure a URL da pasta autorizada. Se houver só uma gravação, verifique se a transcrição foi gerada. Veja [como localizar o texto](guide/22-meet.md) e [como revisar propostas e vigência](guide/23-aprovacao.md).
 
@@ -16,8 +16,9 @@ Imagine que a equipe discutiu uma campanha em reunião. Peça “Resuma a reuni�
 
 O [guia de curadoria](guide/R06-curation.md) explica como consultar documentos privados, revisar propostas e agrupar tarefas. Cada repositório funciona de forma autônoma. A hierarquia entre repositórios pertence ao Zaip Brain Cloud.
 
-- **Context** contém fatos e políticas em vigor. Consulte primeiro a área envolvida e todas as obrigações aplicáveis.
-- **Memories** registra propostas, fontes, resumos e histórico. Uma aprovação só muda o contexto quando a pessoa confirma também o efeito apresentado.
+- **Contexto** reúne Conhecimento e Regras em vigor. Consulte primeiro a área envolvida e todas as obrigações aplicáveis.
+- **Memórias** reúne evidências, referências e sínteses.
+- **Decisões** guarda propostas e escolhas por área dona. Uma aprovação só muda o contexto quando a pessoa confirma também o efeito apresentado.
 - **Work** reúne jornadas, subjornadas e tarefas. Planeje sem criar agrupamentos artificiais. O refinamento humano leva ao backlog e a autorização de execução libera o cartão. Veja os [exemplos da fila](../../coordenar-trabalho/references/queue.md).
 - A pasta **Rotinas** reúne [27 modelos inativos](routines/README.md). A instalação apenas copia os arquivos. Agendar uma rotina exige um pedido específico.
 
@@ -71,13 +72,13 @@ A otimização de memórias e tarefas é manual. Peça uma prévia antes de cons
 
 ### Instalação e busca
 
-Escolha o pacote local conforme o destino. Confira o [relatório de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.1.0/aceite.md) e os endereços dos manifestos antes de distribuir.
+Escolha o pacote local conforme o destino. Confira o [relatório de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.2.0/aceite.md) e os endereços dos manifestos antes de distribuir.
 
 | Destino | Arquivo | Identificador e chave MCP | Endereço do suporte |
 | --- | --- | --- | --- |
-| Portal, edição versionada | `ZAIP-AIOS v6.1.zip` | `zaip-aios-v6-1` | `https://plugin.zaip.com.br/mcp-zaip-aios-v6-1` |
-| Portal, cadastro original ZAIP-AIOS | `ZAIP-AIOS v6.1 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
-| Codex CLI, marketplace local | `ZAIP-AIOS v6.1 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
+| Portal, edição versionada | `ZAIP-AIOS v6.2.zip` | `zaip-aios-v6-2` | `https://plugin.zaip.com.br/mcp-zaip-aios-v6-2` |
+| Portal, cadastro original ZAIP-AIOS | `ZAIP-AIOS v6.2 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
+| Codex CLI, marketplace local | `ZAIP-AIOS v6.2 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
 
 Preserve a identidade e a rota de cada cadastro. Consulte o [roteiro de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). A configuração do projeto permite escolher Fast pelo chat do Codex.
 
@@ -131,11 +132,11 @@ Comece pela prévia em leitura. A atualização preserva instruções personaliz
 3. Abra um novo chat na mesma pasta para carregar os perfis. Se o Codex solicitar, confirme a confiança na pasta que você reconhece.
 4. Faça o primeiro pedido com uma fonte. Por exemplo, **“Use esta exportação do CRM para listar as contas que renovam este mês, com data de renovação e responsável.”**
 
-**Pode personalizar os arquivos do projeto.** Edite os `README.md` e guarde decisões e fontes em `.agents/context/` e `.agents/memories/`. A atualização preserva esses textos. O check-up verifica as pastas e a integridade dos arquivos técnicos. Personalizar o conteúdo mantém a nota da instalação.
+**Pode personalizar os arquivos do projeto.** Edite os `README.md` e guarde escolhas em `.agents/decisions/<área>/`, evidências em `.agents/memories/` e conhecimento e regras em `.agents/context/<área>/`. A atualização preserva esses textos. O check-up verifica as pastas e a integridade dos arquivos técnicos. Personalizar o conteúdo mantém a nota da instalação.
 
 **Já usa o ZAIP-AIOS?** Peça “Mostre a prévia da atualização deste projeto e aponte conflitos”. Preserve uma cópia privada e confira as personalizações antes de aplicar. A apresentação em `.agents/zaip-aios/README.md` é para a equipe. O agente só a consulta quando você pede explicitamente. As preferências de orquestração, perfil, velocidade, delegação e pausa ficam em `.agents/zaip-aios/setup.json`.
 
-**Quer organizar o projeto em Work?** O instalador cria Work em projetos novos. Em projetos existentes, peça “Mostre como migrar o Brain para Work sem alterar os dados”. Confira o [inventário de migração](../../migrar-estrutura-zaip-aios/SKILL.md), as [regras de transição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.1.0/contratos.md) e a [reversão](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.1.0/reversao.md). Se usar Brain Cloud, confirme a leitura de Work e Backlog antes de migrar. A conversão dos dados exige autorização separada.
+**Quer organizar o projeto em Work?** O instalador cria Work em projetos novos. Em projetos existentes, peça “Mostre como migrar o Brain para Work sem alterar os dados”. Confira o [inventário de migração](../../migrar-estrutura-zaip-aios/SKILL.md), as [regras de transição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.2.0/contratos.md) e a [reversão](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.2.0/reversao.md). Se usar Brain Cloud, confirme a leitura de Work e Backlog antes de migrar. A conversão dos dados exige autorização separada.
 
 [Guia de instalação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md#check-up-de-instalação) · [Configuração do projeto](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md#velocidade-e-orquestração) · [Política de privacidade do ZAIP-AIOS](https://zaip.com.br/zaip-aios/privacidade/)
 
@@ -503,7 +504,7 @@ Com o fluxo ativo e registro permitido, o agente inicia um resumo por chat e reg
 
 **Quando duas fontes discordam**, peça **“Confira os prazos de entrega na área de vendas e mostre onde os textos divergem.”** A busca local sinaliza possíveis conflitos em português e aponta as linhas para conferir. Por exemplo, “48 horas” e “2 dias” são equivalentes. Se outra fonte disser “3 dias”, confirme a regra vigente antes de mudar o contexto.
 
-Os caminhos gerenciados usam inglês. A atualização converte os antigos e sinaliza conflitos de destino. Use `.agents/context/media/` para imagens, áudios, vídeos e referências com autorização de uso.
+Os caminhos gerenciados usam inglês. A atualização converte os antigos e sinaliza conflitos de destino. Guarde mídias no provedor configurado e apenas referências autorizadas em Memórias.
 
 ## Princípios de engenharia autônoma
 
@@ -559,18 +560,16 @@ Selecione as verificações pelo risco da alteração. O pedido de revisão, tes
 
 ## Onde guardar e consultar
 
-Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As oito pastas ficam em `.agents/context/`. Crie subpastas só quando usadas.
+Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As seis áreas de `.agents/context/` organizam Conhecimento (`knowledge/`) e Regras (`rules/`). Escolhas ficam em `.agents/decisions/<área>/`. Crie subpastas só quando usadas.
 
 | Pasta | Responsável | Escopo e exemplo | Onde guardar os demais materiais |
 |---|---|---|---|
-| `business/` | Dave · CEO | Perfil, modelo de negócios, estratégia e decisões empresariais vigentes. Exemplo em `company.md`. | Metas numéricas em goals e histórico em memories. |
-| `documents/` | Acervo oficial | Documentos oficiais, contratos assinados, certidões, políticas institucionais e modelos. Exemplo em `contracts/registry.md`. | Análise jurídica em finance/legal. Prefira referência externa protegida para documentos sensíveis. |
-| `finance/` | John · CFO | Finanças, contabilidade, jurídico, compliance e governança. Exemplo em `legal/contract-review.md`. | Contrato assinado em documents/contracts e permissões em policies. |
+| `business/` | Dave · CEO | Perfil, modelo de negócios, estratégia e definições empresariais vigentes. Exemplo em `company.md`. | Metas numéricas em goals e histórico em memories. |
+| `finance/` | John · CFO | Finanças, contabilidade, jurídico, compliance e governança. Exemplo em `legal/contract-review.md`. | Contrato assinado no provedor configurado e conhecimento confirmado em finance/knowledge/contracts. |
 | `growth/` | Ana · CGO | Marketing, vendas, canais, CRM, tracking e métricas comerciais. Exemplo em `sales/playbook.md`. | Pipeline de dados em technology e metas aprovadas em goals. |
 | `operations/` | Clara · COO | Administração, pessoas, atendimento, sucesso do cliente e implantação. Exemplo em `customer-success/onboarding.md`. | Estratégia de retenção de produto em product. |
-| `product/` | Manu · CPO | Produto, branding, design, experiência e retenção. Exemplo em `branding/brandbook.md`. | Arquivo do logotipo em media e atendimento em operations. |
+| `product/` | Manu · CPO | Produto, branding, design, experiência e retenção. Exemplo em `branding/brandbook.md`. | Arquivo do logotipo no provedor configurado e atendimento em operations. |
 | `technology/` | Rafa · CTO | Desenvolvimento, arquitetura, infraestrutura, engenharia de dados, segurança e integrações. Exemplo em `data-engineering/pipeline.md`. | Definição da métrica comercial em growth. |
-| `media/` | Acervo compartilhado | Imagens, logotipos, áudio, vídeo e licenças de uso. Exemplo em `logos/primary.svg`. | Brandbook em product/branding. Referencie mídias sensíveis, com origem e direitos de uso. |
 
 Antes de criar conteúdo, procure o original pelo assunto, produto e vigência. A diretoria que mantém a fonte guarda a versão vigente e o playbook. As demais apontam para ela. Entre duas versões do mesmo escopo, prevalece a aprovada e vigente pela área responsável. Se ambas divergirem ou faltar prova da vigência, preserve as duas, suspenda a decisão afetada e solicite confirmação ao responsável. A data de modificação isolada não decide.
 
@@ -592,18 +591,17 @@ AGENTS.md
 ├── plugins/project-plugins.md        Recomendações e usos confirmados
 ├── context/
 │   ├── business/
-│   ├── documents/
 │   ├── finance/
 │   ├── growth/
 │   ├── operations/
 │   ├── product/
-│   ├── technology/
-│   └── media/
+│   └── technology/
+├── decisions/<área>/                Escolhas, propostas e histórico por ID
 ├── policies/ceo-mandate.md          Alçadas da direção
 ├── memories/
 │   ├── installation.md                 Registro inicial do setup
 │   ├── conversations/                Um Markdown por ID de chat, por ano/mês/dia
-│   ├── decisions/                    Propostas JSON, histórico e recibos
+│   ├── receipts/                     Comprovantes históricos de aprovação
 │   ├── meetings/                     Sínteses e vínculos
 │   ├── documents/                    Referências externas autorizadas
 │   ├── insights/, learnings/, questions/
@@ -628,7 +626,7 @@ AGENTS.md
 
 </details>
 
-A árvore inclui arquivos criados sob demanda. Dentro de cada uma das seis áreas em `context/`, use `policies/` para condutas e `facts/` para fatos estáveis aprovados. `documents/` e `media/` são pastas auxiliares. Os originais privados ficam no provedor escolhido. Consulte `guia drive` antes de registrar uma referência.
+A árvore inclui arquivos criados sob demanda. Dentro de cada uma das seis áreas em `context/`, use `rules/` para condutas e `knowledge/` para fatos confirmados. O setup sugere Google Drive para originais e preserva o provedor escolhido. Os acervos antigos continuam disponíveis nos caminhos de origem. Consulte `guia drive` antes de registrar uma referência.
 
 O `AGENTS.md` orienta o agente a localizar as regras e as fontes do projeto. As skills permanecem no pacote. Consulte `.agents/zaip-aios/guide/` para os procedimentos de trabalho e o [guia de stack](guide/R08-stack.md) para as dependências do projeto.
 
@@ -690,7 +688,7 @@ O botão abaixo do logo da Zaip recolhe ou expande o menu lateral. Com o menu re
 
 - **Gráficos** abrem listas com busca. Clique em um estado para abrir tarefas, em uma fatia para consultar memórias ou em uma barra para conferir o dia. No título da rosca, escolha memórias, tipo de tarefa (Task, SPEC e PRD) ou receita por canal ou produto. Nas barras, escolha entregas, receita, tarefas, conversas, análises, SPECs ou PRDs por dia. Cada tarefa conta uma vez na última movimentação. Sem histórico, vale o fim ou início da última tentativa ou a criação. SPECs, PRDs, entregas e análises usam a última edição. Conversas usam a data de registro quando disponível. As barras mostram as últimas sete datas com registros. A rosca considera o período filtrado. A parcela sem atribuição aparece como **Não informado**. Veja [como registrar canais e produtos](../../ativar-operacao-autonoma/references/continuity.md).
 - **Kanban** reúne quadro, lista, busca e exportação CSV para Excel. Clique no título de uma coluna para recolhê-la ou expandi-la. O quadro abre com Pronto para Executar, Execução, Verificação e Concluído. Ao filtrar, volta à esquerda. Se escolher um único estado, a coluna selecionada abre mesmo que estivesse recolhida. Clique numa tarefa para ver definição, planejamento, execução, decisões, verificação e evidências. Navegue entre o PRD (objetivo), as SPECs (planos) e as tarefas. Uma tarefa avulsa também tem histórico.
-- **Memórias** mostra resumos e caminhos de entregas, análises, decisões e conversas. Para vincular uma análise manual, inclua uma linha como `Tarefa: TASK-01` com o ID exato. A conversa mostra o assunto salvo.
+- **Memórias** mostra resumos e caminhos de entregas, análises e conversas. Para vincular uma análise manual, inclua uma linha como `Tarefa: TASK-01` com o ID exato. A conversa mostra o assunto salvo.
 - **Contexto** mostra a árvore de `.agents/context/`. Filtre pela pasta, busque por nome ou caminho e use o período para ver arquivos pela última edição. Clique no nome para abrir o original nos formatos compatíveis ou copie o caminho. O painel guarda só nomes, datas e tamanhos desse acervo. Arquivos ocultos por ponto, chaves privadas em formatos comuns e links indiretos ficam de fora.
 - **Filtros** oferece períodos prontos ou datas personalizadas. A janela seleciona movimentações e registros. Abrir uma tarefa preserva o histórico completo. O painel funciona offline, sem telemetria ou monitor de custos de IA.
 - **Configurações** reúne a Central de ajuda, câmbio e configuração do projeto. Escolha português ou inglês no topo. Para trocar a moeda entre BRL, USD e EUR, informe a cotação. Sem ela, os valores ficam na moeda original. A preferência é local ao navegador.
@@ -859,16 +857,16 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 ## Preparar o ZIP de envio
 
-No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v610` monta os três pacotes locais em `dist/6.1.0/`. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
+No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v620` monta os três pacotes locais em `dist/6.2.0/`. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r tests/requirements54.txt
 .\.venv\Scripts\python.exe tools/pacote.py inventario
-.\.venv\Scripts\python.exe tools/pacote.py preparar-v610
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.1.0/ZAIP-AIOS v6.1.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.1.0/ZAIP-AIOS v6.1 - cadastro original.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.1.0/ZAIP-AIOS v6.1 - Codex CLI.zip" --codex --offline
+.\.venv\Scripts\python.exe tools/pacote.py preparar-v620
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.2.0/ZAIP-AIOS v6.2.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.2.0/ZAIP-AIOS v6.2 - cadastro original.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.2.0/ZAIP-AIOS v6.2 - Codex CLI.zip" --codex --offline
 .\.venv\Scripts\python.exe -B -m unittest tests.test_upgrade590 tests.test_cli_orquestracao59 tests.test_atribuicoes590
 ```
 

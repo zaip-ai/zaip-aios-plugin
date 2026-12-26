@@ -41,7 +41,7 @@ def sources(folder, folders):
             continue
         if p.is_dir():
             yield from sources(local(p, True), folders)
-        elif p.suffix.lower() == ".md":
+        elif p.suffix.lower() == ".md" or (p.suffix.lower()==".json" and folder.parent.name=="decisions"):
             yield local(p)
 
 
@@ -145,9 +145,10 @@ def scan(root, args):
                or (not decisions and v.get("owner") == "decisions")}
     docs = []
     unknown = 0
-    folders = {layout[name]: name for name in AREAS}
+    folders = {layout[name]: name for name in AREAS if name not in ("documents","media")}
     if decisions:
         folders[layout["decisions"]] = "decisions"
+        folders[root / ".agents/memories/decisions"] = "decisions"
     for folder, owner in folders.items():
         if args.area and owner not in (args.area, "decisions"):
             continue
@@ -164,7 +165,13 @@ def scan(root, args):
                         unknown += 1
                     if candidate != args.area:
                         continue
-                data = dict(parse(path.read_text("utf-8-sig"), path if owner == "decisions" else None),
+                text = path.read_text("utf-8-sig")
+                if path.suffix == ".json":
+                    row = json.loads(text)
+                    if row.get("kind") != "decisions" or row["id"] != path.stem:
+                        raise ValueError("Confira o registro de decisão")
+                    text = f"Area: {row['area']}\nID: {row['id']}\nStatus: {row['status']}\n{row.get('original',row['title'])}"
+                data = dict(parse(text, path if owner == "decisions" else None),
                             stamp=stamp, owner=owner)
             decision = owner == "decisions"
             area = data["area"] if decision else owner

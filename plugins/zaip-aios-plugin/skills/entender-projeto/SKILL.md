@@ -40,6 +40,6 @@ Para conferir a instalação da VPS e seus serviços, use [check-up da infraestr
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
 
-## Acervo 6.1
+## Acervo 6.2
 
-Na edição 6.1, prepare Work em projetos novos. Para acervos legados, ofereça migrar-estrutura-zaip-aios com prévia e reversão. Confira os guias fontes, planejamento e migracao-work.
+Na edição 6.2, prepare Work em projetos novos. Para acervos legados, ofereça migrar-estrutura-zaip-aios com prévia e reversão. Confira os guias fontes, planejamento e migracao-work.

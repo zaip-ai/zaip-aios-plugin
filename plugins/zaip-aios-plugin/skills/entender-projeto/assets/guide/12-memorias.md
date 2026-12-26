@@ -4,7 +4,7 @@
 
 ### Localize a origem
 
-Em `.agents/memories/`, `conversations/` guarda sínteses de conversas, `meetings/` reuniões, `documents/` referências e `decisions/` propostas e histórico das decisões. `questions/` reúne dúvidas, `analyses/` análises, `deliveries/` entregas, `insights/` oportunidades e `learnings/` aprendizados.
+Em `.agents/memories/`, `conversations/` guarda sínteses de conversas, `meetings/` reuniões, `documents/` referências e `receipts/` recibos de marcos. Em `.agents/decisions/<área>/` fica uma ficha por escolha, com proposta e histórico. `questions/` reúne dúvidas, `analyses/` análises, `deliveries/` entregas, `insights/` oportunidades e `learnings/` aprendizados.
 
 ### Registre uma escolha por proposta
 

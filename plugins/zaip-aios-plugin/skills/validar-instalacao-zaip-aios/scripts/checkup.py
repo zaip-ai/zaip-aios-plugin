@@ -22,7 +22,7 @@ from velocidade import check_speed
 from identidades import check_duplicates
 from instalacao import BRAIN_SHELLS, brain_parts, brain_shell, mirror_plan
 
-VERSION = "6.1.0"
+VERSION = "6.2.0"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -138,9 +138,9 @@ def inspect(root, *, panel=False):
         if info.version or "work" in info.sources:
             snapshot(info)
             require(bool(info.version), "Work parcial. Revise a migração assistida.")
-        for key in ("business", "documents", "finance", "growth", "operations", "product",
-                    "technology", "media", "tasks", *(() if info.version else ("specs", "prds")), "conversations",
-                    "decisions", "deliveries", "analyses", "policies"):
+        for key in ("business", "finance", "growth", "operations", "product",
+                    "technology", "tasks", *(() if info.version else ("specs", "prds")), "conversations",
+                    *(("decisions", "documents") if info.version else ()), "deliveries", "analyses", "policies"):
             require(layout[key].is_dir(), f"Falta a pasta {layout[key].relative_to(root)}.")
         require(local(layout["policies"] / "ceo-mandate.md").is_file(), "Falta ceo-mandate.md.")
 

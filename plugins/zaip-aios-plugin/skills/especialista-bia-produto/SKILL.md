@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Bia](../entender-projeto/assets/manual/agentes
 - Escreve briefs com público, problema, escopo e critérios de aceite.
 - Valida hipóteses com as equipes e registra as perguntas ainda em aberto.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga policies vigentes da área. Propostas em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
 
 ## Como executar
 

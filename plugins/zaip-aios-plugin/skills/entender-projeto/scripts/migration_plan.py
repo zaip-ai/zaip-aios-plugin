@@ -7,7 +7,8 @@ import re
 import journeys
 import kanban
 import task_queue as queue
-from work_layout import checked, detect, snapshot
+from work_layout import checked, detect, snapshot, document, MIGRATION_PENDING
+from knowledge import AREAS, CONTEXT, MEMORY, folders, records
 from registro_instalacao import read_record, MARKER
 
 VIEWS = [".agents/"+view+"/index.html" for view in ("dashboard","brain","mundi")]
@@ -54,10 +55,93 @@ def metrics(data):
                 links=len(index.get("links",{})),history=len(index.get("history",[])))
 
 
+def decision_refs(row):
+    """Os efeitos pertencem à área dona. As escolhas anteriores podem ser de outra área."""
+    for relation in ("amends", "supersedes", "complements", "derived_from"):
+        for value in row.get(relation, []):
+            yield "decisions/" + queue.identifier(value.removeprefix("decisions/"))
+    if row.get("superseded_by"):
+        yield "decisions/" + queue.identifier(row["superseded_by"])
+    if row.get("journey"):
+        yield "journeys/" + queue.identifier(row["journey"].removeprefix("journeys/"))
+    effects = row.get("effects", [])
+    if not isinstance(effects, list):
+        raise ValueError("Lista de efeitos inválida")
+    for effect in [*effects, row.get("effect")]:
+        if effect is None:
+            continue
+        if not isinstance(effect, dict) or effect.get("kind") not in CONTEXT:
+            raise ValueError("Efeito inválido")
+        yield row["area"] + "/" + effect["kind"] + "/" + queue.identifier(effect["id"])
+
+
+def collections(root, state, files):
+    """Preserve o conteúdo inteiro por ID. Confira referências tipadas sem ler originais."""
+    identities, refs = {}, set()
+    known = {"tasks/" + key for key in state["cards"]}
+    known.update("journeys/" + item["id"] for item in (state["index"] or {}).get("journeys", []))
+    # A mesma identidade que o Brain usa para conversas e análises históricas.
+    # O nome de um recibo da fila nunca valida uma decisão homônima.
+    for name in files:
+        legacy = re.fullmatch(r"\.agents/memories/([^/]+)/(?:.*/)?([^/]+)\.md", name)
+        if legacy and legacy[1] in MEMORY and legacy[2].lower() != "readme":
+            known.add(legacy[1] + "/" + re.sub(r"^\d{4}_\d{1,2}_\d{1,2}_", "", legacy[2]))
+    totals = dict(decisions=0, rules=0, knowledge=0, memories=0, decision_history=0)
+    for path, row in records(root, ("decisions", *CONTEXT, *MEMORY)):
+        kind = row["kind"]
+        ref = kind + "/" + row["id"]
+        known.add(ref)
+        key = row["area"] + "/" + ref if kind in CONTEXT else ref
+        known.add(key)
+        identities[key] = digest(encode(row))
+        totals[CONTEXT.get(kind, "decisions" if kind == "decisions" else "memories")] += 1
+        if kind == "decisions":
+            totals["decision_history"] += len(row.get("history", []))
+            refs.update((key, reference) for reference in decision_refs(row))
+        for item in [*row.get("related", []), *row.get("sources", []), *row.get("work_refs", []), row.get("current")]:
+            if not isinstance(item, str):
+                continue
+            group, _, value = item.partition("/")
+            if group in (*MEMORY, "decisions", "tasks", "journeys", *CONTEXT) and re.fullmatch(r"[\w-]+", value):
+                refs.add((key, item))
+    missing = [a + " → " + b + (" (autorreferência)" if a == b else "")
+               for a, b in sorted(refs) if b not in known or a == b]
+    return identities, dict(totals, references=len(refs)), missing
+
+
+def record_moves(root, files):
+    """Uma área dona. Respeite os IDs lógicos dos vínculos e os documentos antigos."""
+    for name in files:
+        found = re.fullmatch(r"\.agents/context/([^/]+)/(facts|policies)/([^/]+\.json)", name)
+        if found and found[1] in AREAS:
+            yield name, f".agents/context/{found[1]}/{CONTEXT[found[2]]}/{found[3]}"
+        elif re.fullmatch(r"\.agents/memories/decisions/[^/]+\.json", name):
+            row = document(root / name)
+            if row.get("area") not in AREAS:
+                raise ValueError("Área dona inválida em " + name)
+            yield name, ".agents/decisions/" + row["area"] + "/" + Path(name).name
+
+
+def directories(root):
+    """Inclua também os pais criados pela migração para desfazer só pastas novas vazias."""
+    agents = root / ".agents"
+    return sorted({item.relative_to(agents).as_posix()
+                   for path in folders(root) for item in (path, path.parent, path.parent.parent)
+                   if item != agents and item.is_relative_to(agents)})
+
+
 def diagnose(root):
+    pending = checked(root / MIGRATION_PENDING)
+    if pending.exists():
+        # O índice antigo e a nova cópia podem divergir até a troca do marcador.
+        # Nunca tente fundi-los ou criar outra prévia durante uma pausa.
+        revision = document(pending)["revision"]
+        if not re.fullmatch("[0-9a-f]{64}", revision):
+            raise ValueError("Revisão de migração inválida")
+        return dict(partial=True,revision=revision,blockers=["Retome ou reverta a migração " + revision])
     layout=detect(root)
     files=inventory(root)
-    previous,baseline,*_=read_record((root/MARKER).read_bytes() if MARKER in files else None,"6.1.0")
+    previous,baseline,*_=read_record((root/MARKER).read_bytes() if MARKER in files else None,"6.2.0")
     state=snapshot(layout)
     blockers=[]
     for k,c in state["cards"].items():
@@ -85,16 +169,24 @@ def diagnose(root):
     docs={k:kanban.documents(paths[k+"s"],k,root) for k in ("prd","spec")}
     moves={name:name.replace("/memories/","/work/",1) for name in files
            if re.fullmatch(r"\.agents/memories/(tasks|journeys|subjourneys)/[^/]+\.json",name)}
+    convert_work = not layout.version or bool(moves)
+    identities,counts,missing = collections(root,state,files)
+    blockers.extend("Referência inválida " + ref for ref in missing)
+    moves.update(record_moves(root, files))
     candidates=[name for name in files if name.endswith(".md") and
                 (name.startswith(".agents/memories/decisions/") or
-                 (name.startswith(".agents/context/") and re.search("decis|polic|regra",name,re.I))) and
-                Path(name).name.lower()!="readme.md"]
-    directories=[name for name in ("work","work/tasks","work/journeys","work/subjourneys","work/historical")
-                 if checked(root/".agents"/name).is_dir()]
-    report=dict(installed=previous,work=layout.version,sources=list(layout.sources),directories=directories,
-                partial=bool(moves and layout.version or "work" in layout.sources and not layout.version
+                 (name.startswith(".agents/context/") and not name.startswith(".agents/context/documents/")
+                  and re.search("decis|polic|regra",name,re.I))) and
+                Path(name).name.lower()!="readme.md" and not layout.version]
+    present=[name for name in directories(root) if checked(root/".agents"/name).is_dir()]
+    report=dict(installed=previous,work=layout.version,sources=list(layout.sources),directories=present,
+                convert_work=convert_work,identities=identities,
+                preserved_documents=[p for p in files if p.startswith(".agents/context/documents/")],
+                partial=bool(convert_work and layout.version
+                             or any(dest in files for dest in moves.values())
+                             or "work" in layout.sources and not layout.version
                              or previous and any(p not in files for p in VIEWS)),
-                files=files,totals=metrics(state),moves=moves,candidates=candidates,
+                files=files,totals=dict(metrics(state),**counts),moves=moves,candidates=candidates,
                 documents={k:{key:d["arquivo"] for key,d in rows.items()} for k,rows in docs.items()},
                 views={p:("missing" if p not in files else "registered" if baseline.get(p)==files[p]["sha256"]
                          else "preserve") for p in VIEWS},

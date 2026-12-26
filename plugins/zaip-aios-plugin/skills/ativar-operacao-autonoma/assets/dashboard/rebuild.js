@@ -193,9 +193,17 @@ async function rebuildWork610(root,agents){
    topics:c.topics,deadline:c.deadline||c.prazo||c.due,urgent:c.urgent,depende:c.depende,estado:c.estado,
    journey:link?.journey,subjourney:link?.subjourney,link:link?.status})
  }
- await each('memories/decisions',({id,status,kind,title,owner,area,topics,deadline,suggested})=>{
-  if(kind==='decisions'&&status==='pending')pending.push({id,title,owner,area,topics,deadline,suggested:suggested?.kind||String(suggested||'')})
- })
+ const decisions=new Map()
+ for(const area of ['business','product','technology','growth','finance','operations',null]){
+  await each(area?'decisions/'+area:'memories/decisions',(doc,h)=>{
+   if(doc.kind!=='decisions'||(area&&doc.area!==area)||h.name!==doc.id+'.json')throw Error('Confira a identidade da decisão')
+   if(decisions.has(doc.id)&&stable(decisions.get(doc.id))!==stable(doc))throw Error('Decisão divergente em duas pastas')
+   decisions.set(doc.id,doc)
+  })
+ }
+ for(const {id,status,title,owner,area,topics,deadline,suggested} of decisions.values()){
+  if(status==='pending')pending.push({id,title,owner,area,topics,deadline,suggested:suggested?.kind||String(suggested||'')})
+ }
  const cfg=JSON.parse(await readLocal(root,'.local/zaip-aios/storage.json'))||{}
  const nodes=(index?.journeys||[]).map(({id,name,parent,state})=>({id,name,parent,state}))
  return {files,view:{version:marker?.version,mixed:marker?hasOld:hasNew,nodes,pending,rows,
@@ -220,7 +228,7 @@ async function rebuildProject(root,report){
  const folders=[],work=new Map(),buckets=new Map(),pending=[]
  const {files,view}=await rebuildWork610(root,agents)
  for(const {h,path} of files.values())pending.push([h,'tasks',path])
- const kinds=['prds','specs','conversations','analyses','deliveries','decisions']
+ const kinds=['prds','specs','conversations','analyses','deliveries','decisions','receipts']
  async function walk(dir,kind,prefix='',depth=0){
   for await(const h of dir.values()){
    const n=h.name,path=prefix+n

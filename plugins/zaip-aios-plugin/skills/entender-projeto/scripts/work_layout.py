@@ -1,4 +1,4 @@
-"""Contrato de leitura do trabalho na transição para 6.1. Não cria diretórios ou índices."""
+"""Contrato de leitura do trabalho. Não cria diretórios ou índices."""
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -9,6 +9,7 @@ WORK = "work"
 CARD_FORMAT = "zaip-task-1"
 JOURNEY_VERSION = 1
 WORK_VERSION = 1
+MIGRATION_PENDING = ".local/zaip-aios/migration-620/pending.json"
 
 
 def unique(pairs):
@@ -108,8 +109,14 @@ def directory(layout, kind):
     return checked(layout.agents / (WORK if layout.version else LEGACY) / kind)
 
 
+def migration_guard(root):
+    if checked(Path(root).resolve() / MIGRATION_PENDING).exists():
+        raise ValueError("Migração parcial. Retome ou reverta pela revisão original antes de editar.")
+
+
 def writable(layout):
     """Escritores não devem bifurcar um registro durante transição."""
+    migration_guard(layout.agents.parent)
     if (WORK in layout.sources and not layout.version) or (
             layout.version and any(checked(layout.agents / LEGACY / kind).is_dir()
                                    and any((layout.agents / LEGACY / kind).glob("*.json"))

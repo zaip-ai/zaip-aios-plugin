@@ -12,3 +12,5 @@ Identifique quem respondeu e confira a escala do projeto e o alcance da resposta
 Compare cada referência e revisão com a prévia já apresentada. Separe dúvidas e itens omitidos. Em caso de conflito, não aplique uma resposta antiga à versão nova. Traduza a parte inequívoca em `actions` de `curadoria responder`, com motivo individual. Distinga rejeição de adiamento. Em adiamento, use a data de retorno indicada sem alterar o prazo da entrega.
 
 Releia os resultados, confira o registro de cada ação e informe as pendências por ID. Se a gravação falhar, identifique o que persistiu e reconcilie as alterações antes de tentar novamente. Uma tarefa refinada permanece no backlog. Não inicie execução nem promova a proposta a política sem autorização específica.
+
+Diferencie aprovação de escolha, aprovação de cada efeito e autorização de tarefa. Consulte `curadoria relacoes` antes de substituir ou alterar parte de uma escolha. Confira `guia policies`.

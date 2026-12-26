@@ -72,7 +72,7 @@ def plano(projeto, papel, sinais, modelo_chat=None, esforco_chat=None, *,
         raise ValueError("Delegação desativada no setup do projeto. Continue no chat principal.")
     registro = projeto / MARKER
     raw = registro.read_bytes() if registro.is_file() else None
-    target = "6.1.0"
+    target = "6.2.0"
     version, hashes, _, saved, profile = read_record(raw, target, exigir_perfil=True)
     if version != target or (profile, saved) != (config["perfil"], config["preferencias"]):
         raise ValueError("Atualize o setup e confira o perfil antes de delegar.")

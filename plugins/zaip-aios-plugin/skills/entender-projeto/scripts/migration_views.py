@@ -11,13 +11,15 @@ def refresh(root, authorized=False, brain=False):
     if authorized is not True or type(brain) is not bool:
         raise ValueError("Autorize a atualização das projeções")
     import dashboard
-    version,base,*_=read_record(local(root/MARKER).read_bytes(),"6.1.0")
-    if version!="6.1.0":
-        raise ValueError("Conclua o setup 6.1.0 antes da atualização")
+    from work_layout import migration_guard
+    migration_guard(root)
+    version,base,*_=read_record(local(root/MARKER).read_bytes(),"6.2.0")
+    if version not in ("6.1.0","6.2.0"):
+        raise ValueError("Conclua o setup antes da atualização")
     def known(name):
         path=local(root/name)
         return path.is_file() and digest(path.read_bytes())==base.get(name)
-    counts={k:len(index(root,k,refresh=True)[0]) for k in ("context","memories","work")}
+    counts={k:len(index(root,k,refresh=True)[0]) for k in ("context","memories","decisions","work")}
     result=dict(indexes=counts,dashboard="preserved",brain="preserved",mundi="preserved")
     if known(".agents/mundi/index.html"):
         result["mundi"]="installed"

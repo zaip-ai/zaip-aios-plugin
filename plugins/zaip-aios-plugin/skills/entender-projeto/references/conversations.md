@@ -1,6 +1,6 @@
 # Consultar e recuperar a memória
 
-Para reuniões, use `guia reunioes` e guarde em `memories/meetings` apenas a síntese e as relações. Uma sugestão de decisão fica em `memories/decisions` e a tarefa proposta fica em Work como Rascunho. Para revisar os compromissos, use `guia curadoria`. O comando de marco histórico desta página não produz efeito vigente. Para isso, siga `guia policies`. Para resumir acervo antigo, consulte `guia historico` apenas por solicitação manual.
+Para reuniões, use `guia reunioes` e guarde em `memories/meetings` apenas a síntese e as relações. Uma sugestão de decisão fica em `decisions/<área>` e a tarefa proposta fica em Work como Rascunho. Para revisar os compromissos, use `guia curadoria`. O comando de marco histórico desta página não produz efeito vigente. Para isso, siga `guia policies`. Para resumir acervo antigo, consulte `guia historico` apenas por solicitação manual.
 
 Peça **“O que ficou pendente nesta conversa?”**. Para outro chat, informe o ID. Confira o resumo, depois a tarefa ou a fonte da área se precisar de detalhes. Uma instrução antiga é histórico. A regra vigente está no contexto do projeto.
 

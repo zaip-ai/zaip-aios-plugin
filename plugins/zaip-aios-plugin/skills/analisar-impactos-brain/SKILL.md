@@ -13,6 +13,6 @@ Separe vínculos documentais, dependências confirmadas e efeitos hipotéticos. 
 
 Entregue os totais por nível e uma lista priorizada de verificações. Um vizinho do grafo não prova dependência. Para estimar resultado observado, use [Mensurar impacto](../mensurar-impacto-brain/SKILL.md).
 
-## Acervo 6.1
+## Acervo 6.2
 
 Avalie impactos locais por área, tema, vigência e tarefas com dependência direta. A hierarquia entre repositórios fica no Brain Cloud.

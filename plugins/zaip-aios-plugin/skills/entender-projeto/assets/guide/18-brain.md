@@ -10,7 +10,7 @@ Abra `ZAIP-AIOS Brain.html` ou `.agents/brain/index.html`. Confira o modo e a da
 
 ### Percorra as relações
 
-Em Cérebro, use os tipos de nó e filtros para reduzir a visualização. Selecione um item e confira a origem. Em Conhecimento, procure Políticas vigentes para validar o que vale agora. Consulte Memórias para entender as propostas e recusas.
+Em Cérebro, use os tipos de nó e filtros para reduzir a visualização. Selecione um item e confira a origem. Em Conhecimento, procure Políticas vigentes para validar o que vale agora. Abra o nó vermelho de Decisão para ver propostas, recusas, aprovação, mudanças e fontes. Filtre área, tema, objeto, jornada, impacto e período. A contagem histórica considera aprovações, inclusive quando houve revogação. Uma escolha com dois efeitos continua uma só. Uma reunião compartilhada não estabelece relação entre as escolhas.
 
 ### Confira outras leituras
 

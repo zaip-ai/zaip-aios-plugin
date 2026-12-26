@@ -13,6 +13,6 @@ Use uma tabela com uma linha por critério e colunas para A, B, diferença, font
 
 Separe complementos de conflitos. Verifique se as diferenças são de conta, região, vigência ou escopo antes de sugerir conflito. Uma edição recente não substitui uma aprovação explícita. Conclua o que continua válido, o que mudou e o que precisa de arbitragem, com o critério que mudaria a recomendação.
 
-## Acervo 6.1
+## Acervo 6.2
 
 Compare a proposta com a policy vigente no próprio projeto e aponte divergências sem promover regras. O cruzamento empresarial de repositórios pertence ao Brain Cloud.

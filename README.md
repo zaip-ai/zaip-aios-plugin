@@ -2,7 +2,7 @@
 
 O ZAIP-AIOS reúne **528 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 6.1.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.1.0)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 6.2.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.2.0)
 
 ## Instalar no Codex
 
@@ -125,21 +125,21 @@ Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plug
 
 ## Qual ZIP baixar
 
-Use os arquivos com sufixo `-r3` para atualizar os três painéis e preservar os guias anteriores. A revisão preserva a versão do plugin. Depois de atualizar o plugin, peça a prévia de atualização do projeto e confira os arquivos personalizados antes de aplicar.
+Na versão 6.2, revise a prévia da migração de decisões, conhecimento e regras. Guarde uma cópia dos dados antes de aplicar. A instalação não migra seu acervo automaticamente. Depois de atualizar o plugin, peça a prévia de atualização do projeto e confira os arquivos personalizados antes de aplicar.
 
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.1.0-codex-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-6.1.0-codex-r3.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.1.0-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-plugin-mcp-6.1.0-r3.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.2.0-codex.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.2.0/zaip-aios-6.2.0-codex.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.2.0.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.2.0/zaip-aios-plugin-mcp-6.2.0.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
-A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.1.0) contém os pacotes assinados. O [diretório do Codex](plugins/zaip-aios-plugin/) contém os arquivos do ZIP do Codex com um [manifesto de instalação](plugins/zaip-aios-plugin/.codex-plugin/plugin.json).
+A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.2.0) contém os pacotes assinados. O [diretório do Codex](plugins/zaip-aios-plugin/) contém os arquivos do ZIP do Codex com um [manifesto de instalação](plugins/zaip-aios-plugin/.codex-plugin/plugin.json).
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
-| Codex | `284c8f60a16da62134d5bbaaee4bccd0f971b8390cf968ff9d67549dfe48644c` |
-| Cadastro original | `13076be5ca536d011bdc6fe039ad4aa9ff70fe7435bf398d1ae48f58c1116dad` |
+| Codex | `6cf88f08ed8a7151d41896eb21f54b2e4ea236b9be10d255885cfa0b22aa415b` |
+| Cadastro original | `eaaf577f82058128316d2433ac5a55a8cfd187a8528d74ddea182ebc0f44343d` |
 
 Use Python 3.11+ e OpenSSH. Confira a [chave pública](tools/release-v594.allowed_signers) por um canal de confiança. A impressão digital Ed25519 é `SHA256:ZNO+K+YvNvFbgQ3Tf9FErvUESe/sQNLQFLnuKf0+MoM`.
 
@@ -147,8 +147,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.1.0-codex-r3.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.2.0-codex.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.1.0-r3.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.2.0.zip"
 ```

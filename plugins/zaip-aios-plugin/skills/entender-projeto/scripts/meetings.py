@@ -8,7 +8,7 @@ from decisions import proposal
 from evidence import inferred_signals, plan
 from knowledge import records, save, target
 from meeting_sources import config, inspect_source
-from minutes import minutes
+from minutes import minutes, classify
 from retrieval import normalize, area_id
 from storage import short
 from work_layout import detect, document, writable
@@ -19,7 +19,7 @@ def token(prefix,*parts):
 
 
 def item(data, meeting):
-    if not isinstance(data,dict) or data.keys()-{"text","criteria","owner","deadline","journey","subjourney","existing"}:
+    if not isinstance(data,dict) or data.keys()-{"text","criteria","owner","deadline","journey","subjourney","existing","scope_entities","applies_to","environments"}:
         raise ValueError("Ação inválida")
     label=short(data["text"])
     extra={}
@@ -105,16 +105,27 @@ def process(root,url,revision,summary,*,provider=None,mode=None,decisions=None,t
             did=token("DEC",key,area,label)
             if wanted and wanted not in existing:
                 raise ValueError("Proposta vinculada ausente")
+            limits={k:entry.get(k,row.get(k,[])) for k in ("scope_entities","environments","applies_to")}
+            for k,values in limits.items():
+                if row.get(k) and (not values or not set(values)<=set(row[k])):
+                    raise ValueError("Escopo maior que o da reunião")
+            if any(limits.values()):
+                from effects import revision as digest
+                did=token("DEC",did,digest(limits))
             match=wanted or next((k for k,d in existing.items() if d["area"]==area and d["status"]=="pending"
-                                 and normalize(d["original"])==normalize(label)),did)
+                                 and all(d.get(key,[])==values for key,values in limits.items())
+                                 and normalize(d.get("text",d["original"]))==normalize(label)),did)
             if match not in existing:
                 decision=proposal(did,label,label,area,"Reunião",topics=row["topics"],entities=row["entities"],
-                                  sources=["meetings/"+key],**extra)
+                                  sources=["meetings/"+key],classification=classify(label)["classification"],
+                                  evidence=row["evidence"],**limits,**extra)
                 existing[did]=decision
                 pending.append(decision)
             row["related"].append("decisions/"+match)
         for entry in tasks or []:
             label,extra=item(entry,row)
+            if {"scope_entities","applies_to","environments"}.intersection(entry):
+                raise ValueError("Descreva os limites da tarefa em seus critérios de aceite")
             wanted=extra.pop("existing",None)
             if wanted and wanted not in cards:
                 raise ValueError("Tarefa vinculada ausente")

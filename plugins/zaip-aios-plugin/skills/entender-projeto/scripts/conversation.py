@@ -98,6 +98,9 @@ def milestone_file(chat, kind, key, entry):
         ids.append(identifier(entry["task"]))
     ids.append(identifier(key))
     path = dated_path(folder.parent / FOLDERS[kind], entry["dia"], ".".join(ids))
+    if kind == "decisoes" and not path.exists():
+        # Recibos de marcos do chat e aprovações da fila são evidências.
+        path = dated_path(folder.parent / "receipts", entry["dia"], ".".join(ids))
     area = f"\nArea: {entry['area']}" if "area" in entry else ""
     body = f"# {KINDS[kind]}\n\nChat: {owner}\nMarco: {key}{area}\n\n{entry['texto']}\n"
     return path, body.encode()
@@ -432,6 +435,8 @@ def count_files(root, day):
     totals = {}
     for kind in ("conversations", *FOLDERS.values(), "prds", "specs", "tasks"):
         folder = layout[kind]
+        if kind == "decisions":
+            folder = root / ".agents/memories/receipts"
         ext = "json" if kind == "tasks" else "md"
         flat = sum(p.is_file() and p.name.casefold() != "readme.md" for p in folder.glob(f"*.{ext}"))
         pattern = f"[0-9]*/*/*/*.{ext}"
@@ -439,6 +444,15 @@ def count_files(root, day):
             parts = (str(day.year), str(day.month), str(day.day))
             pattern = "/".join(parts) + "/" + "_".join(parts) + f"_*.{ext}"
         dated = sum(p.is_file() for p in folder.glob(pattern))
+        if kind == "decisions":
+            legacy = root / ".agents/memories/decisions"
+            dated += sum(p.is_file() for p in legacy.glob(pattern))
+            totals["receipts"] = {"quantidade":dated, "sem_data_no_nome":flat}
+            from knowledge import records
+            count = sum(day is None or row.get("created_at", "")[:10] == day.isoformat()
+                        for _,row in records(root, ["decisions"]))
+            totals[kind] = {"quantidade":count,"sem_data_no_nome":0}
+            continue
         totals[kind] = {"quantidade": dated + (flat if day is None else 0), "sem_data_no_nome": flat}
     return totals
 
@@ -600,7 +614,7 @@ def decision_sources(root, ref):
 def decision_receipt(root, ref, full=False):
     """Lê um recibo explícito. Não infere vigência nem procura substituições em outros chats."""
     relative = Path(ref)
-    prefix = Path(".agents/memories/decisions")
+    prefix = Path(".agents/memories/receipts") if relative.is_relative_to(".agents/memories/receipts") else Path(".agents/memories/decisions")
     if (relative.anchor or ".." in relative.parts or ":" in ref or not relative.is_relative_to(prefix)
             or len(relative.parts) != 7 or relative.suffix != ".md"):
         raise ValueError("Informe o caminho relativo de um recibo de decisão.")

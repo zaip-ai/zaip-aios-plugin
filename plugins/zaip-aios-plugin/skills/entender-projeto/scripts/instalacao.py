@@ -182,6 +182,9 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "4b6d000e6dfbf7801b0cf9e0b7e2849a6e12a4cd99d345db5afc43a9bfe89fef",  # ZAIP-AIOS v6.1 - cadastro original R3
+    "a338179db26a7888f0db5d59531ba5aaa33c18960aeae897b8215a37b1def551",  # ZAIP-AIOS v6.1 - Codex CLI R3
+    "9f55343ba0c2151a1b6409ddb6138ee8daaac70b27f9cebb3eab5b6e365e7ff7",  # ZAIP-AIOS v6.1 R3
     "86261a230148d3a6972b4f28b40ef6e988d5268f1bfa1f49998bcd985ada9f57",  # zaip-aios-v6-1-6.1.0-r2
     "3fef19121d6cd0b56ab2dee99148b59fbd2be4671968be526f52596e33835644",  # zaip-aios-plugin-mcp-6.1.0-r2
     "24d33214fd2feefc1cdc17d7235f04026fb88bc919b5ba19a2985c4596ba21b1",  # zaip-aios-v6-1-6.1.0
@@ -260,7 +263,7 @@ def mirror_plan(root):
     if previous not in MIRROR_BASES and previous != identity:
         raise ValueError("Metadados de .agents personalizados ou desconhecidos. Confira plugin.json, mcp.json e assets.")
     before, after = old.get("name"), new.get("name")
-    if before != after and not (before in ("zaip-aios-v5-9","zaip-aios-v6-0") and after == "zaip-aios-v6-1"):
+    if before != after and not (before in ("zaip-aios-v5-9","zaip-aios-v6-0","zaip-aios-v6-1") and after == "zaip-aios-v6-2"):
         raise ValueError("Edições diferentes em .agents/plugin.json e no instalador. Use o mesmo canal.")
     # Os cinco guias renomeados na revisão 2 ficam intactos, inclusive se
     # personalizados. Só os destinos numerados passam a ser gerenciados.
@@ -320,7 +323,7 @@ def search_targets(agents):
     directory = Path(__file__).parent
     names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py", "semantica.py",
              "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl",
-             "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py")
+             "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py", "promotion.py", "rule_review.py")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()
             for name in names}

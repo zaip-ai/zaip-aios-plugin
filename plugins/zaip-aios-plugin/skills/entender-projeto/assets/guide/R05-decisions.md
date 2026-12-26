@@ -6,9 +6,9 @@ Na operação Executive, execute dentro do mandato, comunique decisões relevant
 
 ## Registrar uma decisão aprovada
 
-Para regras empresariais da 6.1, siga [o ciclo de propostas, efeitos e vigência](R06-curation.md#aprovar-e-atualizar-decisões). A ficha histórica descrita a seguir preserva autoria e delegação. A aprovação de tarefa ou de uma anotação por agente não promove uma regra ao contexto.
+Para regras empresariais da 6.2, siga [o ciclo de propostas, efeitos e vigência](R06-curation.md#aprovar-e-atualizar-decisões). A ficha histórica descrita a seguir preserva autoria e delegação. A aprovação de tarefa ou de uma anotação por agente não promove uma regra ao contexto.
 
-Na 6.1, consulte `guia policies`. Uma proposta de reunião entra em `memories/decisions/ID.json`. Apresente a prévia e registre a resposta humana no mesmo arquivo. Somente um efeito aprovado e vigente em `context/<área>/policies` ou `facts` orienta a execução. Uma decisão aprovada sem efeito permanece histórica. Nunca derive aprovação da presença de uma data, de um recibo ou da autoridade para executar uma tarefa.
+Na 6.2, consulte `guia policies`. Uma proposta de reunião entra em `decisions/<área>/ID.json`. Apresente a prévia e registre a resposta humana no mesmo arquivo. Somente um efeito aprovado e vigente em `context/<área>/rules` ou `knowledge` orienta a execução. Uma decisão aprovada sem efeito permanece histórica. Nunca derive aprovação da presença de uma data, de um recibo ou da autoridade para executar uma tarefa.
 
 ### Recibos e decisões legadas
 
@@ -28,7 +28,7 @@ Use uma decisão por assunto. Abra esta seção quando houver aprovação ou ped
 3. Inclua **vigência**, **rever se** e **substitui** quando definidos. Use datas absolutas, unidades e o ID anterior. A data de registro não determina a vigência. Não suponha prazo, justificativa ou vínculo.
 4. Identifique **aprovação e fonte** com uma referência curta verificável. Evite transcrições, dados privados e repetições. Preserve limites e ressalvas ao condensar. Se faltar um dado decisivo, confira a fonte indicada ou solicite só o que falta.
 
-Exemplo fictício para um contexto que já usa identificadores DEC. Confira a convenção e o último ID do projeto antes de numerar. Para fontes antigas, preserve a referência e o histórico no Git. O exemplo ilustra o registro anterior. Para mudar uma política na 6.1, use a prévia de curadoria.
+Exemplo fictício para um contexto que já usa identificadores DEC. Confira a convenção e o último ID do projeto antes de numerar. Para fontes antigas, preserve a referência e o histórico no Git. O exemplo ilustra o registro anterior. Para mudar uma política na 6.2, use a prévia de curadoria.
 
 ```md
 - DEC-042 · Limitar a turma piloto a 12 vagas

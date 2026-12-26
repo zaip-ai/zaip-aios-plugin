@@ -12,3 +12,5 @@ Use `curadoria pendencias` com o recorte pedido e percorra as páginas necessár
 Agrupe por pessoa, área, tema ou jornada. Confira os IDs repetidos, consolide os itens equivalentes na apresentação e destaque a data segura de decisão, o impacto, as dependências, o risco, o tempo em aberto e a lacuna mais importante. Preserve o prazo desconhecido como tal. Não mude a fila pelo resultado da classificação.
 
 Apresente primeiro o que exige ação imediata. Para cada item, indique ID, efeito exato e alternativas de resposta. Preserve a revisão para conferir a resposta depois. Deixe sem efeito os itens ambíguos. Aplique `processar-aprovacoes` só depois de uma manifestação humana específica.
+
+Use impacto baixo, moderado ou alto conforme consequência material do erro, alcance e reversibilidade com evidência. Dados insuficientes ficam a confirmar. Separe prazo e custo da espera. Depois da aprovação, acompanhe a urgência em Work.

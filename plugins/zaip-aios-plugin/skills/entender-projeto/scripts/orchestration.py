@@ -13,7 +13,7 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local
 from velocidade import chat_policy, check_speed
 
-VERSION = "6.1.0"
+VERSION = "6.2.0"
 CATALOG = {
   "zaip-agent-marketing-analyst": {
     "name": "Lucia",

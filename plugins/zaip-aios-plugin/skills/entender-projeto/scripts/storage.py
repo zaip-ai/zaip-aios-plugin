@@ -49,7 +49,8 @@ def safe_url(provider, value):
     return urlunsplit(("https",host,parts.path,urlencode(sorted((k,v) for k,v in query if k!="usp")),""))
 
 
-def configuration(root, provider="google", folders=None, meeting_folder=None, version=1):
+def configuration(root, provider="google", folders=None, meeting_folder=None, version=1,
+                  account=None, purposes=None):
     if provider not in HOSTS or type(version) is not int or version != 1:
         raise ValueError("Configuração de armazenamento incompatível")
     if folders is None:
@@ -59,14 +60,27 @@ def configuration(root, provider="google", folders=None, meeting_folder=None, ve
     name=meeting_folder or ("Google Meet" if provider=="google" else "Reuniões")
     if not isinstance(name,str) or not name.strip() or len(name)>120 or any(x in name for x in ("/","\\","=","\n")):
         raise ValueError("Informe o nome da pasta sem endereço")
+    if purposes is None:
+        purposes = {}
+    if not isinstance(purposes, dict):
+        raise ValueError("Use uma lista de pastas por finalidade")
+    scopes = {}
+    for purpose, urls in purposes.items():
+        if not re.fullmatch(r"[a-z][a-z0-9_-]{0,49}", purpose) or not isinstance(urls, list) or not urls:
+            raise ValueError("Finalidade ou pastas inválidas")
+        scopes[purpose] = list(dict.fromkeys(safe_url(provider, url) for url in urls))
     return dict(version=1,provider=provider,meeting_folder=short(name),
-                folders=list(dict.fromkeys(safe_url(provider,x) for x in folders)))
+                folders=list(dict.fromkeys(safe_url(provider,x) for x in folders)),
+                account=short(account) if account is not None else None, purposes=scopes)
 
 
 def settings(root, **changes):
     path=local(root / ".local/zaip-aios/storage.json")
     if changes:
-        config=configuration(root,**changes)
+        prior = settings(root)
+        if changes.get("provider",prior["provider"]) != prior["provider"]:
+            prior = {}
+        config=configuration(root,**{**prior,**changes})
         local(path.parent,True).mkdir(parents=True,exist_ok=True)
         atomic(path,json.dumps(config,ensure_ascii=False,indent=2).encode(),create=not path.exists())
         return config

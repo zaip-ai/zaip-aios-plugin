@@ -1,12 +1,32 @@
 """Converte a síntese preparada pelo agente em memória revisável e limitada."""
 from datetime import date
+import re
 from storage import short, SENSITIVE
 from meeting_sources import MODES
-from retrieval import area_id
+from retrieval import area_id, normalize
 from knowledge import verify
 from task_queue import now
 
-FIELDS=("topics","entities","participants","arguments","commitments","questions","evidence","learnings")
+FIELDS=("topics","entities","participants","arguments","commitments","questions","evidence","learnings",
+        "scope_entities","applies_to","environments")
+
+
+def classify(text):
+    """Uma pista de curadoria nunca autoriza promoção ou execução."""
+    value = normalize(short(text))
+    if ("?" in text or re.search(r"\b(nao|talvez|parece|se|poderiamos|sugiro|proponho|seria|avaliar|acho|pendente|hipotese|que tal|a confirmar|vamos ver|a decidir)\b", value)):
+        kind = "suggestion"
+    elif re.search(r"\b(so hoje|somente desta vez|uma vez|desta vez|pontual|excepcional|neste caso|neste pedido|nesta tela)\b", value):
+        kind = "delivery"
+    elif re.search(r"\b(doravante|sempre|toda vez|de agora em diante|a partir de|obrigatorio|todos devem|a cada|por padrao)\b", value):
+        kind = "instruction"
+    elif re.search(r"\b(decidimos|aprovamos|ficou decidido|foi aprovado|confirmamos|aprovei)\b", value):
+        kind = "choice"
+    elif re.search(r"\b(medimos|verificamos|constatamos|registramos|evidencia|observamos|relatorio mostra|conferimos)\b", value):
+        kind = "evidence"
+    else:
+        kind = "unconfirmed"
+    return dict(classification=kind, authorized=False, requires_review=True)
 
 
 def brief(mode):

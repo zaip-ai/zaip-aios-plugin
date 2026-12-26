@@ -12,3 +12,5 @@ Confirme URL, provedor, versão e permissão para registrar o título e a refer�
 Confira se o link contém credencial, segredo de compartilhamento ou validade temporária. Recuse links desse tipo. Informe ao agente somente a URL de acesso que requer a conta autorizada. Mantenha binários e conteúdo integral no armazenamento escolhido.
 
 Use `curadoria referenciar` com os metadados autorizados pela entrada padrão. Confira o ID retornado. Em caso de duplicidade, preserve a ficha. Se a revisão mudou ou a fonte ficou indisponível, informe as referências que podem precisar de nova conferência. Não altere conclusões ou políticas por inferência.
+
+Guarde apenas referências permitidas em Memórias. O original fica no provedor configurado por finalidade. Uma nova revisão exige nova conferência de acesso. Consulte `guia drive`.

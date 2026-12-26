@@ -10,6 +10,7 @@ import subprocess
 
 from brain_index import queue_receipt, ROOTS, SOURCE, allowed, documents, index_bodies, normalize_text, read, supported
 from change_history import Changes
+from brain_index import is_choice, decision_approvals
 
 
 def local(value):
@@ -174,12 +175,18 @@ def records(contents, mark, event, connect):
                     actions[kind] = at
                     event(path, at, kind, ref)
             tasks[ref] = (path, actions, task.get("registro_memoria") or {})
-        elif path.endswith(".json") and path.startswith(("memories/","context/")):
+        elif path.endswith(".json") and path.startswith(("memories/","context/","decisions/")):
             row = json.loads(body)
             if at := local(row.get("created_at") or row.get("approved_at")):
                 mark(path, at, "record", row.get("id",""))
-            if row.get("status") == "approved" and (at := local(row.get("approved_at"))):
-                event(path, at, "approval", row.get("id",""))
+            if is_choice(path, row):
+                for approval in decision_approvals(row):
+                    at = local(approval["at"])
+                    mark(path, at, "record", row["id"])
+                    event(path, at, "decisionApproval", row["id"])
+                for step in row.get("history") or []:
+                    if isinstance(step, dict) and step.get("action") in ("reject","amend","revoke","supersede"):
+                        event(path, local(step.get("at")), step["action"], row["id"])
         elif path.startswith("memories/conversations/") and body.startswith("---\n{"):
             header = json.loads(body.splitlines()[1])
             mark(path, local(header.get("registrada_em")), "record", "")

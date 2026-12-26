@@ -8,10 +8,10 @@ Em `.agents/context/`, consulte `business/` para estratégia, `finance/` para fi
 
 ### Busque por assunto e vigência
 
-Dentro da área, `facts/` registra condições estáveis e `policies/` orienta condutas recorrentes. Filtre pelo tema e pelo escopo. Uma política `mandatory` obriga, `default` admite exceção autorizada e `guideline` orienta a escolha. Confira aprovador, início, fim e exceções. Se duas regras aplicáveis divergirem, mostre ambas ao responsável e suspenda a escolha afetada.
+Dentro da área, `knowledge/` registra condições estáveis e `rules/` orienta condutas recorrentes. Filtre pelo tema e pelo escopo. Uma política `mandatory` obriga, `default` admite exceção autorizada e `guideline` orienta a escolha. Confira aprovador, início, fim e exceções. Se duas regras aplicáveis divergirem, mostre ambas ao responsável e suspenda a escolha afetada.
 
 ### Mantenha uma referência confiável
 
-`documents/` e `media/` ajudam a localizar acervo e materiais de uso comum. Prefira links privados para originais. Quando mais de uma área usar a mesma regra, referencie a fonte responsável. Isso evita carregar mil decisões antigas para resolver uma pergunta.
+Consulte originais pelo armazenamento privado e referências autorizadas em `memories/documents/`. Prefira links privados para originais. Quando mais de uma área usar a mesma regra, referencie a fonte responsável. Isso evita carregar mil decisões antigas para resolver uma pergunta.
 
 > Pergunte “Qual desconto posso oferecer a este cliente? Cite a política vigente, o limite e quem decide a exceção”. Uma proposta na memória não basta.

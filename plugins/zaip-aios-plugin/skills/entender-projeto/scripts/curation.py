@@ -6,9 +6,10 @@ import sys
 
 from project_config import consultar
 from task_queue import exclusive, BACKLOG
-from work_layout import unique
+from work_layout import unique, migration_guard
 
-COMMANDS = ["prever-migracao", "migrar", "reindexar", "validar", "propor", "previa", "decidir", "reconciliar", "planejar", "reagrupar",
+COMMANDS = ["classificar","relacoes","previa-contexto","promover-contexto","avisos","previa-vinculo","vincular-work","original",
+            "prever-migracao", "migrar", "reindexar", "validar", "propor", "previa", "decidir", "reconciliar", "planejar", "reagrupar",
             "detalhar", "salvar-detalhes", "aceite", "resultado", "armazenamento", "configurar-drive",
             "localizar", "referenciar", "consultar", "capacidades",
             "configurar-reunioes", "localizar-reunioes", "origem", "sintese", "reuniao", "pendencias", "escala", "configurar-escala", "rotina", "responder",
@@ -17,8 +18,16 @@ COMMANDS = ["prever-migracao", "migrar", "reindexar", "validar", "propor", "prev
 
 def dispatch(root, command, payload):
     from knowledge import save, validate
-    from decisions import proposal
-    import approval
+    from decisions import proposal, links
+    import approval, promotion
+    if command=="relacoes":
+        return links(root,**payload)
+    if command=="previa-contexto":
+        return promotion.preview(root,**payload)
+    if command=="avisos":
+        return promotion.notices(root,**payload)
+    if command=="previa-vinculo":
+        return promotion.link_preview(root,**payload)
     if command == "prever-migracao":
         import migration_plan
         return migration_plan.diagnose(root)
@@ -34,6 +43,10 @@ def dispatch(root, command, payload):
     if command == "aceite":
         return acceptance.criteria(root, **payload)
     import storage, documents, meeting_sources, minutes
+    if command=="original":
+        return documents.original(root,**payload)
+    if command=="classificar":
+        return minutes.classify(**payload)
     if command == "localizar-reunioes":
         return meeting_sources.discover(root, **payload)
     if command == "origem":
@@ -64,6 +77,12 @@ def dispatch(root, command, payload):
         return curators.routine(root)
     if not consultar(root)["ativo"]:
         raise ValueError("Projeto pausado")
+    if command!="migrar":
+        migration_guard(root)
+    if command=="promover-contexto":
+        return promotion.promote(root,**payload)
+    if command=="vincular-work":
+        return promotion.link(root,**payload)
     if command == "migrar":
         import migration
         return migration.run(root, **payload)

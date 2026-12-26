@@ -72,12 +72,11 @@ def candidates(root,domain):
                     continue
                 yield path,dict(kind=kind,id=path.stem,title=match[1],
                                 result=text.split("\n\n",2)[-1]),day,True,False
-        for path,row in records(root,["decisions","meetings","documents","learnings","insights","questions",
+        for path,row in records(root,["meetings","documents","learnings","insights","questions",
                                      "analyses","deliveries","conversations"]):
             kind=row["kind"]
             state=row.get("status")
-            eligible=(kind=="decisions" and (state=="rejected" or row.get("validity") in ("revoked","superseded"))
-                      or kind=="meetings" and not row.get("questions") and not row.get("related")
+            eligible=(kind=="meetings" and not row.get("questions") and not row.get("related")
                       or kind not in ("decisions","meetings","documents") and state in ("closed","done","archived"))
             yield path,row,row.get("day") or row.get("updated_at") or row.get("created_at"),eligible,kind in (
                     "analyses","insights","learnings","deliveries") and not row.get("related")

@@ -47,11 +47,10 @@ def classify(source, raw, when):
         if evidence:
             title=text.strip().splitlines()[-1].partition(" · escopo ")[0] or title
     key="LEGACY-"+digest(source.encode())[:20]
-    row=proposal(key,title[:160],"Conferir a fonte histórica antes de consolidar.",area,"Migração 6.1",
+    row=proposal(key,title[:160],"Conferir a fonte histórica antes de consolidar.",area,"Migração 6.2",created_at=when,
                  sources=[source],topics=tags,suggested="policy" if "policy-candidate" in tags else "review")
     if evidence:
         row["legacy_approval"]=dict(by=evidence[1].strip(),source=evidence[2].strip())
-    row["created_at"]=when
     return row
 
 
@@ -66,6 +65,14 @@ def changes(root, report, when):
         else:
             out[new]=original
         out[old]=None
+    if not report["convert_work"]:
+        # Projetos 6.1 já tiveram PRDs e Specs convertidos. Não duplique sua hierarquia.
+        index = data["index"]
+        if index and any(e["source"] in report["moves"] for e in index["events"]):
+            for event in index["events"]:
+                event["source"] = report["moves"].get(event["source"],event["source"])
+            out[".agents/work/journeys/index.json"] = encode(journeys.validate(index))
+        return out
     index=data["index"] or dict(version=1,company="",project=report["project"],journeys=[],links={},events=[],history=[])
     old_nodes=journeys.by_id(index["journeys"])
     def group(source, key, parent=None):
@@ -104,8 +111,8 @@ def changes(root, report, when):
     for name in report["candidates"]:
         row=classify(name,(root/name).read_bytes(),when)
         if row:
-            dest=".agents/memories/decisions/"+row["id"]+".json"
-            if dest in report["files"]:
+            dest=".agents/decisions/"+row["area"]+"/"+row["id"]+".json"
+            if dest in report["files"] or dest in out or "decisions/"+row["id"] in report["identities"]:
                 raise ValueError("Proposta de origem já existente. Reconcilie antes de migrar.")
             out[dest]=encode(row)
     out[MARK]=encode(dict(format="zaip-work",version=1))

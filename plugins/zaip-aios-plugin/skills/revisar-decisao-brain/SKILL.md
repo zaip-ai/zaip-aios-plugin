@@ -15,6 +15,6 @@ Apresente o trecho vigente e a nova redação lado a lado. Para substituição, 
 
 Em proposta, encerre com a decisão que falta e os destinos afetados. Para produto, módulo, oferta ou serviço, inclua o resumo a atualizar em [Manter catálogo](../manter-catalogo-produtos/SKILL.md). Só após autorização explícita de conteúdo e alcance registre uma nova decisão ligada à original, com fonte, aprovação, vigência e substituição. Atualize os contextos vigentes autorizados e confira os vínculos em ambos os sentidos. Use `curadoria previa` antes de registrar o efeito humano confirmado. Consulte a [ficha curta de decisão](../entender-projeto/assets/guide/R05-decisions.md#registrar-uma-decisão-aprovada) para marcos históricos. Preserve o registro histórico e os recibos. Mudança documental não autoriza modificar sistemas.
 
-## Acervo 6.1
+## Acervo 6.2
 
 Confira o guia policies e a ficha original. Registre o responsável e o instante de cada aprovação, rejeição ou alteração. Só o efeito confirmado em Context orienta execução.

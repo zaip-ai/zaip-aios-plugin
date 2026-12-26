@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-from brain_index import normalize_text, queue_receipt, regular
+from brain_index import normalize_text, queue_receipt, regular, is_choice, decision_approvals
 
 INDEX = Path("memories/journeys/index.json")
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}")
@@ -252,6 +252,21 @@ def snapshot(data, contents, source, *, demo=False):
             row = work(path, task, index, nodes, warnings)
             if row:
                 tasks[row["id"]] = row
+        elif path.endswith(".json") and path.startswith(("decisions/", "memories/decisions/")):
+            decision = json.loads(body)
+            if not is_choice(path, decision):
+                continue
+            for approval in decision_approvals(decision):
+                target = nodes.get(text(decision.get("journey")))
+                child = nodes.get(text(decision.get("subjourney")))
+                if target and target.get("parent"):
+                    child, target = target, nodes.get(target["parent"])
+                parent = target["id"] if target else None
+                sub = child["id"] if child and parent and child.get("parent") == parent else None
+                ref = f"decision:{decision['id']}:{approval['at']}"
+                milestones["decision", ref] = dict(id=ref, kind="decision", title=text(decision.get("title")),
+                    date=iso(approval["at"]), source=path, area=decision["area"], project=index["project"],
+                    task=None, journey=parent, subjourney=sub, agent=text(approval["by"]), evidence=[path])
         elif path.endswith(".md") and path.startswith(("memories/decisions/", "memories/deliveries/")):
             if key := queue_receipt(path, body):
                 receipts[path] = key
@@ -295,6 +310,14 @@ def snapshot(data, contents, source, *, demo=False):
             continue
         if path in receipts and path.startswith("memories/decisions/"):
             warnings.append(f"{event_id} aponta para aprovação do cartão, sem decisão empresarial.")
+            continue
+        if kind == "decision" and path.startswith(("decisions/","memories/decisions/")) and path.endswith(".json"):
+            # A jornada pode repetir o marco. Só o registro da escolha comprova a aprovação.
+            matches = [m for m in milestones.values() if m["source"] == path and m["kind"] == "decision"]
+            if len(matches) == 1 and not matches[0].get("journey"):
+                matches[0].update(journey=event["journey"], subjourney=event.get("subjourney"))
+            elif not matches:
+                warnings.append(f"{event_id} sem aprovação de decisão comprovada.")
             continue
         task_id = receipts.get(path)
         if path.startswith(("memories/tasks/","work/tasks/")) and path.endswith(".json"):

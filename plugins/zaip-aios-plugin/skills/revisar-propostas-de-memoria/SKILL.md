@@ -22,6 +22,6 @@ Após aprovação, confira a revisão de cada fonte e destino. Se mudou, suspend
 
 Releia os destinos e recibos. Devolva os IDs registrados, o caminho confirmado, a revisão e eventuais pendências. Não grave conteúdo recusado no resumo, na fila ou nos recibos. Em interrupção, confira o último recibo e a revisão antes de retomar. Em consulta repetida, preserve arquivos e datas.
 
-## Acervo 6.1
+## Acervo 6.2
 
 Para a revisão conjunta de decisões, rascunhos e dependências, use revisar-pendencias. Registre a resposta humana com processar-aprovacoes e confira os efeitos por ID.

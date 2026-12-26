@@ -15,7 +15,8 @@ def items(root):
     def add(kind, value, title, state, main=None):
         key=value["id"]
         fields=("owner","topics","deadline","impact","alignment","dependencies","risk","lead_days",
-                "urgent","blocked","created_at","revisit_at")
+                "urgent","blocked","created_at","revisit_at","waiting_cost","impact_reason",
+                "consequence","reach","reversibility","evidence")
         row={k:value[k] for k in fields if k in value}
         row.update(ref=kind+"/"+key, kind=kind, id=key, title=title, status=state,
                    area=area_id(value["area"]), journey=main, revision=revision(value))
@@ -27,7 +28,7 @@ def items(root):
 
     for _,decision in records(root,["decisions"]):
         if decision["status"]=="pending":
-            add("decisions",decision,decision["title"],"pending")
+            add("decisions",decision,decision["title"],"pending",decision.get("journey"))
     for group in data["journeys"]:
         if group["state"]=="draft":
             add("journeys",group,group["name"],"draft",group["parent"] or group["id"])

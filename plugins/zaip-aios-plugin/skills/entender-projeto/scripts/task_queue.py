@@ -21,7 +21,7 @@ if Path(__file__).resolve().parts[-5:-1] == ("catalog", "skills", "entender-proj
 from authority import DIRETORIA, nome_decisor, DOMINIOS, SITUACOES, assinatura, conferir, destino
 
 
-CONTEXT_ROOTS = ("business", "documents", "finance", "growth", "operations", "product", "technology", "media")
+CONTEXT_ROOTS = ("business", "finance", "growth", "operations", "product", "technology")
 ROUTES = {part.split("/")[-1]: part for part in (
     "business documents finance growth operations product technology media "
     "finance/legal finance/compliance finance/governance finance/accounting "
@@ -29,7 +29,7 @@ ROUTES = {part.split("/")[-1]: part for part in (
     "operations/administration operations/people operations/customer-success operations/support operations/implementation "
     "product/branding product/design product/experience product/retention "
     "technology/development technology/architecture technology/data-engineering technology/security "
-    "technology/infrastructure technology/integrations documents/contracts").split()}
+    "technology/infrastructure technology/integrations finance/knowledge/contracts").split()}
 AREAS = list(ROUTES)
 # Somente consultas. Gravações, vínculos e alçadas continuam usando IDs canônicos.
 AREA_ALIASES = {
@@ -126,8 +126,10 @@ def paths(root, *, upgrading=False):
                 raise ValueError(f"Confira a fonte anterior {old} e atualize para {current}.")
     areas = {area: local(agents / "context" / route, True) for area, route in ROUTES.items()}
     memory = agents / "memories"
+    areas["media"] = areas["documents"] = local(memory / "documents", True)
     folders = {kind: local(memory / kind, True) for kind in
                ("tasks", "specs", "prds", "conversations", "decisions", "deliveries", "analyses")}
+    folders["decisions"] = local(agents / "decisions", True)
     if local(agents / "work", True).exists():
         from work_layout import detect, directory
         folders["tasks"] = directory(detect(root), "tasks")

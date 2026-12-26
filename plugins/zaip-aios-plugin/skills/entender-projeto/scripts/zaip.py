@@ -19,6 +19,7 @@ TOOLS = ROOT / HERE.relative_to(BASE)
 COMMANDS = {name: name + ".py" for name in
             ("buscar", "orchestration", "conversation", "task_queue", "project_config", "confianca", "otimizar", "brain", "trilha", "context_index")}
 COMMANDS["jornadas"] = "journeys.py"
+COMMANDS["regras"] = "rule_review.py"
 COMMANDS["curadoria"] = "curation.py"
 COMMANDS["contexto"] = "context_index.py"
 COMMANDS["calibrar"] = "calibrar_esforco.py"

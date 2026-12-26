@@ -2,18 +2,16 @@
 
 ## Onde guardar e consultar
 
-Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As oito pastas ficam em `.agents/context/`. Crie subpastas só quando usadas.
+Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As seis áreas de `.agents/context/` organizam Conhecimento (`knowledge/`) e Regras (`rules/`). Escolhas ficam em `.agents/decisions/<área>/`. Crie subpastas só quando usadas.
 
 | Pasta | Responsável | Escopo e exemplo | Onde guardar os demais materiais |
 |---|---|---|---|
-| `business/` | Dave · CEO | Perfil, modelo de negócios, estratégia e decisões empresariais vigentes. Exemplo em `company.md`. | Metas numéricas em goals e histórico em memories. |
-| `documents/` | Acervo oficial | Documentos oficiais, contratos assinados, certidões, políticas institucionais e modelos. Exemplo em `contracts/registry.md`. | Análise jurídica em finance/legal. Prefira referência externa protegida para documentos sensíveis. |
-| `finance/` | John · CFO | Finanças, contabilidade, jurídico, compliance e governança. Exemplo em `legal/contract-review.md`. | Contrato assinado em documents/contracts e permissões em policies. |
+| `business/` | Dave · CEO | Perfil, modelo de negócios, estratégia e definições empresariais vigentes. Exemplo em `company.md`. | Metas numéricas em goals e histórico em memories. |
+| `finance/` | John · CFO | Finanças, contabilidade, jurídico, compliance e governança. Exemplo em `legal/contract-review.md`. | Contrato assinado no provedor configurado e conhecimento confirmado em finance/knowledge/contracts. |
 | `growth/` | Ana · CGO | Marketing, vendas, canais, CRM, tracking e métricas comerciais. Exemplo em `sales/playbook.md`. | Pipeline de dados em technology e metas aprovadas em goals. |
 | `operations/` | Clara · COO | Administração, pessoas, atendimento, sucesso do cliente e implantação. Exemplo em `customer-success/onboarding.md`. | Estratégia de retenção de produto em product. |
-| `product/` | Manu · CPO | Produto, branding, design, experiência e retenção. Exemplo em `branding/brandbook.md`. | Arquivo do logotipo em media e atendimento em operations. |
+| `product/` | Manu · CPO | Produto, branding, design, experiência e retenção. Exemplo em `branding/brandbook.md`. | Arquivo do logotipo no provedor configurado e atendimento em operations. |
 | `technology/` | Rafa · CTO | Desenvolvimento, arquitetura, infraestrutura, engenharia de dados, segurança e integrações. Exemplo em `data-engineering/pipeline.md`. | Definição da métrica comercial em growth. |
-| `media/` | Acervo compartilhado | Imagens, logotipos, áudio, vídeo e licenças de uso. Exemplo em `logos/primary.svg`. | Brandbook em product/branding. Referencie mídias sensíveis, com origem e direitos de uso. |
 
 Antes de criar conteúdo, procure o original pelo assunto, produto e vigência. A diretoria que mantém a fonte guarda a versão vigente e o playbook. As demais apontam para ela. Entre duas versões do mesmo escopo, prevalece a aprovada e vigente pela área responsável. Se ambas divergirem ou faltar prova da vigência, preserve as duas, suspenda a decisão afetada e solicite confirmação ao responsável. A data de modificação isolada não decide.
 
@@ -21,7 +19,7 @@ Metas aprovadas ficam em `.agents/goals/goals.json`, criado sob demanda. O manda
 
 | Assunto | Pasta da área | Exemplos de fonte existente |
 | --- | --- | --- |
-| Mídia compartilhada | `.agents/context/media/` | referências a imagens, áudios e vídeos com fonte e permissão de uso |
+| Mídia compartilhada | `.agents/memories/documents/` | referências a imagens, áudios e vídeos com fonte e permissão de uso |
 | Empresa e negócio | `.agents/context/business/` | perfil da empresa, modelo de negócios e decisões aprovadas sobre o negócio |
 | Marca | `.agents/context/product/branding/` | plataforma de marca e Brandbook |
 | Design | `.agents/context/product/design/` | guia de design, tokens e componentes |

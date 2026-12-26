@@ -52,7 +52,9 @@ Consulte o guia da fila para comandos. Os vínculos ficam em `.agents/work/journ
 
 ## Onde procurar
 
-Na 6.1, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As decisões oficiais vigentes ficam em Context. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
+Consulte o mínimo vigente por área e escopo. Para PDF, gravação, transcrição, contrato ou outro original, siga `guia drive` mesmo sem menção ao provedor. Verifique a identidade, as pastas e a revisão antes de citar o conteúdo. Decisões em `.agents/decisions/<área>/` mantêm o histórico das escolhas e não substituem regras vigentes.
+
+Na 6.2, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As decisões oficiais vigentes ficam em Context. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
 
 Uma definição geral ou um pedido autocontido fica no chat. Para fatos da empresa ou do projeto, mesmo em pergunta simples, consulte primeiro a fonte vigente em `.agents/context/`. Respeite o escopo e os vetos. Use o assunto da pergunta, inclusive quando pertencer a outra diretoria.
 

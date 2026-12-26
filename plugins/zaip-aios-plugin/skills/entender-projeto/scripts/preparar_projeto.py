@@ -266,7 +266,8 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         layout["tasks"] = agents / "work/tasks"
     migration_needed = not new_project and (not work_layout.version or
         any((memory_root / name).is_dir() and any((memory_root/name).glob("*.json"))
-            for name in ("tasks","journeys","subjourneys")))
+            for name in ("tasks","journeys","subjourneys","decisions")) or
+        any(any((agents / "context").glob("*/" + kind + "/*.json")) for kind in ("policies","facts")))
     previous, baseline, prior_squads, prior_prefs, modo_anterior = read_record(raw_marker, target_version)
     configuracao = local(root / ARQUIVO)
     config_original = configuracao.read_bytes() if configuracao.exists() else None
@@ -394,6 +395,11 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         b"planejador de cadastros da skill `criar-automacao` (`scripts/planejar_rotinas.py`)")
     # Modelos pertencem à equipe desde a criação, inclusive em instalações antigas.
     templates = {registry: registry_template}
+    from storage import settings as storage_settings
+    storage_file = local(root / ".local/zaip-aios/storage.json")
+    # A configuração existente pertence à equipe e nunca integra o manifesto.
+    if not storage_file.exists():
+        templates[storage_file] = (json.dumps(storage_settings(root), indent=2)+"\n").encode()
     if new_project or work_layout.version:
         for folder in knowledge_folders(root):
             if not folder.exists() or not any(folder.iterdir()):
@@ -402,7 +408,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     def needs_template(folder):
         return not folder.exists() or (folder / "README.md").exists() or not any(folder.iterdir())
 
-    for kind in ("conversations", "decisions", "deliveries", "analyses"):
+    for kind in ("conversations", "deliveries", "analyses"):
         folder = layout[kind]
         if not folder.exists() or not any(folder.iterdir()):
             templates[folder / ".gitkeep"] = b""

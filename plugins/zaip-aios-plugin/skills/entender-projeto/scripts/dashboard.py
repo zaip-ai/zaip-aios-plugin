@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.1.0-c9f93f454d70f164">
-<a href=".agents/dashboard/index.html?v=6.1.0-c9f93f454d70f164">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.2.0-5ec183bad69a8864">
+<a href=".agents/dashboard/index.html?v=6.2.0-5ec183bad69a8864">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -284,8 +284,10 @@ def project(root,cache=None):
             result["work610"] = work_view(root, info, {})
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         result["warnings"].append("Kanban indisponível. Confira os registros da fila.")
-    for kind in ("decisions", "deliveries", "analyses", "conversations"):
-        folder = layout[kind]
+    for kind in ("decisions", "receipts", "deliveries", "analyses", "conversations"):
+        folder = local(root/".agents/memories"/kind, True)
+        if kind == "receipts":
+            kind = "decisions"
         for pattern in ("*.md", "[0-9]*/*/*/*.md"):
             for path in folder.glob(pattern):
                 if path.name.lower()=="readme.md":

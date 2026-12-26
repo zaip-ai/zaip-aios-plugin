@@ -41,17 +41,17 @@ def check(root, actions, by):
                 raise ValueError("Ação não permitida para proposta")
             if verb!="defer":
                 options=action.get("plan",{})
-                if not isinstance(options,dict) or options.keys()-{"spec","effective_at","expires_at"}:
+                if not isinstance(options,dict) or options.keys()-{"spec","effective_at","expires_at","overlap_review","instruction"}:
                     raise ValueError("Prévia inválida")
                 plan=approval.preview(root,key,verb,**options)
-                if options and plan["revision"]!=action.get("expected"):
+                if (options or plan["source_revisions"] or "expected" in action) and plan["revision"]!=action.get("expected"):
                     raise ValueError("Confirme a prévia exata do efeito")
-                if plan["effect"]:
-                    slot=(row["area"],plan["effect"]["kind"],plan["effect"]["id"])
+                writes=approval.changes(plan,by,action["reason"])
+                for _,change in writes:
+                    slot=(change["area"],change["kind"],change["id"])
                     if slot in effects:
                         raise ValueError("Dois efeitos no mesmo destino")
                     effects.add(slot)
-                writes=approval.changes(plan,by,action["reason"])
                 plans.append((action,row,writes))
                 continue
         elif kind=="tasks":

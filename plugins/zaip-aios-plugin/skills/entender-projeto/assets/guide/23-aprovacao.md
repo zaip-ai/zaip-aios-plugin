@@ -12,6 +12,6 @@ Peça a prévia com ID, revisão, regra atual, mudança, exceções, período de
 
 ### Confirme o que está valendo
 
-Quando a pessoa aprovar também o efeito, confira em `context/growth/policies/` a regra e seu período de validade. Se a regra começar amanhã, hoje ainda se aplica a orientação vigente. Para alterar ou revogar, confira a substituição e mantenha a trilha da mudança.
+Quando a pessoa aprovar também o efeito, confira em `context/growth/rules/` a regra e seu período de validade. Se a regra começar amanhã, hoje ainda se aplica a orientação vigente. Para alterar ou revogar, confira a substituição e mantenha a trilha da mudança.
 
 > A autorização para mudar uma política não libera a tarefa de preparar a tabela. Refine o rascunho, valide o aceite e autorize a execução separadamente.

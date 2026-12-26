@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 SOURCE = Path(__file__).resolve().parents[1]
-ROOTS = ("context", "memories", "goals", "policies", "work")
+ROOTS = ("decisions", "context", "memories", "goals", "policies", "work")
 
 # Projeção para navegação. Contextos gerais ficam em Business e contratos em Finanças.
 AREAS = {
@@ -55,8 +55,9 @@ def supported(path):
     """Caminho relativo à raiz .agents, incluindo a seção."""
     if path.suffix == ".json":
         return bool(re.fullmatch(
-            r"(?:(?:memories|work)/tasks|memories/(?:decisions|meetings|documents|insights|learnings|questions|analyses|deliveries|historical)"
-            r"|context/(?:business|technology|product|growth|finance|operations)/(?:policies|facts))/[\w-]+\.json",
+            r"(?:(?:memories|work)/tasks|memories/(?:decisions|meetings|documents|insights|learnings|questions|analyses|deliveries|historical|conversations)"
+            r"|decisions/(?:business|technology|product|growth|finance|operations)"
+            r"|context/(?:business|technology|product|growth|finance|operations)/(?:policies|facts|rules|knowledge))/[\w-]+\.json",
             path.as_posix()))
     return (path.suffix == ".md" or path == Path("context/product/design/tokens.css")
             or (path.is_relative_to("context/media") and path.suffix == ".png"))
@@ -92,11 +93,15 @@ def documents(root):
                 if not allowed(name) or not regular(path):
                     continue
                 if supported(path.relative_to(root)):
-                    if path.parent.name == "tasks" and path.suffix == ".json":
-                        previous = seen.setdefault(path.stem.casefold(), path)
+                    if path.suffix == ".json" and (section in ("decisions", "context")
+                            or path.parent.name in ("tasks", "decisions")):
+                        group = "decisions" if section == "decisions" else path.parent.name
+                        group = {"rules":"policies", "knowledge":"facts"}.get(group, group)
+                        key = (group, path.stem.casefold(), path.parent.parent.name if section == "context" else "")
+                        previous = seen.setdefault(key, path)
                         if previous != path:
                             if json.loads(previous.read_bytes()) != json.loads(path.read_bytes()):
-                                raise ValueError("Tarefas divergentes entre Work e Memories")
+                                raise ValueError(f"Cópias divergentes para {group}/{path.stem}")
                             continue
                     yield path.relative_to(root).as_posix(), path
 
@@ -154,6 +159,10 @@ def metadata(path, body, task_areas):
         area = row.get("area") or (parts[1] if parts[0] == "context" else "operations")
         title = row.get("title") or title
         kind = "context" if parts[0] == "context" else "memory"
+        if is_choice(path, row):
+            kind = "decision"
+        elif parts[0] == "decisions":
+            raise ValueError("Decisão com identidade divergente")
         return dict(path=path, title=title[:180], area=AREA.get(area,"operations"), type=kind,
                     domain=parts[0], collection=parts[-2], businessArea=area)
     if area == "context":
@@ -187,6 +196,24 @@ def metadata(path, body, task_areas):
     return dict(path=path, title=title[:180], area=AREA.get(area, "operations"), type=kind)
 
 
+def is_choice(path, row):
+    return (path.endswith(".json") and path.startswith(("decisions/", "memories/decisions/"))
+            and row.get("kind") == "decisions" and row.get("id") == Path(path).stem
+            and row.get("area") in AREAS and row.get("status") in ("approved", "rejected", "pending")
+            and (path.startswith("memories/") or Path(path).parent.name == row["area"]))
+
+
+def decision_approvals(row):
+    """Uma aprovação pode aparecer tanto no cabeçalho quanto no histórico."""
+    seen = set()
+    for event in (row.get("history") or []) + [dict(action="approve", at=row.get("approved_at"),
+                                                       by=row.get("approved_by"))]:
+        if (isinstance(event, dict) and event.get("action") == "approve" and event.get("by")
+                and event.get("at") and event["at"] not in seen):
+            seen.add(event["at"])
+            yield event
+
+
 def index(root):
     def local_documents():
         for name, path in documents(root):
@@ -201,7 +228,7 @@ def index_bodies(entries):
     """Aplique as mesmas regras de nós e referências à cópia e às revisões Git."""
     files, nodes = [], []
     bodies, tasks, chats, decisions = {}, {}, {}, {}
-    edges = set()
+    edges, relations = set(), set()
     task_files, records = {}, {}
     decision_ids = set()
     # Ler tarefas antes dos demais registros para classificar entregas sem área.
@@ -215,12 +242,25 @@ def index_bodies(entries):
         files.append(item)
         nodes.append(dict(item, id=name, line=1))
         if name.endswith(".json"):
-            records.setdefault(path.parent.name + "/" + path.stem, []).append(name)
+            group = "decisions" if name.startswith("decisions/") else path.parent.name
+            for alias in {"rules": ("rules","policies"), "knowledge": ("knowledge","facts"),
+                          "policies": ("rules","policies"), "facts": ("knowledge","facts")}.get(group, (group,)):
+                records.setdefault(alias + "/" + path.stem, []).append(name)
+            if item["type"] == "decision":
+                decisions[path.stem] = name
             if path.parent.name == "tasks":
                 tasks[path.stem] = item["area"]
                 task_files[path.stem] = name
-        if name.startswith("memories/conversations/"):
-            chats[path.stem[11:]] = name
+        if name.startswith("memories/") and name.endswith(".md"):
+            group = path.parts[1]
+            ref = re.sub(r"^\d{4}_\d{1,2}_\d{1,2}_", "", path.stem)
+            if group == "conversations":
+                chats[ref] = name
+            if group != "decisions":
+                # Recibos de aprovação da fila não são fontes de escolhas homônimas.
+                records.setdefault(group + "/" + ref, []).append(name)
+        if name.endswith(".json"):
+            continue
         if not name.startswith("context/"):
             continue
         lines = body.splitlines()
@@ -229,6 +269,9 @@ def index_bodies(entries):
             if not entry or (entry[1] != "-" and path.parent.name != "business"):
                 continue
             key = entry[2]
+            if key in decisions:
+                edges.add((name, decisions[key]))
+                continue
             if key in decision_ids:
                 edges.add((name, key))
                 continue
@@ -257,10 +300,29 @@ def index_bodies(entries):
         targets = set()
         if name.endswith(".json"):
             row = json.loads(body)
-            for field in ("sources","related"):
-                for key in row.get(field) or []:
-                    if isinstance(key,str) and len(records.get(key,())) == 1:
-                        targets.add(records[key][0])
+            for field in ("sources", "related", "current", "work_refs", "supersedes", "amends", "evidence",
+                          "complements", "derived_from", "superseded_by", "depends_on", "depende"):
+                values = row.get(field) or []
+                for key in values if isinstance(values, list) else [values]:
+                    if not isinstance(key, str):
+                        continue
+                    key = key.removeprefix(".agents/")
+                    if key not in bodies and re.fullmatch(r"memories/decisions/[\w-]+\.json", key):
+                        key = "decisions/" + Path(key).stem
+                    if "/" not in key:
+                        if field in ("supersedes", "amends", "complements", "derived_from", "superseded_by"):
+                            key = "decisions/" + key
+                        elif field in ("work_refs", "depends_on", "depende"):
+                            key = "tasks/" + key
+                    ids = records.get(key, ())
+                    other = key if key in bodies else ids[0] if len(ids) == 1 else None
+                    if other and other != name:
+                        targets.add(other)
+                        relations.add((name, other, field))
+            if name.startswith(("decisions/", "memories/", "context/")) and path.parent.name != "tasks":
+                # Text, co-occurrence in a meeting or a shared source never establish a causal edge.
+                edges.update(tuple(sorted((name, target))) for target in targets)
+                continue
         for href in re.findall(r"\]\(([^)#\n]+)", body):
             targets.add(posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(href))))
         targets.update(re.findall(r"\.agents/([\w./-]+\.(?:md|json))", body))
@@ -275,4 +337,5 @@ def index_bodies(entries):
         for key in re.findall(r"\bDEC-(\d{3,})", body):
             if key in decisions:
                 edges.add((name, decisions[key]))
-    return dict(files=sorted(files, key=lambda f: f["path"]), nodes=nodes, links=sorted(edges))
+    return dict(files=sorted(files, key=lambda f: f["path"]), nodes=nodes, links=sorted(edges),
+                relations=sorted(relations))
