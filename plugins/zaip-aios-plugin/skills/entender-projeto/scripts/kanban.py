@@ -3,12 +3,12 @@ from collections import defaultdict
 import re
 from datetime import datetime, timedelta, timezone
 
-from task_queue import ACTIVE, BLOCKED, DONE, DRAFT, READY, approval, identifier, local, read_cards
+from task_queue import ACTIVE, BLOCKED, DONE, DRAFT, REFINED, READY, approval, identifier, local, read_cards
 
 DEFINITION, PLANNING, READY_COLUMN, EXECUTION = "Definição", "Planejamento", "Pronto para Executar", "Execução"
 VERIFY, CANCELLED, FAILED = "Verificação", "Cancelado", "Falhado"
 COLUMNS = (DEFINITION, PLANNING, READY_COLUMN, EXECUTION, VERIFY, DONE, BLOCKED, CANCELLED, FAILED)
-TASK_COLUMNS = {DRAFT: PLANNING, READY: READY_COLUMN, ACTIVE: EXECUTION, DONE: DONE,
+TASK_COLUMNS = {DRAFT: PLANNING, REFINED: PLANNING, READY: READY_COLUMN, ACTIVE: EXECUTION, DONE: DONE,
                 BLOCKED: BLOCKED, CANCELLED: CANCELLED, FAILED: FAILED}
 DOCUMENT_COLUMNS = {
     "aprovada": READY_COLUMN, "aprovado": READY_COLUMN, "pronto": READY_COLUMN,
@@ -162,7 +162,7 @@ def summary(cards, args):
     if start and end and start > end:
         raise ValueError("O início do período deve preceder o fim.")
     event = args.evento or ("criacao" if start or end else None)
-    counts = dict.fromkeys(args.status or (DRAFT,READY,ACTIVE,VERIFY,BLOCKED,DONE,CANCELLED,FAILED), 0)
+    counts = dict.fromkeys(args.status or (DRAFT,REFINED,READY,ACTIVE,VERIFY,BLOCKED,DONE,CANCELLED,FAILED), 0)
     unknown = 0
     for card in cards.values():
         attempts = card["tentativas"]

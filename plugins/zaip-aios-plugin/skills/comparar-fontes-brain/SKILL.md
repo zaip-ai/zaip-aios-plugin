@@ -12,3 +12,7 @@ Defina A, B e a pergunta. Quando a pessoa pede alternativas, inclua manter o est
 Use uma tabela com uma linha por critério e colunas para A, B, diferença, fonte e consequência. Compare objetivos, público, restrições, exceções, decisão aplicável e entrega observada. Em períodos, alinhe duração, fuso, filtros e denominador, remova repetições pelo ID e indique a cobertura de cada janela.
 
 Separe complementos de conflitos. Verifique se as diferenças são de conta, região, vigência ou escopo antes de sugerir conflito. Uma edição recente não substitui uma aprovação explícita. Conclua o que continua válido, o que mudou e o que precisa de arbitragem, com o critério que mudaria a recomendação.
+
+## Acervo 6.1
+
+Compare a proposta com a policy vigente no próprio projeto e aponte divergências sem promover regras. O cruzamento empresarial de repositórios pertence ao Brain Cloud.

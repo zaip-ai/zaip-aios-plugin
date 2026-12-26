@@ -10,10 +10,14 @@ from pathlib import Path
 import re
 import stat
 import sys
+import unicodedata
 from tempfile import NamedTemporaryFile
 from uuid import uuid4
 
 sys.dont_write_bytecode = True
+# No checkout do Creator, os complementos ainda não foram compostos no pacote.
+if Path(__file__).resolve().parts[-5:-1] == ("catalog", "skills", "entender-projeto", "scripts"):
+    sys.path.insert(1, str(Path(__file__).resolve().parents[4] / "plugin/v5"))
 from authority import DIRETORIA, nome_decisor, DOMINIOS, SITUACOES, assinatura, conferir, destino
 
 
@@ -27,10 +31,43 @@ ROUTES = {part.split("/")[-1]: part for part in (
     "technology/development technology/architecture technology/data-engineering technology/security "
     "technology/infrastructure technology/integrations documents/contracts").split()}
 AREAS = list(ROUTES)
+# Somente consultas. Gravações, vínculos e alçadas continuam usando IDs canônicos.
+AREA_ALIASES = {
+    "negocio": "business", "negocios": "business", "estrategia": "business",
+    "documentos": "documents", "contratos": "contracts", "midia": "media",
+    "financas": "finance", "financeiro": "finance", "juridico": "legal",
+    "contabilidade": "accounting", "governanca": "governance", "conformidade": "compliance",
+    "crescimento": "growth", "vendas": "sales", "comercial": "sales", "sdr": "sales",
+    "negociacao": "sales", "campanhas": "marketing", "aquisicao": "marketing",
+    "canais": "channels", "dados": "data", "mensuracao": "tracking",
+    "ops": "operations", "operacoes": "operations", "administracao": "administration",
+    "pessoas": "people", "rh": "people", "cs": "customer-success",
+    "sucesso do cliente": "customer-success", "sucesso do consumidor": "customer-success",
+    "atendimento": "support", "suporte": "support", "chamados": "support",
+    "implantacao": "implementation", "produto": "product", "marca": "branding",
+    "brading": "branding", "identidade verbal": "branding", "tom de voz": "branding",
+    "identidade visual": "design", "design system": "design", "experiencia": "experience",
+    "ux": "experience", "retencao": "retention", "ativacao": "retention",
+    "tech": "technology", "tecnologia": "technology", "desenvolvimento": "development",
+    "arquitetura": "architecture", "engenharia de dados": "data-engineering",
+    "seguranca": "security", "infra": "infrastructure", "infraestrutura": "infrastructure",
+    "integracoes": "integrations",
+}
+
+
+def query_area(value):
+    raw = value.strip().casefold()
+    words = "".join(c for c in unicodedata.normalize("NFD", raw) if not unicodedata.combining(c))
+    key = " ".join(words.replace("-", " ").replace("_", " ").split())
+    canonical = key.replace(" ", "-")
+    return canonical if canonical in ROUTES else AREA_ALIASES.get(key, raw)
+
+
 OPTIONAL_AREAS = ("finance", "legal", "people", "compliance", "customer-success", "administration")
 LEGACY_AREAS = "business branding design marketing sales growth product architecture operations development data governance channels media".split() + list(OPTIONAL_AREAS)
 LOCK = ".local/zaip-aios/queue.lock"
 BACKLOG = ".local/zaip-aios/backlog.lock"
+REFINED = "Backlog"
 DRAFT, READY, ACTIVE, DONE, BLOCKED = "Rascunho", "Pronto", "Em execução", "Concluído", "Bloqueado"
 
 
@@ -91,6 +128,9 @@ def paths(root, *, upgrading=False):
     memory = agents / "memories"
     folders = {kind: local(memory / kind, True) for kind in
                ("tasks", "specs", "prds", "conversations", "decisions", "deliveries", "analyses")}
+    if local(agents / "work", True).exists():
+        from work_layout import detect, directory
+        folders["tasks"] = directory(detect(root), "tasks")
     return {**areas, **folders, "goals": local(agents / "goals", True), "policies": local(agents / "policies", True)}
 
 
@@ -239,7 +279,12 @@ def receipt_for(layout, card, kind):
 def read_cards(layout, *, dashboard_cache=None, only=None):
     folder = layout["tasks"]
     cards = {}
-    paths_to_read = [folder / (identifier(only) + ".json")] if only is not None else sorted(folder.iterdir())
+    paths_to_read = [folder / (identifier(only) + ".json")] if only is not None else (sorted(folder.iterdir()) if folder.is_dir() else [])
+    if "specs" in layout and (folder.parents[1] / "work").exists():
+        from work_layout import detect, task_paths
+        info = detect(folder.parents[2])
+        if info.mixed or not info.version:
+            paths_to_read = task_paths(info, only).values()
     for path in paths_to_read:
         if path.name.lower() in ("readme.md", ".gitkeep") or path.match(".zaip-write-*.tmp"):
             continue
@@ -250,7 +295,7 @@ def read_cards(layout, *, dashboard_cache=None, only=None):
             raise ValueError(f"Record sem leitor compatível: {path}")
         key = identifier(card.get("id"))
         if (path.name != key + ".json" or card.get("format") != "zaip-task-1"
-                or card["estado"] not in (DRAFT, READY, ACTIVE, DONE, BLOCKED, "Cancelado", "Falhado")
+                or card["estado"] not in (DRAFT, REFINED, READY, ACTIVE, DONE, BLOCKED, "Cancelado", "Falhado")
                 or card["area"] not in AREAS or not nonempty(card["escopo"])
                 or not strings(card["criterios"]) or not card["criterios"]
                 or not strings(card["depende"]) or not isinstance(card["tentativas"], list)):
@@ -313,6 +358,13 @@ def scope_hash(card):
 
 
 def approval(layout, card, reapprove=False):
+    if layout["tasks"].parent.name == "work":
+        from work_guard import inherited
+        current = inherited(layout, card)
+        if reapprove:
+            card["criterios_herdados"] = current
+        elif current != card.get("criterios_herdados"):
+            raise ValueError("Critérios herdados alterados. Reaprove o escopo.")
     revision = spec_revision(layout, card)
     fingerprint = scope_hash(card)
     decision = card.get("decisao")
@@ -325,7 +377,14 @@ def approval(layout, card, reapprove=False):
     return revision, fingerprint
 
 
+def guard_work(layout):
+    if (layout["tasks"].parents[1] / "work").exists() or layout["tasks"].parent.name == "work":
+        from work_guard import guard
+        guard(layout)
+
+
 def save(layout, card, create=False, previous=None):
+    guard_work(layout)
     path = local(layout["tasks"] / (identifier(card["id"]) + ".json"))
     old = path.read_bytes() if path.exists() else None
     if previous is not None and old != previous:
@@ -469,6 +528,8 @@ def decision_event(card, decision):
 
 
 def claim(layout, card, args):
+    if card["estado"] in (DRAFT, REFINED):
+        raise ValueError("Planejamento sem autorização de execução.")
     if not nonempty(args.executor):
         raise ValueError("Identifique o executor.")
     attempt = {"executor": args.executor, "inicio": now()}
@@ -491,6 +552,10 @@ def claim(layout, card, args):
                      (args.spec_reaprovada and scope_hash(card) == card.get("escopo_aprovado")))
         if reapprove and candidate.get("decisao", {}).get("por", "humano") == "humano" and not args.autorizacao_humana:
             raise ValueError("Informe em --autorizacao-humana a origem da reaprovação.")
+        if reapprove and layout["tasks"].parent.name == "work":
+            from work_guard import inherited
+            if not args.escopo_reaprovado and inherited(layout, card) != card.get("criterios_herdados"):
+                raise ValueError("Reaprove também os critérios herdados.")
         revision, fingerprint = approval(layout, candidate, reapprove)
         card = candidate
         card.update(spec_aprovada=revision, escopo_aprovado=fingerprint)
@@ -760,7 +825,7 @@ def run(args):
                 row["ultima_decisao"] = card["decisao"].get("resultado", "aprovar")
             rows.append(row)
         return rows
-    planning = args.acao in ("criar", "alcada", "encaminhar", "decidir", "pronto")
+    planning = args.acao in ("refinar", "criar", "alcada", "encaminhar", "decidir", "pronto")
     with nullcontext() if planning else exclusive(root):
         with exclusive(root, BACKLOG):
             if args.acao in ("rodada", "assumir", "retomar"):
@@ -792,6 +857,7 @@ def confirm_journey(layout, card, previous):
 
 
 def prepare(layout, args):
+    guard_work(layout)
     cards = read_cards(layout)
     if args.acao == "criar":
         key = identifier(args.id)
@@ -869,10 +935,26 @@ def prepare(layout, args):
         return finish_registration(layout, card, previous)[0]
     if "pendencia_memoria" in card:
         raise ValueError(f"Registro pendente. Use reconciliar {card['id']}.")
+    if args.acao == "refinar":
+        if card["estado"] not in (DRAFT, REFINED) or not nonempty(args.fundamento):
+            raise ValueError("Refine um rascunho ou backlog com fundamento humano.")
+        if layout["tasks"].parent.name == "work":
+            from curators import require_owner
+            import journeys
+            root = layout["tasks"].parents[2]
+            link = journeys.load(root)["links"].get(card["id"], {})
+            from retrieval import area_id
+            require_owner(root, dict(ref="tasks/"+card["id"], area=area_id(card["area"]),
+                                     journey=link.get("journey")), args.nome_decisor)
+        card.setdefault("refinamentos", []).append(dict(por=nome_decisor(args.nome_decisor),
+            em=now(), motivo=args.fundamento, escopo=scope_hash(card)))
+        card["estado"] = REFINED
+        save(layout, card)
+        return card
     if args.acao == "cancelar":
         if card["estado"] == "Cancelado":
             return card
-        if card["estado"] not in (DRAFT, READY, BLOCKED) or not nonempty(args.motivo):
+        if card["estado"] not in (DRAFT, REFINED, READY, BLOCKED) or not nonempty(args.motivo):
             raise ValueError("Cancelamento exige motivo e card em rascunho, pronto ou bloqueado.")
         card.update(estado="Cancelado", cancelamento={"motivo":args.motivo,"data":now()})
         save(layout, card)
@@ -885,7 +967,7 @@ def prepare(layout, args):
             route["pendencia"] = str(exc)
         return route
     if args.acao == "encaminhar":
-        if card["estado"] not in (DRAFT, READY) or not nonempty(args.parecer):
+        if card["estado"] not in (DRAFT, REFINED, READY) or not nonempty(args.parecer):
             raise ValueError("Encaminhe um rascunho ou card pronto com o parecer.")
         target = destino(card["area"], args.situacao)
         last = card.get("encaminhamento", {})
@@ -908,8 +990,14 @@ def prepare(layout, args):
         if args.acao == "decidir" and args.resultado == "aprovar":
             if bool(card.get("mudanca_regra")) == args.somente_task:
                 raise ValueError("Declare o alcance da decisão: --somente-task ou uma --mudanca-regra.")
-        if card["estado"] not in (DRAFT, READY):
+        if card["estado"] not in (DRAFT, REFINED, READY):
             raise ValueError("A entrada na fila requer um rascunho ou a reconfirmação de um card pronto.")
+        if layout["tasks"].parent.name == "work" and args.resultado == "aprovar":
+            if card["estado"] != READY and (card["estado"] != REFINED or
+                    not card.get("refinamentos") or card["refinamentos"][-1]["escopo"] != scope_hash(card)):
+                raise ValueError("Refine o rascunho com uma pessoa antes da liberação.")
+            if args.por in (None, "humano"):
+                nome_decisor(args.nome_decisor)
         last = card.get("encaminhamento", {})
         if last and args.por != "humano" and (
                 args.por != last["destino"] or args.situacao != last["situacao"]):
@@ -978,7 +1066,7 @@ def main():
     from evidence import LEVELS, ENVIRONMENTS, HIGH_RISK, CROSS_SCOPE
     target = sub.add_parser("mapa").add_mutually_exclusive_group()
     target.add_argument("--referencia")
-    target.add_argument("--area", type=str.casefold, help="Somente o destino desta área do mapa.")
+    target.add_argument("--area", type=query_area, help="Área do mapa por ID ou nome, como vendas ou CS.")
     rules = sub.add_parser("regras", help="Consultar as provas por nível ou ID sem alterar a fila.")
     selection = rules.add_mutually_exclusive_group()
     selection.add_argument("id", nargs="?")
@@ -1010,6 +1098,10 @@ def main():
     for action in ("detalhes", "recuperar", "validar"):
         sub.add_parser(action).add_argument("id")
     add.add_argument("--mudanca-regra", type=Path, help="JSON com arquivo relativo à área, revisao, anterior e vigente.")
+    refine = sub.add_parser("refinar")
+    refine.add_argument("id")
+    refine.add_argument("--nome-decisor", required=True)
+    refine.add_argument("--fundamento", required=True)
     cancel = sub.add_parser("cancelar")
     cancel.add_argument("id")
     cancel.add_argument("--motivo", required=True)
@@ -1050,7 +1142,7 @@ def main():
             cmd.add_argument("--escopo-reaprovado", action="store_true", help="Reaprovar todo o escopo e a revisão da spec.")
             cmd.add_argument("--spec-reaprovada", action="store_true", help="Reaprovar somente a revisão da mesma spec.")
     summary = sub.add_parser("resumo", help="Contar tarefas por estado atual e por data do evento.")
-    summary.add_argument("--status", action="append", choices=(DRAFT,READY,ACTIVE,"Verificação",BLOCKED,DONE,"Cancelado","Falhado"))
+    summary.add_argument("--status", action="append", choices=(DRAFT,REFINED,READY,ACTIVE,"Verificação",BLOCKED,DONE,"Cancelado","Falhado"))
     summary.add_argument("--evento", choices=("criacao","inicio","conclusao","atividade"))
     summary.add_argument("--inicio", type=date.fromisoformat)
     summary.add_argument("--fim", type=date.fromisoformat)

@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.0.0-cdcf6d0531ffdd47">
-<a href=".agents/dashboard/index.html?v=6.0.0-cdcf6d0531ffdd47">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.1.0-27f607ceea4cc9e4">
+<a href=".agents/dashboard/index.html?v=6.1.0-27f607ceea4cc9e4">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -65,10 +65,10 @@ def task(row, card, folder, root):
     last = (attempts or [{}])[-1]
     # Earlier queue records only dated their attempts.
     at = (moves or [{}])[-1].get("em") or last.get("fim") or last.get("inicio") or card.get("criada_em")
-    row.update(title=card["escopo"][:220],body=card["escopo"][:4096],owner=(attempts or [{}])[-1].get("executor"),
+    row.update(title=card["escopo"][:220],body=card["escopo"][:4096],owner=card.get("owner") or (attempts or [{}])[-1].get("executor"),
                arquivo=(folder/(row["id"]+".json")).relative_to(root).as_posix(),
                created=card.get("criada_em"),at=at,
-               due=card.get("prazo") or card.get("due"),priority=card.get("prioridade") or card.get("risk"),
+               due=card.get("deadline") or card.get("prazo") or card.get("due"),priority=card.get("prioridade") or card.get("risk"),
                criteria=card["criterios"],attempts=attempts,moves=moves,
                decision=compact_fields(card.get("decisao") or {},"por resultado fundamento"),
                chat=card.get("registro_memoria",{}).get("conversa"))
@@ -215,6 +215,29 @@ PROJECT_DOCS=["zaip-aios/guide/README.md","zaip-aios/guide/stack.md","policies/c
           "context/technology/architecture/software-architecture.md","context/product/branding/brandbook.md",
           "context/growth/marketing/strategy.md","context/growth/sales/playbook.md"]
 
+def work_view(root, info, cards):
+    import journeys
+    import storage
+    from knowledge import records
+    data = journeys.load(root)
+    cfg = storage.settings(root)
+    fields = "id area owner topics deadline urgent risk depende estado prazo due".split()
+    rows = []
+    for key, card in cards.items():
+        link = data["links"].get(key, {})
+        row = {k: card[k] for k in fields if k in card}
+        rows.append(dict(row, title=card["escopo"][:120],
+                         executor=(card["tentativas"] or [{}])[-1].get("executor"),
+                         journey=link.get("journey"), subjourney=link.get("subjourney"),
+                         link=link.get("status")))
+    pending = [{k:v for k,v in d.items() if k in ("id","title","area","owner","topics","deadline","suggested")}
+               for _,d in records(root, ["decisions"]) if d["status"] == "pending"]
+    nodes = [{k:g[k] for k in ("id","parent","name","state")} for g in data["journeys"]]
+    return dict(rows=rows, pending=pending, nodes=nodes, version=info.version,
+                mixed=info.mixed or ("work" in info.sources and not info.version),
+                provider=cfg["provider"], folder=cfg["meeting_folder"], count=len(cfg["folders"]))
+
+
 def project(root,cache=None):
     from kanban import board
     layout = paths(root, upgrading=True)
@@ -235,13 +258,16 @@ def project(root,cache=None):
     docs=PROJECT_DOCS
     result["documents"]={name:(root/".agents"/name).is_file() for name in docs}
     try:
-        if layout["tasks"].is_dir():
+        from work_layout import detect, task_paths
+        info = detect(root)
+        if info.sources or layout["tasks"].is_dir():
+            actual = task_paths(info) if info.mixed or not info.version and "work" in info.sources else {}
             cards = read_cards(layout,dashboard_cache=cache)
             columns = board(root, layout, "todos", cards,dashboard_cache=cache)
             for rows in columns.values():
                 for row in rows:
                     if row["tipo"] == "task":
-                        task(row,cards[row["id"]],layout["tasks"],root)
+                        task(row,cards[row["id"]],actual[row["id"]].parent if actual else layout["tasks"],root)
                     else:
                         document(root,row,cache)
             specs={doc["id"]:doc.get("prd") for group in columns.values() for doc in group if doc["tipo"]=="spec"}
@@ -250,6 +276,9 @@ def project(root,cache=None):
                     if r.get("spec") in specs:
                         r["_prd"]=specs[r["spec"]]
             result["columns"] = columns
+            result["work610"] = work_view(root, info, cards)
+        else:
+            result["work610"] = work_view(root, info, {})
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         result["warnings"].append("Kanban indisponível. Confira os registros da fila.")
     for kind in ("decisions", "deliveries", "analyses", "conversations"):

@@ -16,6 +16,10 @@ O Kanban é calculado a partir dos registros. Em um painel externo, verifique se
 
 ## Antes de criar uma tarefa
 
+No Work da 6.1, use `python -B .agents/tools/zaip.py guia planejamento` para comparar avulsa, jornada direta e subjornada. Os critérios ficam na raiz, na frente pertinente e no cartão. Uma tarefa avulsa precisa de critério verificável próprio. O cartão mantém o ID em `.agents/work/tasks/ID.json`. Antes da migração, consulte `.agents/memories/tasks/ID.json` pela fila.
+
+**Do rascunho à execução.** No projeto com Work, apresente o escopo e os testes à pessoa responsável. Com o refinamento confirmado, use `task_queue refinar ID --nome-decisor "NOME" --fundamento "MOTIVO"`. O Backlog permite priorizar. Espere autorização de execução específica antes de `task_queue decidir`. Só assuma um cartão Pronto com dependências satisfeitas. Confira o exemplo em “Refinar e liberar separadamente” no arquivo `queue.md`. A aprovação de uma política, de um documento ou de um vínculo tem efeito distinto.
+
 1. Consulte `python -B .agents/tools/zaip.py jornadas listar --buscar termo` com uma palavra do objetivo. Se necessário, refine com `--area product` ou `--estado active`. Confira a empresa, o projeto, o objetivo e os critérios de conclusão. Duas tarefas do mesmo chat podem ter objetivos diferentes. Uma jornada pode atravessar vários chats.
 2. Se o objetivo for o mesmo, reutilize o ID. Para uma frente com critério próprio, use uma subjornada da mesma raiz. Quando o trabalho autorizado tiver um novo objetivo claro e durável, o agente cria a jornada antes da tarefa. Na primeira criação, identifique a empresa e o projeto com `--empresa` e `--projeto` se conhecidos. Sem indicação, a empresa fica vazia e o nome da pasta identifica o projeto.
 3. Use `--jornada` e, quando pertinente, `--subjornada` na criação da tarefa. Uma atividade avulsa pode seguir sem essas opções. Para uma associação incerta, acrescente `--sugerir` e `--motivo-jornada`. Só um vínculo confirmado agrupa a tarefa. Se a gravação do vínculo for interrompida, confira o rascunho antes de usar `fila reconciliar ID`.
@@ -32,7 +36,7 @@ Mantenha uma jornada principal por tarefa. Com `--secundaria J-2`, relacione out
 
 ### Corrigir a organização
 
-Use os comandos abaixo após `python -B .agents/tools/zaip.py jornadas`. O índice fica em `.agents/memories/journeys/index.json`. Correções no índice preservam IDs, recibos e conteúdo dos cartões. Use `listar --tarefa BUSCA-1` para retornar apenas o vínculo e as jornadas locais relacionadas, incluindo as raízes. Uma tarefa sem vínculo retorna uma lista vazia. Use `listar --completo`, sem filtros, para revisar jornadas, vínculos, marcos e histórico. Os antigos eventos de regra e atualização permanecem no arquivo de origem e ficam fora da consulta. Para condicionar uma alteração à versão consultada, passe `--revisao` com o valor de `revision`.
+Use os comandos abaixo após `python -B .agents/tools/zaip.py jornadas`. Em Work, o índice fica em `.agents/work/journeys/index.json`. Até a migração, o projeto usa `.agents/memories/journeys/index.json`. A tarefa continua em um único arquivo identificado pelo ID. Correções no índice preservam IDs, recibos e conteúdo dos cartões. Use `listar --tarefa BUSCA-1` para retornar apenas o vínculo e as jornadas locais relacionadas, incluindo as raízes. Uma tarefa sem vínculo retorna uma lista vazia. Use `listar --completo`, sem filtros, para revisar jornadas, vínculos, marcos e histórico. Os antigos eventos de regra e atualização permanecem no arquivo de origem e ficam fora da consulta. Para condicionar uma alteração à versão consultada, passe `--revisao` com o valor de `revision`.
 
 | Pedido | Comando |
 | --- | --- |
@@ -51,7 +55,7 @@ A conclusão da tarefa já aparece pela fila. Evite duplicá-la. Para outro marc
 
 ## Preparar o trabalho
 
-Uma tarefa avulsa basta quando o escopo e o aceite estão claros. Para um PRD ou uma spec, resolva o caminho com `fila caminho prds ID` ou `fila caminho specs ID`. Use uma tarefa de redação para elaborar esses documentos. Registre a fonte de cada aprovação.
+Uma tarefa avulsa basta quando o escopo e o aceite estão claros. Quando a jornada descreve problema, público, fonte e resultado e a subjornada já registra os requisitos e testes, os anexos PRD e Spec são opcionais. Preserve os existentes. Para um PRD ou uma spec, resolva o caminho com `fila caminho prds ID` ou `fila caminho specs ID`. Use uma tarefa de redação para elaborar esses documentos. Registre a fonte de cada aprovação.
 
 | Documento | Estado inicial | Após aprovação |
 | --- | --- | --- |
@@ -60,15 +64,20 @@ Uma tarefa avulsa basta quando o escopo e o aceite estão claros. Para um PRD ou
 
 Use `PRD: ID` na spec para vinculá-la ao PRD. Após concluir os itens vinculados, confira a entrega antes de marcar `Estado: Entregue` com fonte e aceite. Os estados de exceção são Bloqueado, Cancelado e Falhado.
 
-Exemplo de tarefa avulsa. Execute a segunda linha apenas se o pedido autorizar aquele escopo. Na terceira, informe quem de fato executará a tarefa.
+### Refinar e liberar separadamente
+
+Em Work, a tarefa nasce em Rascunho. A pessoa confirma o resultado esperado, critérios de aceite, dependências, responsável e prazo conhecido. Registre a justificativa em `refinar`. A tarefa vai para Backlog e continua fora da execução. Uma segunda autorização explícita permite `decidir` e libera o card para Pronto. A rodada automática respeita esse limite. Um acordo em reunião gera apenas o rascunho.
+
+Exemplo avulso. Substitua o nome e os motivos fictícios pelas confirmações reais. Pare na última linha autorizada. O projeto antigo conserva a fila anterior até a migração.
 
 ```sh
 python -B .agents/tools/zaip.py task_queue criar T-1 --area marketing --escopo "Revisar título" --criterio "Título certo" --nivel Lite
-python -B .agents/tools/zaip.py task_queue pronto T-1 --fundamento "Pedido registrado neste chat"
+python -B .agents/tools/zaip.py task_queue refinar T-1 --nome-decisor "Maria" --fundamento "Escopo e aceite revisados"
+python -B .agents/tools/zaip.py task_queue decidir T-1 --resultado aprovar --por humano --nome-decisor "Maria" --somente-task --fundamento "Execução autorizada para este escopo"
 python -B .agents/tools/zaip.py task_queue assumir T-1 --executor "Codex"
 ```
 
-Repita `--criterio` quando necessário. Use `--spec ID` e `--depende ID` na criação para vincular documentos e pré-requisitos existentes. A fila vincula a aprovação ao escopo, às dependências e à revisão da spec. Para selecionar até uma tarefa elegível automaticamente, use `fila rodada --executor "Codex"` em vez de assumir por ID.
+Repita `--criterio` quando necessário. Use `--spec ID` e `--depende ID` na criação para vincular documentos e pré-requisitos existentes. A fila vincula a aprovação ao escopo, às dependências e à revisão da spec. Em Work, a alteração de objetivos ou critérios herdados da jornada e da subjornada também exige nova aprovação. Mudança de vínculo não libera execução. Mantenha os estados em metadados, preserve o ID e use o mesmo cartão em bloqueio e retomada. Para selecionar até uma tarefa elegível automaticamente, use `fila rodada --executor "Codex"` em vez de assumir por ID.
 
 ## Escolher a validação antes de aprovar
 

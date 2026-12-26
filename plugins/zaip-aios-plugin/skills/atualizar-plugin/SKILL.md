@@ -7,7 +7,7 @@ description: "Atualize o manifesto ou os componentes de um plugin portátil exis
 
 Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
-Só se faltar uma regra vigente, consulte o trecho pertinente em `.agents/context/technology/development/`, `.agents/context/operations/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/development/`, `.agents/context/operations/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
 Para uma base mínima, use o [manifesto portátil de exemplo](./assets/modelo-plugin.json) na raiz como `plugin.json` e o [exemplo de skill](./assets/modelo-skill.md) em `skills/preparar-briefing/SKILL.md`. Isso produz um exemplo local coerente. Para envio ao diretório, complete os campos e ícones do publicador real e confira as exigências da modalidade escolhida.
 
@@ -17,7 +17,7 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 
 ## Escolher o modo uma única vez
 
-Identifique finalidade, projeto, empresa e eventual período ou versão. Confira caminho e fontes locais, inclusive com outros nomes. Memória somente a pedido ou por ID explícito. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
+Identifique finalidade, projeto, empresa e eventual período ou versão. Confira caminho e fontes vigentes, inclusive com outros nomes. Histórico só a pedido, no recorte solicitado. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
 
 Use o estado verificado neste chat. Preserve pedido, destino, evidência e limites. Antes de gravar, releia e concilie edições concorrentes. Orientação é só leitura.
 

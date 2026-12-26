@@ -19,6 +19,8 @@ TOOLS = ROOT / HERE.relative_to(BASE)
 COMMANDS = {name: name + ".py" for name in
             ("buscar", "orchestration", "conversation", "task_queue", "project_config", "confianca", "otimizar", "brain", "trilha", "context_index")}
 COMMANDS["jornadas"] = "journeys.py"
+COMMANDS["curadoria"] = "curation.py"
+COMMANDS["contexto"] = "context_index.py"
 COMMANDS["calibrar"] = "calibrar_esforco.py"
 if PACKAGE:
     COMMANDS["instalar"] = "preparar_projeto.py"
@@ -92,12 +94,25 @@ def select_python(blocked=()):
 
 
 SECTIONS = {
+    "contexto": ("workflow", "Onde procurar"),
     "prd": ("workflow", "Execução"), "spec": ("workflow", "Execução"),
     "fila": ("queue", "Antes de criar uma tarefa"),
     "nivel": ("queue", "Escolher a validação antes de aprovar"),
     "aceite": ("queue", "Executar e comprovar"),
     "retomada": ("queue", "Verificação e retomada"),
     "decisao": ("decisions", "Registrar uma decisão aprovada"),
+    "fontes": ("curation", "Fontes e autoridade"),
+    "consulta": ("curation", "Busca por recorte"),
+    "policies": ("curation", "Aprovar e atualizar decisões"),
+    "planejamento": ("curation", "Escolher o tamanho do trabalho"),
+    "migracao-work": ("curation", "Migrar projetos e recuperar falhas"),
+    "mapa-offline": ("curation", "Usar o Mundi sem rede"),
+    "brain-work": ("curation", "Explorar o Brain local"),
+    "painel-work": ("curation", "Ler o Dashboard offline"),
+    "historico": ("curation", "Otimizar o histórico manualmente"),
+    "curadoria": ("curation", "Curadoria de pendências"),
+    "reunioes": ("curation", "Reuniões e transcrições"),
+    "drive": ("curation", "Documentos privados por referência"),
     "alcada": ("decisions", "Encaminhar pelo resultado"),
     "jornadas": ("workflow", "Jornadas de trabalho"),
     "brain": ("workflow", "Prompts do Brain"),
@@ -157,7 +172,8 @@ def main(args):
     script = TOOLS / COMMANDS[args[0]]
     if not script.is_file() or script.resolve() != script:
         raise SystemExit(f"Ferramenta ausente ou redirecionada: {COMMANDS[args[0]]}. Confira a instalação.")
-    return subprocess.run([exe, "-B", "-E", "-S", "-X", "utf8", script, *args[1:]]).returncode
+    options = ["--consulta", *args[1:]] if args[0] == "contexto" else args[1:]
+    return subprocess.run([exe, "-B", "-E", "-S", "-X", "utf8", script, *options]).returncode
 
 
 if __name__ == "__main__":

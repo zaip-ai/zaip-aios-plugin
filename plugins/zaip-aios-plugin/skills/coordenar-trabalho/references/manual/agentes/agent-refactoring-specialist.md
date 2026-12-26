@@ -29,6 +29,7 @@ Simplifica código existente e prepara migrações mantendo os fluxos de uso com
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
+- Migrar o acervo para Work e Policies — `migrar-estrutura-zaip-aios`
 
 ## Plugins da especialidade
 

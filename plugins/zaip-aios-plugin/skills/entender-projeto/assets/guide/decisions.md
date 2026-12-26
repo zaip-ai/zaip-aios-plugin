@@ -6,7 +6,13 @@ Na operação Executive, execute dentro do mandato, comunique decisões relevant
 
 ## Registrar uma decisão aprovada
 
-A ficha curta é o padrão oficial para novas decisões na v5.9. Registre quem tomou a decisão, mesmo quando outro agente redige o texto.
+Para regras empresariais da 6.1, siga [o ciclo de propostas, efeitos e vigência](curation.md#aprovar-e-atualizar-decisões). A ficha histórica descrita a seguir preserva autoria e delegação. A aprovação de tarefa ou de uma anotação por agente não promove uma regra ao contexto.
+
+Na 6.1, consulte `guia policies`. Uma proposta de reunião entra em `memories/decisions/ID.json`. Apresente a prévia e registre a resposta humana no mesmo arquivo. Somente um efeito aprovado e vigente em `context/<área>/policies` ou `facts` orienta a execução. Uma decisão aprovada sem efeito permanece histórica. Nunca derive aprovação da presença de uma data, de um recibo ou da autoridade para executar uma tarefa.
+
+### Recibos e decisões legadas
+
+A ficha curta continua disponível para recuperar decisões anteriores e documentar marcos históricos. Registre quem tomou a decisão, mesmo quando outro agente redige o texto.
 
 - **Pessoa** — use o nome confirmado do usuário em `--aprovado-por`. Se ele decidiu, use o nome de exibição da conta ChatGPT quando fornecido pelo aplicativo ou o nome que ele confirmou na conversa. Se não estiver disponível, solicite o nome. Não use login da máquina, e-mail, autor do Git, cargo genérico ou nome fixo. Se outra pessoa decidiu, identifique essa pessoa pela fonte.
 - **Agente de IA** — informe o nome do agente do organograma em `--aprovado-por`, acrescente `--tipo-aprovador agente --delegacao "referência da autorização"` e confira a alçada, os limites, o prazo e a situação real. Uma recomendação do agente aceita pelo usuário é decisão humana. Uma decisão reservada exige pessoa. Se faltar mandato, mantenha a proposta no chat.
@@ -22,7 +28,7 @@ Use uma decisão por assunto. Abra esta seção quando houver aprovação ou ped
 3. Inclua **vigência**, **rever se** e **substitui** quando definidos. Use datas absolutas, unidades e o ID anterior. A data de registro não determina a vigência. Não suponha prazo, justificativa ou vínculo.
 4. Identifique **aprovação e fonte** com uma referência curta verificável. Evite transcrições, dados privados e repetições. Preserve limites e ressalvas ao condensar. Se faltar um dado decisivo, confira a fonte indicada ou solicite só o que falta.
 
-Exemplo fictício para um contexto que já usa identificadores DEC. Confira a convenção e o último ID do projeto antes de numerar. Edite apenas a fonte vigente autorizada, preservando o histórico no Git. Não crie outra cópia da ficha.
+Exemplo fictício para um contexto que já usa identificadores DEC. Confira a convenção e o último ID do projeto antes de numerar. Para fontes antigas, preserve a referência e o histórico no Git. O exemplo ilustra o registro anterior. Para mudar uma política na 6.1, use a prévia de curadoria.
 
 ```md
 - DEC-042 · Limitar a turma piloto a 12 vagas
@@ -33,7 +39,7 @@ Exemplo fictício para um contexto que já usa identificadores DEC. Confira a co
   - Aprovação — Joana Lima em 2027-04-20, ata 8, item 2.
 ```
 
-Para um marco de memória aprovado, use a ficha curta do registrador. Copie o caminho de `recibo` retornado. Só use um ID explícito se estiver livre ou for uma repetição idêntica. Se a decisão mudar, use novo ID e `--substitui ID`. Nunca altere o recibo antigo.
+Para um marco de memória aprovado, use a ficha curta do registrador. Copie o caminho de `recibo` retornado. Só use um ID explícito se estiver livre ou for uma repetição idêntica. Para retificar um recibo de marco, use novo ID e `--substitui ID`. Essa operação mantém o histórico e não revoga uma política. Nunca altere o recibo antigo.
 
 ```sh
 python -B .agents/tools/zaip.py conversation registrar --tipo decisao --area operations --marco DEC-042 --resumo "Limitar a turma piloto a 12 vagas" --escopo "Oficinas presenciais, exceto online" --cenario "O laboratório possui 12 bancadas" --motivo "Cada participante precisa de uma bancada" --vigencia "maio de 2027" --rever-se "A capacidade do laboratório mudar" --aprovado-por "Joana Lima" --fonte "Ata 8 de 2027-04-20, item 2"

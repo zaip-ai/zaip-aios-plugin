@@ -38,3 +38,7 @@ Use uma ficha por decisão. Preserve data histórica, estado, valores, condiçõ
 - Inclua vigência e substitui somente quando documentados. Não confunda registro, aprovação, vigência e implantação. Cite referências curtas verificáveis, como caminho, marco, mensagem ou data. Omita transcrições e dados privados. Se houver lacuna essencial ou divergência, mostre a prévia com o campo pendente e a pergunta mínima. Não invente justificativas, fontes, datas ou aprovadores.
 - Compare antes e depois. Se mudou significado, separe para nova decisão. Com autorização para editar, ajuste somente o trecho da fonte vigente, depois de conferir a revisão. Se só houver recibo imutável, entregue a ficha no chat e indique a falta de fonte editável. Não altere recibos, índices ou chats, não duplique marcos, não use `registrar` para reformatação e não publique. Em prévia ou leitura, mantenha tudo no chat.
 - Releia o resultado e confira ID, sentido, escopo, aprovação, fonte e vínculos. Uma segunda execução deve manter fichas equivalentes intactas. Informe por lote os IDs convertidos, já conformes, pendentes e excluídos e a cobertura das fontes. Sem acesso à memória, trabalhe só com o material fornecido e deixe explícito o limite.
+
+## Acervo 6.1
+
+Na estrutura 6.1, use migrar-estrutura-zaip-aios para preservar originais e preparar propostas em memória. Separe recibos de tarefas das decisões de negócio. Não atribua aprovação por inferência.

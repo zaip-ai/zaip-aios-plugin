@@ -12,3 +12,7 @@ Defina a origem e a mudança proposta. Relacione cada ligação direta com o tre
 Separe vínculos documentais, dependências confirmadas e efeitos hipotéticos. Declare filtros, data e limites do grafo. Quando receber apenas uma amostra, não extrapole o total. Para cada área ou produto atingido, descreva comportamento atual, alteração possível, gravidade, alcance, reversibilidade, evidência e teste. Verifique o caminho crítico contra uma fonte independente quando disponível.
 
 Entregue os totais por nível e uma lista priorizada de verificações. Um vizinho do grafo não prova dependência. Para estimar resultado observado, use [Mensurar impacto](../mensurar-impacto-brain/SKILL.md).
+
+## Acervo 6.1
+
+Avalie impactos locais por área, tema, vigência e tarefas com dependência direta. A hierarquia entre repositórios fica no Brain Cloud.

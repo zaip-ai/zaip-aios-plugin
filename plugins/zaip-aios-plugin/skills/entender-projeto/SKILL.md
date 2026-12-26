@@ -39,3 +39,7 @@ Ao concluir a instalação com 100/100, use a [mensagem de conclusão](./referen
 Para conferir a instalação da VPS e seus serviços, use [check-up da infraestrutura](../checkup-infra/SKILL.md). Para criar um servidor com tools próprias, use [criar MCP remoto](../criar-mcp-remoto/SKILL.md). Para o MCP de um plugin ZAIP destinado à OpenAI, use [criar MCP de suporte do plugin](../criar-mcp-plugin-openai/SKILL.md).
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+## Acervo 6.1
+
+Na edição 6.1, prepare Work em projetos novos. Para acervos legados, ofereça migrar-estrutura-zaip-aios com prévia e reversão. Confira os guias fontes, planejamento e migracao-work.

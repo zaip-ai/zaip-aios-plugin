@@ -1,8 +1,8 @@
-# Catálogo de tarefas da edição 6.0.0
+# Catálogo de tarefas da edição 6.1.0
 
-São 517 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 528 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
-## Primeiro uso e coordenação · 13
+## Primeiro uso e coordenação · 24
 
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
@@ -17,6 +17,17 @@ São 517 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Entender ou preparar o projeto e configurar o ZAIP-AIOS como padrão — `entender-projeto`
 - Instalar plugins do projeto — `instalar-plugins-do-projeto`
 - Sincronizar Markdown e Word — `sincronizar-documentos`
+- Processar transcrições de reuniões — `processar-reunioes`
+- Registrar uma reunião — `registrar-reuniao`
+- Configurar armazenamento de referências — `configurar-armazenamento`
+- Localizar documentos e pastas — `localizar-documento`
+- Registrar referência documental — `registrar-documento`
+- Gerenciar políticas empresariais — `gerenciar-politicas`
+- Reorganizar jornadas e tarefas — `reorganizar-trabalho`
+- Revisar pendências de curadoria — `revisar-pendencias`
+- Processar aprovações de curadoria — `processar-aprovacoes`
+- Otimizar o histórico sob demanda — `otimizar-historico`
+- Migrar o acervo para Work e Policies — `migrar-estrutura-zaip-aios`
 
 ## Arquitetura de software · 32
 

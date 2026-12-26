@@ -121,7 +121,7 @@ def delivered(contents, nodes, mark, event, connect):
     files = dict(documents(SOURCE))
     digests = {}
     for path, body in contents.items():
-        if not path.startswith("memories/tasks/") or not path.endswith(".json"):
+        if not path.startswith(("memories/tasks/","work/tasks/")) or not path.endswith(".json"):
             continue
         task = json.loads(body)
         ref = Path(path).stem
@@ -160,7 +160,7 @@ TASK_EVENTS = {
 def records(contents, mark, event, connect):
     tasks = {}
     for path, body in contents.items():
-        if path.startswith("memories/tasks/") and path.endswith(".json"):
+        if path.startswith(("memories/tasks/","work/tasks/")) and path.endswith(".json"):
             task = json.loads(body)
             ref = Path(path).stem
             if ref != task.get("id"):
@@ -174,6 +174,12 @@ def records(contents, mark, event, connect):
                     actions[kind] = at
                     event(path, at, kind, ref)
             tasks[ref] = (path, actions, task.get("registro_memoria") or {})
+        elif path.endswith(".json") and path.startswith(("memories/","context/")):
+            row = json.loads(body)
+            if at := local(row.get("created_at") or row.get("approved_at")):
+                mark(path, at, "record", row.get("id",""))
+            if row.get("status") == "approved" and (at := local(row.get("approved_at"))):
+                event(path, at, "approval", row.get("id",""))
         elif path.startswith("memories/conversations/") and body.startswith("---\n{"):
             header = json.loads(body.splitlines()[1])
             mark(path, local(header.get("registrada_em")), "record", "")

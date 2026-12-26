@@ -1,5 +1,7 @@
 # Consultar e recuperar a memória
 
+Para reuniões, use `guia reunioes` e guarde em `memories/meetings` apenas a síntese e as relações. Uma sugestão de decisão fica em `memories/decisions` e a tarefa proposta fica em Work como Rascunho. Para revisar os compromissos, use `guia curadoria`. O comando de marco histórico desta página não produz efeito vigente. Para isso, siga `guia policies`. Para resumir acervo antigo, consulte `guia historico` apenas por solicitação manual.
+
 Peça **“O que ficou pendente nesta conversa?”**. Para outro chat, informe o ID. Confira o resumo, depois a tarefa ou a fonte da área se precisar de detalhes. Uma instrução antiga é histórico. A regra vigente está no contexto do projeto.
 
 ```sh
@@ -34,7 +36,7 @@ Leia a fonte da área. Para uma decisão fora da fila, acrescente `--contexto RE
 
 ## Consulta seletiva
 
-Quando faltar uma regra vigente, procure na área correspondente com `python -B .agents/tools/context_index.py --area sales --find price --limit 1`. A busca rápida para ao alcançar o número de resultados ou 40 arquivos novos ou alterados lidos. Entradas válidas do índice da área dispensam releitura. Ajuste o segundo limite com `--max-files`. Confira `coverage`, avisos e vigência. Uma busca parcial pode omitir resultados e contradições.
+Para informações da empresa, comece pela fonte vigente com `python -B .agents/tools/zaip.py contexto --area vendas --find preço`. A busca inclui subáreas e não consulta memórias. Para pesquisar apenas a pasta indicada use `python -B .agents/tools/context_index.py --area sales --find price --limit 1`. A busca rápida para ao alcançar o número de resultados ou 40 arquivos novos ou alterados lidos. Entradas válidas do índice da área dispensam releitura. Ajuste o segundo limite com `--max-files`. Confira `coverage`, avisos e vigência. Uma busca parcial pode omitir resultados e contradições.
 
 Use `--include-subareas` para pesquisar as subáreas. Somente com `--include-code` em projeto Git a consulta inclui código, dependências e referências, inclusive arquivos novos ainda sem commit. Com autorização de escrita, `--refresh` atualiza o índice descartável do recorte. Para verificar conflitos e duplicatas no recorte inteiro, use `--audit` sem `--max-files`. Confira os avisos de arquivos grandes ou incompletos.
 

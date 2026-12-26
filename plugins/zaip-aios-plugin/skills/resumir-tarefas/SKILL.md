@@ -14,3 +14,7 @@ Use `--inicio AAAA-MM-DD --fim AAAA-MM-DD` para limites inclusivos, ou `--period
 Apresente período, evento, fuso, total e estados relevantes. Informe registros sem data comprovada quando houver. A distribuição por estado mostra a situação atual das tarefas selecionadas. O histórico anterior à adoção da v4 pode ter apenas as datas de tentativas. Para listar PRDs, specs e IDs por coluna, use `task_queue.py kanban --markdown`. Para assumir ou alterar uma task, siga Coordenar trabalho.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+## Acervo 6.1
+
+Use esta consulta para o recorte atual da fila. Para arquivar ou consolidar registros antigos, selecione otimizar-historico mediante pedido manual. Tarefas ficam em Work ou na fonte legada identificada pela fila.

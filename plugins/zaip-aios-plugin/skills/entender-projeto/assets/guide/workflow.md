@@ -2,6 +2,8 @@
 
 ## Histórico do Brain
 
+Para reduzir o volume de consulta, siga `guia historico` somente mediante pedido manual. Para encerrar uma política, siga `guia policies` e preserve a proposta e o histórico da decisão. O procedimento abaixo trata da remoção excepcional de conteúdo.
+
 O Brain mantém o conteúdo vigente no projeto. Para recuperar uma versão anterior de um arquivo compartilhável, consulte os commits do Git. No GitHub, use o commit exato ou uma versão publicada com tag e release. Publicar depende de autorização. Não envie dados privados, cópias locais do Brain ou a pasta `.local/`.
 
 A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive`. A atualização preserva acervos antigos, recibos e cópias privadas. Os backups técnicos do instalador continuam separados do histórico do conteúdo.
@@ -15,7 +17,7 @@ A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive
 
 Ao aprovar ou corrigir uma decisão sobre produto, módulo ou serviço, use `manter-catalogo-produtos`. Confira o que muda para o público, a entrega e as condições comerciais. Inclua o texto e o destino da ficha na prévia de memória. Com autorização, registre a decisão uma vez na fonte vigente e atualize a mesma ficha em `.agents/context/product/product-catalog.md`. Preserve a data, as exceções e os vínculos comprovados. Se faltar autorização, informe a pendência.
 
-Para registrar uma decisão aprovada, use a [ficha curta](decisions.md#registrar-uma-decisão-aprovada). Inclua escolha, escopo, cenário, motivo, nome do usuário ou agente que decidiu e fonte. Para IA, informe o tipo e a delegação. Preserve vigência, revisão e substituição quando definidas. Para histórico solicitado, leia só o recibo indicado.
+Para propor ou alterar uma orientação vigente, siga `guia policies`. Atualize o catálogo somente no alcance confirmado pela pessoa. Para um recibo histórico, consulte a [ficha curta](decisions.md#registrar-uma-decisão-aprovada). Inclua escolha, escopo, cenário, motivo, nome do usuário ou agente que decidiu e fonte. Para IA, informe o tipo e a delegação. Preserve vigência, revisão e substituição quando definidas. Para histórico solicitado, leia só o recibo indicado.
 
 Para conferir a cobertura, peça “Compare as ofertas com as decisões vigentes e mostre as fichas pendentes”. A consulta preserva os arquivos. O catálogo distingue planejamento, validação, uso e publicação. Um projeto técnico pode atender várias ofertas e um serviço pode existir sem projeto. O histórico fica no Git. Mantenha dados privados fora da ficha. A revisão ocorre durante o trabalho, sem sincronização em segundo plano.
 
@@ -27,18 +29,18 @@ Para conferir a cobertura, peça “Compare as ofertas com as decisões vigentes
 | Criar ou atualizar o ZAIP Brain | Investigue em leitura, sintetize por área e mostre o texto e o destino de cada proposta. Só registre os itens aprovados. |
 | Análise, decisão ou entrega que será retomada | Registre o resultado e a referência da fonte. Respeite pedidos de somente leitura ou de não registrar. |
 | Mudança com execução e teste | Assuma uma tarefa antes de editar. Um ajuste simples pode ser uma tarefa avulsa. |
-| Problema que pede alinhamento | Use um PRD para definir público, problema, evidência e resultado esperado. |
-| Entrega com escopo e critérios a combinar | Use uma especificação (spec) para delimitar requisitos, dependências e aceite. |
+| Problema que pede alinhamento | Defina público, problema, fonte e resultado esperado na jornada. |
+| Entrega com escopo e critérios a combinar | Registre requisitos, dependências e testes na subjornada se houver frente própria. Para uma entrega simples, detalhe o aceite na tarefa. |
 
-Um PRD pode orientar várias specs e uma spec pode reunir várias tarefas. Documentos de planejamento começam em rascunho. A aprovação de um documento e a autorização para executar cada tarefa têm alcances distintos. Consulte [quem decide](decisions.md).
+Consulte `guia planejamento` e `guia fila`. PRD e Spec continuam disponíveis como anexos opcionais. Preserve os existentes e confira a revisão aprovada de uma Spec vinculada. Em Work, o refinamento humano leva de Rascunho a Backlog. Uma autorização posterior de execução permite passar a Pronto. A aprovação de um documento e a autorização para executar cada tarefa têm alcances distintos. Consulte [quem decide](decisions.md).
 
 ## Exemplo de atendimento
 
-Clientes pagaram e continuam sem acesso. O PRD descreve o problema e como medir sua frequência. A spec define como revisar a mensagem de confirmação. Uma tarefa ajusta o texto. Outra, dependente da primeira, verifica se o link abre a página correta para um destinatário de teste.
+Clientes pagaram e continuam sem acesso. A jornada define como reduzir o número de clientes sem acesso. Uma subjornada cobre a comunicação de confirmação e o teste do primeiro acesso. Uma tarefa ajusta o texto. Outra, dependente da primeira, verifica se o link abre a página correta para um destinatário de teste.
 
 ## Jornadas de trabalho
 
-Uma empresa pode acompanhar vários projetos. Cada projeto reúne jornadas por objetivo. Uma subjornada divide esse objetivo em entregas relacionadas. Uma tarefa pertence a uma jornada principal e pode ter vínculos secundários de referência. Eventos dizem o que aconteceu e as evidências permitem verificar os resultados.
+Uma empresa pode acompanhar vários projetos. Cada projeto reúne jornadas por objetivo. Uma subjornada divide esse objetivo em entregas relacionadas. Uma tarefa pode ficar avulsa ou ter uma jornada principal, uma subjornada opcional dessa raiz e referências secundárias. Eventos dizem o que aconteceu e as evidências permitem verificar os resultados.
 
 Antes de registrar uma tarefa autorizada, resuma o objetivo e a entrega observável, confira o projeto e use `python -B .agents/tools/zaip.py jornadas listar --buscar TERMO` com uma palavra do objetivo. Para conferir o vínculo de um cartão existente, use `jornadas listar --tarefa ID`. Aproveite o ID informado e a continuidade de trabalho comprovada entre chats. Compare objetivo, escopo, entrega e critérios de conclusão das jornadas encontradas. Se houver uma adequada, associe seu ID e a subjornada pertinente ao criar o cartão. Se o trabalho começar uma nova frente, proponha nome legível, área, objetivo e critérios. Preserve a confirmação humana nas classificações. Uma sugestão não autoriza incorporar uma tarefa em outro objetivo. Diante de ambiguidade, mantenha o item independente até a revisão.
 
@@ -46,13 +48,31 @@ Use o contexto da demanda e a biblioteca do responsável para classificar o resu
 
 Uma dúvida, explicação, hipótese, simulação, opinião ou análise exploratória sem entrega fica fora da jornada. Não abra registros por conversar. Uma análise entregue, decisão aprovada ou atualização relevante de contexto precisa de vínculo explícito e fonte. Preserve as regras do projeto e as datas de atualização nas fontes, sem criar marcos para elas. Aprovar trabalho de fila não equivale a decidir política empresarial. Concluir cartões não comprova deploy nem atingimento de um objetivo. Só declare o marco confirmado pela evidência correspondente.
 
-Consulte o guia da fila para comandos. A memória compartilhável fica em `.agents/memories/journeys/index.json`. O Brain offline permite revisar vínculos locais. Antes de importar correções, confira projeto, revisão de origem e aprovação do usuário. Preserve ajustes anteriores e histórico. Só regenere o HTML local quando solicitado. A demonstração não deve receber registros empresariais.
+Consulte o guia da fila para comandos. Os vínculos ficam em `.agents/work/journeys/index.json`. Projetos anteriores à migração usam `.agents/memories/journeys/index.json`. Em caso de conflito, siga `guia migracao-work`. O Brain offline permite revisar vínculos locais. Antes de importar correções, confira projeto, revisão de origem e aprovação do usuário. Preserve ajustes anteriores e histórico. Só regenere o HTML local quando solicitado. A demonstração não deve receber registros empresariais.
 
 ## Onde procurar
 
-Use `python .agents/tools/task_queue.py mapa` na raiz. Em projetos novos, `.agents/context/` guarda fontes vigentes e `.agents/memories/` reúne histórico e trabalho em andamento. As tarefas ficam em `tasks/<ID>.json`. Para PRDs e specs, use `task_queue.py caminho prds ID` ou `task_queue.py caminho specs ID` para resolver o arquivo por data.
+Na 6.1, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As decisões oficiais vigentes ficam em Context. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
 
-Para retomar, consulte o ID da tarefa ou o resumo do chat. Abra o índice de guias e escolha **Fila** ou **Memória** conforme o caso.
+Uma definição geral ou um pedido autocontido fica no chat. Para fatos da empresa ou do projeto, mesmo em pergunta simples, consulte primeiro a fonte vigente em `.agents/context/`. Respeite o escopo e os vetos. Use o assunto da pergunta, inclusive quando pertencer a outra diretoria.
+
+Na raiz, use `python -B .agents/tools/zaip.py` seguido do comando. Para ler ou gravar, localize a área com `task_queue mapa --area vendas`. Para listar os destinos use `task_queue mapa`. O mapa indica caminhos possíveis e não comprova a existência de arquivos.
+
+| Assunto | Fonte em `.agents/context/` |
+| --- | --- |
+| Estratégia empresarial e posicionamento | `business/` |
+| Marketing, campanhas e aquisição | `growth/marketing/` |
+| Vendas, comercial, SDR e negociação | `growth/sales/` |
+| Marca, branding e tom de voz | `product/branding/` |
+| Identidade visual e design system | `product/design/` e `product/branding/` |
+| Ativação e retenção de produto | `product/retention/` |
+| CS e sucesso do cliente | `operations/customer-success/` |
+| Atendimento, suporte e chamados | `operations/support/` |
+| Implantação de clientes | `operations/implementation/` |
+
+Pesquise o termo relevante com `contexto --area CS --find renovação`. A busca lê Markdown da área e suas subáreas, além das políticas e fatos estruturados aplicáveis, sem gravar. Para uma campanha, confira também marca e produto quando pertinentes. Para limitar a busca à pasta indicada use `context_index --area growth --find campanha`. Confira `coverage`, abra os trechos relevantes e verifique fonte, aprovação e vigência. Se necessário, tente sinônimos, outros formatos autorizados ou `--audit` no mesmo recorte. Busca parcial não prova ausência. Se a fonte faltar ou houver conflito, explique a lacuna e peça apenas o dado necessário.
+
+Consulte `.agents/memories/` somente para histórico ou retomada solicitados, um ID que o usuário pediu para consultar ou a continuidade de trabalho autorizado na fila (incluindo jornadas). Limite a leitura ao recorte solicitado e às dependências diretas. Um ID citado não autoriza leitura. Nunca busque histórico para suprir uma lacuna nem use uma decisão antiga como regra vigente. Para retomar, use `task_queue recuperar ID`. O cartão fica em `.agents/work/tasks/<ID>.json` após a migração e em `.agents/memories/tasks/<ID>.json` no formato antigo. Resolva PRDs e specs com `task_queue caminho prds ID` ou `task_queue caminho specs ID`.
 
 Versione a interface fixa e as fontes compartilháveis em `.agents/`. Guarde tudo que o ZAIP-AIOS exclui do Git em `.local/`. Antes de gravar ou publicar, confira o destino e as regras do Git. Não exponha segredos nem dados privados. Só `.local/dashboard/` é cache do painel. Preserve `.local/zaip-aios/`, inclusive controles, trabalho em andamento e histórico operacional.
 
@@ -66,7 +86,9 @@ Para executar uma API não oficial do WhatsApp, avise a cada pedido antes de agi
 
 ## Registro e privacidade
 
-Consulte só fontes vigentes pertinentes e histórico necessário. Preserve sigilo, mandatos e autorizações externas. Em leitura ou sem registro, não grave.
+Leia `.agents/zaip-aios/README.md` só a pedido explícito sobre o arquivo.
+
+Para informações da empresa, consulte primeiro o contexto vigente. Histórico apenas no recorte solicitado ou para continuidade autorizada da fila. Preserve sigilo, mandatos e autorizações externas. Em leitura ou sem registro, não grave.
 
 O histórico do Brain fica nos commits do Git e nas versões autorizadas no GitHub. Não crie pastas `history` ou `archive`. Preserve acervos existentes. Para remoção autorizada, use `remover-conteudo-brain` e `reparar-referencias-brain`. Confira a recuperação e os vínculos antes de excluir. Preserve recibos e dados privados.
 

@@ -104,6 +104,13 @@ function setup(){
  if(cfg.version)el(info,'span','versionBadge','v'+cfg.version)
  el(info,'span','mono','.agents/zaip-aios/setup.json')
  const stats=box(body,'stats')
+ const localViews=box(body,'row')
+ for(const name of ['Brain','Mundi']){
+  const link=el(localViews,'a','',name)
+  link.href='../'+name.toLowerCase()+'/index.html'
+  link.target='_blank';link.rel='noopener noreferrer'
+ }
+ workSettings610(body,P.work610)
  installationScore(stats,cfg)
  componentReport(body,cfg)
  auditData(body)

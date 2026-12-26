@@ -31,6 +31,9 @@ def planejar(modo, itens):
         motivo = item.get("pendencia")
         if "<!-- zaip:managed -->" in str(item.get("conteudo", "")) and item.get("conferida") is not True:
             motivo = "Confira a definição e o mandato pelo fluxo de operação autônoma."
+        if any(Path(str(value).replace("\\", "/")).stem.casefold() == "readme"
+               for value in (identidade, item.get("arquivo", ""))):
+            continue
         if is_example(item):
             motivo = "Exemplo inativo. Crie uma definição própria antes de agendar."
         if not isinstance(identidade, str) or not identidade.strip() or ids[identidade] > 1:

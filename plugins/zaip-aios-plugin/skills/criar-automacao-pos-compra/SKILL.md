@@ -5,6 +5,8 @@ description: "Conduza compradores da confirmação até o primeiro resultado."
 
 # Criar automação pós-compra
 
+Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/customer-success/`.
+
 Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
 
 Dispare por direito de acesso confirmado. Envie instrução de uso, primeiro marco e canal de ajuda. Suprima aquisição do produto comprado e acompanhe ativação. Desvie falhas para atendimento, interrompa por estorno e ofereça produtos adicionais somente com permissão promocional separada.

@@ -233,9 +233,77 @@ function arrangeLanes(target){
   lane.lastElementChild.hidden=!expanded
  }
 }
+function workBoard610(panel,model){
+ if(!model){text(panel,t('Atualize o painel e confira a integridade da fila.','Refresh and check queue integrity.'));return}
+ const nodes=new Map(model.nodes.map(x=>[x.id,x])),statuses=new Map(model.rows.map(x=>[x.id,x.estado]))
+ const rows=[...model.rows,...model.pending.map(x=>({...x,estado:'pending'}))]
+ const fields=box(panel,'boardInputs'),out=box(panel,'stack'),filters=[]
+ const name=id=>nodes.get(id)?.name||id
+ const policy=x=>['policy','policies'].includes(x.suggested?.kind||x.suggested)
+ const urgent=x=>x.urgent||Date.parse(x.deadline||x.prazo||x.due)<=Date.now()+86400000*2
+ function filter(label,values,display=x=>x){
+  const entries=[...new Set(rows.flatMap(values).filter(Boolean))].sort()
+  const input=pick(fields,{'':label,...Object.fromEntries(entries.map(x=>[x,display(x)]))},'',draw,label)
+  filters.push(x=>!input.value||values(x).includes(input.value))
+ }
+ filter(t('Área','Area'),x=>[x.area])
+ filter(t('Tema','Topic'),x=>x.topics||[])
+ filter(t('Jornada','Journey'),x=>[x.journey,x.subjourney],name)
+ filter(t('Responsável','Owner'),x=>[x.owner||x.executor])
+ filter(t('Estado','Status'),x=>[x.estado])
+ function draw(){
+  out.replaceChildren()
+  const selected=rows.filter(x=>filters.every(fn=>fn(x)))
+  const proposals=selected.filter(x=>x.estado==='pending')
+  const tasks=selected.filter(x=>x.estado!=='pending')
+  const active=tasks.filter(x=>!['Cancelado','Rascunho','Backlog'].includes(x.estado))
+  const finished=active.filter(x=>x.estado==='Concluído').length
+  const labels=box(out,'row')
+  for(const [label,value] of [[t('Tarefas','Tasks'),tasks.length],[t('Concluídas no escopo de execução','Completed in execution scope'),finished+'/'+active.length+' · '+percent(finished,active.length)],[t('Decisões pendentes','Pending decisions'),proposals.length],[t('Alterações em policies','Policy changes'),proposals.filter(policy).length]]){
+   text(labels,label+' · '+value)
+  }
+  const groups=new Map()
+  for(const x of selected){
+   const path=x.estado==='pending'?t('Propostas','Proposals'):x.link==='confirmed'?[x.journey,x.subjourney].filter(Boolean).join('/'):''
+   if(!groups.has(path))groups.set(path,[])
+   groups.get(path).push(x)
+  }
+  for(const [path,list] of groups){
+   const section=box(out,'card stack')
+   el(section,'h3','',(path?path.split('/').map(name).join(' › '):t('Avulsas e vínculos em revisão','Standalone and under review'))+' · '+list.length)
+   let offset=0
+   function more(){
+    for(const x of list.slice(offset,offset+30)){
+     const row=box(section,'stack')
+     row.style.overflowWrap='anywhere'
+     el(row,'strong','',x.id+' · '+x.title)
+     const waiting=(x.depende||[]).filter(id=>statuses.get(id)!=='Concluído')
+     text(row,[x.estado==='pending'?(policy(x)?'Policy':t('Proposta','Proposal')):x.estado,x.area,x.owner||x.executor,
+      x.link==='suggested'?t('Sugestão ','Suggested ')+name(x.journey):'',...(x.topics||[]),x.deadline||x.prazo||x.due,
+      urgent(x)&&!['Concluído','Cancelado'].includes(x.estado)?t('Urgente','Urgent'):'',
+      waiting.length?t('Aguarda ','Waiting for ')+waiting.join(', '):''].filter(Boolean).join(' · '),'muted')
+    }
+    offset+=30
+    if(offset<list.length){const b=btn(section,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
+   }
+   more()
+  }
+  if(!selected.length)empty(out)
+ }
+ draw()
+}
+function workSettings610(body,m){
+ const section=box(body,'card stack')
+ el(section,'h3','',t('Trabalho e reuniões','Work and meetings'))
+ if(!m){text(section,t('Confira o índice e a versão do painel.','Check index and dashboard version.'));return}
+ text(section,[m.version?'Work v'+m.version:t('Legado','Legacy'),m.mixed?t('Transição incompleta','Incomplete transition'):t('Leitura compatível','Compatible reader')].join(' · '))
+ text(section,[({google:'Google Drive',onedrive:'OneDrive',icloud:'iCloud Drive'})[m.provider],m.folder,t('Pastas configuradas','Configured folders')+' · '+m.count].join(' · '))
+ text(section,t('Consulta sob demanda. Peça ao agente para configurar a pasta de reuniões.','On demand. Ask the agent to configure the meeting folder.'),'muted')
+}
 function board(traceOnly=false){
  const toolbar=$('tools')
- if(!traceOnly)seg(toolbar,{board:'Kanban',list:t('Lista','List')},state.list?'list':'board',x=>{state.list=x==='list';render()})
+ if(!traceOnly)seg(toolbar,{board:'Kanban',list:t('Lista','List'),work:t('Jornadas e curadoria','Journeys and review')},state.work610?'work':state.list?'list':'board',x=>{state.work610=x==='work';state.list=x==='list';render()})
+ if(!traceOnly&&state.work610)return workBoard610(box(v,'card stack board'),P.work610)
  const panel=box(v,'card stack board')
  const inputs=box(panel,'boardInputs')
  const search=query(inputs,t('Buscar por nome, ID, área ou responsável','Search name, ID, department or owner'),draw)

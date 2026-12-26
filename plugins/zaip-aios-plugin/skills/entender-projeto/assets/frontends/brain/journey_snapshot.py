@@ -51,8 +51,20 @@ def empty(company, project):
 
 def load(source):
     # Não importar ferramentas do cliente. O digest deve pertencer à mesma leitura do índice.
-    path = source / INDEX
-    for folder in (source, source / "memories", path.parent, path):
+    from brain_index import work_marker
+    marked = work_marker(source)
+    indexes = []
+    for section in (("work","memories") if marked else ("memories","work")):
+        folder = source / section
+        candidate = folder / "journeys/index.json"
+        if regular(folder, True) and regular(candidate.parent, True) and regular(candidate):
+            indexes.append(candidate)
+        elif candidate.exists():
+            raise ValueError("Índice de jornadas indireto.")
+    if len(indexes)==2 and json.loads(indexes[0].read_bytes()) != json.loads(indexes[1].read_bytes()):
+        raise ValueError("Índices divergentes")
+    path = indexes[0] if indexes else source / INDEX
+    for folder in (source, path.parent.parent, path.parent, path):
         try:
             folder.lstat()
         except FileNotFoundError:
@@ -124,7 +136,7 @@ def belongs(record, nodes, project, default):
 
 def work(path, task, index, nodes, warnings):
     key = task.get("id")
-    if not ID.fullmatch(text(key)) or path != f"memories/tasks/{key}.json":
+    if not ID.fullmatch(text(key)) or path not in (f"memories/tasks/{key}.json", f"work/tasks/{key}.json"):
         warnings.append(f"ID de tarefa divergente em {path}.")
         return
     company = text(task.get("empresa")) or text(task.get("company"))
@@ -143,7 +155,7 @@ def work(path, task, index, nodes, warnings):
              if isinstance(evidence, dict) else [text(v) for v in sequence(evidence) if text(v)])
     references = list(dict.fromkeys(x for r in sequence(attempt.get("referencias")) if (x := relative(r))))
     started = (iso(attempt.get("inicio")) or any(m.get("estado") == "Em execução" and iso(m.get("em")) for m in history))
-    planned = state in ("Rascunho", "Pronto")
+    planned = state in ("Rascunho", "Backlog", "Pronto")
     if not title or state == "Cancelado" or not (started or result or items or planned):
         return
     created = iso(task.get("criada_em")) or iso(attempt.get("inicio"))
@@ -232,7 +244,7 @@ def snapshot(data, contents, source, *, demo=False):
     index["revision"] = revision
     warnings, tasks, milestones, receipts = [], {}, {}, {}
     for path, body in sorted(contents.items()):
-        if path.startswith("memories/tasks/") and path.endswith(".json"):
+        if path.startswith(("memories/tasks/","work/tasks/")) and path.endswith(".json"):
             task = json.loads(body)
             if demo:
                 # Os três módulos da oficina pertencem ao mesmo projeto de demonstração.
@@ -240,7 +252,7 @@ def snapshot(data, contents, source, *, demo=False):
             row = work(path, task, index, nodes, warnings)
             if row:
                 tasks[row["id"]] = row
-        elif path.startswith(("memories/decisions/", "memories/deliveries/")):
+        elif path.endswith(".md") and path.startswith(("memories/decisions/", "memories/deliveries/")):
             if key := queue_receipt(path, body):
                 receipts[path] = key
             elif record := receipt(path, body):
@@ -285,7 +297,7 @@ def snapshot(data, contents, source, *, demo=False):
             warnings.append(f"{event_id} aponta para aprovação do cartão, sem decisão empresarial.")
             continue
         task_id = receipts.get(path)
-        if path.startswith("memories/tasks/") and path.endswith(".json"):
+        if path.startswith(("memories/tasks/","work/tasks/")) and path.endswith(".json"):
             task_id = Path(path).stem
         task = tasks.get(task_id)
         if task_id and (not task or task["project"] != project):

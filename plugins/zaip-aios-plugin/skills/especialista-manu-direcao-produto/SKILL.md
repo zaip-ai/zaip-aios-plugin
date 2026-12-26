@@ -10,6 +10,8 @@ Consulte a [ficha de atuação de Manu](../entender-projeto/assets/manual/agente
 - Compara oportunidades, dependências e custo de adiar uma decisão.
 - Define escopo e critérios de sucesso e acompanha o resultado após a entrega.
 
+Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga policies vigentes da área. Propostas em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+
 ## Como executar
 
 Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Manu --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Manu` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
@@ -32,6 +34,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Extrair aprendizados do Brain — `extrair-aprendizados-brain`
 - Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
+- Reorganizar jornadas e tarefas — `reorganizar-trabalho`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-orchestrator` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -22,6 +22,7 @@ PRIVATE_RULES = b"*\n"
 
 # Interfaces oficiais anteriores da série 5.9, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "a11af179f2da45caccc0e43cd8e6fc91bb136d735629c14102d361bd57ea63b6",  # 6.0.1
     "89fe35a850a6043f4cd291e70428b4ea47d676494c4cef180f4ce30cfd0b39c4",  # 5.9.6 e RC3
     "73f13ac71c315bf836f1d629a17d0c5cbc14038ae674c3bc5d813a668d458a62",  # 5.9.5
     "72b0c2796fb51d83e6d81bde60787c46ad89ab1a766cf60083304f86eb26f5ea",  # 5.9.4
@@ -181,6 +182,12 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "4068f5312c449dc727ec300c87eba162c6f9b832cec76564ada1f329879d3dc6",  # 6.0.1
+    "e1597a0f90f7d40bd74ffccbb17340e5bc01eb098d8aa6951984e0c2deea7f43",  # 6.0.1
+    "295f0873e266dbd6d191c1ba40e328ec33c2b4e4a8a08cba93ab47139edf5664",  # 6.0.1
+    "348e30acf4fb99d62a59abb3008543a4c7acb623a16a94a2f2f6d767217bddee",  # 6.0.0 cadastro
+    "57dc8cba3bf828299f4b1d18766f71e661f6440541d58dd531925620a4aa9435",  # 6.0.0 portal
+    "aa1dfeb113f74b472d13172c76f5f6e4ab062c33d6903e36868dfde0cdaf70eb",  # 6.0.0 CLI R2
     "ae3c26cf18812811a0e2c32f3f0ef61dc3e73457bf92c3e641fbb09a1b9c1dc5",  # CLI 6.0.0 original
     "9d52fd90e7597d0c5d827fc2d2ea88e215c5d45822bb77c40a6b7a4bd5223451",  # 5.9.0 cadastro
     "5b01f5780e347afa50d45a5a1fe6dd05ceb4ddd75f33aded08ba9725be20c8d5",  # 5.9.0 CLI
@@ -247,7 +254,7 @@ def mirror_plan(root):
     if previous not in MIRROR_BASES and previous != identity:
         raise ValueError("Metadados de .agents personalizados ou desconhecidos. Confira plugin.json, mcp.json e assets.")
     before, after = old.get("name"), new.get("name")
-    if before != after and not (before == "zaip-aios-v5-9" and after == "zaip-aios-v6-0"):
+    if before != after and not (before in ("zaip-aios-v5-9","zaip-aios-v6-0") and after == "zaip-aios-v6-1"):
         raise ValueError("Edições diferentes em .agents/plugin.json e no instalador. Use o mesmo canal.")
     if baseline.keys() - index.keys():
         raise ValueError("O espelho anterior inclui arquivos retirados. Preserve-os e revise o inventário.")
@@ -299,7 +306,8 @@ def apply_mirror(root, changes, created):
 def search_targets(agents):
     directory = Path(__file__).parent
     names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py", "semantica.py",
-             "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl")
+             "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl",
+             "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()
             for name in names}

@@ -39,6 +39,9 @@ def build(local=False):
     snapshot(data, contents, SOURCE, demo=not local)
     if not contents and not data["journeyIndex"]["journeys"] and not data["journeyWork"]["milestones"]:
         raise SystemExit("Sem documentos locais. A versão anterior foi preservada.")
+    data["knowledgeVersion"] = 1
+    if local and (SOURCE / "work/journeys/index.json").is_file():
+        data["workIndex"] = "work/journeys/index.json"
     data["demo"] = not local
     assert set(contents) == {item["path"] for item in data["files"]}
     data.update(repository=repository() if local else None, contents=contents, date=datetime.now().strftime("%d/%m/%Y às %H:%M"))

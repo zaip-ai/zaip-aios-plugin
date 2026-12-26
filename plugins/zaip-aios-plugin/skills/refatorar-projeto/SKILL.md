@@ -7,7 +7,7 @@ description: "Refatore código existente, reorganize pastas ou migre uma landing
 
 Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
-Só se faltar uma regra vigente, consulte o trecho pertinente em `.agents/context/technology/architecture/`, `.agents/context/technology/development/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/architecture/`, `.agents/context/technology/development/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
 Aplique o método desta edição em [Arquitetura de software](./references/zaip/arquitetura.md), [Stack e convenções de desenvolvimento](./references/zaip/desenvolvimento.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
 
@@ -25,3 +25,7 @@ Migre por fatias que possam ser exercitadas pelo caminho normal. Reavalie a jorn
 Para separar uma capacidade inteira, siga [modularizar funcionalidade](../modularizar-funcionalidade/SKILL.md). Confira as fronteiras `apps → modules → packages`, as exceções de legado, os tipos, o build e os testes após cada etapa. Preserve Core e serviços estratégicos isolados. Informe diferenças e o plano de retorno mesmo quando os testes passarem.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+## Acervo 6.1
+
+Para migrar o acervo e os visualizadores do ZAIP-AIOS, selecione migrar-estrutura-zaip-aios. Use este roteiro para refatoração do código do projeto.

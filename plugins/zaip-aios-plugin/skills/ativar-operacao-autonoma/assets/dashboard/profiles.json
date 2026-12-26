@@ -868,7 +868,8 @@
         "extrair-aprendizados-brain",
         "investigar-no-brain",
         "planejar-rollback-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "revisar-pendencias"
       ],
       "plugins": [
         "calendar",
@@ -905,7 +906,8 @@
         "criar-memoria-empresa",
         "executar-ciclo-gestao-diario",
         "organizar-dia-de-trabalho",
-        "resumir-tarefas"
+        "resumir-tarefas",
+        "revisar-pendencias"
       ]
     },
     "Lia": {
@@ -952,7 +954,12 @@
         "revisar-propostas-de-memoria",
         "corrigir-conteudo-brain",
         "comparar-fontes-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "localizar-documento",
+        "otimizar-historico",
+        "processar-reunioes",
+        "registrar-documento",
+        "registrar-reuniao"
       ],
       "plugins": [
         "tactiq",
@@ -986,7 +993,12 @@
         "otimizar-instrucoes-pt-br",
         "preparar-email",
         "corrigir-conteudo-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "localizar-documento",
+        "otimizar-historico",
+        "processar-reunioes",
+        "registrar-documento",
+        "registrar-reuniao"
       ]
     },
     "Maia": {
@@ -1260,7 +1272,8 @@
         "analisar-impactos-brain",
         "extrair-aprendizados-brain",
         "manter-catalogo-produtos",
-        "mensurar-impacto-brain"
+        "mensurar-impacto-brain",
+        "reorganizar-trabalho"
       ],
       "plugins": [
         "drive",
@@ -1288,7 +1301,8 @@
         "planejar-mudanca",
         "desenvolver-alternativas-monetizacao",
         "identificar-oportunidade-produto",
-        "priorizar-melhoria-produto"
+        "priorizar-melhoria-produto",
+        "reorganizar-trabalho"
       ]
     },
     "Bia": {
@@ -2050,7 +2064,8 @@
         "separar-comandos-consultas",
         "validar-isolamento-modulo",
         "remover-conteudo-brain",
-        "reparar-referencias-brain"
+        "reparar-referencias-brain",
+        "migrar-estrutura-zaip-aios"
       ],
       "plugins": [
         "github",
@@ -2072,7 +2087,8 @@
         "modularizar-funcionalidade",
         "separar-comandos-consultas",
         "remover-conteudo-brain",
-        "reparar-referencias-brain"
+        "reparar-referencias-brain",
+        "migrar-estrutura-zaip-aios"
       ]
     },
     "Dan": {
@@ -2122,7 +2138,8 @@
         "promover-vps-de-contingencia",
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
-        "resumir-consumo-servidor"
+        "resumir-consumo-servidor",
+        "configurar-armazenamento"
       ],
       "plugins": [
         "cloudflare",
@@ -2164,7 +2181,8 @@
         "promover-vps-de-contingencia",
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
-        "resumir-consumo-servidor"
+        "resumir-consumo-servidor",
+        "configurar-armazenamento"
       ]
     },
     "Luiz": {
@@ -2689,7 +2707,9 @@
         "submeter-template-aprovacao-meta",
         "validar-elegibilidade-contato",
         "revisar-decisao-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "gerenciar-politicas",
+        "processar-aprovacoes"
       ],
       "plugins": [
         "drive",
@@ -2709,7 +2729,9 @@
         "criar-matriz-de-governanca",
         "atualizar-matriz-de-governanca",
         "gerenciar-consentimento-comunicacao",
-        "validar-elegibilidade-contato"
+        "validar-elegibilidade-contato",
+        "gerenciar-politicas",
+        "processar-aprovacoes"
       ]
     },
     "Vera": {
@@ -4610,6 +4632,50 @@
     "refatorar-decisoes-antigas": [
       "Refatorar decisões antigas",
       "Reformat past decisions"
+    ],
+    "processar-reunioes": [
+      "Processar transcrições de reuniões",
+      "Process meeting transcripts"
+    ],
+    "registrar-reuniao": [
+      "Registrar uma reunião",
+      "Record a meeting summary"
+    ],
+    "configurar-armazenamento": [
+      "Configurar armazenamento de referências",
+      "Configure external storage"
+    ],
+    "localizar-documento": [
+      "Localizar documentos e pastas",
+      "Find an external document"
+    ],
+    "registrar-documento": [
+      "Registrar referência documental",
+      "Register a document link"
+    ],
+    "gerenciar-politicas": [
+      "Gerenciar políticas empresariais",
+      "Manage business policies"
+    ],
+    "reorganizar-trabalho": [
+      "Reorganizar jornadas e tarefas",
+      "Organize work and journeys"
+    ],
+    "revisar-pendencias": [
+      "Revisar pendências de curadoria",
+      "Review pending decisions"
+    ],
+    "processar-aprovacoes": [
+      "Processar aprovações de curadoria",
+      "Apply human approvals"
+    ],
+    "otimizar-historico": [
+      "Otimizar o histórico sob demanda",
+      "Optimize historical records"
+    ],
+    "migrar-estrutura-zaip-aios": [
+      "Migrar o acervo para Work e Policies",
+      "Migrate ZAIP-AIOS data"
     ]
   },
   "plugins": {

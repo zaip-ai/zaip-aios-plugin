@@ -41,6 +41,11 @@ Transforma decisões e conhecimento disperso em documentos que a equipe consegue
 - Corrigir conteúdo do Brain — `corrigir-conteudo-brain`
 - Comparar fontes do Brain — `comparar-fontes-brain`
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
+- Localizar documentos e pastas — `localizar-documento`
+- Otimizar o histórico sob demanda — `otimizar-historico`
+- Processar transcrições de reuniões — `processar-reunioes`
+- Registrar referência documental — `registrar-documento`
+- Registrar uma reunião — `registrar-reuniao`
 
 ## Plugins da especialidade
 

@@ -36,4 +36,4 @@ Para entender a empresa, leia as fontes indicadas pelo mapa. Registre apenas dad
 
 Abra `ZAIP-AIOS Dashboard.html` ou `ZAIP-AIOS Brain.html` na raiz. Os visualizadores ficam em `.agents/brain/index.html` e `.agents/mundi/index.html`. Abra o Mundi pelo caminho interno para importar CSV ou XLSX. A planilha fica só na página.
 
-O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização renova os dois atalhos oficiais e a interface do Brain 6.0.0 sem reler documentos nem substituir os dados locais. HTMLs personalizados são preservados. A instalação limpa arquiva os anteriores no backup da prévia.
+O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização renova os dois atalhos oficiais e a interface do Brain 6.1.0 sem reler documentos nem substituir os dados locais. HTMLs personalizados são preservados. A instalação limpa arquiva os anteriores no backup da prévia.

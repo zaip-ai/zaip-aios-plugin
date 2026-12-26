@@ -69,7 +69,7 @@ def definition(config, identifier):
     rule = rules[ids.index(identifier)]
     required(rule, "goal_id", "sample", "owner", "source", "account", "schedule", "destination", "stop", "mode", "scope")
     need(rule["mode"] in LEVELS and type(rule["enabled"]) is bool, "Modo ou estado inválido.")
-    samples = {p.stem: p for p in SAMPLES.glob("*.md")}
+    samples = {p.stem: p for p in SAMPLES.glob("*.md") if p.name.casefold() != "readme.md"}
     need(identifier != "process-queue", "ID reservado.")
     if rule["sample"] == "custom":
         # Exige pedido próprio, sem herdar autorização de um exemplo.
@@ -220,7 +220,7 @@ def main():
     a = p.parse_args()
     root = a.project.resolve(strict=True)
     if a.command == "list":
-        return {"examples": sorted(f.stem for f in SAMPLES.glob("*.md")), "scheduler": "não consultado"}
+        return {"examples": sorted(f.stem for f in SAMPLES.glob("*.md") if f.name.casefold() != "readme.md"), "scheduler": "não consultado"}
     if a.command == "status":
         import ledger
         with exclusive(root), ledger.transaction(root) as db:

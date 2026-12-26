@@ -14,3 +14,7 @@ Use para reduzir a leitura de muitos arquivos. Para decidir qual regra continua 
 5. Mostre proposta, fontes, conflitos, custo e pendências. Preserve os originais. Para alterar o contexto, siga a [revisão seletiva](../revisar-propostas-de-memoria/SKILL.md) com aprovação específica. Confira a recuperação da regra principal e de uma exceção após qualquer alteração autorizada.
 
 Sem ferramentas locais, examine só as fontes autorizadas e declare a cobertura. Sem setup, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+## Acervo 6.1
+
+Preserve a autoridade, o escopo, exceções, vigência e origem das policies por área. Consolidação de histórico em Work e Memories exige pedido manual separado.

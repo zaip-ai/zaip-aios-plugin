@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 517
-INVENTORY_SHA256 = "7fd0f532726edf11f51222afd8d80256e5c1f1484524a29f885e04fe279038bd"
+SKILL_COUNT = 528
+INVENTORY_SHA256 = "6ea28846683f32abbe35f7528b7a5942133e6fbafba4ed316783472200043e7f"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -2801,6 +2801,39 @@ BRAIN_PREFIX = re.compile(r"^\s*zaip\s+brain\s*\|\s*skill\b", re.I)
 BRAIN_HEADER = re.compile(r"zaip brain \| skill: ([a-z0-9-]+)", re.I)
 
 
+def curation_route(text):
+    """O alvo do pedido diferencia organização de acervo, recorte atual e resumo."""
+    def has(pattern):
+        return re.search(r"\b(?:" + pattern + r")\b", text)
+    if (has(r"migr\w*|refator\w*|convert\w*|compatibiliz\w*|atualiz\w*|organiz\w*")
+            and (has(r"(?:zaip aios|brain|projeto|memorias|tarefas) .*(?:6 1|work|nov[ao] (?:modelo|estrutura))|prds? e specs?|decisoes antigas em policies|brain e (?:o )?mundi")
+                 or has("compatibiliz\\w*") and has("dashboard"))):
+        return "migrar-estrutura-zaip-aios"
+    if (has(r"otimiz\w*|arquiv(?:e|ar)|consolid\w*|resum\w*|diminu\w*|sumariz\w*|compact\w*")
+            and has("historico|antigas|encerradas|acervo") and has("tarefas|memorias|historico|jornadas|acervo")
+            and not has(r"automatic\w*|agend\w*|mensal|rotina|contexto|decisoes")):
+        return "otimizar-historico"
+    if has(r"configur\w*|defin\w*") and has("google drive|onedrive|icloud|armazenamento|pasta de reunioes"):
+        return "configurar-armazenamento"
+    if has(r"process\w*|import\w*|extrai\w*|resum\w*") and has("transcricao|transcricoes|google meet"):
+        return "processar-reunioes"
+    if has(r"registr\w*|salv\w*|guard\w*") and has("reuniao|reunioes|ata do meet"):
+        return "registrar-reuniao"
+    if has("documento|documentos|pasta|arquivo|pdf") and has("drive|onedrive|icloud|brain|link|url"):
+        if has(r"localiz\w*|encontr\w*|bus(?:c|qu)\w*|procur\w*"):
+            return "localizar-documento"
+        if has(r"registr\w*|referenci\w*|salv\w*"):
+            return "registrar-documento"
+    if has(r"gerenci\w*|consolid\w*|revog\w*|revis\w*") and has("policies|politicas vigentes|politica empresarial"):
+        return "gerenciar-politicas"
+    if has(r"reorganiz\w*|vincul\w*|desvincul\w*|reagrup\w*|mov[ae]") and has("jornadas?|subjornadas?"):
+        return "reorganizar-trabalho"
+    if has("pendencias|pendentes") and has("decisoes|curadoria|aprovacao|rascunhos"):
+        return "revisar-pendencias"
+    if has(r"process\w*|apliqu\w*|aplicar") and has("aprovacoes|respostas de curadoria"):
+        return "processar-aprovacoes"
+
+
 def brain_route(text):
     marker = BRAIN_HEADER.fullmatch(text.strip().partition("\n")[0].strip())
     return marker[1].lower() if marker and marker[1].lower() in BRAIN_ROUTES else None
@@ -3472,6 +3505,8 @@ class Catalog:
             matches = ["avaliar-prontidao-aplicacao"]
         elif (not simulation and not blocked and (effect := requested_effect(query, self.options))):
             matches = [effect]
+        elif (curation := curation_route(phrase)) and curation in self.options:
+            matches = [curation]
         elif ("resumir-tarefas" in self.options and re.search(r"\b(?:resuma|sintetize|faca um resumo)\b", phrase)
               and re.search(r"\b(?:tarefas?|fila|cartoes|backlog)\b", phrase)
               and not re.search(r"\b(?:retome|continue|abra|execute|registre|mova)\b", phrase)):
@@ -3750,6 +3785,13 @@ class Catalog:
             if (rerank and not (access_token or recording or transactional or simulation or protected)
                     and len(subjects) >= 2 and (not matches or eligible_suggestion(matches[0]))):
                 matches = rerank(query, phrase, matches)
+        # A previsão meteorológica compartilha o verbo e o substantivo com o forecast comercial.
+        if (not confirmed and re.search(r"\bprevis(?:ao|oes) (?:do tempo|meteorologicas?|climaticas?)\b", phrase)
+                and not re.search(r"\b(?:receitas?|vendas?|faturamento|comercial|forecast)\b", phrase)):
+            matches = [slug for slug in matches if slug not in ("criar-previsao-receita", "atualizar-previsao-receita")]
+            if not matches:
+                return {"estado": "sem_correspondencia", "total": 0, "opcoes": [], "efeitos_proibidos": blocked,
+                        "indisponivel": True, "mensagem": "O catálogo não oferece previsão meteorológica."}
         # Um guia de prévia pode ser lido localmente. Preserve inclusive o veto
         # implícito de simulação para o consumidor que examina a lista de efeitos.
         preview = None

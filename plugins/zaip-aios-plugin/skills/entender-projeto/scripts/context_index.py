@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from task_queue import atomic, local, paths, AREAS
+from task_queue import atomic, local, paths, AREAS, query_area
 from evidence import file
 
 SOURCE = {".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".rs", ".java", ".cs", ".rb", ".php", ".vue", ".astro"}
@@ -389,17 +389,43 @@ def search(entries, query, limit, *, complete_only=False):
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--area", choices=AREAS)
-    cli.add_argument("--include-code", action="store_true", help="Incluir fontes do projeto, mesmo fora do Git.")
-    cli.add_argument("--include-subareas", action="store_true", help="Incluir as áreas subordinadas.")
+    # A consulta orientada é restrita a uma área e nunca grava cache nem inclui código.
+    scoped = sys.argv[1:2] == ["--consulta"]
+    cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=not scoped)
+    cli.add_argument("--area", type=query_area, choices=AREAS, required=scoped)
+    if scoped:
+        cli.set_defaults(include_code=False, include_subareas=True, refresh=False)
+    else:
+        cli.add_argument("--include-code", action="store_true", help="Incluir fontes do projeto, mesmo fora do Git.")
+        cli.add_argument("--include-subareas", action="store_true", help="Incluir as áreas subordinadas.")
+        cli.add_argument("--refresh", action="store_true")
     cli.add_argument("--max-files", type=int, help="Limite de leituras de fontes novas ou alteradas. Busca rápida usa até 40.")
-    cli.add_argument("--refresh", action="store_true")
     cli.add_argument("--audit", action="store_true")
-    cli.add_argument("--find")
+    cli.add_argument("--find", required=scoped)
+    cli.add_argument("--activity")
+    cli.add_argument("--topic")
+    cli.add_argument("--entity")
+    cli.add_argument("--relation")
+    if not scoped:
+        cli.add_argument("--domain", choices=("context", "memories", "work"), default="context")
     cli.add_argument("--limit", type=int, default=4, choices=range(1, 51))
-    opt = cli.parse_args()
+    opt = cli.parse_args(sys.argv[2:] if scoped else sys.argv[1:])
+    if scoped and not words(opt.find):
+        cli.error("Informe um termo de pesquisa.")
     root = Path.cwd()
+    records = None
+    domain = getattr(opt, "domain", "context")
+    from task_queue import ROUTES
+    if opt.area and ROUTES[opt.area].split("/")[0] not in ("documents", "media"):
+        from search_records import query_records
+        records = query_records(root, domain, opt.area, opt.find or "", refresh=opt.refresh,
+                                activity=opt.activity, topic=opt.topic, entity=opt.entity,
+                                relation=opt.relation, limit=opt.limit)
+    elif domain != "context":
+        cli.error("Indique uma das seis áreas para consultar registros.")
+    if domain != "context":
+        print(json.dumps(records, ensure_ascii=False))
+        sys.exit(0)
     if opt.max_files is not None and opt.max_files < 1:
         cli.error("Use --max-files positivo.")
     quick = opt.find and not (opt.audit or opt.refresh)
@@ -408,6 +434,8 @@ if __name__ == "__main__":
                        include_subareas=opt.include_subareas, max_files=opt.max_files or (40 if quick else None),
                        query=opt.find if quick else None, limit=opt.limit, coverage=coverage)
     summary = {"files": len(data), "read": count, "coverage": coverage}
+    if records is not None:
+        summary["records"] = records
     if coverage["partial"]:
         summary["warning"] = "Busca parcial. Confira as fontes omitidas e os limites antes de concluir. Para ampliar, use --audit."
     if opt.find:

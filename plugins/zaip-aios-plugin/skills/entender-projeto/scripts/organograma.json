@@ -871,7 +871,8 @@
         "extrair-aprendizados-brain",
         "investigar-no-brain",
         "planejar-rollback-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "revisar-pendencias"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -906,7 +907,8 @@
         "criar-memoria-empresa",
         "executar-ciclo-gestao-diario",
         "organizar-dia-de-trabalho",
-        "resumir-tarefas"
+        "resumir-tarefas",
+        "revisar-pendencias"
       ]
     },
     {
@@ -957,7 +959,12 @@
         "revisar-propostas-de-memoria",
         "corrigir-conteudo-brain",
         "comparar-fontes-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "localizar-documento",
+        "otimizar-historico",
+        "processar-reunioes",
+        "registrar-documento",
+        "registrar-reuniao"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
       "previous_profile_sha256": [
@@ -990,7 +997,12 @@
         "otimizar-instrucoes-pt-br",
         "preparar-email",
         "corrigir-conteudo-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "localizar-documento",
+        "otimizar-historico",
+        "processar-reunioes",
+        "registrar-documento",
+        "registrar-reuniao"
       ]
     },
     {
@@ -1288,7 +1300,8 @@
         "analisar-impactos-brain",
         "extrair-aprendizados-brain",
         "manter-catalogo-produtos",
-        "mensurar-impacto-brain"
+        "mensurar-impacto-brain",
+        "reorganizar-trabalho"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/manu.webp",
       "previous_profile_sha256": [
@@ -1308,7 +1321,8 @@
         "planejar-mudanca",
         "desenvolver-alternativas-monetizacao",
         "identificar-oportunidade-produto",
-        "priorizar-melhoria-produto"
+        "priorizar-melhoria-produto",
+        "reorganizar-trabalho"
       ]
     },
     {
@@ -2101,7 +2115,8 @@
         "separar-comandos-consultas",
         "validar-isolamento-modulo",
         "remover-conteudo-brain",
-        "reparar-referencias-brain"
+        "reparar-referencias-brain",
+        "migrar-estrutura-zaip-aios"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/tati.webp",
       "previous_profile_sha256": [
@@ -2123,7 +2138,8 @@
         "modularizar-funcionalidade",
         "separar-comandos-consultas",
         "remover-conteudo-brain",
-        "reparar-referencias-brain"
+        "reparar-referencias-brain",
+        "migrar-estrutura-zaip-aios"
       ]
     },
     {
@@ -2177,7 +2193,8 @@
         "promover-vps-de-contingencia",
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
-        "resumir-consumo-servidor"
+        "resumir-consumo-servidor",
+        "configurar-armazenamento"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dan.webp",
       "previous_profile_sha256": [
@@ -2220,7 +2237,8 @@
         "promover-vps-de-contingencia",
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
-        "resumir-consumo-servidor"
+        "resumir-consumo-servidor",
+        "configurar-armazenamento"
       ]
     },
     {
@@ -2778,7 +2796,9 @@
         "submeter-template-aprovacao-meta",
         "validar-elegibilidade-contato",
         "revisar-decisao-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "gerenciar-politicas",
+        "processar-aprovacoes"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/renata.webp",
       "previous_profile_sha256": [
@@ -2795,7 +2815,9 @@
         "criar-matriz-de-governanca",
         "atualizar-matriz-de-governanca",
         "gerenciar-consentimento-comunicacao",
-        "validar-elegibilidade-contato"
+        "validar-elegibilidade-contato",
+        "gerenciar-politicas",
+        "processar-aprovacoes"
       ]
     },
     {

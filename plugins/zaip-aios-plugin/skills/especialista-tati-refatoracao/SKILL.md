@@ -10,6 +10,8 @@ Consulte a [ficha de atuação de Tati](../entender-projeto/assets/manual/agente
 - Mapeia dependências e identifica os contratos que precisam ser preservados.
 - Compara o comportamento antes e depois da mudança e revisa o plano de retorno.
 
+Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga policies vigentes da área. Propostas em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+
 ## Como executar
 
 Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Tati --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Tati` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
@@ -29,6 +31,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
+- Migrar o acervo para Work e Policies — `migrar-estrutura-zaip-aios`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-refactoring-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

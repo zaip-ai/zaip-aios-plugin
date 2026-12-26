@@ -105,15 +105,15 @@ function memoryRow(kind,path,text,at){
  return {file,kind,at,task,chat,text:(text.slice(match?.[0].length||0).trim().replace(/\s+/g,' ')||stem).slice(0,600),status:'Registrado'}
 }
 function taskRow(card,path,at){
- const states={'Rascunho':'Planejamento','Pronto':'Pronto para Executar','Em execução':'Execução','Concluído':'Concluído','Bloqueado':'Bloqueado','Cancelado':'Cancelado','Falhado':'Falhado'}
+ const states={'Rascunho':'Planejamento','Backlog':'Planejamento','Pronto':'Pronto para Executar','Em execução':'Execução','Concluído':'Concluído','Bloqueado':'Bloqueado','Cancelado':'Cancelado','Falhado':'Falhado'}
  if(card.format!=='zaip-task-1'||!Object.hasOwn(states,card.estado)||!path.endsWith('/'+card.id+'.json'))throw Error('Tarefa incompatível.')
  const attempts=card.tentativas.map(x=>({executor:x.executor,inicio:x.inicio,fim:x.fim,estado:x.estado,fase:x.fase,atividade:x.atividade,resultado:x.resultado,proximo:x.proximo,proof:x.evidencias||{},refs:x.referencias||[]}))
  const last=attempts.at(-1),moves=card.movimentos||[]
  return {tipo:'task',id:card.id,title:card.escopo.slice(0,220),body:card.escopo.slice(0,4096),area:card.area,estado:card.estado,
   coluna:card.pendencia_memoria?'Bloqueado':card.estado==='Em execução'&&last?.fase==='Verificação'?'Verificação':states[card.estado],
-  at:moves.at(-1)?.em||last?.fim||last?.inicio||card.criada_em||at,created:card.criada_em,owner:last?.executor,
+  at:moves.at(-1)?.em||last?.fim||last?.inicio||card.criada_em||at,created:card.criada_em,owner:card.owner||last?.executor,
   spec:card.spec,depende:card.depende,criteria:card.criterios,attempts,moves,chat:card.registro_memoria?.conversa,priority:card.prioridade||card.risk,
-  due:card.prazo||card.due,arquivo:'.agents/'+path,decision:card.decisao}
+  due:card.deadline||card.prazo||card.due,arquivo:'.agents/'+path,decision:card.decisao}
 }
 function docRow(kind,path,text,at){
  const tipo=kind==='specs'?'spec':'prd',id=path.split('/').at(-1).slice(0,-3).replace(/^\d{4}_\d{1,2}_\d{1,2}_/,'')
@@ -154,6 +154,54 @@ function rollup(work){
  }
 }
 
+async function rebuildWork610(root,agents){
+ const read=async path=>JSON.parse(await readLocal(agents,path))
+ const marker=await read('work/layout.json')
+ if(marker&&(marker.format!=='zaip-work'||marker.version!==1))throw Error('Work incompatível')
+ const stable=value=>JSON.stringify(value,(_,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x)
+ const files=new Map(),pending=[],rows=[]
+ let index,hasOld=false,hasNew=false
+ async function each(path,fn){
+  let folder=agents
+  try{for(const part of path.split('/'))folder=await folder.getDirectoryHandle(part)}
+  catch(e){if(e.name==='NotFoundError')return;throw e}
+  for await(const h of folder.values())if(h.kind==='file'&&h.name.endsWith('.json')){
+   const file=path+'/'+h.name
+   await fn(JSON.parse(await (await h.getFile()).text()),h,file)
+  }
+ }
+ for(const source of marker?['work','memories']:['memories','work']){
+  const data=await read(source+'/journeys/index.json')
+  if(data){
+   if(data.version!==1||index&&stable(index)!==stable(data))throw Error('Confira as jornadas')
+   index=data
+  }
+  let found=!!data
+  await each(source+'/tasks',(card,h,path)=>{
+   found=true
+   if(h.name!==card.id+'.json')throw Error('Confira o ID de tarefa')
+   const previous=files.get(card.id)
+   if(previous&&stable(previous.card)!==stable(card))throw Error('Conflito de tarefa')
+   if(!previous)files.set(card.id,{card,h,path})
+  })
+  if(source==='memories')hasOld=found
+  else hasNew=found
+ }
+ for(const {card:c} of files.values()){
+  const link=index?.links?.[c.id]
+  rows.push({id:c.id,title:c.escopo.slice(0,120),area:c.area,owner:c.owner,executor:c.tentativas.at(-1)?.executor,
+   topics:c.topics,deadline:c.deadline||c.prazo||c.due,urgent:c.urgent,depende:c.depende,estado:c.estado,
+   journey:link?.journey,subjourney:link?.subjourney,link:link?.status})
+ }
+ await each('memories/decisions',({id,status,kind,title,owner,area,topics,deadline,suggested})=>{
+  if(kind==='decisions'&&status==='pending')pending.push({id,title,owner,area,topics,deadline,suggested:suggested?.kind||String(suggested||'')})
+ })
+ const cfg=JSON.parse(await readLocal(root,'.local/zaip-aios/storage.json'))||{}
+ const nodes=(index?.journeys||[]).map(({id,name,parent,state})=>({id,name,parent,state}))
+ return {files,view:{version:marker?.version,mixed:marker?hasOld:hasNew,nodes,pending,rows,
+  provider:cfg.provider||'google',folder:/^[\p{L}\p{N} _.-]{1,120}$/u.test(cfg.meeting_folder||'')?cfg.meeting_folder:'Google Meet',count:cfg.folders?.length||0}}
+}
+
 async function rebuildProject(root,report){
  const error=message=>{throw new Error(message)}
  const template=document.querySelector('meta[name="zaip-template"]').content
@@ -170,7 +218,9 @@ async function rebuildProject(root,report){
  const current=getComputedStyle(document.documentElement).getPropertyValue('--zaip-revision').trim()
  if(current&&before&&!before.includes(current))error('A pasta ou revisão mudou. Reabra o painel deste projeto.')
  const folders=[],work=new Map(),buckets=new Map(),pending=[]
- const kinds=['tasks','prds','specs','conversations','analyses','deliveries','decisions']
+ const {files,view}=await rebuildWork610(root,agents)
+ for(const {h,path} of files.values())pending.push([h,'tasks',path])
+ const kinds=['prds','specs','conversations','analyses','deliveries','decisions']
  async function walk(dir,kind,prefix='',depth=0){
   for await(const h of dir.values()){
    const n=h.name,path=prefix+n
@@ -194,7 +244,7 @@ async function rebuildProject(root,report){
   let x
   if(kind==='context')x={path,at,size:f.size}
   else{
-   const file='memories/'+kind+'/'+path
+   const file=kind==='tasks'?path:'memories/'+kind+'/'+path
    const body=(await (['tasks','prds','specs'].includes(kind)?f:f.slice(0,16384)).text()).replace(/\r\n/g,'\n')
    x=kind==='tasks'?taskRow(JSON.parse(body),file,at):['prds','specs'].includes(kind)?docRow(kind,file,body,at):memoryRow(kind,file,body.slice(0,4096),at)
    if(x.tipo){
@@ -230,7 +280,7 @@ async function rebuildProject(root,report){
  for(const path of publicTeam.docs){
   documents[path]=(await readLocal(agents,path))!==null
  }
- const projectView={folder:root.name,repo:null,context:{folders,files:[]},columns:{},memories:[],documents,
+ const projectView={work610:view,folder:root.name,repo:null,context:{folders,files:[]},columns:{},memories:[],documents,
   settings:{version:publicTeam.version,profile:setup.profile,delegate:setup.delegate,stack:null,versions:{},python:'—'},
   warnings:['Prévia reconstruída no navegador. Use o setup para validar aprovações, configurações e dados da operação.'],archive}
  const marker=await readLocal(local,'ensaio-504/ativo.sha256')

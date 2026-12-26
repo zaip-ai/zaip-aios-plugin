@@ -15,3 +15,7 @@ Use para revisar decisões já registradas. Para avaliar uma escolha nova, use [
 Se uma correção aprovada mudar a vigência, o escopo ou a disponibilidade de produto, módulo ou serviço, use `manter-catalogo-produtos` para atualizar a ficha autorizada com a fonte vigente. Uma reorganização editorial por si só não altera a oferta.
 
 Sem ferramenta, compare manualmente o recorte autorizado e informe as lacunas. Sem setup, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+## Acervo 6.1
+
+Para a estrutura 6.1 use o guia policies e gerenciar-politicas. Mostre a alteração consolidada e a origem. Exija confirmação humana, data e responsável antes de alterar texto vigente.

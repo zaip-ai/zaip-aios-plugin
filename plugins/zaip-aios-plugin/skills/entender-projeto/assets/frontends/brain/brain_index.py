@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 SOURCE = Path(__file__).resolve().parents[1]
-ROOTS = ("context", "memories", "goals", "policies")
+ROOTS = ("context", "memories", "goals", "policies", "work")
 
 # Projeção em cinco áreas apenas para navegação. Contexto empresarial e metas
 # ficam em Operações, mídia em Produto, políticas e contratos em Finanças.
@@ -53,16 +53,35 @@ def allowed(name):
 
 def supported(path):
     """Caminho relativo à raiz .agents, incluindo a seção."""
+    if path.suffix == ".json":
+        return bool(re.fullmatch(
+            r"(?:(?:memories|work)/tasks|memories/(?:decisions|meetings|documents|insights|learnings|questions|analyses|deliveries|historical)"
+            r"|context/(?:business|technology|product|growth|finance|operations)/(?:policies|facts))/[\w-]+\.json",
+            path.as_posix()))
     return (path.suffix == ".md" or path == Path("context/product/design/tokens.css")
-            or (path.parent == Path("memories/tasks") and path.suffix == ".json")
             or (path.is_relative_to("context/media") and path.suffix == ".png"))
+
+
+def work_marker(root):
+    folder = root / "work"
+    path = folder / "layout.json"
+    if not regular(folder, True) or not path.exists():
+        return False
+    if not regular(path):
+        raise ValueError("Marcador de Work inválido")
+    data = json.loads(path.read_bytes())
+    if data.get("format") != "zaip-work" or data.get("version") != 1:
+        raise ValueError("Versão incompatível de Work")
+    return True
 
 
 def documents(root):
     """Lista positiva. Não empacota controles internos nem o diretório .local."""
     if not regular(root, directory=True):
         return
-    for section in ROOTS:
+    marked = work_marker(root)
+    seen = {}
+    for section in (("work", *ROOTS[:-1]) if marked else ROOTS):
         folder = root / section
         if not regular(folder, directory=True):
             continue
@@ -73,6 +92,12 @@ def documents(root):
                 if not allowed(name) or not regular(path):
                     continue
                 if supported(path.relative_to(root)):
+                    if path.parent.name == "tasks" and path.suffix == ".json":
+                        previous = seen.setdefault(path.stem.casefold(), path)
+                        if previous != path:
+                            if json.loads(previous.read_bytes()) != json.loads(path.read_bytes()):
+                                raise ValueError("Tarefas divergentes entre Work e Memories")
+                            continue
                     yield path.relative_to(root).as_posix(), path
 
 
@@ -116,11 +141,18 @@ def metadata(path, body, task_areas):
     area = parts[0]
     heading = re.search(r"^# (.+)", body, re.M)
     title = heading[1] if heading else Path(path).stem
+    if path.endswith(".json") and parts[1] != "tasks":
+        row = json.loads(body)
+        area = row.get("area", "operations")
+        title = row.get("title") or title
+        kind = "context" if parts[0] == "context" else "memory"
+        return dict(path=path, title=title[:180], area=AREA.get(area,"operations"), type=kind,
+                    domain=parts[0], collection=parts[-2], businessArea=area)
     if area == "context":
         area = parts[1] if len(parts) > 2 else "business"
         if parts[1:3] == ["documents", "contracts"]:
             area = "contracts"
-    elif area == "memories":
+    elif area in ("memories","work"):
         kind = "decision" if parts[1] == "decisions" else "memory"
         area = parts[1]
         if path.endswith(".json"):
@@ -159,6 +191,7 @@ def index_bodies(entries):
     files, nodes = [], []
     bodies, tasks, chats, decisions = {}, {}, {}, {}
     edges = set()
+    task_files, records = {}, {}
     # Ler tarefas antes dos demais registros para classificar entregas sem área.
     for name, body in sorted(entries, key=lambda pair: not pair[0].endswith(".json")):
         path = Path(name)
@@ -170,7 +203,10 @@ def index_bodies(entries):
         files.append(item)
         nodes.append(dict(item, id=name, line=1))
         if name.endswith(".json"):
-            tasks[path.stem] = item["area"]
+            records.setdefault(path.parent.name + "/" + path.stem, []).append(name)
+            if path.parent.name == "tasks":
+                tasks[path.stem] = item["area"]
+                task_files[path.stem] = name
         if name.startswith("memories/conversations/"):
             chats[path.stem[11:]] = name
         if not name.startswith("context/"):
@@ -203,12 +239,18 @@ def index_bodies(entries):
     # Arestas reais de referência e de pertencimento, sem vizinhos artificiais.
     for name, body in bodies.items():
         targets = set()
+        if name.endswith(".json"):
+            row = json.loads(body)
+            for field in ("sources","related"):
+                for key in row.get(field) or []:
+                    if isinstance(key,str) and len(records.get(key,())) == 1:
+                        targets.add(records[key][0])
         for href in re.findall(r"\]\(([^)#\n]+)", body):
             targets.add(posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(href))))
         targets.update(re.findall(r"\.agents/([\w./-]+\.(?:md|json))", body))
         for task in re.findall(r"\b[A-Z][A-Z0-9-]*-\d+\b", body):
             if task in tasks:
-                targets.add(f"memories/tasks/{task}.json")
+                targets.add(task_files[task])
         for chat in re.findall(r"^(?:Chat: )([a-f0-9-]+)", body, re.M):
             if chat in chats:
                 targets.add(chats[chat])

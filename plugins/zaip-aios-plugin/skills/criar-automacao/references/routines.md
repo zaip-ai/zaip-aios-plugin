@@ -1,8 +1,23 @@
 # Rotinas no Codex
 
-Os arquivos em `.agents/routines/` descrevem o trabalho. O agendador do Codex controla as execuções. O setup só copia 15 exemplos de análise e 10 de execução por objetivo, todos inativos. Nenhum cadastro, inclusive pausado, ocorre no setup ou onboarding.
+Os arquivos em `.agents/routines/` descrevem o trabalho. O agendador do Codex controla as execuções. O setup disponibiliza 27 modelos inativos na pasta, sendo 15 de análise e preparação, 10 de execução por objetivo e 2 de curadoria. Nenhum cadastro, inclusive pausado, ocorre no setup ou onboarding.
+
+Consulte `.agents/routines/README.md` para escolher um modelo por finalidade, horário e limites. Ignore o README ao listar, cadastrar ou atualizar rotinas.
 
 Os prefixos `MIN_`, `HOUR_`, `DAY_` e `WEEK_` identificam a frequência sugerida. Os nomes dos arquivos de fábrica, o antigo `process-queue.md` quando for exemplo e o marcador `<!-- zaip:example -->` ficam fora de todos os lotes. Nunca agende um exemplo diretamente. Para aproveitá-lo, prepare uma cópia com nome e ID inéditos sem o marcador, substitua o título e as instruções do modelo, confirme a fonte e os limites e siga o pedido de cadastro. Para simples agendamento de uma rotina da equipe, siga o fluxo abaixo. A configuração de operação autônoma é opcional e independente.
+
+## Modelos de curadoria da 6.1
+
+| Arquivo | Sugestão de horário em America/Sao_Paulo | Limite |
+|---|---|---|
+| `DAY_review-meetings.md` | Diariamente às 18h | Verificar novidades e mudanças na pasta autorizada. Só gravar sínteses, propostas e rascunhos se o pedido incluir registro. |
+| `WEEK_review-pending.md` | Segunda às 09h, com segundo dia opcional | Apresentar as pendências priorizadas ao responsável e aguardar resposta humana. |
+
+Instalar ou atualizar o ZAIP-AIOS apenas copia os modelos ausentes e preserva os arquivos existentes. Não exija que a pessoa escolha uma rotina no onboarding. “Salve o modelo”, “configure o Drive” e “mostre as pendências” não autorizam recorrência. O horário é uma sugestão. Para ativar, a pessoa precisa solicitar o agendamento específico. Por exemplo, “Agende a revisão de pendências para segunda às 9h, horário de São Paulo, só para mim no Codex”. Confirme o que faltar. Use a definição própria, com ID novo, limites e destino definidos. Nunca cadastre o modelo original.
+
+Na cópia de reuniões, consulte `guia drive` e `guia reunioes`. O gatilho começa em `manual` e mudar para `scheduled` não cria o agendamento do host. Na cópia de pendências, consulte `guia curadoria` e alinhe os dias da escala com o horário do Codex ou Dot. A rotina começa desligada. Uma pasta configurada, uma escala ou uma definição salva não comprovam que haja agendamento. A otimização do histórico permanece exclusivamente manual.
+
+## Rotinas da equipe
 
 Quando o usuário pedir gestão recorrente do negócio, consulte a skill `ativar-operacao-autonoma`. Ela oferece uma prévia por rotina. Nunca amplie um pedido pontual para ativar toda a empresa.
 

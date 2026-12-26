@@ -44,6 +44,7 @@ Responde pela operação de TI e pelos ambientes em nuvem. Mantém a infraestrut
 - Proteger uma VPS e os seus painéis — `proteger-stack-1-vps`
 - Proteger a comunicação entre duas VPS — `proteger-stack-2-vps`
 - Resumir consumo do servidor — `resumir-consumo-servidor`
+- Configurar armazenamento de referências — `configurar-armazenamento`
 
 ## Plugins da especialidade
 

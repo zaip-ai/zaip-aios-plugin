@@ -9,7 +9,7 @@ import sys
 import time
 import unicodedata
 
-from task_queue import AREAS, atomic, local, paths
+from task_queue import AREAS, atomic, local, paths, query_area
 
 
 VERSION = 3
@@ -287,7 +287,7 @@ def report(root, docs, unknown, args):
 def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("modo", choices=("contexto", "decisoes"))
-    cli.add_argument("--area", choices=AREAS)
+    cli.add_argument("--area", type=query_area, choices=AREAS)
     cli.add_argument("--incluir-decisoes", action="store_true",
                      help="Cruzar contexto com recibos de decisão. No modo decisoes o cruzamento já é feito.")
     cli.add_argument("--orcamento", type=int, default=1500)

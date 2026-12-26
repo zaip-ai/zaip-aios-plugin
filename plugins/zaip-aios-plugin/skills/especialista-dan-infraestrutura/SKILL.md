@@ -10,6 +10,8 @@ Consulte a [ficha de atuação de Dan](../entender-projeto/assets/manual/agentes
 - Administra ambientes, monitora disponibilidade e atende incidentes de infraestrutura.
 - Executa rotinas de backup e testa a restauração dos conjuntos de dados com os responsáveis.
 
+Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga policies vigentes da área. Propostas em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+
 ## Como executar
 
 Identifique o resultado solicitado e a evidência disponível. Para escolher o método, use `python -B .agents/tools/zaip.py buscar --agente Dan --ler 'tarefa'` com o pedido sem o vocativo. Preserve os vetos. Para listar os métodos, use `python -B .agents/tools/zaip.py buscar --agente Dan` sem pedido. Combine a ação, o destinatário e o critério de aceite. Registre o observado quando a entrega for durável.
@@ -44,6 +46,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Proteger uma VPS e os seus painéis — `proteger-stack-1-vps`
 - Proteger a comunicação entre duas VPS — `proteger-stack-2-vps`
 - Resumir consumo do servidor — `resumir-consumo-servidor`
+- Configurar armazenamento de referências — `configurar-armazenamento`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-cloud-engineer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -10,8 +10,13 @@ import unicodedata
 from task_queue import (AREAS, BACKLOG, atomic, emit, exclusive, identifier, local, nonempty,
                         now, paths, read_cards, strings)
 
-PATH = ".agents/memories/journeys/index.json"
-STATES = ("active", "paused", "done", "archived")
+def index_path(root, write=False):
+    from work_layout import detect, journey_path, writable
+    layout = detect(root)
+    return journey_path(writable(layout) if write else layout)
+
+
+STATES = ("draft", "active", "paused", "done", "archived")
 KINDS = ("decision", "delivery", "correction", "release", "documentation")
 # Mantenha os marcos antigos na origem ao salvar vínculos e outras alterações.
 STORED_KINDS = KINDS + ("rule", "update")
@@ -133,12 +138,12 @@ def unique(pairs):
 
 
 def revision(root):
-    path = local(Path(root) / PATH)
+    path = local(index_path(root))
     return sha256(path.read_bytes()).hexdigest() if path.exists() else "absent"
 
 
 def load(root):
-    path = local(Path(root) / PATH)
+    path = local(index_path(root))
     if not path.exists():
         return dict(version=1, company="", project=Path(root).resolve().name, journeys=[], links={}, events=[], history=[])
     return validate(json.loads(path.read_bytes(), object_pairs_hook=unique))
@@ -147,7 +152,7 @@ def load(root):
 def store(root, data, before):
     """Escritores compartilham BACKLOG. Uma edição externa também invalida a revisão lida."""
     validate(data)
-    target = local(root / PATH)
+    target = local(index_path(root, write=True))
     encoded = (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
     local(target.parent, True).mkdir(parents=True, exist_ok=True)
     require(revision(root) == before, "O índice mudou. Releia as jornadas e revise a diferença.")
@@ -176,7 +181,8 @@ def prepare_task(root, args):
                      args.motivo_jornada or "Indicação na criação da tarefa.")
     index = by_id(data["journeys"])
     check_link(index, link, data["project"])
-    require(all(index[k]["state"] == "active" for k in [args.jornada, args.subjornada] if k),
+    require(all(index[k]["state"] in (("draft", "active") if args.sugerir else ("active",))
+                for k in [args.jornada, args.subjornada] if k),
             "Selecione uma jornada ativa para a nova tarefa.")
     return link
 
@@ -243,6 +249,10 @@ def change_link(root, data, args):
         status = "confirmed" if args.aprovar else "suggested"
         link = make_link(args.jornada, args.subjornada, args.secundaria, status, args.motivo)
     check_link(by_id(data["journeys"]), link, data["project"])
+    if link["status"] == "confirmed":
+        index = by_id(data["journeys"])
+        require(all(index[k]["state"] != "draft" for k in (link["journey"], link["subjourney"]) if k),
+                "A jornada em rascunho só aceita sugestões.")
     if old != link:
         data["links"][key] = link
         remember(data, args.action, key, old, link)

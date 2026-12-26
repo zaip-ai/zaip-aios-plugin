@@ -22,7 +22,7 @@ from velocidade import check_speed
 from identidades import check_duplicates
 from instalacao import BRAIN_SHELLS, brain_parts, brain_shell, mirror_plan
 
-VERSION = "6.0.0"
+VERSION = "6.1.0"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -132,7 +132,12 @@ def inspect(root, *, panel=False):
                 components["orchestration"] = VERSION
 
     def memory():
+        from work_layout import detect, snapshot
         layout = paths(root)
+        info = detect(root)
+        if info.version or "work" in info.sources:
+            snapshot(info)
+            require(bool(info.version), "Work parcial. Revise a migração assistida.")
         for key in ("business", "documents", "finance", "growth", "operations", "product",
                     "technology", "media", "tasks", "specs", "prds", "conversations",
                     "decisions", "deliveries", "analyses", "policies"):

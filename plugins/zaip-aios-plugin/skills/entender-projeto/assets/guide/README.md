@@ -2,9 +2,26 @@
 
 **Primeiro acesso?** Abra a pasta no Codex e peça “Faça um check-up da instalação do ZAIP-AIOS”. Para personalizar as respostas, diga “Continue a configuração da empresa”.
 
-**Painel local** — dê dois cliques em `ZAIP-AIOS Dashboard.html` na raiz ou abra `.agents/dashboard/index.html`. A página procura mudanças a cada 10 segundos. Clique no cartão do Kanban para seguir PRD, SPEC, tarefa e provas. Consulte entregas, análises, decisões e conversas em Memórias. A engrenagem abre ajuda, câmbio e configuração. Após edições manuais, rode `python -B .agents/tools/dashboard.py` na raiz. Saldos e pausas dependem do executor protegido. Versione o atalho e `.agents/dashboard/index.html`. O cache descartável fica em `.local/dashboard/` na raiz. Depois de clonar, abra o HTML no Chrome ou Edge e clique em **Selecionar pasta e reconstruir**. Selecione a raiz do repositório e permita a gravação. Para refazer a prévia, use a engrenagem e **Reconstruir dados locais**. O navegador não valida aprovações nem recupera o histórico da operação. Nesses casos, use o setup. Preserve `.local/zaip-aios/` e nunca publique `.local/`.
+**Painel local** — dê dois cliques em `ZAIP-AIOS Dashboard.html` na raiz ou abra `.agents/dashboard/index.html`. A página procura mudanças a cada 10 segundos. Em Tarefas, use **Jornadas e curadoria** para ver agrupamentos e pendências. Clique no cartão do Kanban para conferir evidências e, quando existirem, vínculos com PRD e Spec. Consulte entregas, análises, decisões e conversas em Memórias. A engrenagem abre ajuda, câmbio e configuração. Após edições manuais, rode `python -B .agents/tools/dashboard.py` na raiz. Saldos e pausas dependem do executor protegido. Versione o atalho e `.agents/dashboard/index.html`. O cache descartável fica em `.local/dashboard/` na raiz. Depois de clonar, abra o HTML no Chrome ou Edge e clique em **Selecionar pasta e reconstruir**. Selecione a raiz do repositório e permita a gravação. Para refazer a prévia, use a engrenagem e **Reconstruir dados locais**. O navegador não valida aprovações nem recupera o histórico da operação. Nesses casos, use o setup. Preserve `.local/zaip-aios/` e nunca publique `.local/`.
 
-Abra apenas o guia da sua dúvida.
+## Atendimento por assunto na 6.1
+
+Na raiz do projeto preparado, execute `python -B .agents/tools/zaip.py guia` para listar assuntos. Acrescente o nome escolhido, por exemplo `python -B .agents/tools/zaip.py guia planejamento`. Os pedidos abaixo também podem ser feitos em linguagem comum. Abra apenas a seção necessária.
+
+| Pedido | Assunto do guia | Resultado esperado |
+|---|---|---|
+| Qual regra vale para esta venda? | `fontes`, `consulta` | Escopo, vigência e obrigações da área |
+| A proposta deve virar uma regra? | `policies`, `decisao`, `alcada` | Prévia, aprovador humano, efeito e histórico |
+| Isso precisa de uma jornada? | `planejamento`, `jornadas` | Avulsa, jornada ou frente com aceite próprio |
+| Como levar o rascunho à fila? | `fila`, `nivel`, `aceite`, `retomada` | Refinamento, autorização separada e prova |
+| Onde está o original? | `drive` | Provedor, pasta privada e referência |
+| O que ficou combinado no Meet? | `reunioes` | Memória, propostas e rascunhos vinculados |
+| O que devo decidir primeiro? | `curadoria` | Prioridade, prazo, responsável e opções de resposta |
+| Como resumir tarefas antigas? | `historico` | Diagnóstico e consolidação manual por período |
+| Como consultar as páginas offline? | `painel-work`, `brain-work`, `mapa-offline` | Dashboard, Brain e Mundi |
+| Como atualizar um projeto antigo? | `migracao-work` | Prévia, backup, conversão autorizada e recuperação |
+
+O [guia de curadoria](curation.md) reúne as etapas e exemplos. Na instalação anterior à 6.1, confira a versão em `.agents/zaip-aios/version.md` antes de usar os novos comandos.
 
 Para excluir uma memória ou corrigir links, consulte [Histórico do Brain](workflow.md#histórico-do-brain). O Git guarda as revisões e o GitHub reúne as versões publicadas.
 
@@ -15,14 +32,15 @@ Para excluir uma memória ou corrigir links, consulte [Histórico do Brain](work
 | Conferir o que ficou salvo ou recuperar uma conversa | [Memória](../../references/conversations.md) |
 | Ver o Kanban, retomar uma tarefa ou validar a entrega | [Fila](../../../coordenar-trabalho/references/queue.md) |
 | Descobrir quem pode aprovar uma mudança | [Decisões](decisions.md) |
+| Encontrar políticas, propor uma decisão e conferir sua vigência | [Curadoria da 6.1](curation.md) |
 | Instalar, agendar ou atualizar uma rotina | [Rotinas](../../../criar-automacao/references/routines.md) |
 | Conferir o que é necessário para trabalhar nesta pasta | [Requisitos técnicos](stack.md) |
 
-Para preparar as ferramentas da equipe, peça “Instale os plugins salvos deste projeto”. A lista é opcional. O organograma e os exemplos de pedidos ficam em `.agents/zaip-aios/README.md`.
+Para preparar as ferramentas da equipe, peça “Instale os plugins salvos deste projeto”. A lista é opcional.
 
 ## Onde guardar e consultar
 
-Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As oito pastas ficam em `.agents/context/`. Crie subpastas só quando usadas.
+Use `python -B .agents/tools/zaip.py guia contexto` para escolher a fonte vigente e saber quando consultar o histórico. Antes de ler ou escrever, consulte `python -B .agents/tools/zaip.py task_queue mapa`. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. Há seis áreas para decisões e políticas, além das pastas auxiliares `documents` e `media` em `.agents/context/`. Crie subpastas só quando usadas.
 
 | Pasta | Responsável | Escopo e exemplo | Onde guardar os demais materiais |
 |---|---|---|---|
@@ -37,4 +55,4 @@ Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os ca
 
 Antes de criar conteúdo, procure o original pelo assunto, produto e vigência. A diretoria que mantém a fonte guarda a versão vigente e o playbook. As demais apontam para ela. Entre duas versões do mesmo escopo, prevalece a aprovada e vigente pela área responsável. Se ambas divergirem ou faltar prova da vigência, preserve as duas, suspenda a decisão afetada e solicite confirmação ao responsável. A data de modificação isolada não decide.
 
-Metas aprovadas ficam em `.agents/goals/goals.json`, criado sob demanda. O mandato e os limites de rotinas ficam em `.agents/policies/ceo-mandate.md` e `.agents/policies/autonomy-policy.json`. Resultados e histórico ficam em `.agents/memories/`. Para localizar uma referência antiga, use `python -B .agents/tools/task_queue.py mapa --referencia CAMINHO`.
+Metas aprovadas ficam em `.agents/goals/goals.json`, criado sob demanda. O mandato e os limites de rotinas ficam em `.agents/policies/ceo-mandate.md` e `.agents/policies/autonomy-policy.json`. Em Work, consulte as tarefas em `.agents/work/tasks/` e os vínculos em `.agents/work/journeys/index.json`. Consulte `.agents/memories/` para a origem histórica e as propostas. Para localizar uma referência antiga, use `python -B .agents/tools/task_queue.py mapa --referencia CAMINHO`.

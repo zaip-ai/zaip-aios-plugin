@@ -32,6 +32,7 @@ Define as prioridades do portfólio a partir dos problemas dos clientes e dos ob
 - Extrair aprendizados do Brain — `extrair-aprendizados-brain`
 - Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
+- Reorganizar jornadas e tarefas — `reorganizar-trabalho`
 
 ## Plugins da especialidade
 

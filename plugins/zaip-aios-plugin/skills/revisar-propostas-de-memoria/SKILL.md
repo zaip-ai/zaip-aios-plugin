@@ -21,3 +21,7 @@ Peça a escolha em linguagem natural. Por exemplo, “aprove A1 e A3, corrija A2
 Após aprovação, confira a revisão de cada fonte e destino. Se mudou, suspenda o item e reapresente a diferença. Use [Criar memória](../criar-memoria-empresa/SKILL.md) para uma fonte nova ou [Atualizar memória](../atualizar-memoria-empresa/SKILL.md) para a existente. Aplique o procedimento local uma vez por mudança. Uma decisão vinculada a uma tarefa segue a própria fila, sem registro paralelo. Não aprove compromissos nem altere permissões.
 
 Releia os destinos e recibos. Devolva os IDs registrados, o caminho confirmado, a revisão e eventuais pendências. Não grave conteúdo recusado no resumo, na fila ou nos recibos. Em interrupção, confira o último recibo e a revisão antes de retomar. Em consulta repetida, preserve arquivos e datas.
+
+## Acervo 6.1
+
+Para a revisão conjunta de decisões, rascunhos e dependências, use revisar-pendencias. Registre a resposta humana com processar-aprovacoes e confira os efeitos por ID.

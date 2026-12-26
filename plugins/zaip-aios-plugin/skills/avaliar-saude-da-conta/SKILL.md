@@ -5,6 +5,8 @@ description: "Avalie adoção, resultado contratado, incidentes e proximidade da
 
 # Avaliar saúde de uma conta e risco de renovação
 
+Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/customer-success/`.
+
 Resolva o ID da conta e o produto contratado no CRM. Compare objetivo, prazo de renovação, uso recente e período comparável, incidentes abertos, criticidade e resultado percebido. Diferencie medição ausente de uso zero e normalize períodos com números diferentes de dias.
 
 Explique quais sinais sustentam risco ou boa saúde e quais têm causa comum. Três contatos sobre o mesmo incidente podem representar um único problema persistente. Em serviços, procure marcos e aceite. Em SaaS, confira ativação e uso recorrente. Aplique pesos ou cortes numéricos apenas quando a empresa já os tiver definido.

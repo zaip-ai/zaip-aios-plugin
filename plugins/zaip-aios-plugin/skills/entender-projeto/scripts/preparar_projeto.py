@@ -55,50 +55,6 @@ Conversa autocontida fica no chat sem ferramentas ou registro. Senão leia `.age
 <!-- zaip-aios:projeto:fim -->"""
 
 
-def project_readme():
-    source = ASSETS / "README-plugin.md"
-    if not source.exists() and ASSETS.parents[2].name == "catalog":
-        source = ASSETS.parents[3] / "README.md"
-    # O README público aponta para o checkout do plugin. No consumidor,
-    # priorize os guias instalados e mantenha navegáveis as referências ao código.
-    local_links = {
-        ".agents/zaip-aios/guide/README.md": "guide/README.md",
-        "catalog/skills/entender-projeto/assets/guide/decisions.md": "guide/decisions.md",
-        "catalog/skills/entender-projeto/assets/guide/workflow.md": "guide/workflow.md",
-        "catalog/skills/entender-projeto/assets/guide/stack.md": "guide/stack.md",
-        "catalog/skills/entender-projeto/assets/guide/agent-effort.md": "guide/agent-effort.md",
-        "catalog/skills/entender-projeto/references/conversations.md": "guide/conversations.md",
-        "catalog/skills/coordenar-trabalho/references/queue.md": "guide/queue.md",
-        "catalog/skills/criar-automacao/references/routines.md": "guide/routines.md",
-    }
-    upstream = "https://github.com/zaip-ai/zaip-aios-plugin-mcp/"
-    def relocate(match):
-        path = match[1]
-        link = local_links.get(path) or upstream + ("tree/main/" if path.endswith("/") else "blob/main/") + path
-        return "](" + link + ")"
-
-    text = source.read_text(encoding="utf8")
-    index = ASSETS.parents[2] / "assets/skills.json"
-    if source.name == "README-plugin.md" and index.is_file():
-        entries = json.loads(index.read_bytes())["skills"]
-        def original(match):
-            href = match[1]
-            if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", href) or href.startswith("#"):
-                return match[0]
-            if href == "./guide/README.md":
-                return "](.agents/zaip-aios/guide/README.md)"
-            if href == "../../../assets/inventory.json":
-                return "](catalog/inventory.json)"
-            target = posixpath.normpath(posixpath.join("skills/entender-projeto/assets", href))
-            parts = target.split("/")
-            if parts[0] == "skills" and len(parts) >= 2 and parts[1] in entries:
-                prefix = entries[parts[1]]["fonte"].split("/", 1)[0]
-                return f"]({prefix}/{target}{'/' if href.endswith('/') else ''})"
-            return match[0]
-        text = re.sub(r"\]\(([^)\s]+)\)", original, text)
-    return re.sub(r"\]\(((?:\.agents|catalog|plugin|docs|dist)/[^)\s]*)\)", relocate, text).encode()
-
-
 def migrate_context(root, baseline, created):
     """Reexecução segura: destinos exclusivos, sem mesclar árvores ou substituir conteúdo."""
     agents = root / ".agents"
@@ -227,7 +183,7 @@ def rebase_context(text, original, dest):
 def migrate_paths(root, layout, baseline, created):
     """Conversão única sob as travas da instalação. Nunca mescla dois destinos."""
     agents = root / ".agents"
-    memory = layout["tasks"].parent
+    memory = agents / "memories"
     pairs = [(memory / old, memory / new, True) for old, new in
              (("entregas", "deliveries"), ("decisoes", "decisions"), ("analises", "analyses"))]
     pairs.extend([(agents / "zaip-aios/pares", agents / "zaip-aios/pairs", True),
@@ -283,12 +239,22 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
             [Path.home() / ".codex", Path(os.getenv("CODEX_HOME") or Path.home() / ".codex")]):
         raise ValueError(f"Escolha uma pasta de projeto existente: {root}")
     layout = paths(root, upgrading=True)
-    memory_root = layout["tasks"].parent
+    memory_root = root / ".agents/memories"
     initial_memory = local(memory_root / "installation.md")
     agents = root / ".agents"
     marker = local(root / MARKER)
     raw_marker = marker.read_bytes() if marker.exists() else None
     target_version = package_version()
+    from work_layout import detect
+    from knowledge import folders as knowledge_folders
+    work_layout = detect(root)
+    new_project = not (raw_marker or work_layout.sources or memory_root.exists() or
+                       (agents / "records").exists() or (agents / "work").exists())
+    if new_project:
+        layout["tasks"] = agents / "work/tasks"
+    migration_needed = not new_project and (not work_layout.version or
+        any((memory_root / name).is_dir() and any((memory_root/name).glob("*.json"))
+            for name in ("tasks","journeys","subjourneys")))
     previous, baseline, prior_squads, prior_prefs, modo_anterior = read_record(raw_marker, target_version)
     configuracao = local(root / ARQUIVO)
     config_original = configuracao.read_bytes() if configuracao.exists() else None
@@ -324,7 +290,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         raise ValueError(f"Catálogo gerenciado em {agents / 'config/agents/catalog.yaml'}. Mapa em leitura: {layout}")
     if local(root / "AGENTS.override.md").exists():
         raise ValueError(f"{guide} encoberto por {root / 'AGENTS.override.md'}. Preserve as instruções ativas.")
-    if layout["tasks"].is_dir():
+    if layout["tasks"].is_dir() or "work" in work_layout.sources:
         read_cards(layout)
     elif local(agents / "records/tasks", True).is_dir():
         read_cards({**layout, "tasks": agents / "records/tasks"})
@@ -392,9 +358,10 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     index = (ASSETS / "guide/README.md").read_bytes()
     targets[agents / "zaip-aios/guide/README.md"] = re.sub(
         rb"\]\((?:\.\./)+(?:[\w-]+/)*(conversations|queue|routines)\.md\)", rb"](\1.md)", index)
-    targets[agents / "zaip-aios/README.md"] = project_readme()
+    targets[agents / "zaip-aios/README.md"] = (ASSETS / "README-project.md").read_bytes()
     decision_guide = agents / "zaip-aios/guide/decisions.md"
     targets[decision_guide] = (ASSETS / "guide/decisions.md").read_bytes()
+    targets[decision_guide.parent / "curation.md"] = (ASSETS / "guide/curation.md").read_bytes()
     targets[decision_guide.parent / "workflow.md"] = (ASSETS / "guide/workflow.md").read_bytes()
     targets[decision_guide.parent / "stack.md"] = (ASSETS / "guide/stack.md").read_bytes()
     targets[decision_guide.parent / "agent-effort.md"] = (ASSETS / "guide/agent-effort.md").read_bytes()
@@ -411,6 +378,10 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         b"planejador de cadastros da skill `criar-automacao` (`scripts/planejar_rotinas.py`)")
     # Modelos pertencem à equipe desde a criação, inclusive em instalações antigas.
     templates = {registry: registry_template}
+    if new_project or work_layout.version:
+        for folder in knowledge_folders(root):
+            if not folder.exists() or not any(folder.iterdir()):
+                templates[folder / ".gitkeep"] = b""
 
     def needs_template(folder):
         return not folder.exists() or (folder / "README.md").exists() or not any(folder.iterdir())
@@ -529,6 +500,8 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
             raise ValueError("O registro mudou durante o setup. Reaplique no mesmo projeto.")
         if (local(configuracao).read_bytes() if configuracao.exists() else None) != config_original:
             raise ValueError(f"Configuração alterada durante o setup. Confira {ARQUIVO}.")
+        if new_project and detect(root).sources:
+            raise ValueError("As fontes mudaram durante o preparo.")
         migrate_context(root, baseline, created)
         migrate_paths(root, layout, baseline, created)
         # A listagem conserva a grafia real inclusive em volumes Windows e macOS.
@@ -621,6 +594,10 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 except FileExistsError:
                     local(path)
             preserved.append(relative)
+        if new_project and not (pending or conflicts):
+            marker_work = agents / "work/layout.json"
+            atomic(marker_work,b'{"format":"zaip-work","version":1}\n',create=True)
+            created.append(".agents/work/layout.json")
         if not (pending or conflicts) and not local(initial_memory).exists():
             note = (
                 "# Instalação do ZAIP-AIOS\n\n"
@@ -704,7 +681,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
             created.append(MARKER)
     return {"brain": ".agents/brain/index.html" if "ZAIP-AIOS Brain.html" in preserved else "ZAIP-AIOS Brain.html",
             "painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "allow-fast-mode-via-chat": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
-            "preservados": preserved, "versao_anterior": previous, "versao_projeto": version, "versao_plugin": target_version}
+            "preservados": preserved, "migracao_assistida": "migrar-estrutura-zaip-aios" if migration_needed else None, "versao_anterior": previous, "versao_projeto": version, "versao_plugin": target_version}
 
 
 def main():

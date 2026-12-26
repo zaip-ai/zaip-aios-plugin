@@ -4,18 +4,19 @@ from collections import Counter
 import json
 from pathlib import Path
 
-STATES = ("Rascunho", "Pronto", "Em execução",
+STATES = ("Rascunho", "Backlog", "Pronto", "Em execução",
           "Verificação", "Concluído", "Bloqueado", "Cancelado", "Falhado")
 
 
 def resumo(project):
     project = project.resolve(strict=True)
-    folder = project / ".agents/memories/tasks"
-    if not folder.is_dir() or folder.resolve() != folder:
+    folders = [project / ".agents" / source / "tasks" for source in ("memories", "work")]
+    if any(p.resolve() != p for p in folders) or not any(p.is_dir() for p in folders):
         raise ValueError("Selecione um projeto preparado com fila local.")
     counts = Counter()
     invalid = 0
-    for item in folder.glob("*.json"):
+    seen = {}
+    for item in (p for folder in folders for p in folder.glob("*.json")):
         try:
             if not item.is_file() or item.resolve() != item or item.stat().st_size > 2_000_000:
                 raise ValueError
@@ -29,6 +30,12 @@ def resumo(project):
                     raise ValueError
                 if attempts[-1].get("fase") == "Verificação":
                     state = "Verificação"
+            key = item.stem.casefold()
+            if key in seen:
+                if seen[key] != data:
+                    raise ValueError
+                continue
+            seen[key] = data
             counts[state] += 1
         except (OSError, ValueError, RecursionError):
             invalid += 1

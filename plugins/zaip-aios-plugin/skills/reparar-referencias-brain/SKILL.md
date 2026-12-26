@@ -24,3 +24,7 @@ Comece em leitura. Se a pessoa pedir só diagnóstico, entregue evidências e a 
 - Use os comandos documentados no projeto quando existirem. Em um Brain com leitor próprio, rode `python -B scripts/brain.py validar` e sua suíte. Não suponha a existência desse leitor em todo projeto.
 - Atualize o índice e a cópia afetados apenas com autorização de escrita. Preserve o modo de demonstração. Gere `python -B .agents/brain/build.py --local` somente quando o titular solicitar a incorporação dos documentos locais. Preserve HTML personalizado. Nunca publique a cópia privada.
 - Abra o painel offline, confira as pesquisas e compare os conjuntos antes e depois. Exija que as pontas das conexões existam e justifique cada diferença. Valide a recuperação em cópia isolada. Reporte o que foi corrigido, quais testes passaram, limites e como desfazer a mudança pelo Git.
+
+## Acervo 6.1
+
+Em migrações confira os destinos em Work, preserve referências históricas e valide os vínculos antes de regenerar as projeções pelo guia migracao-work.
