@@ -750,7 +750,7 @@
     "coordenar-trabalho": {
       "guia": "skills/coordenar-trabalho/SKILL.md",
       "fonte": "catalog/skills/coordenar-trabalho/SKILL.md",
-      "sha256": "efc82a8503f8ee82a144c02f0fc4ca062ecb504b7609626ef38ef2f808d7f21f"
+      "sha256": "5f8a77ca0889a98f0d63ed2f53fabfeeffb2182e514ed62463ba027d8279c86a"
     },
     "corrigir-codificacao-texto": {
       "guia": "skills/corrigir-codificacao-texto/SKILL.md",
@@ -2270,7 +2270,7 @@
     "refatorar-decisoes-antigas": {
       "guia": "skills/refatorar-decisoes-antigas/SKILL.md",
       "fonte": "catalog/skills/refatorar-decisoes-antigas/SKILL.md",
-      "sha256": "181f284acc9106bb265887dcca645d7d215e83c5aa06ae168e56ae35841cafc8"
+      "sha256": "60803e61893dcf425219955f3517a787ce828fad4d4f47ecf413fe54f9ef55b0"
     },
     "refatorar-projeto": {
       "guia": "skills/refatorar-projeto/SKILL.md",
@@ -2355,7 +2355,7 @@
     "revisar-decisao-brain": {
       "guia": "skills/revisar-decisao-brain/SKILL.md",
       "fonte": "catalog/skills/revisar-decisao-brain/SKILL.md",
-      "sha256": "a9817d9809fd2a7f90f1c0a0cb1dee9337d18771fc2fa4ccb20d1aea17d26358"
+      "sha256": "b08d7e7be467e22d3422d7941bcceaafe038ca12cf95da27a7ff723d75e6f039"
     },
     "revisar-entrega-externa": {
       "guia": "skills/revisar-entrega-externa/SKILL.md",

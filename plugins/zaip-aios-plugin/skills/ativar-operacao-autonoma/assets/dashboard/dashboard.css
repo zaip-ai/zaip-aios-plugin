@@ -666,6 +666,10 @@ footer{margin:21px 0;font-size:12px}
  .identity{flex:1;max-width:40%}
  .identity strong{font-size:14px}
 }
+@media(max-width:390px){
+ #toolbar button{padding-inline:2px;gap:2px}
+ #toolbar button svg{width:16px}
+}
 @media(max-width:680px){
  :root{--head:124px;--brand-height:50px}
  #metrics,.steps,.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}

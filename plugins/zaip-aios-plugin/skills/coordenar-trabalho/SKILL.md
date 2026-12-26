@@ -12,7 +12,7 @@ Para resumir bloqueios sem alterar o projeto, execute `python -B scripts/diagnos
 
 Ao apresentar o plugin, ofereça métodos no chat ou setup. Pergunte pelo objetivo se faltar. Sem setup mostre a [dica](../entender-projeto/references/mensagens-de-instalacao.md) uma vez.
 
-Desativado, use o chat normal. Ativo, use `python -B .agents/tools/zaip.py guia rotas`. Sem lançador leia só a seção pertinente do [fluxo](../entender-projeto/assets/guide/workflow.md).
+Desativado, use o chat normal. Ativo, use `python -B .agents/tools/zaip.py guia rotas`. Sem lançador leia só a seção pertinente do [fluxo](../entender-projeto/assets/guide/R01-workflow.md).
 
 - Seleção em `guia selecao`, exemplos em `guia destinos`, reuso em `guia continuidade`.
 - Distribua critérios por área antes de delegar. Confira [equipe](./references/escolher-equipe.md), confiança, `delegate`, Fast e [calibração](./references/calibracao.md). Copie `agent_type` e `task_name` da chamada. Retome pelo ID sem reiniciar a rota. Só atribua participação após retorno. Preserve os testes, cálculos e ressalvas.

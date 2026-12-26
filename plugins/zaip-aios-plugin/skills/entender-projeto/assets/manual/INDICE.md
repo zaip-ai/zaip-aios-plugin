@@ -6,7 +6,7 @@ Localize a fonte vigente da área pelo [mapa por assunto](./MEMORIA.md).
 
 Para configurar a empresa, escolher o primeiro squad e receber uma primeira entrega, abra [Comece aqui](./COMECE-AQUI.md). A configuração pode continuar em outro chat com acesso à mesma pasta.
 
-Para escolher entre **Balanced**, **Economic** e **Uniform**, consulte [os três perfis de esforço](../guide/agent-effort.md). A escolha vale para a pasta do projeto.
+Para escolher entre **Balanced**, **Economic** e **Uniform**, consulte [os três perfis de esforço](../guide/R02-agent-effort.md). A escolha vale para a pasta do projeto.
 
 O [catálogo por tarefa](./CATALOGO.md) reúne as 528 entradas do catálogo distribuído, incluindo as skills dos especialistas.
 

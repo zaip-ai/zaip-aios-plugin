@@ -1,6 +1,6 @@
 # Rotinas no Codex
 
-Os arquivos em `.agents/routines/` descrevem o trabalho. O agendador do Codex controla as execuções. O setup disponibiliza 27 modelos inativos na pasta, sendo 15 de análise e preparação, 10 de execução por objetivo e 2 de curadoria. Nenhum cadastro, inclusive pausado, ocorre no setup ou onboarding.
+Os arquivos em `.agents/routines/` descrevem o trabalho. O agendador do Codex controla as execuções. O setup disponibiliza 27 modelos inativos na pasta. A edição Codex CLI tem 15 modelos de análise e preparação, 10 de execução por objetivo e 2 de curadoria. As edições do portal têm 13 de análise e preparação, 4 de diagnóstico comercial local, 8 de execução por objetivo e 2 de curadoria. Nenhum cadastro, inclusive pausado, ocorre no setup ou onboarding.
 
 Consulte `.agents/routines/README.md` para escolher um modelo por finalidade, horário e limites. Ignore o README ao listar, cadastrar ou atualizar rotinas.
 

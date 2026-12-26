@@ -108,6 +108,12 @@ Para mudar a velocidade na conversa, peça **“Ative o Fast”** ou **“Desati
 
 Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mode-via-chat` estiver como `false`, você ainda pode pedir para desligar o Fast. Para permitir a ativação pelo chat, execute `python -B .agents/tools/zaip.py project_config permitir-fast` na raiz do projeto atualizado e reabra o projeto.
 
+## Central de ajuda
+
+Abra o ícone de livro no Dashboard para os primeiros passos. No Brain, use **Central de ajuda** para consultar decisões vigentes, documentos no Drive, reuniões e jornadas. No Mundi, use a central para preparar a planilha e conferir o mapa. Cada painel inclui o percurso offline e oito referências técnicas. Consulte o [índice completo](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/README.md).
+
+Para localizar uma transcrição do Google Meet, confira o documento de texto na pasta privada `Google Meet` ou indique a URL da pasta autorizada. O agente pode preparar uma síntese, propostas e tarefas em rascunho. A aprovação dos efeitos e a autorização para executar tarefas são decisões separadas.
+
 ## Como organizar o projeto
 
 - **Context** reúne informações atuais e políticas por área. A consulta começa pelo assunto do pedido.
@@ -119,10 +125,12 @@ Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plug
 
 ## Qual ZIP baixar
 
+Use os arquivos com sufixo `-r2` para obter os guias numerados e os três percursos de ajuda. A revisão preserva a versão do plugin. Depois de atualizar o plugin, peça a prévia de atualização do projeto e confira os arquivos personalizados antes de aplicar.
+
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.1.0-codex.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-6.1.0-codex.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.1.0.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-plugin-mcp-6.1.0.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.1.0-codex-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-6.1.0-codex-r2.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.1.0-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-plugin-mcp-6.1.0-r2.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
@@ -130,8 +138,8 @@ A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
-| Codex | `5da5a3622fcbfe32b680e08c1d8350e3b5c3603418c955316ce82eb6962f4e69` |
-| Cadastro original | `3ea76301ec14a0624ebd7896cc92bf801a899ed2b68fdf560525e4c0278e63cd` |
+| Codex | `f026db922512cc5486823bf63680a41f077677a1a059488b46d7b9ca402c9b8f` |
+| Cadastro original | `be21eafbe10e7ecba064b8c63634912c9c1c37ee981e62b7679762bca1459452` |
 
 Use Python 3.11+ e OpenSSH. Confira a [chave pública](tools/release-v594.allowed_signers) por um canal de confiança. A impressão digital Ed25519 é `SHA256:ZNO+K+YvNvFbgQ3Tf9FErvUESe/sQNLQFLnuKf0+MoM`.
 
@@ -139,8 +147,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.1.0-codex.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.1.0-codex-r2.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.1.0.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.1.0-r2.zip"
 ```

@@ -702,7 +702,7 @@ def execute(root, layout, args, card, previous, revision):
 GARANTIAS = (
     "Para aprovar por `decidir`, declare `--somente-task` ou identifique a mudança de regra no card ou em `--mudanca-regra`.",
     "A fila grava as decisões e as entregas aceitas no Markdown da conversa e verifica a gravação antes de confirmar a transição. Uma decisão de alcance local ao card preserva o contexto. Uma mudança de regra da área exige fonte, revisão esperada, trecho anterior, texto vigente e aprovação. Adiamentos e recusas permanecem no histórico.",
-    "Em caso de gravação parcial, o card conserva o estado anterior e o Kanban indica a pendência. Corrija a causa e execute `task_queue reconciliar ID` para retomar o mesmo registro. Só anuncie conclusão após o recibo da fila. Use `--resumo`. Para testes, partições e retomada, veja `.agents/zaip-aios/guide/queue.md`.",
+    "Em caso de gravação parcial, o card conserva o estado anterior e o Kanban indica a pendência. Corrija a causa e execute `task_queue reconciliar ID` para retomar o mesmo registro. Só anuncie conclusão após o recibo da fila. Use `--resumo`. Para testes, partições e retomada, veja `.agents/zaip-aios/guide/R04-queue.md`.",
     "Cada task tem um ID estável, um record e critérios observáveis. Uma task avulsa dispensa spec. Um PRD pode referenciar várias specs, e várias tasks podem referenciar a mesma spec.",
     "Um PRD descreve problema e resultado esperado. Uma spec registra escopo, requisitos, dependências, critérios de aceite e o PRD, quando houver. Só a aprovação explícita permite escrever a linha `Estado: Aprovada`. A inclusão de cada task na fila exige escopo autorizado.",
     "O Kanban deriva dos records. Uma rodada assume no máximo uma task pronta, com dependências concluídas. Ciclos e IDs desconhecidos impedem a execução. Uma tentativa aberta requer inspeção e retomada explícita pelo mesmo ID.",
@@ -711,7 +711,7 @@ GARANTIAS = (
     "Enquanto o executor detém a trava do checkout, outro executor não assume a fila. Conclua com resultado, referências e evidência observada para cada critério. Bloqueie com o motivo e o próximo passo quando a verificação falhar.",
     "Registre fonte, aprovação, regra e vigência. Localize contexto por `context_index.py --find TERMO`.",
     "Uma auditoria registrada identifica o objeto examinado, a evidência de cada achado, os limites da verificação e as recomendações. Um relatório já entregue em arquivo próprio aparece por referência na conversa.",
-    "Ao criar, escolha `--nivel Lite` para ajuste delimitado, Default para trabalho usual ou Critical para alto risco. Declare cada `--sinal`. Antes de concluir, consulte o exemplo de `validacoes` em `.agents/zaip-aios/guide/queue.md`. Registre critérios, SHA-256, ambiente, resultado e lacunas. O padrão é local, sem homologação. Nunca publique para gerar prova. Cards antigos preservam os critérios anteriores.",
+    "Ao criar, escolha `--nivel Lite` para ajuste delimitado, Default para trabalho usual ou Critical para alto risco. Declare cada `--sinal`. Antes de concluir, consulte o exemplo de `validacoes` em `.agents/zaip-aios/guide/R04-queue.md`. Registre critérios, SHA-256, ambiente, resultado e lacunas. O padrão é local, sem homologação. Nunca publique para gerar prova. Cards antigos preservam os critérios anteriores.",
     "O comando `task_queue recibo ID` cruza estado Concluído, ID do card, evento Entrega e entregável no Markdown da conversa. Use `--tipo Decisão` para conferir a última decisão enquanto for o recibo vigente.",
 )
 

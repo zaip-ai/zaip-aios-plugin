@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.1.0-27f607ceea4cc9e4">
-<a href=".agents/dashboard/index.html?v=6.1.0-27f607ceea4cc9e4">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.1.0-e03d7ebef31cbd1e">
+<a href=".agents/dashboard/index.html?v=6.1.0-e03d7ebef31cbd1e">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -210,7 +210,7 @@ def context_index(root, warnings):
     return dict(folders=folders, files=files)
 
 
-PROJECT_DOCS=["zaip-aios/guide/README.md","zaip-aios/guide/stack.md","policies/ceo-mandate.md",
+PROJECT_DOCS=["zaip-aios/guide/README.md","zaip-aios/guide/R08-stack.md","policies/ceo-mandate.md",
           "plugins/project-plugins.md","goals/goals.json","policies/autonomy-policy.json",
           "context/technology/architecture/software-architecture.md","context/product/branding/brandbook.md",
           "context/growth/marketing/strategy.md","context/growth/sales/playbook.md"]

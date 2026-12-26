@@ -64,6 +64,8 @@ function header(keepDates=false){
  const lang=btn(bar,en()?'EN':'PT-BR',()=>menu('language'))
  flag(lang,locale())
  icon(lang,'down',14)
+ const guideButton=btn(bar,'',()=>help(),'','book')
+ guideButton.title=guideButton.ariaLabel=t('Abrir central de ajuda','Open help center')
  const gear=btn(bar,'',()=>menu('settings'),'','settings');gear.title=gear.ariaLabel=t('Configurações','Settings')
  const {list,report,goal,valid:active}=focusReport()
  const buttons=$('context').querySelector('.topFilter')

@@ -8,7 +8,7 @@ Respeite as chaves `enabled` e `delegate` de `.agents/zaip-aios/setup.json`. Se 
 | Economic | low | low | medium |
 | Uniform | escolha do chat | escolha do chat | escolha do chat |
 
-No Balanced, Luiz e Nanda usam `high`, Elisa usa `medium` e Lia usa `low`. Os outros 38 seguem a criticidade da tarefa, incluindo Dani, Gui, Nina e Sol. Consulte o [esforço dos 42 agentes e o motivo de cada escolha](../../entender-projeto/assets/guide/agent-effort.md).
+No Balanced, Luiz e Nanda usam `high`, Elisa usa `medium` e Lia usa `low`. Os outros 38 seguem a criticidade da tarefa, incluindo Dani, Gui, Nina e Sol. Consulte o [esforço dos 42 agentes e o motivo de cada escolha](../../entender-projeto/assets/guide/R02-agent-effort.md).
 
 No Economic, Gui também tem esforço fixo em `medium`. Dani, Nina e Sol têm esforço fixo em `low`. Os 34 papéis dinâmicos seguem a linha do Economic na tabela. Uma preferência explícita de esforço por papel prevalece nos modos Balanced e Economic. Nos perfis Balanced e Economic, o instalador configura `gpt-6.3-astra` nos 42 papéis. A preferência explícita de modelo para o papel prevalece. Se o cliente informar que o modelo está indisponível, indique a opção de usar o perfil Uniform com o modelo do chat.
 

@@ -4,11 +4,17 @@ O **ZAIP-AIOS** reúne **42 agentes em 5 setores e 20 squads** para planejar, ex
 
 [Começar no Codex](#comece-pelo-projeto-aberto-no-codex) · [Consultar a equipe](#os-42-agentes-por-tribo) · [Acompanhar tarefas](#acompanhar-o-trabalho) · [Escolher uma rotina](#como-agendar-uma-rotina) · [Abrir o índice de guias](guide/README.md)
 
+## Central de ajuda local
+
+Em Configurações do Dashboard, abra **Central de ajuda** para conhecer o ZAIP-AIOS. No Brain, use a central no menu lateral para explorar Context, Memories e Work. No Mundi, abra a central junto de Importar planilha para consultar o percurso do mapa. Cada central inclui as oito referências técnicas numeradas e os canais do Jira.
+
+Para consultar uma transcrição de reunião, conecte o Google Drive privado e confira a pasta **Google Meet** na raiz ou configure a URL da pasta autorizada. Se houver só uma gravação, verifique se a transcrição foi gerada. Veja [como localizar o texto](guide/22-meet.md) e [como revisar propostas e vigência](guide/23-aprovacao.md).
+
 ## Como o projeto organiza o conhecimento
 
 Imagine que a equipe discutiu uma campanha em reunião. Peça “Resuma a reunião, separe as propostas das tarefas e mostre o que ainda depende de mim”. A transcrição fica no Drive privado. Com sua autorização, o agente guarda a referência e a síntese, registra propostas e cria rascunhos. Você confirma quais decisões entram em vigor e quais tarefas devem seguir para o backlog.
 
-O [guia de curadoria](guide/curation.md) explica como consultar documentos privados, revisar propostas e agrupar tarefas. Cada repositório funciona de forma autônoma. A hierarquia entre repositórios pertence ao Zaip Brain Cloud.
+O [guia de curadoria](guide/R06-curation.md) explica como consultar documentos privados, revisar propostas e agrupar tarefas. Cada repositório funciona de forma autônoma. A hierarquia entre repositórios pertence ao Zaip Brain Cloud.
 
 - **Context** contém fatos e políticas em vigor. Consulte primeiro a área envolvida e todas as obrigações aplicáveis.
 - **Memories** registra propostas, fontes, resumos e histórico. Uma aprovação só muda o contexto quando a pessoa confirma também o efeito apresentado.
@@ -198,7 +204,7 @@ O check-up confere os 42 perfis, as identidades duplicadas e a correspondência 
 
 O Balanced e o Economic usam **GPT-6.3 Astra** por padrão e respeitam as preferências individuais dos agentes. O Uniform guarda essas preferências para quando você voltar a um dos outros dois perfis.
 
-Para conferir, pergunte **“Qual perfil está ativo neste projeto?”** A escolha fica salva na pasta e é mantida nas atualizações. Depois de trocar, abra um novo chat na mesma pasta para carregar a configuração. [Níveis de esforço e exemplos de tarefas](guide/agent-effort.md)
+Para conferir, pergunte **“Qual perfil está ativo neste projeto?”** A escolha fica salva na pasta e é mantida nas atualizações. Depois de trocar, abra um novo chat na mesma pasta para carregar a configuração. [Níveis de esforço e exemplos de tarefas](guide/R02-agent-effort.md)
 
 ### Velocidade dos agentes
 
@@ -327,7 +333,7 @@ O responsável humano define o mandato em `.agents/policies/ceo-mandate.md`. O m
 | Produto | Manu · CPO | Portfólio, prioridades de produto, marca, experiência, ativação e instrumentação. |
 | Tech | Rafa · CTO | Implementação, infraestrutura, segurança, integrações, manutenção e recuperação de serviços. |
 
-**Dave é o CEO operacional.** Ele mantém a estratégia em `business/`. A lotação no squad Finance não muda o destino dos documentos nem as alçadas das cinco diretorias. Uma consulta entre áreas continua com o diretor de origem. Se uma campanha exigir adiar uma implantação contratada, Ana e Clara apresentam alternativas, impacto e prazo a Dave. Ele decide quando o conflito cabe no mandato executivo. Uma decisão reservada, uma assinatura pessoal ou uma ampliação das próprias alçadas volta ao responsável humano. Gastos, contatos externos, mudanças de acesso e deploys exigem autorização aplicável e permissão no sistema de destino. [Matriz de decisões e exemplos](guide/decisions.md)
+**Dave é o CEO operacional.** Ele mantém a estratégia em `business/`. A lotação no squad Finance não muda o destino dos documentos nem as alçadas das cinco diretorias. Uma consulta entre áreas continua com o diretor de origem. Se uma campanha exigir adiar uma implantação contratada, Ana e Clara apresentam alternativas, impacto e prazo a Dave. Ele decide quando o conflito cabe no mandato executivo. Uma decisão reservada, uma assinatura pessoal ou uma ampliação das próprias alçadas volta ao responsável humano. Gastos, contatos externos, mudanças de acesso e deploys exigem autorização aplicável e permissão no sistema de destino. [Matriz de decisões e exemplos](guide/R05-decisions.md)
 
 Em chamadas por nome atual, use o papel técnico da ficha. Se a pessoa usar um nome antigo, considere também a função que ela pediu. Dani qualifica leads, Dan mantém infraestrutura em nuvem e Danilo integra dados. “Paula de RH” chega a Marina e “Ana de auditoria” chega a Paula. Ana dirige Growth e Robert cuida de marca. John responde por finanças e Dave pela direção executiva. Pergunte qual entrega a pessoa deseja quando nome e cargo indicarem papéis incompatíveis.
 
@@ -335,7 +341,7 @@ Em chamadas por nome atual, use o papel técnico da ficha. Se a pessoa usar um n
 
 As cinco tribos estão organizadas por squad principal. Clique no nome para abrir a ficha de atuação. Para delegar pelo identificador técnico, consulte o [índice de papéis nativos](manual/INDICE.md#nomes-completos-das-delegações).
 
-No perfil Balanced, 38 agentes usam esforço dinâmico conforme a tarefa. Quatro têm esforço fixo por função. Lia em `low`, Elisa em `medium`, Luiz e Nanda em `high`. Dani, Gui, Nina e Sol passam a usar a escala dinâmica. A escala dinâmica usa `low` para tarefas leves, `medium` para normais e `high` para críticas. [Guia de esforço e exemplos por agente](guide/agent-effort.md)
+No perfil Balanced, 38 agentes usam esforço dinâmico conforme a tarefa. Quatro têm esforço fixo por função. Lia em `low`, Elisa em `medium`, Luiz e Nanda em `high`. Dani, Gui, Nina e Sol passam a usar a escala dinâmica. A escala dinâmica usa `low` para tarefas leves, `medium` para normais e `high` para críticas. [Guia de esforço e exemplos por agente](guide/R02-agent-effort.md)
 
 ### Growth · 9 agentes
 
@@ -437,7 +443,7 @@ O diagrama mostra Work. Em projetos sem Work, a fila mantém suas regras até a 
 
 ### Da conversa ao trabalho executável
 
-Veja como escolher o documento adequado, vincular as tasks e registrar o aceite no [guia de workflow](guide/workflow.md).
+Veja como escolher o documento adequado, vincular as tasks e registrar o aceite no [guia de workflow](guide/R01-workflow.md).
 
 | Tipo de pedido | O que registrar | Exemplo |
 | --- | --- | --- |
@@ -624,7 +630,7 @@ AGENTS.md
 
 A árvore inclui arquivos criados sob demanda. Dentro de cada uma das seis áreas em `context/`, use `policies/` para condutas e `facts/` para fatos estáveis aprovados. `documents/` e `media/` são pastas auxiliares. Os originais privados ficam no provedor escolhido. Consulte `guia drive` antes de registrar uma referência.
 
-O `AGENTS.md` orienta o agente a localizar as regras e as fontes do projeto. As skills permanecem no pacote. Consulte `.agents/zaip-aios/guide/` para os procedimentos de trabalho e o [guia de stack](guide/stack.md) para as dependências do projeto.
+O `AGENTS.md` orienta o agente a localizar as regras e as fontes do projeto. As skills permanecem no pacote. Consulte `.agents/zaip-aios/guide/` para os procedimentos de trabalho e o [guia de stack](guide/R08-stack.md) para as dependências do projeto.
 
 Em `.agents/context/`, `growth/channels/` identifica os canais e as contas autorizadas, e `growth/data/` registra definições de métricas e suas fontes. Uma entrega de área fica no caminho indicado pelo mapa. A tarefa guarda a referência, os testes e o resultado.
 
@@ -791,7 +797,7 @@ Cada produto pode somar **100 pontos em dez critérios**. Para os concorrentes, 
 | Retomada e idempotência | 10 | O executor reconcilia branches, tags e anexos do GitHub com o hash esperado. Falha ou divergência mantém o efeito pendente. Outros serviços exigem conferência manual. |
 | Integridade da distribuição | 10 | O pacote reproduzível e seu inventário têm assinaturas Ed25519 separadas. O verificador confere a chave, o ZIP e os componentes. A confiança inicial na chave deve ser verificada fora do pacote. |
 | Memória do projeto | 10 | A busca cruza fatos vigentes e sinaliza possíveis contradições em português sobre valores, prazos e regras. A revisão humana resolve ambiguidades e confirma a fonte. |
-| [Governança e alçadas de decisão](guide/decisions.md) | 9 | A fila confere o responsável, o escopo e a validade da autorização. Revalida o mandato na conclusão e reserva decisões sensíveis à aprovação humana. A identidade declarada depende do controle de acesso ao projeto. |
+| [Governança e alçadas de decisão](guide/R05-decisions.md) | 9 | A fila confere o responsável, o escopo e a validade da autorização. Revalida o mandato na conclusão e reserva decisões sensíveis à aprovação humana. A identidade declarada depende do controle de acesso ao projeto. |
 | Uso em CLI, IDE e Codex | 9 | O diagnóstico identifica pasta ausente, instalação parcial, pausa e leitura restrita. A validação automatizada usa Codex e Python. O funcionamento no Dot depende dos recursos da sessão. |
 | **Total** | **96/100** | |
 
@@ -818,7 +824,7 @@ Notas de 9 a 10 indicam capacidade de referência, de 7 a 8 indicam capacidade f
 | Governança e alçadas de decisão | 9 | 9 | 8 | 7 | 8 | 8 | 7 | 7 | 8 | 6 | 5 |
 | **Total** | **96/100** | **76/100** | **86/100** | **81/100** | **73/100** | **84/100** | **80/100** | **63/100** | **83/100** | **80/100** | **71/100** |
 
-Os comandos e os limites do fluxo local estão no [guia da fila](../../coordenar-trabalho/references/queue.md). A [matriz de decisões](guide/decisions.md) explica quais ações cabem ao diretor, ao CEO e ao responsável humano.
+Os comandos e os limites do fluxo local estão no [guia da fila](../../coordenar-trabalho/references/queue.md). A [matriz de decisões](guide/R05-decisions.md) explica quais ações cabem ao diretor, ao CEO e ao responsável humano.
 
 </details>
 
@@ -837,7 +843,7 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 | Produto e fonte | Nota /10 | Evidência considerada |
 | --- | ---: | --- |
-| [ZAIP-AIOS](guide/decisions.md) | 9 | A fila confere o responsável, o escopo e a vigência do mandato ao assumir e ao concluir a tarefa. |
+| [ZAIP-AIOS](guide/R05-decisions.md) | 9 | A fila confere o responsável, o escopo e a vigência do mandato ao assumir e ao concluir a tarefa. |
 | [OpenClaw](https://docs.openclaw.ai/tools/exec-approvals) | 9 | A cada execução de uma automação, confere a aprovação original, o comando e o ambiente. Mudanças de escopo, expiração ou revogação exigem nova aprovação. |
 | [Traycer](https://docs.traycer.ai/settings/permissions) | 8 | No modo Auto, o sistema encaminha comandos de risco ao usuário e registra o motivo das decisões. O [proprietário da tarefa](https://docs.traycer.ai/panels/sharing) controla a remoção de colaboradores. |
 | [AIOX Core](https://github.com/SynkraAI/aiox-core/blob/main/docs/getting-started.md) | 8 | O agente de produto valida a demanda, o de qualidade revisa a entrega e só o agente de DevOps pode enviar alterações ao repositório remoto. |

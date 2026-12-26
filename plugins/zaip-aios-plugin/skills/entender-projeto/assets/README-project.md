@@ -8,6 +8,8 @@ Diga o que precisa, qual resultado espera e até onde o agente pode ir. Por exem
 
 Para acompanhar o projeto, abra o **Dashboard** na raiz e consulte as tarefas no Kanban. O **Brain** mostra como temas, decisões e jornadas se relacionam. O **Mundi** permite explorar dados de planilhas.
 
+Abra a **Central de ajuda** em cada painel ou consulte o [guia numerado](guide/README.md). No Brain, veja como localizar transcrições na pasta Google Meet do Drive.
+
 ## Onde encontrar as informações
 
 | Pasta em `.agents/` | O que você encontra |

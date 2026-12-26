@@ -17,7 +17,7 @@ A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive
 
 Ao aprovar ou corrigir uma decisão sobre produto, módulo ou serviço, use `manter-catalogo-produtos`. Confira o que muda para o público, a entrega e as condições comerciais. Inclua o texto e o destino da ficha na prévia de memória. Com autorização, registre a decisão uma vez na fonte vigente e atualize a mesma ficha em `.agents/context/product/product-catalog.md`. Preserve a data, as exceções e os vínculos comprovados. Se faltar autorização, informe a pendência.
 
-Para propor ou alterar uma orientação vigente, siga `guia policies`. Atualize o catálogo somente no alcance confirmado pela pessoa. Para um recibo histórico, consulte a [ficha curta](decisions.md#registrar-uma-decisão-aprovada). Inclua escolha, escopo, cenário, motivo, nome do usuário ou agente que decidiu e fonte. Para IA, informe o tipo e a delegação. Preserve vigência, revisão e substituição quando definidas. Para histórico solicitado, leia só o recibo indicado.
+Para propor ou alterar uma orientação vigente, siga `guia policies`. Atualize o catálogo somente no alcance confirmado pela pessoa. Para um recibo histórico, consulte a [ficha curta](R05-decisions.md#registrar-uma-decisão-aprovada). Inclua escolha, escopo, cenário, motivo, nome do usuário ou agente que decidiu e fonte. Para IA, informe o tipo e a delegação. Preserve vigência, revisão e substituição quando definidas. Para histórico solicitado, leia só o recibo indicado.
 
 Para conferir a cobertura, peça “Compare as ofertas com as decisões vigentes e mostre as fichas pendentes”. A consulta preserva os arquivos. O catálogo distingue planejamento, validação, uso e publicação. Um projeto técnico pode atender várias ofertas e um serviço pode existir sem projeto. O histórico fica no Git. Mantenha dados privados fora da ficha. A revisão ocorre durante o trabalho, sem sincronização em segundo plano.
 
@@ -32,7 +32,7 @@ Para conferir a cobertura, peça “Compare as ofertas com as decisões vigentes
 | Problema que pede alinhamento | Defina público, problema, fonte e resultado esperado na jornada. |
 | Entrega com escopo e critérios a combinar | Registre requisitos, dependências e testes na subjornada se houver frente própria. Para uma entrega simples, detalhe o aceite na tarefa. |
 
-Consulte `guia planejamento` e `guia fila`. PRD e Spec continuam disponíveis como anexos opcionais. Preserve os existentes e confira a revisão aprovada de uma Spec vinculada. Em Work, o refinamento humano leva de Rascunho a Backlog. Uma autorização posterior de execução permite passar a Pronto. A aprovação de um documento e a autorização para executar cada tarefa têm alcances distintos. Consulte [quem decide](decisions.md).
+Consulte `guia planejamento` e `guia fila`. PRD e Spec continuam disponíveis como anexos opcionais. Preserve os existentes e confira a revisão aprovada de uma Spec vinculada. Em Work, o refinamento humano leva de Rascunho a Backlog. Uma autorização posterior de execução permite passar a Pronto. A aprovação de um documento e a autorização para executar cada tarefa têm alcances distintos. Consulte [quem decide](R05-decisions.md).
 
 ## Exemplo de atendimento
 

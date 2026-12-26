@@ -6,7 +6,7 @@ Na operação Executive, execute dentro do mandato, comunique decisões relevant
 
 ## Registrar uma decisão aprovada
 
-Para regras empresariais da 6.1, siga [o ciclo de propostas, efeitos e vigência](curation.md#aprovar-e-atualizar-decisões). A ficha histórica descrita a seguir preserva autoria e delegação. A aprovação de tarefa ou de uma anotação por agente não promove uma regra ao contexto.
+Para regras empresariais da 6.1, siga [o ciclo de propostas, efeitos e vigência](R06-curation.md#aprovar-e-atualizar-decisões). A ficha histórica descrita a seguir preserva autoria e delegação. A aprovação de tarefa ou de uma anotação por agente não promove uma regra ao contexto.
 
 Na 6.1, consulte `guia policies`. Uma proposta de reunião entra em `memories/decisions/ID.json`. Apresente a prévia e registre a resposta humana no mesmo arquivo. Somente um efeito aprovado e vigente em `context/<área>/policies` ou `facts` orienta a execução. Uma decisão aprovada sem efeito permanece histórica. Nunca derive aprovação da presença de uma data, de um recibo ou da autoridade para executar uma tarefa.
 

@@ -180,6 +180,18 @@ def rebase_context(text, original, dest):
     return re.sub(r"(?<=\]\()([^\s)#?]+)", link, text)
 
 
+GUIDE_NAMES = {
+    "workflow.md": "R01-workflow.md",
+    "agent-effort.md": "R02-agent-effort.md",
+    "conversations.md": "R03-conversations.md",
+    "queue.md": "R04-queue.md",
+    "decisions.md": "R05-decisions.md",
+    "curation.md": "R06-curation.md",
+    "routines.md": "R07-routines.md",
+    "stack.md": "R08-stack.md",
+}
+
+
 def migrate_paths(root, layout, baseline, created):
     """Conversão única sob as travas da instalação. Nunca mescla dois destinos."""
     agents = root / ".agents"
@@ -194,9 +206,9 @@ def migrate_paths(root, layout, baseline, created):
         (agents / "rules", {"fluxo-zaip.md": "zaip-workflow.md"}),
         (agents / "requirements", {"fila-zaip.md": "zaip-queue.md"}),
         (agents / "routines", {"consumir-fila.md": "process-queue.md", "checkup-instalacao.md": "installation-check.md"}),
-        (agents / "zaip-aios/guide", {"decisoes.md": "decisions.md", "conversas.md": "conversations.md",
-                                      "fila.md": "queue.md", "rotinas.md": "routines.md",
-                                      "esforco-dos-agentes.md": "agent-effort.md"}),
+        (agents / "zaip-aios/guide", {"decisoes.md": "R05-decisions.md", "conversas.md": "R03-conversations.md",
+                                      "fila.md": "R04-queue.md", "rotinas.md": "R07-routines.md",
+                                      "esforco-dos-agentes.md": "R02-agent-effort.md"}),
         (agents / "plugins", {"plugins_usados.md": "project-plugins.md"}),
         (layout["operations"], {"fontes-do-projeto.md": "project-sources.md", "configuracao-equipes.md": "team-setup.md"}),
         (memory, {"instalacao.md": "installation.md"}),
@@ -204,7 +216,7 @@ def migrate_paths(root, layout, baseline, created):
         for old, new in names.items():
             pairs.append((directory / old, directory / new, False))
     if (agents / "zaip-aios/guide/DECISOES.md").exists() and os.name != "nt":
-        pairs.append((agents / "zaip-aios/guide/DECISOES.md", agents / "zaip-aios/guide/decisions.md", False))
+        pairs.append((agents / "zaip-aios/guide/DECISOES.md", agents / "zaip-aios/guide/R05-decisions.md", False))
     moves = {}
     migrated = {}
     for source, target, folder in pairs:
@@ -357,23 +369,27 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
     # As referências de outras skills ficam lado a lado no projeto instalado.
     index = (ASSETS / "guide/README.md").read_bytes()
     targets[agents / "zaip-aios/guide/README.md"] = re.sub(
-        rb"\]\((?:\.\./)+(?:[\w-]+/)*(conversations|queue|routines)\.md\)", rb"](\1.md)", index)
+        rb"\]\((?:\.\./)+(?:[\w-]+/)*(conversations|queue|routines)\.md\)", lambda m: b"](" + GUIDE_NAMES[m[1].decode() + ".md"].encode() + b")", index)
     targets[agents / "zaip-aios/README.md"] = (ASSETS / "README-project.md").read_bytes()
-    decision_guide = agents / "zaip-aios/guide/decisions.md"
-    targets[decision_guide] = (ASSETS / "guide/decisions.md").read_bytes()
-    targets[decision_guide.parent / "curation.md"] = (ASSETS / "guide/curation.md").read_bytes()
-    targets[decision_guide.parent / "workflow.md"] = (ASSETS / "guide/workflow.md").read_bytes()
-    targets[decision_guide.parent / "stack.md"] = (ASSETS / "guide/stack.md").read_bytes()
-    targets[decision_guide.parent / "agent-effort.md"] = (ASSETS / "guide/agent-effort.md").read_bytes()
+    guide_assets = ASSETS / "guide"
+    for pattern in ("[0-9][0-9]-*.md", "images/*.png"):
+        for page in sorted(guide_assets.glob(pattern)):
+            targets[agents / "zaip-aios/guide" / page.relative_to(guide_assets)] = page.read_bytes()
+    decision_guide = agents / "zaip-aios/guide/R05-decisions.md"
+    targets[decision_guide] = (ASSETS / "guide/R05-decisions.md").read_bytes()
+    targets[decision_guide.parent / "R06-curation.md"] = (ASSETS / "guide/R06-curation.md").read_bytes()
+    targets[decision_guide.parent / "R01-workflow.md"] = (ASSETS / "guide/R01-workflow.md").read_bytes()
+    targets[decision_guide.parent / "R08-stack.md"] = (ASSETS / "guide/R08-stack.md").read_bytes()
+    targets[decision_guide.parent / "R02-agent-effort.md"] = (ASSETS / "guide/R02-agent-effort.md").read_bytes()
     conversation_guide = (ASSETS.parent / "references/conversations.md").read_bytes()
-    targets[agents / "zaip-aios/guide/conversations.md"] = conversation_guide.replace(
+    targets[agents / "zaip-aios/guide/R03-conversations.md"] = conversation_guide.replace(
         b"](../scripts/conversation.py)", b"](../../tools/conversation.py)")
     skills = ASSETS.parents[1]
     registry = local(agents / "plugins/project-plugins.md")
     registry_template = (skills / "atualizar-plugins-usados/assets/project-plugins.md").read_bytes()
-    targets[agents / "zaip-aios/guide/queue.md"] = (skills / "coordenar-trabalho/references/queue.md").read_bytes()
+    targets[agents / "zaip-aios/guide/R04-queue.md"] = (skills / "coordenar-trabalho/references/queue.md").read_bytes()
     routines_guide = (skills / "criar-automacao/references/routines.md").read_bytes()
-    targets[agents / "zaip-aios/guide/routines.md"] = routines_guide.replace(
+    targets[agents / "zaip-aios/guide/R07-routines.md"] = routines_guide.replace(
         b"[planejador de cadastros](../scripts/planejar_rotinas.py)",
         b"planejador de cadastros da skill `criar-automacao` (`scripts/planejar_rotinas.py`)")
     # Modelos pertencem à equipe desde a criação, inclusive em instalações antigas.
@@ -507,7 +523,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         # A listagem conserva a grafia real inclusive em volumes Windows e macOS.
         guide_dir = local(decision_guide.parent, True)
         if guide_dir.exists():
-            matches = [p for p in guide_dir.iterdir() if p.name.casefold() == decision_guide.name]
+            matches = [p for p in guide_dir.iterdir() if p.name.casefold() == decision_guide.name.casefold()]
             if len(matches) > 1:
                 raise ValueError("Guias de decisões conflitantes: " + ", ".join(map(str, matches)))
             if matches and matches[0].name != decision_guide.name:
@@ -664,6 +680,21 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 admin.render(root, version=target_version)
             if not existed:
                 created.append(PANEL+"index.html")
+        # Retire somente cópias gerenciadas e intactas após verificar o destino.
+        if not (pending or conflicts):
+            for old_name, new_name in GUIDE_NAMES.items():
+                source = local(guide_dir / old_name)
+                destination = local(guide_dir / new_name)
+                old_id = source.relative_to(root).as_posix()
+                if not source.exists():
+                    continue
+                if (destination not in expected or destination.read_bytes() != expected[destination]
+                        or sha256(source.read_bytes()).hexdigest() != baseline.get(old_id)):
+                    preserved.append(old_id)
+                    continue
+                source.unlink()
+                hashes.pop(old_id, None)
+                created.append(old_id)
         hashes.pop("AGENTS.md", None)
         hashes["AGENTS.md#zaip-aios"] = sha256(BLOCK.encode()).hexdigest()
         if mirror is not None and not (pending or conflicts):

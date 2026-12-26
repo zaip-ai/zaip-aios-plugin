@@ -40,7 +40,7 @@ Também é possível trocar `enabled` e `delegate` no editor. A próxima rodada 
 
 ## Trocar o perfil pelo chat
 
-Peça **“Use o perfil Economic neste projeto”**, **“Use o perfil Uniform neste projeto”** ou **“Volte ao perfil Balanced neste projeto”**. O instalador salva a escolha e sincroniza os 42 arquivos de agentes. Abra um novo chat na mesma pasta para recarregá-los. [Quando usar cada perfil e como comparar os níveis](../assets/guide/agent-effort.md).
+Peça **“Use o perfil Economic neste projeto”**, **“Use o perfil Uniform neste projeto”** ou **“Volte ao perfil Balanced neste projeto”**. O instalador salva a escolha e sincroniza os 42 arquivos de agentes. Abra um novo chat na mesma pasta para recarregá-los. [Quando usar cada perfil e como comparar os níveis](../assets/guide/R02-agent-effort.md).
 
 Para ajustar os campos manualmente, edite o JSON e peça **“Reaplique o setup do ZAIP-AIOS neste projeto”**. Atualizar sem informar um novo perfil preserva a escolha anterior. O Uniform mantém as preferências individuais salvas, mas deixa de aplicá-las até a volta ao Balanced ou ao Economic.
 

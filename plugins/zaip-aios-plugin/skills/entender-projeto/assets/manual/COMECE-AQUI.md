@@ -21,7 +21,7 @@ Você pode começar sem mudar nada. O **Balanced** já vem ativo e ajusta o esfo
 - Para uma rotina de resumos e organização de dados, experimente o **Economic**. Ele reduz o esforço de raciocínio em tarefas comuns e críticas dos agentes com esforço variável. Diga **“Use o perfil Economic neste projeto.”**
 - Para usar o modelo e o esforço que você selecionou na conversa, escolha o **Uniform**. Ele acompanha o chat quando o aplicativo permite e preserva suas preferências individuais para depois. Diga **“Use o perfil Uniform neste projeto.”**
 
-A escolha fica salva nesta pasta. Depois de trocar, abra um novo chat nela e pergunte **“Qual perfil está ativo neste projeto?”** [Veja a mesma tarefa nos três perfis](../guide/agent-effort.md).
+A escolha fica salva nesta pasta. Depois de trocar, abra um novo chat nela e pergunte **“Qual perfil está ativo neste projeto?”** [Veja a mesma tarefa nos três perfis](../guide/R02-agent-effort.md).
 
 ## Preparar as ferramentas da equipe
 

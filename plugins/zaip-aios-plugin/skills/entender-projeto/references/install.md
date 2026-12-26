@@ -29,7 +29,7 @@ Com `true`, você escolhe [Fast ou Standard no chat](https://learn.chatgpt.com/d
 
 Na primeira instalação o perfil é Balanced. Para uma escolha expressa, use `--perfil Economic`, `--perfil Balanced` ou `--perfil Uniform`, e `--preferencias` para escolhas por papel. Uma atualização sem essas opções conserva o perfil. Confira [calibração](../../coordenar-trabalho/references/calibracao.md) e [configuração do projeto](./setup-projeto.md). Para uma proposta do painel, revise raiz, ativação, delegação, perfil e tecnologias com a pessoa. Só após autorização específica use `--atualizar --painel CAMINHO_DO_JSON --aplicar`. A proposta não concede poderes, gastos ou agendamentos.
 
-Para entender a empresa, leia as fontes indicadas pelo mapa. Registre apenas dados autorizados. Consulte o [organograma](../assets/manual/TRIBOS.md), as [alçadas](../assets/guide/decisions.md) e o [guia de manutenção](./conversations.md) quando necessário. Para plugins adicionais, siga [Instalar plugins do projeto](../../instalar-plugins-do-projeto/SKILL.md) só a pedido.
+Para entender a empresa, leia as fontes indicadas pelo mapa. Registre apenas dados autorizados. Consulte o [organograma](../assets/manual/TRIBOS.md), as [alçadas](../assets/guide/R05-decisions.md) e o [guia de manutenção](./conversations.md) quando necessário. Para plugins adicionais, siga [Instalar plugins do projeto](../../instalar-plugins-do-projeto/SKILL.md) só a pedido.
 
 
 ### Visualizações offline
