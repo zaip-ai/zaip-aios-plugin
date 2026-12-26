@@ -100,7 +100,7 @@ function feed(p,rows,renderRow,runs=false){
  const list=box(p,'listing');let pos=0
  function more(){
   for(const x of rows.slice(pos,pos+25)){
-   if(x.file)add(x,x.text.slice(0,145),kinds()[x.kind]+' · '+dt(x.at,true)+(x.task?' · '+x.task:''),()=>memoryView(x),memoryStatus(x))
+   if(x.file)renderRow?renderRow(list,x,()=>memoryView(x),memoryStatus(x)):memoryItem(list,x)
    else{
     const receipt=eventReceipt(x)
     const status=x.example?'Concluído':x.kind==='failure'?'Falhado':x.kind==='block'?'Bloqueado':
@@ -162,7 +162,7 @@ function memoryCsv(){
  const names=kinds()
  return csvExport('ZAIP-AIOS-memorias.csv',
   [t('Data e hora','Date and time'),t('Tipo','Type'),t('Resumo','Summary'),t('Estado','Status'),t('Tarefa','Task'),t('Conversa','Conversation'),t('Arquivo','File'),t('Origem','Source')],
-  x=>[x.at,names[x.kind]||x.kind,x.text,statusLabel(memoryStatus(x)),x.task,x.chat,x.file,rowSources.get(x)?.simulation?t('Simulação','Simulation'):t('Projeto','Project')])
+  x=>[x.at,names[x.kind]||x.kind,x.text,memoryInfo(x).label||statusLabel(memoryRecordStatus(x)),x.task,x.chat,x.file,rowSources.get(x)?.simulation?t('Simulação','Simulation'):t('Projeto','Project')])
 }
 function logPage(index){
  const p=box(v,'card stack')
@@ -659,16 +659,71 @@ function receiptList(parent,receipts){
   }
  })
 }
+function executorGuide(){
+ const {body}=popup(t('Como atualizar a leitura','How to refresh the status'),t('Executor protegido','Protected executor'),'reader govGuide')
+ const step=(title,description,command)=>{
+  const panel=box(body,'card govRecord')
+  el(panel,'h3','',title)
+  text(panel,description,'muted')
+  if(command){
+   el(panel,'code','mono',command)
+   copy(panel,t('Copiar comando','Copy command'),command)
+  }
+ }
+ step(t('1. Confira a configuração','1. Check configuration'),
+  t('O titular precisa configurar o executor fora do projeto e aprovar a política e os limites. Se você só usa o painel local, pode continuar revisando a fila sem ativar rotinas.','The owner must set up the executor outside the project and approve the policy and limits. Local queue review works without enabling routines.'))
+ const guide=box(body,'govRecord')
+ small(guide,t('Localize o guia em .agents ou na pasta do plugin instalado.','Locate the guide under .agents or in the installed plugin directory.'))
+ copy(guide,t('Copiar caminho relativo do guia','Copy relative guide path'),'skills/ativar-operacao-autonoma/references/governance.md')
+ step(t('2. Obtenha uma leitura recente','2. Get a recent status'),
+  t('Na pasta protegida, o titular consulta o estado e transfere apenas o JSON de saída pelo canal autorizado. Salve-o em .local/leitura.json no projeto. Mantenha a chave privada fora do projeto e do navegador.','In the protected directory, the owner retrieves the status and transfers only the output JSON through the authorized channel. Save it as .local/leitura.json in the project. Keep the private key outside the project and browser.'),
+  'python -I gate.py status')
+ step(t('3. Atualize o painel','3. Update the dashboard'),
+  t('Na raiz do projeto, use Python 3.11 ou superior. O comando confere o projeto, a política e as metas. Feche esta janela para o painel detectar a atualização. A leitura vale por cinco minutos.','From the project root, use Python 3.11 or later. The command checks the project, policy and goals. Close this dialog to detect the update. Status is valid for five minutes.'),
+  'python -B .agents/skills/ativar-operacao-autonoma/scripts/admin.py render --project . --status .local/leitura.json')
+ const alternative=el(body,'details','govRecord')
+ el(alternative,'summary','',t('O projeto não tem a pasta .agents/skills?','Project has no .agents/skills folder?'))
+ text(alternative,t('Use o mesmo comando na raiz do projeto. Substitua PASTA_DO_PLUGIN pelo caminho da instalação verificada que contém a pasta skills.','Run the command from the project root. Replace PASTA_DO_PLUGIN with the verified installation directory containing the skills folder.'))
+ const command='python -B "PASTA_DO_PLUGIN/skills/ativar-operacao-autonoma/scripts/admin.py" render --project . --status .local/leitura.json'
+ el(alternative,'code','mono',command)
+ copy(alternative,t('Copiar modelo do comando','Copy command template'),command)
+ step(t('4. Confirme cada intervenção','4. Confirm each intervention'),
+  t('Pausar ou retomar gera um pedido. O titular confere e assina na pasta protegida e depois envia uma nova leitura. Nenhum pedido é aplicado pelo navegador.','Pausing or resuming creates a request. The owner reviews and signs it in the protected directory and sends a new status. The browser cannot apply requests.'),
+  'python -I owner.py intervene')
+}
+function updateExecutorState(){
+ const panel=v.querySelector('.controlPanel')
+ if(!panel)return
+ const fresh=isFresh()
+ const label=panel.querySelector('.executorState')
+ label.textContent=!s.authority?t('Somente consulta','Read only'):fresh?t('Leitura atual','Current status'):t('Leitura vencida','Expired status')
+ label.style.setProperty('--tone',fresh?'#6bdcb8':s.authority?'#ffc02d':'#a5b8cf')
+ panel.querySelector('.executorHint').textContent=!s.authority?
+  (d.enabled?t('A operação está habilitada, mas falta a leitura do executor para consultar limites e gerar pedidos.','Operations enabled. A status snapshot is required to view limits and create requests.'):
+   t('A operação autônoma está desativada. Você pode revisar o projeto e consultar o histórico local.','Autonomous operations are disabled. You can review the project and browse local history.')):
+  fresh?t('O painel gera pedidos. Somente o titular pode confirmá-los no executor protegido.','The dashboard creates requests. Only the owner can confirm them in the protected executor.'):
+   t('Dados da última leitura. Atualize o estado do executor para gerar novos pedidos.','Showing the last status. Refresh the executor status to create new requests.')
+ document.querySelectorAll('[data-executor-order]').forEach(b=>b.disabled=!fresh)
+}
 function governance(){
  governanceSummary()
  const a=box(v,'card controlPanel')
  const head=box(a,'row')
  icon(head,'guard',19)
- el(head,'h2','',t('Intervir na operação','Operation controls'))
- if(!s.authority)badge(head,t('Controles indisponíveis','Controls unavailable'),'#a5b8cf')
- text(a,s.authority?t('Somente o titular confirma alterações no executor protegido.','Only the owner can confirm changes in the protected executor.'):
-  t('Conecte o executor protegido para intervir. Somente o titular pode confirmar alterações.','Connect the protected executor to intervene. Only the owner can confirm changes.'),'muted')
+ el(head,'h2','',t('Executor protegido','Protected executor'))
+ badge(head,'').classList.add('executorState')
+ text(a,'','muted executorHint')
+ const tools=box(a,'row executorTools')
+ btn(tools,t('Como atualizar a leitura','How to refresh status'),executorGuide,'','help')
+ btn(tools,t('Recarregar painel','Reload dashboard'),()=>{saveState();location.reload()},'','refresh')
  if(s.authority){
+  const info=box(a,'row executorInfo')
+  small(info,t('Leitura','Status')+' · '+dt(s.as_of,true))
+  if(s.budget?.monthly){
+   const month=s.budget.monthly
+   small(info,t('Saldo mensal','Monthly balance')+' · '+cash(month.free))
+   small(info,t('Teto','Limit')+' · '+cash(month.limit))
+  }
   const options={spend:t('Novos gastos','New spending'),external:t('Ações externas','External actions'),all:t('Toda execução protegida','All protected execution')}
   for(const r of d.routines)for(const [k,label] of [['owner',t('Agente','Agent')],['division',t('Área','Division')],['campaign',t('Campanha','Campaign')],['channel',t('Canal','Channel')],['routine',t('Rotina','Routine')]]){
    const value=k==='routine'?r.id:r[k];if(value)options[k+':'+value]=label+' · '+value
@@ -676,13 +731,16 @@ function governance(){
   for(const k of s.locks)options[k]??=k
   const row=box(a,'row sep'),select=pick(row,options,options[state.scope]?state.scope:'spend',update,t('Escopo','Scope'))
   const act=btn(row,'',()=>{
+   if(!isFresh()){updateExecutorState();return}
    const scope=select.value,resume=s.locks.includes(scope)
    const {body,m}=popup(resume?t('Retomar a operação?','Resume operations?'):t('Pausar a operação?','Pause operations?'),d.business+' · '+options[scope]+' · '+t('revisão ','revision ')+s.revision,'compact')
    text(body,resume?t('Remove apenas esta pausa. Os demais limites continuam válidos.','Only this pause is lifted. All other limits stay in force.'):t('Bloqueia novas ações no escopo após a assinatura. Confira as anteriores no destino.','Blocks new actions in this scope after signing. Check past actions at the destination.'))
    const buttons=box(body,'row')
    btn(buttons,t('Cancelar','Cancel'),()=>m.close()).id='cancel'
-   btn(buttons,t('Gerar pedido','Create request'),()=>{order({op:resume?'resume':'pause',scope});m.close()},'primary').id='accept'
+   const accept=btn(buttons,t('Gerar pedido','Create request'),()=>{order({op:resume?'resume':'pause',scope});m.close()},'primary')
+   accept.id='accept';accept.dataset.executorOrder=''
   })
+  act.dataset.executorOrder=''
   function update(){state.scope=select.value;const locked=s.locks.includes(select.value)
    act.className=locked?'primary':'danger';act.textContent=locked?t('Retomar','Resume'):t('Pausar','Pause');act.disabled=!isFresh()}
   update()
@@ -692,11 +750,12 @@ function governance(){
   for(const x of d.requests){
    const b=card(v,x.owner+' · +'+cash(x.delta)+' · '+x.month,x.reason)
    text(b,[x.expected,x.risk,x.fallback].join(' · '))
-   btn(b,t('Solicitar aumento','Request increase'),()=>order({op:'increase',delta:x.delta,month:x.month,id:x.id})).disabled=!isFresh()
+   btn(b,t('Solicitar aumento','Request increase'),()=>order({op:'increase',delta:x.delta,month:x.month,id:x.id})).dataset.executorOrder=''
   }
  }
+ updateExecutorState()
  for(const msg of d.alerts)text(v,alertLabel(msg),'warn')
- const receipts=d.receipts.filter(x=>within(x.updated))
+ const receipts=matchRows(d.receipts)
  const c=box(v,'card receiptPanel'),title=box(c,'row')
  icon(title,'list',19)
  el(title,'h2','',t('Auditoria e recibos','Audit and receipts'))
@@ -704,5 +763,40 @@ function governance(){
  const unit=total===1?t(' recibo no período',' receipt in period'):t(' recibos no período',' receipts in period')
  small(title,compact(total)+unit).title=fmt(total)+unit
  if(s.tip)small(c,s.tip)
- receiptList(c,receipts)
+ const log=matchRows(d.events).filter(x=>!x.example)
+ if(log.length){
+  const bar=box(c,'row spread auditEvents')
+  small(bar,t('Último evento no período','Latest event in range')+' · '+dt(updated(log[0]),true))
+  btn(bar,t('Ver eventos','View events')+' · '+fmt(weight(log)),()=>drill(t('Eventos da operação','Operation events'),log,'runs'),'','list')
+ }
+ if(!total){
+  const emptyState=box(c,'govEmpty')
+  if(d.receipts.length){
+   text(emptyState,t('Nenhum recibo no período selecionado.','No receipts in the selected period.'),'empty')
+   btn(emptyState,t('Ver todos os períodos','Show all dates'),()=>{
+    Object.assign(state,{period:'all',start:'',end:''});render()
+   })
+  }else{
+   text(emptyState,t('Ainda não há recibos de operação.','No operation receipts yet.'),'empty')
+   small(emptyState,t('Os comprovantes das rotinas aparecem aqui. As entregas das tarefas ficam em Memórias.','Routine receipts appear here. Task deliveries are in Records.'))
+   btn(emptyState,t('Ver entregas','View deliveries'),()=>{go(3);state.mem='deliveries';render()},'','brain')
+  }
+  return
+ }
+ const groups={'':t('Todos','All')}
+ for(const state of new Set(receipts.map(x=>x.state))){
+  if(!state)continue
+  groups[state]=receiptState(state)[0]+' · '+fmt(weight(receipts.filter(x=>x.state===state)))
+ }
+ const filters=box(c,'row auditFilters'),out=box(c,'')
+ seg(filters,groups,'',value=>{
+  ;[...filters.querySelectorAll('button')].forEach((button,i)=>{
+   const active=Object.keys(groups)[i]===value
+   button.classList.toggle('active',active)
+   button.setAttribute('aria-pressed',active)
+  })
+  out.replaceChildren()
+  receiptList(out,value?receipts.filter(x=>x.state===value):receipts)
+ })
+ receiptList(out,receipts)
 }

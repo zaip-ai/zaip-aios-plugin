@@ -752,3 +752,56 @@ main:has(.board>.lanes) footer>*{font-size:11px}
 @media(max-width:1610px){.comparison i{display:none}}
 @media(max-width:1140px){.metric .comparison{display:none}}
 @media(max-height:610px){nav button{min-height:19px}nav{gap:2px}}
+.memoryItem b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;line-height:1.45}
+.memoryItem small{overflow-wrap:anywhere}
+dialog.memoryReader{width:min(760px,95vw)}
+.memoryReader .modalTop h2{font-size:clamp(20px,2vw,25px);letter-spacing:-.5px}
+.memoryReader .detail,.memoryPanel,.memoryContent{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.memoryContent{padding-bottom:10px}
+.memoryReader .memorySubject{font-size:18px;font-weight:600;line-height:1.45}
+.memoryReader h3{font-size:14px;color:var(--sky);margin:4px 0 0}
+.memoryReader .reading{margin:0;line-height:1.6}
+.memorySection{border:1px solid var(--edge);border-radius:14px;background:var(--layer);padding:0;overflow-wrap:anywhere}
+.memorySection>summary{padding:14px 16px;line-height:1.4;cursor:pointer}
+.memorySection summary::marker{color:var(--sky)}
+.memorySection summary:hover{color:var(--sky)}
+.memoryPanel{padding:2px 16px 16px}
+.memoryPanel>button{justify-self:start;white-space:normal}
+.memoryPanel .mono{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:560px){
+ .memoryItem{display:grid;grid-template-columns:1fr auto}
+ .memoryItem>div{grid-column:1/-1}
+ .memoryItem>svg{grid-column:2}
+ .memoryItem>.status{justify-self:start}
+ .memoryReader .memorySubject{font-size:16px}
+}
+.govHeading{margin-top:4px}
+.govSummary{grid-template-columns:repeat(4,minmax(0,1fr))}
+.govTile.stat{justify-content:flex-start;text-align:left;white-space:normal;gap:7px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel))}
+.govTile:hover,.govTile:focus-visible{border-color:var(--accent)}
+.govTile .row{width:100%;flex-wrap:nowrap;gap:8px;font-size:14px}
+.govTile .row svg{color:var(--accent);flex:none}
+.govTile .row svg:last-child{margin-left:auto;color:var(--soft)}
+.govTile strong{font-size:26px}
+.govRecord{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.govRecord>button,.govGuide .detail>button{justify-self:start;white-space:normal}
+.govRecord code{overflow-wrap:anywhere;white-space:pre-wrap;color:var(--sky)}
+.govRecord small:empty{display:none}
+.govGuide .detail{gap:12px}
+.govGuide p{line-height:1.55;margin:0}
+.executorTools,.executorInfo,.auditEvents,.auditFilters{margin-top:15px}
+.executorTools,.executorInfo{margin-left:29px}
+.executorInfo{gap:16px}
+.executorTools button,.govEmpty button,.govRecord button{font-size:13px;white-space:normal}
+.govEmpty{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px;padding-top:15px;border-top:1px solid var(--edge)}
+.govEmpty .empty{padding:0;text-align:left;font-size:15px;font-weight:600;color:var(--txt)}
+.govEmpty>button{margin-top:5px}
+@media(max-width:1100px){.govSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .govTile.stat{padding:12px;gap:3px}
+ .govTile .row{font-size:13px;gap:5px}
+ .govTile .row svg:first-child,.govTile small{display:none}
+ .executorTools,.executorInfo{margin-left:0}
+ .govGuide .modalTop h2{font-size:19px}
+ .govRecord .row{flex-wrap:wrap}
+}

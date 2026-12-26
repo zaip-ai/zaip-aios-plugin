@@ -270,12 +270,10 @@ function timelineRow(list,x,open,status){
  let by=x.owner||x.routine||''
  if(id&&title.startsWith(id+' · '))title=title.slice(id.length+3)
  if(title===id)title=''
- // Only split the queue's structured suffix. Keep independent decisions intact.
- const decision=x.kind==='decisions'&&x.task&&title.match(/ Decisão: (aprovar|adiar|recusar)\. Responsável: ([^.]+)\. Fonte: /)
- if(decision){
-  title=title.slice(0,decision.index)
-  const result={aprovar:t('Aprovada','Approved'),adiar:t('Adiada','Deferred'),recusar:t('Recusada','Declined')}
-  by=result[decision[1]]+t(' por ',' by ')+(decision[2]==='humano'?t('uma pessoa','a person'):decision[2])
+ const info=x.file&&memoryInfo(x)
+ if(info?.label){
+  title=info.title
+  by=info.label+t(' por ',' by ')+(info.owner==='humano'?t('uma pessoa','a person'):info.owner)
  }
  const row=btn(list,'',open,'timelineRow')
  const date=el(row,'span','timelineDate')
@@ -453,7 +451,7 @@ function watchPanel(parent,ts,mem){
  }else empty(watch,t('Nenhuma atividade no período selecionado.','No activity in the selected period.'))
  const r=box(watch,'row sep')
  btn(r,t('Ver governança','View governance'),()=>go(11),'','guard')
- btn(r,t('Ajuda','Help'),help,'','book')
+ btn(r,t('Ajuda','Help'),help,'','help')
 }
 function overview(){
  const charts=box(v,'charts'),ts=visibleTasks(),mem=records()

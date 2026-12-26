@@ -125,12 +125,12 @@ Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plug
 
 ## Qual ZIP baixar
 
-Use os arquivos com sufixo `-r2` para obter os guias numerados e os três percursos de ajuda. A revisão preserva a versão do plugin. Depois de atualizar o plugin, peça a prévia de atualização do projeto e confira os arquivos personalizados antes de aplicar.
+Use os arquivos com sufixo `-r3` para atualizar os três painéis e preservar os guias anteriores. A revisão preserva a versão do plugin. Depois de atualizar o plugin, peça a prévia de atualização do projeto e confira os arquivos personalizados antes de aplicar.
 
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.1.0-codex-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-6.1.0-codex-r2.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.1.0-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-plugin-mcp-6.1.0-r2.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.1.0-codex-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-6.1.0-codex-r3.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.1.0-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.1.0/zaip-aios-plugin-mcp-6.1.0-r3.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
@@ -138,8 +138,8 @@ A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
-| Codex | `f026db922512cc5486823bf63680a41f077677a1a059488b46d7b9ca402c9b8f` |
-| Cadastro original | `be21eafbe10e7ecba064b8c63634912c9c1c37ee981e62b7679762bca1459452` |
+| Codex | `284c8f60a16da62134d5bbaaee4bccd0f971b8390cf968ff9d67549dfe48644c` |
+| Cadastro original | `13076be5ca536d011bdc6fe039ad4aa9ff70fe7435bf398d1ae48f58c1116dad` |
 
 Use Python 3.11+ e OpenSSH. Confira a [chave pública](tools/release-v594.allowed_signers) por um canal de confiança. A impressão digital Ed25519 é `SHA256:ZNO+K+YvNvFbgQ3Tf9FErvUESe/sQNLQFLnuKf0+MoM`.
 
@@ -147,8 +147,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.1.0-codex-r2.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.1.0-codex-r3.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.1.0-r2.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.1.0-r3.zip"
 ```

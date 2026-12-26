@@ -178,7 +178,7 @@ async function modelPage(model,key){
  for(const row of rows)rowSources.set(row,model)
  return rows
 }
-async function linked(model,tokens){
+async function linked(model,tokens,kind){
  const hits=new Set(),result=[],pages=[]
  for(const part of new Set([...tokens].map(shard))){
   const suffixes=[...tokens].filter(k=>shard(k)===part).map(k=>k.match(/[0-9]+$/)?.[0])
@@ -191,7 +191,7 @@ async function linked(model,tokens){
  for(let i=0;i<pages.length;i+=5){
   const batch=await Promise.all(pages.slice(i,i+5).map(id=>readPage(id,false,model.simulation?simulationPath:cachePath)))
   for(const links of batch)for(const [token,g,p,idx] of links){
-   if(!tokens.has(token))continue
+   if(!tokens.has(token)||(kind&&model.groups[g][0]!==kind))continue
    const address=g+':'+p+':'+idx
    if(hits.has(address))continue
    hits.add(address)

@@ -427,7 +427,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         templates[folder / "README.md"] = (ASSETS / "context" / area / "README.md").read_bytes()
     for kind, example in (("prds", "problema e resultado esperado"), ("specs", "escopo, requisitos, dependências e critérios de aceite"), ("tasks", "records JSON gerados pela fila")):
         folder = layout[kind]
-        if needs_template(folder):
+        if not (new_project or work_layout.version) and needs_template(folder):
             templates[folder / "README.md"] = f"# {kind}\n\nA configurar. Conteúdo previsto: {example}.\n".encode()
 
     available = sorted(p.stem for p in SQUADS.glob("squad-*.md"))

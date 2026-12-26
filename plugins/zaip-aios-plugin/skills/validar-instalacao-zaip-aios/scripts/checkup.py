@@ -139,7 +139,7 @@ def inspect(root, *, panel=False):
             snapshot(info)
             require(bool(info.version), "Work parcial. Revise a migração assistida.")
         for key in ("business", "documents", "finance", "growth", "operations", "product",
-                    "technology", "media", "tasks", "specs", "prds", "conversations",
+                    "technology", "media", "tasks", *(() if info.version else ("specs", "prds")), "conversations",
                     "decisions", "deliveries", "analyses", "policies"):
             require(layout[key].is_dir(), f"Falta a pasta {layout[key].relative_to(root)}.")
         require(local(layout["policies"] / "ceo-mandate.md").is_file(), "Falta ceo-mandate.md.")

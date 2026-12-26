@@ -155,24 +155,123 @@ function trace(p,r){
  for(const m of r.moves){const a=box(history,'row sep');badge(a,stage(m.estado),tone(m.estado));small(a,dt(m.em,true))}
  small(history,r.arquivo)
 }
+// Only queue receipts have this suffix. A free-form decision keeps its own wording.
+function memoryInfo(x){
+ const prefix=x.task&&x.task+' · '
+ const content=prefix&&x.text.startsWith(prefix)?x.text.slice(prefix.length):x.text
+ const receipt=x.kind==='decisions'&&x.task&&content.match(/\s+Decisão: (aprovar|adiar|recusar)\. Responsável: (.+?)\. Fonte: ([\s\S]+)$/)
+ if(!receipt)return {content,title:content.split('\n',1)[0]||kinds()[x.kind]}
+ const [,result,owner,source]=receipt
+ const label={aprovar:t('Aprovada','Approved'),adiar:t('Adiada','Deferred'),recusar:t('Recusada','Declined')}[result]
+ const color={aprovar:tone('Concluído'),adiar:tone('Execução'),recusar:tone('Falhado')}[result]
+ return {content,title:content.slice(0,receipt.index),label,color,owner,source}
+}
+function memoryRecordStatus(x){
+ return (x.kind!=='decisions'&&memoryStatus(x))||x.status||'Registrado'
+}
+function memoryItem(p,x){
+ const info=memoryInfo(x)
+ const row=btn(p,'',()=>memoryView(x),'item memoryItem'),main=box(row,'')
+ el(main,'b','',info.title).title=info.title
+ small(main,[kinds()[x.kind],dt(x.at,true),x.task].filter(Boolean).join(' · '))
+ if(info.label)badge(row,info.label,info.color)
+ else statusBadge(row,memoryRecordStatus(x))
+ icon(row,'arrow')
+}
+function memorySection(p,label,render){
+ const section=el(p,'details','memorySection')
+ el(section,'summary','',label)
+ const panel=box(section,'memoryPanel')
+ let started=false
+ async function show(){
+  if(started||!section.open)return
+  started=true
+  panel.replaceChildren()
+  const progress=small(panel,t('Carregando…','Loading…'))
+  progress.setAttribute('role','status')
+  try{await render(panel);progress.remove()}
+  catch{
+   panel.replaceChildren()
+   text(panel,t('Não foi possível ler este vínculo.','This link could not be loaded.'),'warn')
+   btn(panel,t('Tentar novamente','Retry'),()=>{started=false;show()})
+  }
+ }
+ section.ontoggle=show
+}
+async function memoryRelated(x,token,kind){
+ const model=rowSources.get(x)
+ if(model)return linked(model,new Set([token]),kind)
+ if(kind==='task')return [lookup('task',x.task)].filter(Boolean)
+ return memoryPool().filter(row=>row.chat===x.chat&&(!kind||row.kind===kind))
+}
+function conversationLinks(body,x){
+ memorySection(body,t('Tarefas e memórias da conversa','Conversation tasks and memories'),async panel=>{
+  const rows=await memoryRelated(x,'chat:'+x.chat)
+  const memories=rows.filter(r=>r.file&&r.file!==x.file)
+  const tasks=new Map(rows.filter(r=>r.tipo==='task').map(r=>[r.id,r]))
+  const ids=new Set(memories.map(m=>m.task).filter(Boolean))
+  const model=rowSources.get(x)
+  if(model){
+   const missing=[...ids].filter(id=>!tasks.has(id)).map(id=>'task:'+id)
+   if(missing.length)for(const r of await linked(model,new Set(missing)))tasks.set(r.id,r)
+  }else for(const r of taskPool())if(r.chat===x.chat||ids.has(r.id))tasks.set(r.id,r)
+  if(!tasks.size&&!memories.length)return empty(panel)
+  if(tasks.size){
+   const group=el(panel,'details')
+   el(group,'summary','',t('Tarefas','Tasks')+' · '+fmt(tasks.size))
+   const list=box(group,'listing')
+   for(const r of tasks.values())taskLink(list,r)
+  }
+  if(memories.length)feed(panel,memories)
+ })
+}
 function memoryView(x){
  const key='memory:'+x.file
  if(revisitPopup(key))return
- if(rowSources.has(x)&&!hydrated.has(x))return loadTrace(x,memoryView)
- const {body}=popup(kinds()[x.kind],dt(x.at,true),'reader',key)
- text(body,x.text,'reading');el(body,'div','mono muted',x.file);copy(body,t('Copiar caminho','Copy path'),x.file)
- if(x.task&&lookup('task',x.task))taskLink(body,lookup('task',x.task))
- if(!x.chat)return
- const same=memoryPool().filter(m=>m.chat===x.chat&&m.file!==x.file)
- if(x.kind==='conversations'){
-  const ids=chatTasks.get(x.chat)
-  if(ids)for(const row of taskPool())if(ids.has(row.id))taskLink(body,row)
-  feed(body,same)
+ const info=memoryInfo(x),kind=kinds()[x.kind]||x.kind
+ const heading=info.label?t('Decisão sobre a tarefa','Task decision'):kind
+ const {body}=popup(heading,[x.task,dt(x.at,true)].filter(Boolean).join(' · '),'reader memoryReader',key)
+ const main=box(body,'memoryContent')
+ if(info.label){
+  const meta=box(main,'row')
+  badge(meta,info.label,info.color)
+  small(meta,t('Responsável','Owner')+' · '+(info.owner==='humano'?t('Humano','Human'):info.owner))
+  text(main,info.title,'reading memorySubject')
+  el(main,'h3','',t('Fundamento da decisão','Basis for the decision'))
+  text(main,info.source,'reading')
  }else{
-  const chat=same.find(m=>m.kind==='conversations')
-  if(chat)link(body,t('Conversa de origem','Source conversation'),chat.text,()=>memoryView(chat),memoryStatus(chat))
-  else small(body,t('Conversa','Conversation')+' · '+x.chat)
+  if(x.kind==='conversations')el(main,'h3','',t('Resumo da conversa','Conversation summary'))
+  text(main,info.content||x.text,'reading')
  }
+ if(x.truncated)text(main,t('Prévia limitada. Consulte o arquivo de origem para ler o restante.','Limited preview. See the source file for the rest.'),'warn')
+ if(x.task)memorySection(body,t('Tarefa vinculada','Linked task')+' · '+x.task,async panel=>{
+  const [r]=await memoryRelated(x,'task:'+x.task,'task')
+  if(!r)return small(panel,t('Tarefa indisponível neste painel.','Task unavailable in this dashboard.'))
+  const meta=box(panel,'row')
+  statusBadge(meta,workStatus(r))
+  if(r.owner)small(meta,r.owner)
+  text(panel,r.body||docName(r),'reading')
+  const last=r.attempts?.at(-1)
+  if(last?.resultado){
+   el(panel,'h3','',t('Último resultado','Latest result'))
+   text(panel,last.resultado,'reading')
+  }
+  btn(panel,t('Abrir rastreabilidade da tarefa','Open task trace'),()=>detail(r),'','trace')
+ })
+ if(x.chat&&x.kind==='conversations')conversationLinks(body,x)
+ else if(x.chat)memorySection(body,t('Conversa de origem','Source conversation'),async panel=>{
+  const [chat]=await memoryRelated(x,'chat:'+x.chat,'conversations')
+  if(chat){
+   small(panel,t('Resumo','Summary')+' · '+dt(chat.at,true))
+   text(panel,chat.text,'reading')
+   conversationLinks(panel,chat)
+  }else small(panel,t('Resumo indisponível neste painel.','Summary unavailable in this dashboard.'))
+  el(panel,'code','mono muted',x.chat)
+ })
+ memorySection(body,t('Arquivo de origem','Source file'),panel=>{
+  el(panel,'code','mono muted',x.file)
+  copy(panel,t('Copiar caminho','Copy path'),x.file)
+ })
 }
 // Percorre as páginas filtradas sem manter todos os registros descompactados.
 function csvExport(filename,columns,values){

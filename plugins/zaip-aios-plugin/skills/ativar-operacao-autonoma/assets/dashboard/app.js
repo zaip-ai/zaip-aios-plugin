@@ -64,7 +64,7 @@ function header(keepDates=false){
  const lang=btn(bar,en()?'EN':'PT-BR',()=>menu('language'))
  flag(lang,locale())
  icon(lang,'down',14)
- const guideButton=btn(bar,'',()=>help(),'','book')
+ const guideButton=btn(bar,'',()=>help(),'','help')
  guideButton.title=guideButton.ariaLabel=t('Abrir central de ajuda','Open help center')
  const gear=btn(bar,'',()=>menu('settings'),'','settings');gear.title=gear.ariaLabel=t('Configurações','Settings')
  const {list,report,goal,valid:active}=focusReport()
@@ -147,7 +147,7 @@ function poll(){
  const sync=$('sync')
  if(s.authority&&!isFresh()){
   sync.textContent=t('Leitura do executor vencida','Executor reading expired')
-  if(state.tab===11)v.querySelectorAll('button:not(.receiptList button)').forEach(b=>b.disabled=true)
+  if(state.tab===11)updateExecutorState()
  }
  checking=true
  const link=el(null,'link')

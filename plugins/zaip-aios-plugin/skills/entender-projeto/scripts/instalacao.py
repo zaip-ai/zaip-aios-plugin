@@ -182,6 +182,12 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "86261a230148d3a6972b4f28b40ef6e988d5268f1bfa1f49998bcd985ada9f57",  # zaip-aios-v6-1-6.1.0-r2
+    "3fef19121d6cd0b56ab2dee99148b59fbd2be4671968be526f52596e33835644",  # zaip-aios-plugin-mcp-6.1.0-r2
+    "24d33214fd2feefc1cdc17d7235f04026fb88bc919b5ba19a2985c4596ba21b1",  # zaip-aios-v6-1-6.1.0
+    "bbd7977bf010787fb3bc320780eb4a2a9d128e8ecfd64eef6519907c3a9bedfe",  # zaip-aios-plugin-mcp-6.1.0
+    "4bf90ac18be3ad21e1de2122a8c5d05660bd7c512a79dbd6d9791f420e33f919",  # zaip-aios-6.1.0-codex
+    "bd780480974913c4ea78617a459f5042327a70a76d8a7624e5cac3f0c9ed0a5d",  # CLI 6.1.0 R2
     "4068f5312c449dc727ec300c87eba162c6f9b832cec76564ada1f329879d3dc6",  # 6.0.1
     "e1597a0f90f7d40bd74ffccbb17340e5bc01eb098d8aa6951984e0c2deea7f43",  # 6.0.1
     "295f0873e266dbd6d191c1ba40e328ec33c2b4e4a8a08cba93ab47139edf5664",  # 6.0.1
@@ -256,7 +262,14 @@ def mirror_plan(root):
     before, after = old.get("name"), new.get("name")
     if before != after and not (before in ("zaip-aios-v5-9","zaip-aios-v6-0") and after == "zaip-aios-v6-1"):
         raise ValueError("Edições diferentes em .agents/plugin.json e no instalador. Use o mesmo canal.")
-    if baseline.keys() - index.keys():
+    # Os cinco guias renomeados na revisão 2 ficam intactos, inclusive se
+    # personalizados. Só os destinos numerados passam a ser gerenciados.
+    guide = "skills/entender-projeto/assets/guide/"
+    renamed = {guide + slug + ".md" for number, slug in (
+        ("01", "workflow"), ("02", "agent-effort"), ("05", "decisions"),
+        ("06", "curation"), ("08", "stack"))
+        if f"{guide}R{number}-{slug}.md" in index}
+    if baseline.keys() - index.keys() - renamed:
         raise ValueError("O espelho anterior inclui arquivos retirados. Preserve-os e revise o inventário.")
     changes = []
     for name, digest in index.items():

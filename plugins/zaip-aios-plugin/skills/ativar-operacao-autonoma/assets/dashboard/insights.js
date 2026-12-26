@@ -369,10 +369,79 @@ async function reviewRecords(){
   status.textContent=t('Resumos repetidos','Repeated summaries')+' · '+fmt(repeated)+' / '+t('Arquivos com mais de 180 dias','Files older than 180 days')+' · '+fmt(stale)+t(' · até 30 exemplos, sem alterar arquivos.',' · up to 30 examples, no file changes.')
  }catch{pageError(body,reviewRecords)}
 }
+function reviewWork(title,rows,proposal){
+ const {body}=popup(title,t('Fila atual do projeto','Current project queue')+' · '+fmt(rows.length),'reader')
+ if(!rows.length)return empty(body,t('Nenhuma pendência nesta categoria.','Nothing to review in this category.'))
+ text(body,proposal?t('Confira o assunto e copie o ID para revisar a proposta com o agente. A aprovação exige uma decisão humana.','Check the subject and copy the ID to review the proposal with the agent. Approval requires a human decision.'):
+  t('Consulte o registro antes de refinar ou desbloquear a tarefa com o agente.','Review the record before refining or unblocking the task with the agent.'),'muted')
+ const list=box(body,'listing')
+ let pos=0
+ function more(){
+  for(const x of rows.slice(pos,pos+20)){
+   const panel=box(list,'card govRecord'),head=box(panel,'row')
+   const policy=['policy','policies'].includes(x.suggested?.kind||x.suggested)
+   if(proposal)badge(head,policy?t('Proposta de política','Policy proposal'):t('Proposta','Proposal'))
+   else statusBadge(head,x.estado)
+   small(head,[x.id,x.area,x.owner||x.executor].filter(Boolean).join(' · '))
+   el(panel,'b','',x.title||x.id)
+   if(x.topics?.length)small(panel,x.topics.join(' · '))
+   if(x.deadline)small(panel,t('Prazo','Due')+' · '+dt(x.deadline))
+   const tools=box(panel,'row')
+   copy(tools,t('Copiar ID','Copy ID'),x.id)
+   if(!proposal){
+    const feedback=small(panel,'')
+    feedback.setAttribute('role','status')
+    const button=btn(tools,t('Ver tarefa','View task'),async()=>{
+     button.disabled=true
+     feedback.textContent=t('Buscando tarefa…','Looking up task…')
+     try{
+      // Resolve just this ID. Only load the trace when the user asks for it.
+      let task=tasks.find(r=>r.id===x.id)
+      const models=new Set(tasks.filter(r=>r._group&&!r._group.model.simulation).map(r=>r._group.model))
+      for(const model of models){
+       if(task)break
+       ;[task]=await linked(model,new Set(['task:'+x.id]),'task')
+      }
+      if(!panel.isConnected)return
+      if(task){feedback.textContent='';detail(task)}
+      else feedback.textContent=t('Tarefa ausente do índice. Atualize o painel.','Task missing from the index. Refresh the dashboard.')
+     }catch{feedback.textContent=t('Falha na leitura. Tente abrir a tarefa novamente.','Read failed. Try opening the task again.')}
+     finally{button.disabled=false}
+    },'','arrow')
+   }
+  }
+  pos+=20
+  if(pos<rows.length){const next=btn(list,t('Mostrar mais','Show more'),()=>{next.remove();more()})}
+ }
+ more()
+}
 function governanceSummary(){
- const grid=box(v,'stats')
- stat(grid,t('Leitura do executor','Executor reading'),!s.authority?t('Desconectado','Offline'):isFresh()?t('Atual','Current'):t('Vencida','Expired'),dt(s.as_of,true))
- stat(grid,t('Saldo mensal','Monthly balance'),cash(s.budget?.monthly?.free),t('Teto','Limit')+' · '+cash(s.budget?.monthly?.limit))
- stat(grid,t('Último evento','Latest event'),dt(events()[0]?.at,true))
- stat(grid,t('Confirmações pendentes','Pending confirmations'),fmt(weight(matchRows(d.receipts).filter(x=>x.state==='pending'))))
+ const model=P.work610
+ const header=box(v,'row spread govHeading')
+ el(header,'h2','',t('Revisão do projeto','Project review'))
+ small(header,t('Fila atual · O período filtra a auditoria','Current queue · Date filters apply to the audit'))
+ const grid=box(v,'stats govSummary')
+ function tile(name,amount,hint,glyph,color,open){
+  const b=btn(grid,'',open,'stat govTile')
+  b.setAttribute('aria-haspopup','dialog')
+  const top=box(b,'row')
+  icon(top,glyph,17);el(top,'b','',name);icon(top,'arrow',15)
+  b.style.setProperty('--accent',color)
+  el(b,'strong','',fmt(amount))
+  small(b,hint)
+ }
+ if(model){
+  const proposals=[...model.pending].sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'))
+  for(const [name,rows,why,glyph,color] of [
+   [t('Decisões pendentes','Pending decisions'),proposals,t('Aguardam revisão humana','Awaiting human review'),'decision','#c0abff'],
+   [t('Tarefas em rascunho','Draft tasks'),model.rows.filter(x=>x.estado==='Rascunho'),t('Para refinar antes do backlog','Refine before backlog'),'board','#74caff'],
+   [t('Tarefas bloqueadas','Blocked tasks'),model.rows.filter(x=>x.estado==='Bloqueado'),t('Ver o que impede a execução','Review execution blockers'),'pending','#ffba75']
+  ])tile(name,rows.length,why,glyph,color,()=>reviewWork(name,rows,rows===proposals))
+ }else text(grid,t('Fila indisponível. Reconstrua o painel para revisar tarefas e propostas.','Queue unavailable. Rebuild the dashboard to review tasks and proposals.'),'warn')
+ const pending=d.receipts.filter(r=>r.state==='pending'),title=t('Recibos pendentes','Pending receipts')
+ tile(title,weight(pending),t('Confirmar no canal de origem','Verify in the source channel'),'guard','#6bdcb8',()=>{
+  const {body}=popup(title,t('Todos os períodos','All dates'),'reader')
+  if(pending.length)receiptList(body,pending)
+  else empty(body,t('Não há recibos aguardando confirmação.','No receipts awaiting confirmation.'))
+ })
 }

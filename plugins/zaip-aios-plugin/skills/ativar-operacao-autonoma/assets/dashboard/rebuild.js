@@ -100,9 +100,9 @@ function memoryRow(kind,path,text,at){
   const meta=text.startsWith('---\n{')?JSON.parse(text.split('\n',2)[1]):{}
   return {file,kind,at:meta.registrada_em||at,chat:meta.id||stem,text:(meta.assunto||meta.id||stem).slice(0,600),status:meta.formato==='zaip-chat-aberto-1'?'Rascunho':'Registrado'}
  }
- const match=text.match(/^# [^\n]+\n+Chat: ([\w-]+)\nMarco: ([\w-]+)\n+/)
+ const match=text.match(/^# [^\n]+\n+Chat: ([\w-]+)\nMarco: ([\w-]+)(?:\nArea: [\w-]+)?\n+/)
  const chat=match?.[1],task=chat&&stem.startsWith(chat+'.')&&stem.endsWith('.'+match[2])?stem.split('.')[1]:text.match(/^(?:Task|Tarefa|Task-ID):\s*([\w-]+)\s*$/im)?.[1]
- return {file,kind,at,task,chat,text:(text.slice(match?.[0].length||0).trim().replace(/\s+/g,' ')||stem).slice(0,600),status:'Registrado'}
+ return {file,kind,at,task,chat,text:text.slice(match?.[0].length||0,4096).trim()||stem,truncated:text.length>4096,status:'Registrado'}
 }
 function taskRow(card,path,at){
  const states={'Rascunho':'Planejamento','Backlog':'Planejamento','Pronto':'Pronto para Executar','Em execução':'Execução','Concluído':'Concluído','Bloqueado':'Bloqueado','Cancelado':'Cancelado','Falhado':'Falhado'}
@@ -246,7 +246,7 @@ async function rebuildProject(root,report){
   else{
    const file=kind==='tasks'?path:'memories/'+kind+'/'+path
    const body=(await (['tasks','prds','specs'].includes(kind)?f:f.slice(0,16384)).text()).replace(/\r\n/g,'\n')
-   x=kind==='tasks'?taskRow(JSON.parse(body),file,at):['prds','specs'].includes(kind)?docRow(kind,file,body,at):memoryRow(kind,file,body.slice(0,4096),at)
+   x=kind==='tasks'?taskRow(JSON.parse(body),file,at):['prds','specs'].includes(kind)?docRow(kind,file,body,at):memoryRow(kind,file,body.slice(0,4097),at)
    if(x.tipo){
     const id=x.tipo+':'+x.id
     if(work.has(id))error('ID duplicado em '+file)

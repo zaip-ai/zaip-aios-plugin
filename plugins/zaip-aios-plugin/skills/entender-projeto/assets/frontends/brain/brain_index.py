@@ -10,14 +10,14 @@ from urllib.parse import unquote
 SOURCE = Path(__file__).resolve().parents[1]
 ROOTS = ("context", "memories", "goals", "policies", "work")
 
-# Projeção em cinco áreas apenas para navegação. Contexto empresarial e metas
-# ficam em Operações, mídia em Produto, políticas e contratos em Finanças.
+# Projeção para navegação. Contextos gerais ficam em Business e contratos em Finanças.
 AREAS = {
     "technology": "technology development architecture infrastructure data-engineering security integrations",
     "growth": "growth marketing sales channels data crm tracking",
     "product": "product design branding experience retention media prds specs",
     "finance": "finance governance legal compliance accounting contracts policies",
-    "operations": "operations administration people customer-success support implementation business documents goals",
+    "operations": "operations administration people customer-success support implementation documents goals",
+    "business": "business general geral",
 }
 AREA = {name: key for key, names in AREAS.items() for name in names.split()}
 # Mesmo critério de propriedade de scripts/brain.py. Não redefinir uma DEC
@@ -126,6 +126,14 @@ def queue_receipt(name, body):
     if not chat or not event:
         return None
     content = body[event.end():].partition("\n\n")[2]
+    # Marcos diretos vinculados depois da entrega preservam o texto original.
+    # A identidade vem do caminho completo, conferido com o chat e o marco.
+    if (name.startswith("memories/deliveries/") and body.startswith("# Entrega\n\nChat: ")
+            and re.fullmatch(r"M-[0-9a-f]{24}", event[1]) and content.strip()):
+        match = re.fullmatch(r"\d{4}_\d{1,2}_\d{1,2}_" + re.escape(chat[1])
+                             + r"\.([a-zA-Z0-9][\w-]{0,79})\." + re.escape(event[1]), Path(name).stem)
+        if match:
+            return match[1]
     row = re.match(r"([a-zA-Z0-9][\w-]{0,79}) · (.+)", content)
     if not row:
         return None
@@ -143,20 +151,22 @@ def metadata(path, body, task_areas):
     title = heading[1] if heading else Path(path).stem
     if path.endswith(".json") and parts[1] != "tasks":
         row = json.loads(body)
-        area = row.get("area", "operations")
+        area = row.get("area") or (parts[1] if parts[0] == "context" else "operations")
         title = row.get("title") or title
         kind = "context" if parts[0] == "context" else "memory"
         return dict(path=path, title=title[:180], area=AREA.get(area,"operations"), type=kind,
                     domain=parts[0], collection=parts[-2], businessArea=area)
     if area == "context":
         area = parts[1] if len(parts) > 2 else "business"
-        if parts[1:3] == ["documents", "contracts"]:
-            area = "contracts"
+        if area == "documents":
+            area = "contracts" if parts[2] == "contracts" else "business"
     elif area in ("memories","work"):
-        kind = "decision" if parts[1] == "decisions" else "memory"
+        # O caminho de uma proposta, uma ata ou um recibo não comprova aprovação.
+        kind = "memory"
         area = parts[1]
         if path.endswith(".json"):
             task = json.loads(body)
+            kind = "task"
             area = task.get("area", area)
             title = f"{Path(path).stem} · {task.get('escopo', 'Tarefa')}"
         elif parts[1] == "conversations" and body.startswith("---\n{"):
@@ -165,9 +175,10 @@ def metadata(path, body, task_areas):
             area = header.get("area", area)
         elif task_id := queue_receipt(path, body):
             kind = "memory"  # A aprovação do cartão não é decisão empresarial.
-            title = next(line for line in body.splitlines() if line.startswith(task_id + " · "))
+            title = next((line for line in body.splitlines() if line.startswith(task_id + " · ")),
+                         body.split("\n\n", 2)[-1].strip().split("\n", 1)[0])
             area = task_areas.get(task_id, area)
-        elif kind == "decision" and body.startswith("# Decisão\n\nChat: "):
+        elif parts[1] == "decisions" and body.startswith("# Decisão\n\nChat: "):
             choice = body.rpartition("\n\n")[2].strip()
             if " · Cenário: " in choice and " · aprovação de " in choice:
                 title = choice.partition(" · escopo ")[0]
@@ -192,6 +203,7 @@ def index_bodies(entries):
     bodies, tasks, chats, decisions = {}, {}, {}, {}
     edges = set()
     task_files, records = {}, {}
+    decision_ids = set()
     # Ler tarefas antes dos demais registros para classificar entregas sem área.
     for name, body in sorted(entries, key=lambda pair: not pair[0].endswith(".json")):
         path = Path(name)
@@ -217,6 +229,10 @@ def index_bodies(entries):
             if not entry or (entry[1] != "-" and path.parent.name != "business"):
                 continue
             key = entry[2]
+            if key in decision_ids:
+                edges.add((name, key))
+                continue
+            decision_ids.add(key)
             # Store source boundaries, not a duplicate or truncated Markdown body.
             end = number
             heading = entry[1] != "-"

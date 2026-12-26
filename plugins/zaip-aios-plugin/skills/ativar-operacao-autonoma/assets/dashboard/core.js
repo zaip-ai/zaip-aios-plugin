@@ -64,6 +64,7 @@ const tone=x=>colors[stages.indexOf(x)]||'#75d7fc'
 const kinds=()=>({decisions:t('Decisões','Decisions'),deliveries:t('Entregas','Deliveries'),analyses:t('Análises','Analyses'),conversations:t('Conversas','Conversations')})
 const type=x=>x.tipo==='task'?x.spec?t('Tarefa','Task'):t('Tarefa avulsa','Standalone task'):x.tipo.toUpperCase()
 const paths={
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
  search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
  bars:'M4 20V9M12 20V4M20 20v-7',
  pending:'M12 2a10 10 0 1 0 .1 0M12 7v6m0 3v1',

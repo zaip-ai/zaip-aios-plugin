@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.1.0-e03d7ebef31cbd1e">
-<a href=".agents/dashboard/index.html?v=6.1.0-e03d7ebef31cbd1e">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.1.0-c9f93f454d70f164">
+<a href=".agents/dashboard/index.html?v=6.1.0-c9f93f454d70f164">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -75,7 +75,9 @@ def task(row, card, folder, root):
 
 
 def memory(root, path, kind):
-    text = contents(path, 4096)
+    text = contents(path, 4097)
+    truncated = len(text) > 4096
+    text = text[:4096]
     stem = re.sub(r"^\d{4}_\d{1,2}_\d{1,2}_", "", path.stem)
     at = datetime.fromtimestamp(path.stat().st_mtime,timezone.utc).isoformat()
     # Git checkouts do not preserve modification times. Keep a dated milestone
@@ -91,7 +93,8 @@ def memory(root, path, kind):
         meta = json.loads(text.split("\n",2)[1]) if text.startswith("---\n{") else {}
         chat = meta.get("id",stem)
         at = meta.get("registrada_em",at)
-        summary = meta.get("assunto") or chat
+        summary = str(meta.get("assunto") or chat)[:600]
+        truncated = False
         if meta.get("formato") == "zaip-chat-aberto-1":
             status = "Rascunho"
         elif meta.get("registrada_em"):
@@ -108,8 +111,8 @@ def memory(root, path, kind):
             links = set(re.findall(r"(?im)^(?:Task|Tarefa|Task-ID):[ \t]*([\w-]+)[ \t]*$", text))
             if len(links) == 1:
                 task_id = links.pop()
-        summary = " ".join(line.strip() for line in text.splitlines() if line.strip()) or stem
-    return dict(kind=kind, file=path.relative_to(root).as_posix(), text=str(summary)[:600],
+        summary = text.strip() or stem
+    return dict(kind=kind, file=path.relative_to(root).as_posix(), text=summary, truncated=truncated,
                 at=at, chat=chat, task=task_id, status=status)
 
 
