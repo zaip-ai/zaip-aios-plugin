@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Leo](../entender-projeto/assets/manual/agentes
 - Versiona os contratos de integração e testa mudanças com os sistemas consumidores.
 - Disponibiliza para Engenharia de Dados os eventos operacionais com identificadores e significado documentados.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -40,6 +40,22 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
+- Preparar demonstração no sistema existente — `preparar-demonstracao-sistema`
+- Criar estrutura de pastas — `criar-estrutura-pastas`
+- Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Analisar filas e tentativas — `analisar-filas`
+- Configurar e conferir a DLQ — `configurar-dlq`
+- Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`
+- Configurar Prometheus e exporters — `configurar-prometheus`
+- Configurar tentativas e espera das filas — `configurar-retries-filas`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Diagnosticar e liberar fila travada — `destravar-fila`
+- Diagnosticar serviços Docker — `diagnosticar-servicos-docker`
+- Subir backend na Hostinger — `implantar-backend-hostinger`
+- Reagendar retry manual de um job — `reagendar-retry-manual`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-task-executor` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

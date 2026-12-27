@@ -5,7 +5,7 @@ description: "Elabore uma estratégia de testes, fixtures fictícias e verifica�
 
 # Planejar testes e dados de teste
 
-Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
+Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 
 Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/knowledge/development/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
@@ -22,3 +22,5 @@ Classifique a criticidade pelo impacto da falha, probabilidade, alcance e dificu
 Em uma alteração de texto, verifique a apresentação e a ação vinculada. Em cobrança, inclua repetição do evento e [conciliação do consumo por funcionalidade](../validar-consumo-cobranca/SKILL.md). Para mudanças em modelos ou prompts, [avalie a qualidade da IA](../avaliar-qualidade-ia/SKILL.md) sobre casos de referência. Planejar testes não autoriza publicar, gastar créditos ou usar contas reais.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+Para uma conta ou usuário demo, use [preparar demonstração](../preparar-demonstracao-sistema/SKILL.md). Reuse o cadastro e o login existentes. Se a modalidade estiver incerta, esclareça antes de alterar dados ou criar infraestrutura.

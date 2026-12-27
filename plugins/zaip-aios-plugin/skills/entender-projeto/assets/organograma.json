@@ -250,7 +250,8 @@
         "meta-ads",
         "pausar-anuncios-deficitarios",
         "publicar-campanha-autorizada",
-        "redistribuir-verba-midia"
+        "redistribuir-verba-midia",
+        "integrar-google-ads-api"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/enzo.webp",
       "previous_profile_sha256": [
@@ -283,7 +284,8 @@
         "meta-ads",
         "pausar-anuncios-deficitarios",
         "publicar-campanha-autorizada",
-        "redistribuir-verba-midia"
+        "redistribuir-verba-midia",
+        "integrar-google-ads-api"
       ]
     },
     {
@@ -328,7 +330,8 @@
         "melhorar-formulario-lp",
         "otimizar-conversao-lp",
         "personalizar-jornada-conversao",
-        "promover-variante-vencedora"
+        "promover-variante-vencedora",
+        "validar-insight"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/iris.webp",
       "previous_profile_sha256": [
@@ -356,7 +359,8 @@
         "executar-teste-ab-oferta",
         "executar-teste-ab-template-whatsapp",
         "otimizar-conversao-lp",
-        "promover-variante-vencedora"
+        "promover-variante-vencedora",
+        "validar-insight"
       ]
     },
     {
@@ -593,7 +597,12 @@
         "segmentar-base-contatos",
         "analisar-insights-brain",
         "mensurar-impacto-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "revisar-analise",
+        "investigar-pergunta",
+        "consolidar-analises",
+        "analisar-filas",
+        "provisionar-grafana"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/gabi.webp",
       "previous_profile_sha256": [
@@ -622,7 +631,10 @@
         "segmentar-base-contatos",
         "analisar-insights-brain",
         "mensurar-impacto-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "revisar-analise",
+        "investigar-pergunta",
+        "consolidar-analises"
       ]
     },
     {
@@ -875,7 +887,10 @@
         "planejar-rollback-brain",
         "refatorar-decisoes-antigas",
         "revisar-pendencias",
-        "analisar-progresso-brain"
+        "analisar-progresso-brain",
+        "coordenar-chats-projetos",
+        "planejar-jornada-multirrepo",
+        "sincronizar-progresso-brain"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/lia.webp",
       "previous_profile_sha256": [
@@ -912,7 +927,9 @@
         "organizar-dia-de-trabalho",
         "resumir-tarefas",
         "revisar-pendencias",
-        "analisar-progresso-brain"
+        "analisar-progresso-brain",
+        "coordenar-chats-projetos",
+        "sincronizar-progresso-brain"
       ]
     },
     {
@@ -970,7 +987,12 @@
         "registrar-documento",
         "registrar-reuniao",
         "resumir-decisoes-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "registrar-conhecimento",
+        "registrar-conversa",
+        "consultar-resultados-analises",
+        "sincronizar-progresso-brain",
+        "registrar-regras-infra"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
       "previous_profile_sha256": [
@@ -1009,7 +1031,10 @@
         "processar-reunioes",
         "registrar-documento",
         "registrar-reuniao",
-        "resumir-decisoes-brain"
+        "resumir-decisoes-brain",
+        "registrar-conhecimento",
+        "registrar-conversa",
+        "consultar-resultados-analises"
       ]
     },
     {
@@ -1308,7 +1333,13 @@
         "extrair-aprendizados-brain",
         "manter-catalogo-produtos",
         "mensurar-impacto-brain",
-        "reorganizar-trabalho"
+        "reorganizar-trabalho",
+        "criar-jornada",
+        "criar-subjornada",
+        "criar-tarefa",
+        "coordenar-chats-projetos",
+        "criar-central-produtos",
+        "planejar-jornada-multirrepo"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/manu.webp",
       "previous_profile_sha256": [
@@ -1329,7 +1360,11 @@
         "desenvolver-alternativas-monetizacao",
         "identificar-oportunidade-produto",
         "priorizar-melhoria-produto",
-        "reorganizar-trabalho"
+        "reorganizar-trabalho",
+        "criar-jornada",
+        "criar-subjornada",
+        "criar-tarefa",
+        "planejar-jornada-multirrepo"
       ]
     },
     {
@@ -1377,7 +1412,8 @@
         "manter-catalogo-produtos",
         "analisar-insights-brain",
         "perguntar-ao-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "revisar-aprendizados"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/bia.webp",
       "previous_profile_sha256": [
@@ -1403,7 +1439,8 @@
         "extrair-aprendizados-brain",
         "investigar-no-brain",
         "manter-catalogo-produtos",
-        "perguntar-ao-brain"
+        "perguntar-ao-brain",
+        "revisar-aprendizados"
       ]
     },
     {
@@ -1566,7 +1603,8 @@
         "especificar-tela-figma",
         "localizar-briefing-google-drive",
         "atualizar-guia-de-design",
-        "design-system-maker"
+        "design-system-maker",
+        "criar-tela-account"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/elisa.webp",
       "previous_profile_sha256": [
@@ -1676,7 +1714,8 @@
         "configurar-ga4",
         "configurar-gtm",
         "medir-conversoes-meta",
-        "validar-tracking-ponta-a-ponta"
+        "validar-tracking-ponta-a-ponta",
+        "integrar-google-analytics-api"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/hugo.webp",
       "previous_profile_sha256": [
@@ -1697,7 +1736,8 @@
         "configurar-ga4",
         "configurar-gtm",
         "medir-conversoes-meta",
-        "validar-tracking-ponta-a-ponta"
+        "validar-tracking-ponta-a-ponta",
+        "integrar-google-analytics-api"
       ]
     },
     {
@@ -1803,7 +1843,15 @@
         "validar-contratos-modulos",
         "validar-isolamento-modulo",
         "analisar-impactos-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "coordenar-chats-projetos",
+        "criar-central-produtos",
+        "implementar-login-unico",
+        "planejar-jornada-multirrepo",
+        "definir-contrato-eventos",
+        "desenhar-microsservicos",
+        "separar-ambientes-infra",
+        "unificar-usuarios-contas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/rafa.webp",
       "previous_profile_sha256": [
@@ -1836,7 +1884,10 @@
         "criar-plugin-zaip",
         "entender-projeto",
         "analisar-impactos-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "implementar-login-unico",
+        "desenhar-microsservicos",
+        "unificar-usuarios-contas"
       ]
     },
     {
@@ -1878,7 +1929,10 @@
         "separar-comandos-consultas",
         "validar-seguranca-release",
         "analisar-impactos-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "sincronizar-progresso-brain",
+        "escrever-terraform",
+        "implantar-backend-hostinger"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/nanda.webp",
       "previous_profile_sha256": [
@@ -1937,7 +1991,10 @@
         "criar-landing-page",
         "criar-lp-com-template-padrao",
         "design-system-maker",
-        "otimizar-imagens"
+        "otimizar-imagens",
+        "criar-central-produtos",
+        "criar-tela-account",
+        "publicar-cloudflare-pages"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/doug.webp",
       "previous_profile_sha256": [
@@ -1954,7 +2011,9 @@
         "desenvolver-frontend",
         "melhorar-formulario-lp",
         "otimizar-performance-web",
-        "otimizar-imagens"
+        "otimizar-imagens",
+        "criar-central-produtos",
+        "criar-tela-account"
       ]
     },
     {
@@ -1990,7 +2049,8 @@
         "auditar-seo",
         "criar-lp-com-template-padrao",
         "otimizar-conversao-lp",
-        "otimizar-imagens"
+        "otimizar-imagens",
+        "publicar-cloudflare-pages"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/jonny.webp",
       "previous_profile_sha256": [
@@ -2058,7 +2118,23 @@
         "preparar-ambiente-dev",
         "preparar-pipeline-github",
         "remover-conteudo-brain",
-        "reparar-referencias-brain"
+        "reparar-referencias-brain",
+        "preparar-demonstracao-sistema",
+        "criar-estrutura-pastas",
+        "consumir-segredo-infisical",
+        "implementar-login-unico",
+        "publicar-worker-cloudflare",
+        "analisar-filas",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "configurar-prometheus",
+        "configurar-retries-filas",
+        "definir-contrato-eventos",
+        "desenhar-microsservicos",
+        "destravar-fila",
+        "diagnosticar-servicos-docker",
+        "implantar-backend-hostinger",
+        "reagendar-retry-manual"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/leo.webp",
       "previous_profile_sha256": [
@@ -2086,7 +2162,14 @@
         "implementar-uploads",
         "instalar-plugins-do-projeto",
         "operar-com-dot",
-        "preparar-ambiente-dev"
+        "preparar-ambiente-dev",
+        "preparar-demonstracao-sistema",
+        "criar-estrutura-pastas",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "configurar-retries-filas",
+        "definir-contrato-eventos",
+        "reagendar-retry-manual"
       ]
     },
     {
@@ -2126,7 +2209,9 @@
         "validar-isolamento-modulo",
         "remover-conteudo-brain",
         "reparar-referencias-brain",
-        "migrar-estrutura-zaip-aios"
+        "migrar-estrutura-zaip-aios",
+        "refatorar-estrutura-pastas",
+        "refatorar-banco-dados"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/tati.webp",
       "previous_profile_sha256": [
@@ -2149,7 +2234,9 @@
         "separar-comandos-consultas",
         "remover-conteudo-brain",
         "reparar-referencias-brain",
-        "migrar-estrutura-zaip-aios"
+        "migrar-estrutura-zaip-aios",
+        "refatorar-estrutura-pastas",
+        "refatorar-banco-dados"
       ]
     },
     {
@@ -2204,7 +2291,26 @@
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
         "resumir-consumo-servidor",
-        "configurar-armazenamento"
+        "configurar-armazenamento",
+        "cadastrar-segredo-infisical",
+        "configurar-dns-cloudflare",
+        "consumir-segredo-infisical",
+        "publicar-cloudflare-pages",
+        "publicar-worker-cloudflare",
+        "analisar-filas",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "configurar-prometheus",
+        "configurar-retries-filas",
+        "destravar-fila",
+        "diagnosticar-servicos-docker",
+        "escrever-terraform",
+        "implantar-backend-hostinger",
+        "preparar-vps-hostinger",
+        "provisionar-grafana",
+        "reagendar-retry-manual",
+        "registrar-regras-infra",
+        "separar-ambientes-infra"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dan.webp",
       "previous_profile_sha256": [
@@ -2248,7 +2354,20 @@
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
         "resumir-consumo-servidor",
-        "configurar-armazenamento"
+        "configurar-armazenamento",
+        "configurar-dns-cloudflare",
+        "consumir-segredo-infisical",
+        "publicar-cloudflare-pages",
+        "publicar-worker-cloudflare",
+        "analisar-filas",
+        "configurar-prometheus",
+        "destravar-fila",
+        "diagnosticar-servicos-docker",
+        "escrever-terraform",
+        "implantar-backend-hostinger",
+        "preparar-vps-hostinger",
+        "provisionar-grafana",
+        "separar-ambientes-infra"
       ]
     },
     {
@@ -2286,7 +2405,21 @@
         "configurar-autonomia-agentes",
         "liberar-acesso-produto",
         "revogar-acesso-produto",
-        "triar-achados-daybreak"
+        "triar-achados-daybreak",
+        "preparar-demonstracao-sistema",
+        "configurar-google-oauth",
+        "preparar-verificacao-google-oauth",
+        "validar-google-oauth",
+        "cadastrar-segredo-infisical",
+        "configurar-dns-cloudflare",
+        "consumir-segredo-infisical",
+        "criar-tela-account",
+        "implementar-login-unico",
+        "publicar-worker-cloudflare",
+        "preparar-vps-hostinger",
+        "reagendar-retry-manual",
+        "separar-ambientes-infra",
+        "unificar-usuarios-contas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/luiz.webp",
       "previous_profile_sha256": [
@@ -2308,7 +2441,9 @@
         "validar-projeto-externo",
         "validar-seguranca-release",
         "validar-permissoes-produto",
-        "triar-achados-daybreak"
+        "triar-achados-daybreak",
+        "validar-google-oauth",
+        "cadastrar-segredo-infisical"
       ]
     },
     {
@@ -2370,7 +2505,18 @@
         "planejar-integracao-ferramentas",
         "revisar-integracao-meta",
         "sincronizar-lead-crm",
-        "submeter-template-aprovacao-meta"
+        "submeter-template-aprovacao-meta",
+        "configurar-google-oauth",
+        "integrar-google-drive-api",
+        "integrar-gmail-api",
+        "integrar-google-calendar-api",
+        "integrar-google-meet-api",
+        "integrar-google-docs-api",
+        "integrar-google-sheets-api",
+        "integrar-google-slides-api",
+        "integrar-google-contacts-api",
+        "preparar-verificacao-google-oauth",
+        "validar-google-oauth"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/dani.webp",
       "previous_profile_sha256": [
@@ -2402,7 +2548,17 @@
         "planejar-integracao-ferramentas",
         "revisar-integracao-meta",
         "sincronizar-lead-crm",
-        "submeter-template-aprovacao-meta"
+        "submeter-template-aprovacao-meta",
+        "configurar-google-oauth",
+        "integrar-google-drive-api",
+        "integrar-gmail-api",
+        "integrar-google-calendar-api",
+        "integrar-google-meet-api",
+        "integrar-google-docs-api",
+        "integrar-google-sheets-api",
+        "integrar-google-slides-api",
+        "integrar-google-contacts-api",
+        "preparar-verificacao-google-oauth"
       ]
     },
     {
@@ -2440,7 +2596,12 @@
         "validar-migracao-banco",
         "auditar-fronteiras-dados",
         "configurar-supabase-por-ambiente",
-        "definir-cache"
+        "definir-cache",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "definir-contrato-eventos",
+        "desenhar-microsservicos",
+        "unificar-usuarios-contas"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/will.webp",
       "previous_profile_sha256": [
@@ -2809,8 +2970,10 @@
         "validar-elegibilidade-contato",
         "revisar-decisao-brain",
         "refatorar-decisoes-antigas",
-        "gerenciar-politicas",
-        "processar-aprovacoes"
+        "processar-aprovacoes",
+        "gerenciar-regras",
+        "registrar-decisao",
+        "registrar-regras-infra"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/renata.webp",
       "previous_profile_sha256": [
@@ -2828,8 +2991,10 @@
         "atualizar-matriz-de-governanca",
         "gerenciar-consentimento-comunicacao",
         "validar-elegibilidade-contato",
-        "gerenciar-politicas",
-        "processar-aprovacoes"
+        "processar-aprovacoes",
+        "gerenciar-regras",
+        "registrar-decisao",
+        "registrar-regras-infra"
       ]
     },
     {

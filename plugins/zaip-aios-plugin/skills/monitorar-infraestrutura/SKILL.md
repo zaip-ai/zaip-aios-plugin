@@ -5,6 +5,8 @@ description: "Monte um dashboard Grafana de CPU, memória, disco e rede da VPS o
 
 # Monitorar infraestrutura com Grafana
 
+Consulte primeiro um intervalo curto e o serviço afetado. Amplie apenas se houver desvio ou lacuna. Registre período, ambiente, revisão e métrica agregada. Reutilize o painel existente e verifique a origem dos dados antes de criar outro.
+
 Identifique o host, o ambiente, os projetos Compose e o intervalo com fuso. Para “quem consumiu memória ontem?”, consulte o histórico disponível em leitura. Para “monte o dashboard”, localize o repositório que entrega a configuração de monitoramento. Confira os coletores e as permissões já disponíveis no ambiente.
 
 ## Preparar o painel

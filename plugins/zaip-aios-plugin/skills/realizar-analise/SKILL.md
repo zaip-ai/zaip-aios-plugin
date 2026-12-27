@@ -23,6 +23,6 @@ Use este método para uma questão aberta ou para interpretar uma reunião. Se a
 
 ## Registro e retomada
 
-No projeto preparado, execute `python -B .agents/tools/zaip.py guia analises` na raiz. Use o mesmo lançador para `curadoria analisar` com JSON pela entrada padrão. Confira a prévia e só grave se o pedido ou fluxo já autorizar esse efeito. Sem projeto preparado, entregue a análise no chat.
+Sem setup, entregue no chat. Para registro, use `python -B .agents/tools/zaip.py guia preparar-analise`. Só com derivados úteis leia também `guia itens-analise`. Envie JSON por stdin a `curadoria analisar`. Confira a prévia. Grave apenas com autorização.
 
-Use o ID retornado para consultar ou retomar. Reaproveite a ata processada e confira a revisão atual. Para localizar derivados, use `context_index --domain memories --area operations --relation analyses/ID` com área e ID reais. Confira todas as páginas necessárias. Repita os mesmos dados após interrupção. Uma pergunta diferente ou revisão nova merece análise própria. Preserve a anterior e reconcilie divergências sem sobrescrever.
+Para retomar por ID use `guia retomar-analise`. Após interrupção confira a ficha e repita a entrada idêntica. Consulte derivados com `guia revisar-resultado` e confira cobertura. Nova pergunta ou revisão de fonte gera análise distinta. Para reavaliar a mesma pergunta com nova evidência use [revisar análise](../revisar-analise/SKILL.md). Preserve versões e reconcilie divergências.

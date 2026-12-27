@@ -266,7 +266,7 @@ def read_snapshot(cache, key=None):
     return json.loads(b"".join(read_blob(cache/"pages",k) for k in manifest["parts"]))
 
 
-def commit(cache,data,template_hash):
+def commit(cache,data,template_hash,*,activate=None):
     base=local(cache/"pages",True)
     base.mkdir(exist_ok=True)
     raw=encode(data)
@@ -282,7 +282,10 @@ def commit(cache,data,template_hash):
         if revision.exists():
             backup=local(cache/"previous.css")
             atomic(backup,revision.read_bytes(),create=not backup.exists())
-        atomic(revision,css,create=not revision.exists())
+        if not activate:
+            atomic(revision,css,create=not revision.exists())
+    if activate:
+        activate(css, lambda: read_snapshot(cache))
     return key
 
 def live_pages(cache, label):

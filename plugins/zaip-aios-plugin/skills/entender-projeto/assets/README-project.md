@@ -14,13 +14,14 @@ Abra a **Central de ajuda** em cada painel ou consulte o [guia numerado](guide/R
 
 | Pasta em `.agents/` | O que você encontra |
 |---|---|
-| `context/` | Informações atuais da empresa e políticas vigentes por área. |
-| `memories/` | Resumos de reuniões, propostas, fontes e histórico para consulta. Os documentos originais podem ficar no Drive privado. |
-| `work/` | Tarefas avulsas ou agrupadas em jornadas e subjornadas nos projetos que usam Work. |
+| `context/` | Conhecimento em `knowledge/` e regras em `rules/`, por área e subárea. |
+| `memories/` | Conversas, atas, entregas e análises. Cada insight, aprendizado ou pergunta precisa de uma análise de origem. |
+| `decisions/` | Propostas e decisões por área, com o histórico de aprovação ou rejeição. |
+| `work/` | Tarefas, autorizações, jornadas e subjornadas. |
 | `routines/` | Modelos opcionais e um README com a finalidade de cada rotina. |
 
 ## O que depende de você
 
-Uma reunião pode gerar propostas e tarefas em rascunho. Você decide o que aprovar, o que deve virar política vigente e quais tarefas estão prontas para entrar no backlog. Aprovar uma proposta não autoriza a execução de uma tarefa.
+Peça “Só a ata” ou “Analise a reunião e registre aprendizados com evidências”. Você decide o que aprovar. Confirme separadamente o efeito no contexto, a entrada da tarefa no backlog e a autorização para executá-la.
 
 As rotinas vêm inativas. Para ativar uma delas, peça o agendamento e indique os horários, os limites e onde quer receber o resultado. A organização do histórico também só ocorre a pedido.

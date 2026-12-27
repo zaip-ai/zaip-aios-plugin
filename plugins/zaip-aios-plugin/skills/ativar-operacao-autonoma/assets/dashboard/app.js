@@ -73,8 +73,15 @@ function header(keepDates=false){
  const find=btn(bar,'',globalSearch,'','search')
  find.title=find.ariaLabel=t('Busca global','Global search')+' (Ctrl+K)'
  const refresh=btn(bar,'',()=>{saveState();location.reload()},'','refresh')
- refresh.title=refresh.ariaLabel=t('Atualizar','Refresh')
+ refresh.title=refresh.ariaLabel=t('Recarregar cópia local','Reload local snapshot')
+ const indicators630=P.work610?.indicators
+ if(indicators630){
+  const info=btn(bar,'',()=>explain630(indicators630,locale()),'','calendar')
+  info.title=info.ariaLabel=t('Base dos indicadores','Indicator details')+' · '+indicators630.revision.slice(0,8)
+  if(!indicators630.paired)info.title+=' · '+t('Confira se o Brain está atualizado','Check Brain freshness')
+ }
  if(state.tab!==1||!state.work610)btn(bar,t('Filtros','Filters'),()=>menu('filter'),state.period==='all'?'':'active','filter')
+ if(location.hash.startsWith('#project='))btn(bar,'← Brain',()=>window.close())
  const lang=btn(bar,en()?'EN':'PT-BR',()=>menu('language'))
  flag(lang,locale())
  icon(lang,'down',14)
@@ -207,6 +214,7 @@ document.addEventListener('pointerdown',e=>{
 })
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!modalOpen()){hideMenu();drawer=false;sidebar()}})
 render()
+arrive630().catch(()=>popup(t('Busque pelo ID na origem','Search by ID in the source panel')))
 updateStartup(bootProgress.max,bootText('Painel pronto','Dashboard ready'))
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)loader.remove()
 else{

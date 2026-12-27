@@ -35,6 +35,7 @@ Investiga pontos de abandono e desenha experimentos para testar uma hipótese po
 - Otimizar conversão de uma página — `otimizar-conversao-lp`
 - Personalizar jornada de conversão — `personalizar-jornada-conversao`
 - Promover variante vencedora — `promover-variante-vencedora`
+- Validar hipótese de um insight — `validar-insight`
 
 ## Plugins da especialidade
 

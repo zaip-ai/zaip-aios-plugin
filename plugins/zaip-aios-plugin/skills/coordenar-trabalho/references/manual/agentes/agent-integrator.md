@@ -43,6 +43,17 @@ Responde pela chegada dos dados à plataforma. Combina com cada área quais regi
 - Revisar uma integração da plataforma Meta — `revisar-integracao-meta`
 - Registrar uma interação no CRM — `sincronizar-lead-crm`
 - Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
+- Configurar OAuth do Google para clientes externos — `configurar-google-oauth`
+- Integrar Google Drive via API — `integrar-google-drive-api`
+- Integrar Gmail via API — `integrar-gmail-api`
+- Integrar Google Calendar via API — `integrar-google-calendar-api`
+- Integrar Google Meet via API — `integrar-google-meet-api`
+- Integrar Google Docs via API — `integrar-google-docs-api`
+- Integrar Google Sheets via API — `integrar-google-sheets-api`
+- Integrar Google Slides via API — `integrar-google-slides-api`
+- Integrar Google Contacts pela People API — `integrar-google-contacts-api`
+- Preparar verificação do Google OAuth — `preparar-verificacao-google-oauth`
+- Validar acesso OAuth do Google — `validar-google-oauth`
 
 ## Plugins da especialidade
 

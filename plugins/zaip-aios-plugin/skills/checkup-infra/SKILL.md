@@ -5,6 +5,8 @@ description: "Execute checkup VPS1 (uma VPS), checkup VPS2 (ativo e reserva) ou 
 
 # Check-up da instalação de infraestrutura
 
+Comece pelo sintoma no ambiente solicitado. Confira versão ativa e janela de operação. Compare DNS, IPv4 e IPv6, TLS, proxy, política de acesso e saúde da aplicação nessa ordem, parando na primeira divergência. Diferencie painel de API. Use só métricas e trechos sanitizados do intervalo, sem despejar logs ou ampliar acesso.
+
 Para **checkup VPS1**, use o [relatório por perfil](./references/aceite-vps.md) com `--perfil single`. Para **checkup VPS2**, use `--perfil dual`. Para **checkup de segurança**, identifique a topologia pelo inventário e acrescente `--somente-seguranca`. Se VPS1 ou VPS2 for o nome de uma máquina em vez de uma topologia, confirme o escopo. Apresente `nota_perfil`, os pontos perdidos e a pergunta de `pergunta_correcao` sempre que houver pendências do perfil. Aguarde a resposta antes de alterar recursos. Um ponto estrutural de segurança pode exigir mudança de arquitetura.
 
 Para uma consulta apenas da rubrica básica, use o avaliador abaixo.

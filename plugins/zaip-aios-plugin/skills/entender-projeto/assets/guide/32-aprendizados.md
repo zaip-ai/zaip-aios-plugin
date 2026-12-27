@@ -12,6 +12,6 @@ Em `Sugestões`, abra `Avaliar decisão`. Registre o objetivo, a meta e o result
 
 ### Revise o aprendizado
 
-Em `Registros`, confira as avaliações salvas. No `Simulador`, escolha uma alternativa e justifique-a antes de revelar o desfecho registrado. Compare o que era conhecido na época com o que se descobriu depois.
+Em `Registros`, confira as avaliações locais. No `Simulador`, justifique a escolha antes de revelar o desfecho. Em `Aprendizados das análises`, consulte os itens salvos e siga o vínculo até a análise de origem. Para listar também perguntas e insights, peça `consultar-resultados-analises`.
 
-> Para guardar um insight, aprendizado ou pergunta, localize primeiro a análise que sustenta a conclusão. Peça ao Codex para registrar a ficha com o ID dessa análise e atualize a cópia. No Cérebro, confira em Conexões a origem e o caminho de volta. Uma avaliação no navegador não cria uma memória nem uma regra.
+> Uma análise pode gerar vários registros ou nenhum. Cada insight descreve uma hipótese, cada pergunta aponta uma lacuna e cada aprendizado exige resultado observado, escopo e ressalvas. Para salvar, peça ao agente que vincule cada item ao ID da análise e atualize o Brain.

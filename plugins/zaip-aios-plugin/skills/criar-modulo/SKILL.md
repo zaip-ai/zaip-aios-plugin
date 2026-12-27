@@ -5,6 +5,8 @@ description: "Crie um módulo novo em um produto existente, com contrato públic
 
 # Criar módulo
 
+Reutilize a autoridade de usuários e contas. Para sessão entre hosts siga implementar-login-unico. Registre o destino na central de produtos e valide o contrato diretamente no módulo.
+
 Se a funcionalidade já existe e precisa ser separada, use [modularizar funcionalidade](../modularizar-funcionalidade/SKILL.md). Se for uma regra do módulo atual, amplie o responsável existente.
 
 1. Confira a raiz, módulos vizinhos, nomes, manifesto, fontes de arquitetura e stack e [convenções de módulo](./references/modulos.md). Identifique o resultado exclusivo, consumidores, dados privados, comando ou consulta e contrato público. Confirme a ausência do módulo antes de criar.

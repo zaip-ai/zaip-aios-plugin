@@ -110,7 +110,7 @@ TASK = (r"acrescent(?:e|ar)|adicion(?:e|ar)|deix(?:e|ar) pront[oa]s?|ajust(?:e|a
 
 # A composição inclui os verbos dos métodos desta edição. Nenhum índice é
 # aberto aqui. A palavra inicial apenas sinaliza uma busca em modo leitura.
-METHOD_VERBS = ('acompanhar', 'acompanhe', 'acompanhem', 'adaptar', 'adapte', 'adaptem', 'analisar', 'analise', 'analisem', 'aplicar', 'aplique', 'apliquem', 'apoiar', 'apoie', 'apoiem', 'apurar', 'apure', 'apurem', 'ativar', 'ative', 'ativem', 'atualizar', 'atualize', 'atualizem', 'auditar', 'audite', 'auditem', 'avaliar', 'avalie', 'avaliem', 'calcular', 'calcule', 'calculem', 'checar', 'cheque', 'chequem', 'comparar', 'compare', 'comparem', 'conciliar', 'concilie', 'conciliem', 'conectar', 'conecte', 'conectem', 'configurar', 'configure', 'configurem', 'confirmar', 'confirme', 'confirmem', 'consolidar', 'consolide', 'consolidem', 'consultar', 'consulte', 'consultem', 'controlar', 'controle', 'controlem', 'coordenar', 'coordene', 'coordenem', 'criar', 'crie', 'criem', 'cruzar', 'cruze', 'cruzem', 'defina', 'definam', 'definir', 'desdobrar', 'desdobre', 'desdobrem', 'desenhar', 'desenhe', 'desenhem', 'detectar', 'detecte', 'detectem', 'diagnosticar', 'diagnostique', 'diagnostiquem', 'diagramar', 'diagrame', 'diagramem', 'distribua', 'distribuam', 'distribuir', 'documentar', 'documente', 'documentem', 'editar', 'edite', 'editem', 'elaborar', 'elabore', 'elaborem', 'encontrar', 'encontre', 'encontrem', 'ensaiar', 'ensaie', 'ensaiem', 'escalar', 'escale', 'escalem', 'especificar', 'especifique', 'especifiquem', 'estimar', 'estime', 'estimem', 'estruturar', 'estruture', 'estruturem', 'executar', 'execute', 'executem', 'extraia', 'extraiam', 'extrair', 'gerar', 'gere', 'gerem', 'gerenciar', 'gerencie', 'gerenciem', 'identificar', 'identifique', 'identifiquem', 'implementar', 'implemente', 'implementem', 'iniciar', 'inicie', 'iniciem', 'instalar', 'instale', 'instalem', 'instrumentar', 'instrumente', 'instrumentem', 'integrar', 'integre', 'integrem', 'investigar', 'investigue', 'investiguem', 'isolar', 'isole', 'isolem', 'liberar', 'libere', 'liberem', 'localizar', 'localize', 'localizem', 'mapear', 'mapee', 'mapeem', 'melhorar', 'melhore', 'melhorem', 'mensurar', 'mensure', 'mensurem', 'migrar', 'migre', 'migrem', 'modelar', 'modele', 'modelem', 'modularizar', 'modularize', 'modularizem', 'monitorar', 'monitore', 'monitorem', 'montar', 'monte', 'montem', 'operar', 'opere', 'operem', 'organizar', 'organize', 'organizem', 'otimizar', 'otimize', 'otimizem', 'pausar', 'pause', 'pausem', 'perguntar', 'pergunte', 'perguntem', 'personalizar', 'personalize', 'personalizem', 'pesquisar', 'pesquise', 'pesquisem', 'planejar', 'planeje', 'planejem', 'preparar', 'prepare', 'preparem', 'priorizar', 'priorize', 'priorizem', 'processar', 'processe', 'processem', 'projetar', 'projete', 'projetem', 'publicar', 'publique', 'publiquem', 'qualificar', 'qualifique', 'qualifiquem', 'realizar', 'realize', 'realizem', 'reconciliar', 'reconcilie', 'reconciliem', 'recuperar', 'recupere', 'recuperem', 'redesenhar', 'redesenhe', 'redesenhem', 'refatorar', 'refatore', 'refatorem', 'registrar', 'registre', 'registrem', 'relatar', 'relate', 'relatem', 'reorganizar', 'reorganize', 'reorganizem', 'reparar', 'repare', 'reparem', 'replanejar', 'replaneje', 'replanejem', 'reportar', 'reporte', 'reportem', 'revisar', 'revise', 'revisem', 'revogar', 'revogue', 'revoguem', 'segmentar', 'segmente', 'segmentem', 'separar', 'separe', 'separem', 'sincronizar', 'sincronize', 'sincronizem', 'sintetizar', 'sintetize', 'sintetizem', 'testar', 'teste', 'testem', 'transformar', 'transforme', 'transformem', 'triar', 'trie', 'triem', 'validar', 'valide', 'validem')
+METHOD_VERBS = ('acompanhar', 'acompanhe', 'acompanhem', 'adaptar', 'adapte', 'adaptem', 'analisar', 'analise', 'analisem', 'aplicar', 'aplique', 'apliquem', 'apoiar', 'apoie', 'apoiem', 'apurar', 'apure', 'apurem', 'ativar', 'ative', 'ativem', 'atualizar', 'atualize', 'atualizem', 'auditar', 'audite', 'auditem', 'avaliar', 'avalie', 'avaliem', 'cadastrar', 'cadastre', 'cadastrem', 'calcular', 'calcule', 'calculem', 'checar', 'cheque', 'chequem', 'comparar', 'compare', 'comparem', 'conciliar', 'concilie', 'conciliem', 'conectar', 'conecte', 'conectem', 'configurar', 'configure', 'configurem', 'confirmar', 'confirme', 'confirmem', 'consolidar', 'consolide', 'consolidem', 'consultar', 'consulte', 'consultem', 'controlar', 'controle', 'controlem', 'coordenar', 'coordene', 'coordenem', 'criar', 'crie', 'criem', 'cruzar', 'cruze', 'cruzem', 'defina', 'definam', 'definir', 'desdobrar', 'desdobre', 'desdobrem', 'desenhar', 'desenhe', 'desenhem', 'destravar', 'destrave', 'destravem', 'detectar', 'detecte', 'detectem', 'diagnosticar', 'diagnostique', 'diagnostiquem', 'diagramar', 'diagrame', 'diagramem', 'distribua', 'distribuam', 'distribuir', 'documentar', 'documente', 'documentem', 'editar', 'edite', 'editem', 'elaborar', 'elabore', 'elaborem', 'encontrar', 'encontre', 'encontrem', 'ensaiar', 'ensaie', 'ensaiem', 'escalar', 'escale', 'escalem', 'especificar', 'especifique', 'especifiquem', 'estimar', 'estime', 'estimem', 'estruturar', 'estruture', 'estruturem', 'executar', 'execute', 'executem', 'extraia', 'extraiam', 'extrair', 'gerar', 'gere', 'gerem', 'gerenciar', 'gerencie', 'gerenciem', 'identificar', 'identifique', 'identifiquem', 'implantar', 'implante', 'implantem', 'implementar', 'implemente', 'implementem', 'iniciar', 'inicie', 'iniciem', 'instalar', 'instale', 'instalem', 'instrumentar', 'instrumente', 'instrumentem', 'integrar', 'integre', 'integrem', 'investigar', 'investigue', 'investiguem', 'isolar', 'isole', 'isolem', 'liberar', 'libere', 'liberem', 'localizar', 'localize', 'localizem', 'mapear', 'mapee', 'mapeem', 'melhorar', 'melhore', 'melhorem', 'mensurar', 'mensure', 'mensurem', 'migrar', 'migre', 'migrem', 'modelar', 'modele', 'modelem', 'modularizar', 'modularize', 'modularizem', 'monitorar', 'monitore', 'monitorem', 'montar', 'monte', 'montem', 'operar', 'opere', 'operem', 'organizar', 'organize', 'organizem', 'otimizar', 'otimize', 'otimizem', 'pausar', 'pause', 'pausem', 'perguntar', 'pergunte', 'perguntem', 'personalizar', 'personalize', 'personalizem', 'pesquisar', 'pesquise', 'pesquisem', 'planejar', 'planeje', 'planejem', 'preparar', 'prepare', 'preparem', 'priorizar', 'priorize', 'priorizem', 'processar', 'processe', 'processem', 'projetar', 'projete', 'projetem', 'provisionar', 'provisione', 'provisionem', 'publicar', 'publique', 'publiquem', 'qualificar', 'qualifique', 'qualifiquem', 'reagendar', 'reagende', 'reagendem', 'realizar', 'realize', 'realizem', 'reconciliar', 'reconcilie', 'reconciliem', 'recuperar', 'recupere', 'recuperem', 'redesenhar', 'redesenhe', 'redesenhem', 'refatorar', 'refatore', 'refatorem', 'registrar', 'registre', 'registrem', 'relatar', 'relate', 'relatem', 'reorganizar', 'reorganize', 'reorganizem', 'reparar', 'repare', 'reparem', 'replanejar', 'replaneje', 'replanejem', 'reportar', 'reporte', 'reportem', 'revisar', 'revise', 'revisem', 'revogar', 'revogue', 'revoguem', 'segmentar', 'segmente', 'segmentem', 'separar', 'separe', 'separem', 'sincronizar', 'sincronize', 'sincronizem', 'sintetizar', 'sintetize', 'sintetizem', 'testar', 'teste', 'testem', 'transformar', 'transforme', 'transformem', 'triar', 'trie', 'triem', 'unificar', 'unifique', 'unifiquem', 'validar', 'valide', 'validem')
 
 
 # Processar material já fornecido no chat dispensa consulta ao catálogo.
@@ -905,6 +905,8 @@ def preview(request, kind, track=None, method=None, host="chat", *, context=None
 
 def reuse_guide(result, args, request):
     """Recibo de leitura, nunca de autorização. Recalcule o plano e confira o guia antes de omitir texto."""
+    if result.get("consulta", {}).get("estado") in ("pendente", "inativo", "sem_setup"):
+        return
     if not (args.emitir_recibo or args.recibo is not None):
         return
     thread = os.environ.get("CODEX_THREAD_ID", "").strip()
@@ -925,7 +927,7 @@ def reuse_guide(result, args, request):
     fingerprint = [hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None for p in inputs]
     from buscar import carregar
     state = [thread, str(project), carregar()["versao"], fingerprint, purpose, args.tipo,
-             args.trilha, args.host, sorted(args.veto),
+             args.trilha, args.host, sorted(args.veto), result.get("consulta"),
              {k:result.get(k) for k in ("metodo","_guia","titular","rotas","efeitos_proibidos",
                                         "leitura","trilha","execucao","destinatario")}]
     proof = hashlib.sha256(json.dumps(state, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
@@ -934,6 +936,9 @@ def reuse_guide(result, args, request):
     elif args.recibo == proof:
         result.pop("_guia")
         result["guia_reutilizado"] = True
+        checked = result.get("consulta", {})
+        if checked.get("estado") != "pendente" and checked.get("revisao"):
+            result["consulta"] = dict(reutilizada=checked["revisao"], modo=checked["modo"])
 
 
 def compact_preview(result):
@@ -980,7 +985,9 @@ if __name__ == "__main__":
     parser.add_argument("--veto", action="append", default=[], help="Preservar uma restrição por ID. Pode repetir.")
     parser.add_argument("--host", choices=("chat","sequencial","aninhado"),default="chat")
     parser.add_argument("--triagem", action="store_true", help="Sugestões com ampliação no mesmo retorno, se necessária.")
-    args=parser.parse_args()
+    import context_gate
+    context_gate.options(parser)
+    args = parser.parse_args()
     if args.emitir_recibo or args.recibo is not None:
         if not args.ler or not args.trilha:
             parser.error("Recibo exige --ler e --trilha.")
@@ -1028,6 +1035,9 @@ if __name__ == "__main__":
         result = (preview(text, args.tipo, args.trilha, args.metodo, args.host, context=args.contexto,
                           read=args.ler, delivery=args.entrega, vetoes=args.veto) if args.tipo
                   else scope(text, args.trilha, vetoes=args.veto))
+        if result.get("metodo"):
+            from buscar import carregar
+            context_gate.attach(result, carregar()["context_profiles"], result["metodo"], args)
         reuse_guide(result, args, text)
         guide = result.pop("_guia", None)
         if not args.completo:

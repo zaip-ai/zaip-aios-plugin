@@ -38,6 +38,22 @@ Mantém APIs e serviços comuns aos sistemas da empresa. Define com as equipes c
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
+- Preparar demonstração no sistema existente — `preparar-demonstracao-sistema`
+- Criar estrutura de pastas — `criar-estrutura-pastas`
+- Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Analisar filas e tentativas — `analisar-filas`
+- Configurar e conferir a DLQ — `configurar-dlq`
+- Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`
+- Configurar Prometheus e exporters — `configurar-prometheus`
+- Configurar tentativas e espera das filas — `configurar-retries-filas`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Diagnosticar e liberar fila travada — `destravar-fila`
+- Diagnosticar serviços Docker — `diagnosticar-servicos-docker`
+- Subir backend na Hostinger — `implantar-backend-hostinger`
+- Reagendar retry manual de um job — `reagendar-retry-manual`
 
 ## Plugins da especialidade
 

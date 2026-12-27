@@ -23,3 +23,5 @@ Se o projeto já exporta resultados, preserve o relatório original. Para compar
 ```
 
 Execute `python -B scripts/comparar.py base.json candidata.json` na pasta desta skill. A saída 1 indica falha na candidata, 2 indica entrada inválida, suíte diferente ou cobertura inconclusiva e 0 indica sucesso nos pares fornecidos. Um caso ausente nas duas entradas só pode ser detectado conferindo a lista planejada. A comparação não executa a suíte nem libera a publicação.
+
+Para uma conta ou usuário demo, use [preparar demonstração](../preparar-demonstracao-sistema/SKILL.md). Reuse o cadastro e o login existentes. Se a modalidade estiver incerta, esclareça antes de alterar dados ou criar infraestrutura.

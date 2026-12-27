@@ -4,14 +4,14 @@
 
 ### Encontre a jornada
 
-Em `Jornadas`, busque o resultado desejado. Abra o `Resumo` e confira progresso, bloqueios e critérios de conclusão. Uma jornada reúne entregas do mesmo objetivo. Uma subjornada separa uma frente com escopo próprio. Tarefas independentes podem ficar avulsas.
+Em `Trabalho`, abra `Resumo` e procure pelo objetivo antes de criar uma jornada. Se necessário, use `criar-jornada` para o objetivo e `criar-subjornada` para uma frente com aceite próprio. Use `criar-tarefa` para um rascunho vinculado ou avulso. A execução exige autorização.
 
 ### Compare as visualizações
 
-Use `Cronologia` para ver a sequência e `Grafo` para explorar relações. Em `Cérebro`, escolha um capítulo, abra `Eventos` para filtrar e reproduza o período. Se um marco sumir, confira os filtros de situação, agente e evento.
+Use `Cronologia` para consultar a sequência e `Grafo` para explorar os vínculos. Em `Cérebro`, selecione um capítulo e reproduza o período. Abra `Filtros` para combinar área, subárea, agente e situação. Fora do resumo, confira também `Tipos de evento`.
 
 ### Leia a tarefa
 
-Abra o registro para conferir o nome, o responsável, as dependências, o prazo e as evidências de aceite. Em `Cérebro`, o filtro `Trabalho` permite ligar e desligar jornadas, subjornadas e tarefas separadamente.
+Selecione um evento para ver os detalhes e as evidências. Use `Abrir registro` para consultar a fonte. No mapa geral do Cérebro, o cartão `Trabalho` permite filtrar por `Tipo` ou `Situação`.
 
-> Um vínculo sugerido ainda precisa de confirmação. Ao abrir uma jornada pela ficha de uma decisão, use `Voltar ao Cérebro` para retomar o nó de origem.
+> Abra `Base dos indicadores` para conferir o cálculo. Cada tarefa conta uma vez, mesmo com vários vínculos. Rascunhos e canceladas aparecem no total, mas ficam fora do progresso. Jornadas e subjornadas são agrupamentos.

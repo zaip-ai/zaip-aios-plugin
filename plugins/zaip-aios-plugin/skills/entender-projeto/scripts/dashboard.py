@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.2.0-6815a1a111bff503">
-<a href=".agents/dashboard/index.html?v=6.2.0-6815a1a111bff503">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.3.0-a5ed850e68151cc1">
+<a href=".agents/dashboard/index.html?v=6.3.0-a5ed850e68151cc1">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -257,7 +257,8 @@ def work_view(root, info, cards):
     choices = [dict({k:doc[k] for k in fields if k in doc},
                     text=doc.get("summary") or doc.get("original") or "") for doc in decisions]
     nodes = [{k:g[k] for k in ("id","parent","name","state")} for g in data["journeys"]]
-    return dict(rows=rows, pending=pending, choices=choices, nodes=nodes, version=info.version,
+    from metrics630 import metrics
+    return dict(project630=data["project"],indicators=metrics(cards.values(), choices), rows=rows, pending=pending, choices=choices, nodes=nodes, version=info.version,
                 mixed=info.mixed or ("work" in info.sources and not info.version),
                 provider=cfg["provider"], folder=cfg["meeting_folder"], count=len(cfg["folders"]))
 
@@ -374,8 +375,10 @@ def unpack(raw):
     return head + tag + "__SNAPSHOT__" + end + tail, data
 
 
-def publish(root, data=None, template=None, version=None, *, checkup=None):
+def publish(root, data=None, template=None, version=None, *, checkup=None, paired=None, activate=None):
     path = local(root / BASE / "index.html")
+    if paired is not None and (not path.is_file() or not activate):
+        raise ValueError("Dashboard indisponível. Repare a instalação antes de atualizar os painéis.")
     if data is None and not path.exists():
         return
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -445,6 +448,17 @@ def publish(root, data=None, template=None, version=None, *, checkup=None):
                 return
         sources=pages.Sources(root,force=fresh)
         panel = project(root,sources)
+        indicators = panel.get("work610",{}).get("indicators",{})
+        if paired:
+            if paired["revision"] != indicators.get("revision") or panel["warnings"]:
+                raise ValueError("Bases diferentes. Refaça a atualização conjunta.")
+            panel["work610"]["indicators"] = paired
+        elif indicators:
+            last = (previous or {}).get("projectView",{}).get("work610",{}).get("indicators",{})
+            if last.get("revision") == indicators["revision"] and last.get("paired"):
+                indicators.update(last)
+            else:
+                indicators["paired"] = False
         if any(not msg.startswith("Ensaio local") for msg in panel["warnings"]) and previous and not previous.get("projectView",{}).get("warnings"):
             raise ValueError("Fontes incompletas. Confira os registros antes de atualizar.")
         sources.flush()
@@ -471,6 +485,11 @@ def publish(root, data=None, template=None, version=None, *, checkup=None):
                 {k:v for k,v in data.items() if k!="at"} == {k:v for k,v in previous.items() if k!="at"}):
             data["at"] = previous["at"]
         html = template.encode()
+        if paired is not None:
+            if original != html or local(path).read_bytes() != original:
+                raise ValueError("Atualize primeiro o HTML do Dashboard pelo instalador.")
+            # A publicação conjunta termina dentro do bloqueio, sem outra escrita depois da troca.
+            return pages.commit(cache,data,sha256(html).hexdigest(),activate=activate)
         pages.commit(cache,data,sha256(html).hexdigest())
         if html != original:
             if original is not None and local(path).read_bytes() != original:

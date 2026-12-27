@@ -72,7 +72,7 @@ def decision_examples():
     return docs
 
 
-def build(local=False):
+def build(local=False, target=None, paired=False):
     contents = {name: "data:image/png;base64," + encode(path.read_bytes())
                 if path.suffix == ".png" else read(path)
                 for name, path in documents(SOURCE)} if local else decision_examples()
@@ -87,6 +87,13 @@ def build(local=False):
     if local and (SOURCE / "work/journeys/index.json").is_file():
         data["workIndex"] = "work/journeys/index.json"
     data["demo"] = not local
+    if local:
+        import sys
+        from datetime import timezone
+        sys.path.insert(0, str(SOURCE / "tools"))
+        from metrics630 import from_contents
+        data["indicators"] = dict(from_contents(contents), paired=paired,
+                                  generated=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     assert set(contents) == {item["path"] for item in data["files"]}
     data.update(repository=repository() if local else None, contents=contents, date=datetime.now().strftime("%d/%m/%Y às %H:%M"))
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -101,10 +108,13 @@ def build(local=False):
 <title>Brain Zaip</title><style>{css}</style>
 <div id="app"></div><script id="snapshot" type="application/json">{payload}</script>
 <script>{script}</script></html>"""
-    TARGET.parent.mkdir(exist_ok=True, parents=True)
-    temp = TARGET.with_suffix(".tmp")
+    target = target or TARGET
+    target.parent.mkdir(exist_ok=True, parents=True)
+    temp = target.with_suffix(".tmp")
     temp.write_text(html, encoding="utf-8", newline="\n")
-    temp.replace(TARGET)
+    temp.replace(target)
+    if paired:
+        return data["indicators"]
     print(TARGET, len(contents), "arquivos,", len(data["nodes"]), "nós,", len(data["links"]), "conexões")
 
 if __name__ == "__main__":

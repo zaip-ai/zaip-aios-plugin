@@ -12,6 +12,6 @@ Em `Ações`, procure o ID da ação ou parte do título. Abra os vínculos com 
 
 ### Confira o registro
 
-Em `Arquivos`, filtre por pasta, área ou formato. Abra a ficha e compare a síntese com o registro original desta cópia. Se a fonte estiver fora do projeto, confira a conta e a permissão no armazenamento configurado.
+Em `Conhecimento`, selecione o item e clique em `Abrir registro`. Em `Arquivos`, confira a fonte. Marque a estrela para encontrar o item em `Recentes e favoritos` neste navegador. Use `Voltar ao Conhecimento` para retomar a análise. Se a fonte for externa, confira o acesso ao armazenamento privado.
 
 > Se o histórico local ainda não mostrar a entrega, procure pelo ID na tarefa e confira a última atualização da cópia antes de reenviar o pedido.

@@ -8,10 +8,10 @@
 
 ### Escolha um método
 
-Um `SKILL.md` descreve quando usar o método, entradas, passos e resultado. As skills podem vir do plugin ou de `.agents/skills/`. Suas pastas podem incluir referências, modelos e scripts. Peça “Que método você usaria para calcular o custo por cliente? Quais dados faltam?”
+Um `SKILL.md` descreve entradas, passos e resultado. As skills podem vir do plugin ou de `.agents/skills/`. “Prepare uma conta demo no meu sistema” usa `preparar-demonstracao-sistema`. “Avalie a gravação da demonstração” usa `analisar-demonstracao-produto`.
 
 ### Verifique as ferramentas
 
 `.agents/tools/` reúne programas locais para consultar a fila, validar dados e atualizar visualizações. Use `python -B .agents/tools/zaip.py guia` para listar os assuntos instalados. Acrescente o tema, como `guia fila`, para ler só o trecho relevante.
 
-> Se o pedido envolver publicação ou acesso protegido, confira a autorização e o responsável. Encontrar uma skill apenas indica que existe um método.
+> Para a demo, confirme o ambiente, reutilize apenas uma conta de teste confirmada e combine acesso, dados fictícios, isolamento e expiração. Autorize a criação da conta e a limpeza separadamente.

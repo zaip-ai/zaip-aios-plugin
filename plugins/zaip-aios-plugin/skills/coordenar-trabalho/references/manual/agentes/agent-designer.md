@@ -23,6 +23,7 @@ Desenha fluxos e interfaces para que as pessoas consigam completar suas tarefas.
 - Localizar e conferir um briefing no Google Drive — `localizar-briefing-google-drive`
 - Atualizar guia de design de produto — `atualizar-guia-de-design`
 - Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
+- Criar a tela Account unificada — `criar-tela-account`
 
 ## Plugins da especialidade
 

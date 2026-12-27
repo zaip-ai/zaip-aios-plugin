@@ -3,7 +3,7 @@ const all=Object.values(P.columns).flat(),tasks=all.filter(x=>x.tipo==='task'),r
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(pref))}catch{}}
 const state=Object.assign({tab:0,status:'task',ring:'records',daily:'deliveries',period:'month',start:'',end:'',q:'',type:'',list:false,stage:'',mem:'',scope:'',campaign:'',goal:'',area:''},pref.charts||{},history.state||{})
 const en=()=>pref.lang==='en-US',t=(pt,eng)=>en()?eng:pt,locale=()=>t('pt-BR','en-US')
-const fmt=n=>Number(n).toLocaleString(locale()),percent=(n,a)=>a?Math.round(n*100/a)+'%':'—'
+const fmt=n=>Number(n).toLocaleString(locale()),percent=(n,a)=>a?(n<a?Math.min(99,Math.round(n*100/a)):Math.round(n*100/a))+'%':'—'
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 const match=(x,q)=>norm(x).includes(norm(q).trim())
 const dt=(x,full=false)=>{if(!x)return '—';let a=new Date(String(x).length===10?x+'T12:00:00':x)
@@ -195,7 +195,7 @@ function openDialog(){
 }
 function dismissPopup(m){
  if(!m.open)return
- if(m.trail.length<=1)return m.close()
+ if(!m.trail || m.trail.length<=1)return m.close()
  // Every opening owns its place, even when the same record appears twice.
  m.trail.pop()
  const page=m.trail.at(-1)
@@ -267,3 +267,88 @@ const isFresh=()=>!!s.authority&&Date.now()-Date.parse(s.as_of)>=0&&Date.now()-D
 function datesText(x){return dt(x,true)}
 function stamp(){return datesText([d.at,d.projectAt].sort((a,b)=>Date.parse(b)-Date.parse(a))[0])}
 function saveState(){history.replaceState({...state},'')}
+function scope630(report,start='',end='',area=''){
+ const matches=x=>(!area||x.area===area)&&(!(start||end)||x.day&&(!start||x.day>=start)&&(!end||x.day<=end))
+ const tasks=report.tasks.filter(matches),decisions=report.decisions.filter(matches)
+ const scope=tasks.filter(x=>!x.excluded), done=scope.filter(x=>x.state==='Concluído').length
+ return {tasks,decisions,done,total:scope.length,rate:scope.length?Math.floor(100*done/scope.length)+'%':'—'}
+}
+function explain630(report,lang='pt-BR'){
+ const t=(pt,en,es)=>lang.startsWith('en')?en:lang.startsWith('es')?es:pt
+ const modal=document.createElement('dialog')
+ modal.className='scope630'
+ modal.style.cssText='color:#eef5ff;background:#0c111e;border:1px solid #384863;padding:20px;border-radius:18px;width:min(90vw,640px);max-height:82vh;overflow:auto;margin:auto'
+ const add=(tag,text,host=modal)=>{const x=document.createElement(tag);x.textContent=text;host.append(x);return x}
+ const back=add('button','×');back.style.cssText='float:right;color:inherit;background:#1d293b;border:0;border-radius:8px;font-size:22px;width:36px;height:36px;cursor:pointer'
+ back.ariaLabel=t('Fechar','Close','Cerrar');back.onclick=()=>modal.close()
+ const title=t('Base dos indicadores','Indicator details','Base de indicadores')
+ modal.ariaLabel=title;add('h2',title)
+ add('p',report.revision.slice(0,12)+' · '+report.timezone+' · '+(report.paired?new Date(report.generated).toLocaleString(lang):t('Atualização independente','Independent refresh','Actualización independiente')))
+ add('p',t('Por data de criação. Compare a revisão dos dois painéis. Para gerar ambos, execute','By creation date. Compare both revisions. Rebuild with','Por fecha de creación. Compare ambas revisiones. Actualice con'))
+ add('code','python -B .agents/tools/zaip.py paineis')
+ const filters=add('div','');filters.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:16px 0'
+ const fields=[t('Início','Start','Inicio'),t('Fim','End','Fin'),t('Área','Area','Área')].map((label,i)=>{
+  const host=add('label',label+' ',filters),input=add(i===2?'select':'input','',host)
+  input.style.cssText='color:inherit;background:#152034;border:1px solid #34425d;border-radius:6px;padding:6px;max-width:100%'
+  if(i<2)input.type='date'
+  else for(const k of ['',...new Set([...report.tasks,...report.decisions].map(x=>x.area).filter(Boolean))])input.add(new Option(k||t('Todas','All','Todas'),k))
+  input.onchange=()=>renderScope()
+  return input
+ })
+ const summary=add('strong',''),list=add('div','')
+ function renderScope(){
+  const r=scope630(report,...fields.map(x=>x.value))
+  summary.textContent=r.tasks.length+' '+t('tarefas','tasks','tareas')+' · '+r.done+'/'+r.total+' ('+r.rate+') · '+r.decisions.length+' '+t('decisões','decisions','decisiones')
+  list.replaceChildren()
+  for(const [heading,rows] of [[t('Excluídas do progresso','Excluded from progress','Excluidas del progreso'),r.tasks.filter(x=>x.excluded)],[t('Incluídas','Included','Incluidas'),r.tasks.filter(x=>!x.excluded)],[t('Decisões','Decisions','Decisiones'),r.decisions]]){
+   const group=add('details','',list);group.style.marginTop='12px'
+   add('summary',heading+' · '+rows.length,group).style.cursor='pointer'
+   for(const x of rows)add('p',[x.id,x.day||'—',x.area,x.state].join(' · '),group).style.overflowWrap='anywhere'
+  }
+ }
+ renderScope()
+ document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal()
+}
+function bridge630(project,kind,id,panel){
+ if(!project||!['task','choice','delivery'].includes(kind)||!id||!['dashboard','brain'].includes(panel))return null
+ return '../'+panel+'/index.html#'+new URLSearchParams({project,kind,id})
+}
+function target630(project,hash){
+ const p=new URLSearchParams(hash.slice(1)),kind=p.get('kind'),id=p.get('id')
+ if(!project||project!==p.get('project')||!bridge630(project,kind,id,'dashboard')||id.length>220||/[\\/]/.test(id))return null
+ return {kind,id}
+}
+function delivery630(file){
+ return file?.split('/').at(-1)?.replace(/\.md$/i,'')
+}
+function brainLink630(host,kind,id){
+ const url=bridge630(P.work610?.project630,kind,id,'brain')
+ if(!url)return
+ const b=btn(host,'Brain ↗',()=>{
+  if(!b.dataset.hint){
+   small(host,t('Se não abrir, procure no Brain pelo ID','If unavailable, search Brain by ID')+' · '+id)
+   b.dataset.hint='1'
+  }
+  window.open(url,'_blank','noopener')
+ })
+}
+async function arrive630(){
+ if(!location.hash.startsWith('#project='))return
+ const target=target630(P.work610?.project630,location.hash)
+ const fail=()=>popup(t('Confira o projeto e procure pelo ID na origem.','Check project and original ID.'),null,'compact')
+ if(!target)return fail()
+ const {kind,id}=target
+ if(kind==='choice'){
+  const choices=projectChoices().filter(x=>x.id===id)
+  if(choices.length!==1)return fail()
+  const temp=document.createElement('div')
+  choiceItem(temp,choices[0],(list,row,open)=>open())
+  return
+ }
+ const matches=[]
+ for await(const row of scan(kind==='task'?tasks:P.memories)){
+  if(kind==='task'?row.id===id:row.kind==='deliveries'&&delivery630(row.file)===id)matches.push(row)
+ }
+ if(matches.length!==1)return fail()
+ if(kind==='task')detail(matches[0]);else memoryView(matches[0])
+}

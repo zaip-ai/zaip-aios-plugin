@@ -4,11 +4,11 @@
 
 ### Distinga informação de conduta
 
-O Contexto tem dois tipos. Conhecimento reúne fatos, definições e guias das áreas. Regras reúne as condutas e suas fontes. A indicação “Fonte de regra” identifica o documento de origem. A aprovação e a vigência ficam na ficha da regra. Consulte o mapa em `.agents/context/<área>/knowledge/README.md`. A subárea de design, por exemplo, reúne conhecimento em `product/knowledge/design/`. Confira as regras de `product/rules/` e `product/rules/design/` para o mesmo escopo.
+Use `registrar-conhecimento` para guardar um fato com fonte, área e escopo. Use `gerenciar-regras` para uma conduta recorrente. A indicação “Fonte de regra” identifica o documento de origem. Confira a aprovação e a vigência na ficha. Para design, consulte `product/knowledge/design/`, as regras gerais em `product/rules/` e as específicas em `product/rules/design/`.
 
 ### Encontre o que se aplica
 
-Em `Conhecimento`, procure pelo assunto e escolha `Regras`. Em `Mais filtros`, selecione `Vigente` em `Situação e vigência`. Confira área, equipe, atividade, ambiente, aprovador, datas e exceções. Uma regra geral pode valer junto com uma específica.
+Em `Conhecimento`, busque o assunto, escolha a área e, se necessário, a subárea. Abra `Regras` e, em `Mais filtros`, selecione `Vigente` em `Situação e vigência`. Confira escopo, aprovador, datas e exceções. Consulte também as regras gerais da área que possam valer para a mesma atividade.
 
 ### Leia o nível da regra
 

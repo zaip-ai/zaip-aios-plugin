@@ -54,7 +54,7 @@ Consulte o guia da fila para comandos. Os vínculos ficam em `.agents/work/journ
 
 Consulte o mínimo vigente por área e escopo. Para PDF, gravação, transcrição, contrato ou outro original, siga `guia drive` mesmo sem menção ao provedor. Verifique a identidade, as pastas e a revisão antes de citar o conteúdo. Decisões em `.agents/decisions/<área>/` mantêm o histórico das escolhas e não substituem regras vigentes.
 
-Na 6.2, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As escolhas ficam em Decisões. Só os efeitos aprovados e vigentes orientam a execução em Contexto. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
+Para detalhes, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As escolhas ficam em Decisões. Só os efeitos aprovados e vigentes orientam a execução em Contexto. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
 
 Uma definição geral ou um pedido autocontido fica no chat. Para fatos da empresa ou do projeto, mesmo em pergunta simples, consulte primeiro a fonte vigente em `.agents/context/`. Respeite o escopo e os vetos. Use o assunto da pergunta, inclusive quando pertencer a outra diretoria.
 
@@ -104,7 +104,7 @@ Consolide só fatos confirmados úteis no contexto da área, com fonte e vigênc
 
 ## Escolher a rota antes da skill
 
-Use `python -B .agents/tools/zaip.py` por comando, na raiz. Em dúvida, `trilha 'pedido'` só orienta. Preserve vocativo, ambiente e cada `--veto ID`. A rota não autoriza ações.
+Use `python -B .agents/tools/zaip.py` na raiz. Se o método já foi confirmado, evite repetir a triagem. Para reuso, siga `guia continuidade`. Para fontes e rotinas, veja `guia custos` em caso de dúvida. Em dúvida, `trilha 'pedido'` só orienta. Preserve vocativo, ambiente e cada `--veto ID`. A rota não autoriza ações.
 
 - Uma área, método novo. Confira `trilha --triagem 'pedido'`. Compare ação, objeto e entrega. Se necessário use `restante` ou `guia selecao`. Para a escolha validada use `trilha --tipo simples --host sequencial --entrega 'título literal' --ler 'pedido'` com tipo e host reais. Para ID confirmado use `--metodo ID` no lugar de `--entrega`. Mesma entrega permite `guia continuidade`.
 - Confira método, titular e `revisar_selecao` antes de agir. Confirme o ID até o fim do guia. Preserve `rotas` após a leitura, inclusive coordenador e retorno. Sem diretor indicado, `diretor_solicitado` fica nulo.

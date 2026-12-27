@@ -5,6 +5,8 @@ description: "Mantenha recursos existentes pelo Terraform, detecte drift, import
 
 # Reconciliar infraestrutura com Terraform
 
+Para escrever módulos siga escrever-terraform. Confira autoridade do state, bloqueio e plano em cada ambiente. Preserve recursos fora da entrega. Plano não comprova saúde do serviço.
+
 Leia o inventário da conta, workspace, backend de estado e responsáveis. Para provisionamento inicial, siga [planejar infraestrutura](../planejar-infraestrutura/SKILL.md). Declare no Git a configuração pretendida, o backend remoto com bloqueio, o lockfile dos providers e os módulos de cada ambiente. Recursos já existentes precisam de vínculo verificável com o endereço Terraform antes do primeiro apply. Mantenha segredos no cofre e proteja estado e artefatos do plano.
 
 Execute no runner vinculado ao ambiente `terraform init -lockfile=readonly`, `terraform fmt -check`, `terraform validate` e `terraform plan -detailed-exitcode -out=plano`. Interprete 0 como convergência, 1 como erro e 2 como diferenças. Inspecione o plano no runner, incluindo valores desconhecidos e substituições. Compare endereço, provedor, ação e impacto com o mandato que já rege o ambiente. Interrompa alterações de custo, dados, identidade ou destruição que excedam esse mandato. Mudanças externas legítimas exigem reconciliação com o código.

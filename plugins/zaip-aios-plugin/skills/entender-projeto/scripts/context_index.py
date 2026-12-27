@@ -145,6 +145,11 @@ def linked_path(root, name, link):
 def files(root, area, *, include_code=False, include_subareas=False):
     layout = paths(root)
     folders = context_folders(layout)
+    # Only general rules of the parent area cross a subarea boundary.
+    if area and area not in CONTEXT_ROOTS and area not in ("media", "documents"):
+        owner = ROUTES[area].split("/")[0]
+        for p in markdown_sources(layout[owner] / "rules", folders):
+            yield p, owner
     for folder, name in folders.items():
         if area and name != area and not (include_subareas and layout[area] in folder.parents):
             continue
@@ -339,8 +344,12 @@ def scan(root, area=None, refresh=False, *, include_code=False, include_subareas
     # O recorte atual determina os caminhos permitidos. Nunca abra um caminho
     # vindo do cache nem reaproveite uma entrada alterada ou excluída.
     entries, pending, upgrades = {}, [], []
+    rule_paths = set()
     for p, kind in files(root, area, include_code=include_code, include_subareas=include_subareas):
         name = p.relative_to(root).as_posix()
+        if area and name.startswith(".agents/context/") and context_metadata(
+                name.removeprefix(".agents/context/")).get("collection") == "rules":
+            rule_paths.add(name)
         item = old.get(name)
         # O índice anterior ainda permite buscar termos em Markdown. Enriqueça
         # somente na atualização autorizada. Imports JS antigos podem ser aliases.
@@ -363,8 +372,10 @@ def scan(root, area=None, refresh=False, *, include_code=False, include_subareas
         hits = len(search(entries, query, limit, complete_only=True))
         terms = set(words(query))
         pending.sort(key=lambda row: -len(terms.intersection(words(row[0]))))
+    if rule_paths:
+        pending.sort(key=lambda row: row[0] not in rule_paths)
     for name, p, kind in pending:
-        if (max_files and read >= max_files) or (query and hits >= limit):
+        if (max_files and read >= max_files) or (query and hits >= limit and name not in rule_paths):
             break
         item = parse(p, kind, source_stamp(local(p)))
         if not item.get("skipped"):
@@ -379,6 +390,9 @@ def scan(root, area=None, refresh=False, *, include_code=False, include_subareas
     if coverage is not None:
         skipped = sum(bool(item.get("skipped") or item.get("truncated")) for item in entries.values())
         skipped += sum("pairs" not in entries[name] for name, _, _ in upgrades)
+        if rule_paths:
+            # Paths for review, never inferred approval. Show even those beyond the match limit.
+            coverage["rule_sources"] = sorted(rule_paths)
         coverage.update(area=area, code=include_code, subareas=include_subareas or not area,
                         candidates=candidates, omitted=omitted, incomplete=skipped,
                         partial=bool(skipped or omitted))

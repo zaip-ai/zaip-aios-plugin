@@ -38,6 +38,7 @@ Investiga problemas recorrentes dos clientes e os transforma em requisitos claro
 - Analisar insights do Brain — `analisar-insights-brain`
 - Perguntar ao Brain — `perguntar-ao-brain`
 - Realizar uma análise com evidências — `realizar-analise`
+- Revisar aprendizados — `revisar-aprendizados`
 
 ## Plugins da especialidade
 

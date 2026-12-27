@@ -32,6 +32,9 @@ Revisa mudanças de engenharia com foco no comportamento do produto e nos efeito
 - Validar a segurança da versão candidata — `validar-seguranca-release`
 - Analisar impactos no Brain — `analisar-impactos-brain`
 - Planejar rollback no Brain — `planejar-rollback-brain`
+- Registrar progresso no Brain e no projeto executor — `sincronizar-progresso-brain`
+- Escrever e editar Terraform — `escrever-terraform`
+- Subir backend na Hostinger — `implantar-backend-hostinger`
 
 ## Plugins da especialidade
 

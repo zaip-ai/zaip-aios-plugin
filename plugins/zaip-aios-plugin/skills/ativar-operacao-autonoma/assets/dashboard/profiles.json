@@ -254,7 +254,8 @@
         "meta-ads",
         "pausar-anuncios-deficitarios",
         "publicar-campanha-autorizada",
-        "redistribuir-verba-midia"
+        "redistribuir-verba-midia",
+        "integrar-google-ads-api"
       ],
       "plugins": [
         "google-ads",
@@ -292,7 +293,8 @@
         "meta-ads",
         "pausar-anuncios-deficitarios",
         "publicar-campanha-autorizada",
-        "redistribuir-verba-midia"
+        "redistribuir-verba-midia",
+        "integrar-google-ads-api"
       ]
     },
     "Iris": {
@@ -333,7 +335,8 @@
         "melhorar-formulario-lp",
         "otimizar-conversao-lp",
         "personalizar-jornada-conversao",
-        "promover-variante-vencedora"
+        "promover-variante-vencedora",
+        "validar-insight"
       ],
       "plugins": [
         "data",
@@ -364,7 +367,8 @@
         "executar-teste-ab-oferta",
         "executar-teste-ab-template-whatsapp",
         "otimizar-conversao-lp",
-        "promover-variante-vencedora"
+        "promover-variante-vencedora",
+        "validar-insight"
       ]
     },
     "Dani": {
@@ -603,7 +607,12 @@
         "segmentar-base-contatos",
         "analisar-insights-brain",
         "mensurar-impacto-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "revisar-analise",
+        "investigar-pergunta",
+        "consolidar-analises",
+        "analisar-filas",
+        "provisionar-grafana"
       ],
       "plugins": [
         "data",
@@ -636,7 +645,10 @@
         "segmentar-base-contatos",
         "analisar-insights-brain",
         "mensurar-impacto-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "revisar-analise",
+        "investigar-pergunta",
+        "consolidar-analises"
       ]
     },
     "Ana": {
@@ -872,7 +884,10 @@
         "planejar-rollback-brain",
         "refatorar-decisoes-antigas",
         "revisar-pendencias",
-        "analisar-progresso-brain"
+        "analisar-progresso-brain",
+        "coordenar-chats-projetos",
+        "planejar-jornada-multirrepo",
+        "sincronizar-progresso-brain"
       ],
       "plugins": [
         "calendar",
@@ -911,7 +926,9 @@
         "organizar-dia-de-trabalho",
         "resumir-tarefas",
         "revisar-pendencias",
-        "analisar-progresso-brain"
+        "analisar-progresso-brain",
+        "coordenar-chats-projetos",
+        "sincronizar-progresso-brain"
       ]
     },
     "Lia": {
@@ -965,7 +982,12 @@
         "registrar-documento",
         "registrar-reuniao",
         "resumir-decisoes-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "registrar-conhecimento",
+        "registrar-conversa",
+        "consultar-resultados-analises",
+        "sincronizar-progresso-brain",
+        "registrar-regras-infra"
       ],
       "plugins": [
         "tactiq",
@@ -1005,7 +1027,10 @@
         "processar-reunioes",
         "registrar-documento",
         "registrar-reuniao",
-        "resumir-decisoes-brain"
+        "resumir-decisoes-brain",
+        "registrar-conhecimento",
+        "registrar-conversa",
+        "consultar-resultados-analises"
       ]
     },
     "Maia": {
@@ -1280,7 +1305,13 @@
         "extrair-aprendizados-brain",
         "manter-catalogo-produtos",
         "mensurar-impacto-brain",
-        "reorganizar-trabalho"
+        "reorganizar-trabalho",
+        "criar-jornada",
+        "criar-subjornada",
+        "criar-tarefa",
+        "coordenar-chats-projetos",
+        "criar-central-produtos",
+        "planejar-jornada-multirrepo"
       ],
       "plugins": [
         "drive",
@@ -1309,7 +1340,11 @@
         "desenvolver-alternativas-monetizacao",
         "identificar-oportunidade-produto",
         "priorizar-melhoria-produto",
-        "reorganizar-trabalho"
+        "reorganizar-trabalho",
+        "criar-jornada",
+        "criar-subjornada",
+        "criar-tarefa",
+        "planejar-jornada-multirrepo"
       ]
     },
     "Bia": {
@@ -1353,7 +1388,8 @@
         "manter-catalogo-produtos",
         "analisar-insights-brain",
         "perguntar-ao-brain",
-        "realizar-analise"
+        "realizar-analise",
+        "revisar-aprendizados"
       ],
       "plugins": [
         "tactiq",
@@ -1382,7 +1418,8 @@
         "extrair-aprendizados-brain",
         "investigar-no-brain",
         "manter-catalogo-produtos",
-        "perguntar-ao-brain"
+        "perguntar-ao-brain",
+        "revisar-aprendizados"
       ]
     },
     "Robert": {
@@ -1530,7 +1567,8 @@
         "especificar-tela-figma",
         "localizar-briefing-google-drive",
         "atualizar-guia-de-design",
-        "design-system-maker"
+        "design-system-maker",
+        "criar-tela-account"
       ],
       "plugins": [
         "figma",
@@ -1639,7 +1677,8 @@
         "configurar-ga4",
         "configurar-gtm",
         "medir-conversoes-meta",
-        "validar-tracking-ponta-a-ponta"
+        "validar-tracking-ponta-a-ponta",
+        "integrar-google-analytics-api"
       ],
       "plugins": [
         "google-ads",
@@ -1662,7 +1701,8 @@
         "configurar-ga4",
         "configurar-gtm",
         "medir-conversoes-meta",
-        "validar-tracking-ponta-a-ponta"
+        "validar-tracking-ponta-a-ponta",
+        "integrar-google-analytics-api"
       ]
     },
     "Mel": {
@@ -1762,7 +1802,15 @@
         "validar-contratos-modulos",
         "validar-isolamento-modulo",
         "analisar-impactos-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "coordenar-chats-projetos",
+        "criar-central-produtos",
+        "implementar-login-unico",
+        "planejar-jornada-multirrepo",
+        "definir-contrato-eventos",
+        "desenhar-microsservicos",
+        "separar-ambientes-infra",
+        "unificar-usuarios-contas"
       ],
       "plugins": [
         "github",
@@ -1801,7 +1849,10 @@
         "criar-plugin-zaip",
         "entender-projeto",
         "analisar-impactos-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "implementar-login-unico",
+        "desenhar-microsservicos",
+        "unificar-usuarios-contas"
       ]
     },
     "Nanda": {
@@ -1839,7 +1890,10 @@
         "separar-comandos-consultas",
         "validar-seguranca-release",
         "analisar-impactos-brain",
-        "planejar-rollback-brain"
+        "planejar-rollback-brain",
+        "sincronizar-progresso-brain",
+        "escrever-terraform",
+        "implantar-backend-hostinger"
       ],
       "plugins": [
         "github",
@@ -1893,7 +1947,10 @@
         "criar-landing-page",
         "criar-lp-com-template-padrao",
         "design-system-maker",
-        "otimizar-imagens"
+        "otimizar-imagens",
+        "criar-central-produtos",
+        "criar-tela-account",
+        "publicar-cloudflare-pages"
       ],
       "plugins": [
         "figma",
@@ -1912,7 +1969,9 @@
         "desenvolver-frontend",
         "melhorar-formulario-lp",
         "otimizar-performance-web",
-        "otimizar-imagens"
+        "otimizar-imagens",
+        "criar-central-produtos",
+        "criar-tela-account"
       ]
     },
     "Jonny": {
@@ -1944,7 +2003,8 @@
         "auditar-seo",
         "criar-lp-com-template-padrao",
         "otimizar-conversao-lp",
-        "otimizar-imagens"
+        "otimizar-imagens",
+        "publicar-cloudflare-pages"
       ],
       "plugins": [
         "cloudflare",
@@ -2010,7 +2070,23 @@
         "preparar-ambiente-dev",
         "preparar-pipeline-github",
         "remover-conteudo-brain",
-        "reparar-referencias-brain"
+        "reparar-referencias-brain",
+        "preparar-demonstracao-sistema",
+        "criar-estrutura-pastas",
+        "consumir-segredo-infisical",
+        "implementar-login-unico",
+        "publicar-worker-cloudflare",
+        "analisar-filas",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "configurar-prometheus",
+        "configurar-retries-filas",
+        "definir-contrato-eventos",
+        "desenhar-microsservicos",
+        "destravar-fila",
+        "diagnosticar-servicos-docker",
+        "implantar-backend-hostinger",
+        "reagendar-retry-manual"
       ],
       "plugins": [
         "github",
@@ -2039,7 +2115,14 @@
         "implementar-uploads",
         "instalar-plugins-do-projeto",
         "operar-com-dot",
-        "preparar-ambiente-dev"
+        "preparar-ambiente-dev",
+        "preparar-demonstracao-sistema",
+        "criar-estrutura-pastas",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "configurar-retries-filas",
+        "definir-contrato-eventos",
+        "reagendar-retry-manual"
       ]
     },
     "Tati": {
@@ -2075,7 +2158,9 @@
         "validar-isolamento-modulo",
         "remover-conteudo-brain",
         "reparar-referencias-brain",
-        "migrar-estrutura-zaip-aios"
+        "migrar-estrutura-zaip-aios",
+        "refatorar-estrutura-pastas",
+        "refatorar-banco-dados"
       ],
       "plugins": [
         "github",
@@ -2098,7 +2183,9 @@
         "separar-comandos-consultas",
         "remover-conteudo-brain",
         "reparar-referencias-brain",
-        "migrar-estrutura-zaip-aios"
+        "migrar-estrutura-zaip-aios",
+        "refatorar-estrutura-pastas",
+        "refatorar-banco-dados"
       ]
     },
     "Dan": {
@@ -2149,7 +2236,26 @@
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
         "resumir-consumo-servidor",
-        "configurar-armazenamento"
+        "configurar-armazenamento",
+        "cadastrar-segredo-infisical",
+        "configurar-dns-cloudflare",
+        "consumir-segredo-infisical",
+        "publicar-cloudflare-pages",
+        "publicar-worker-cloudflare",
+        "analisar-filas",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "configurar-prometheus",
+        "configurar-retries-filas",
+        "destravar-fila",
+        "diagnosticar-servicos-docker",
+        "escrever-terraform",
+        "implantar-backend-hostinger",
+        "preparar-vps-hostinger",
+        "provisionar-grafana",
+        "reagendar-retry-manual",
+        "registrar-regras-infra",
+        "separar-ambientes-infra"
       ],
       "plugins": [
         "cloudflare",
@@ -2192,7 +2298,20 @@
         "proteger-stack-1-vps",
         "proteger-stack-2-vps",
         "resumir-consumo-servidor",
-        "configurar-armazenamento"
+        "configurar-armazenamento",
+        "configurar-dns-cloudflare",
+        "consumir-segredo-infisical",
+        "publicar-cloudflare-pages",
+        "publicar-worker-cloudflare",
+        "analisar-filas",
+        "configurar-prometheus",
+        "destravar-fila",
+        "diagnosticar-servicos-docker",
+        "escrever-terraform",
+        "implantar-backend-hostinger",
+        "preparar-vps-hostinger",
+        "provisionar-grafana",
+        "separar-ambientes-infra"
       ]
     },
     "Luiz": {
@@ -2226,7 +2345,21 @@
         "configurar-autonomia-agentes",
         "liberar-acesso-produto",
         "revogar-acesso-produto",
-        "triar-achados-daybreak"
+        "triar-achados-daybreak",
+        "preparar-demonstracao-sistema",
+        "configurar-google-oauth",
+        "preparar-verificacao-google-oauth",
+        "validar-google-oauth",
+        "cadastrar-segredo-infisical",
+        "configurar-dns-cloudflare",
+        "consumir-segredo-infisical",
+        "criar-tela-account",
+        "implementar-login-unico",
+        "publicar-worker-cloudflare",
+        "preparar-vps-hostinger",
+        "reagendar-retry-manual",
+        "separar-ambientes-infra",
+        "unificar-usuarios-contas"
       ],
       "plugins": [
         "github",
@@ -2248,7 +2381,9 @@
         "validar-projeto-externo",
         "validar-seguranca-release",
         "validar-permissoes-produto",
-        "triar-achados-daybreak"
+        "triar-achados-daybreak",
+        "validar-google-oauth",
+        "cadastrar-segredo-infisical"
       ]
     },
     "Danilo": {
@@ -2300,7 +2435,18 @@
         "planejar-integracao-ferramentas",
         "revisar-integracao-meta",
         "sincronizar-lead-crm",
-        "submeter-template-aprovacao-meta"
+        "submeter-template-aprovacao-meta",
+        "configurar-google-oauth",
+        "integrar-google-drive-api",
+        "integrar-gmail-api",
+        "integrar-google-calendar-api",
+        "integrar-google-meet-api",
+        "integrar-google-docs-api",
+        "integrar-google-sheets-api",
+        "integrar-google-slides-api",
+        "integrar-google-contacts-api",
+        "preparar-verificacao-google-oauth",
+        "validar-google-oauth"
       ],
       "plugins": [
         "github",
@@ -2335,7 +2481,17 @@
         "planejar-integracao-ferramentas",
         "revisar-integracao-meta",
         "sincronizar-lead-crm",
-        "submeter-template-aprovacao-meta"
+        "submeter-template-aprovacao-meta",
+        "configurar-google-oauth",
+        "integrar-google-drive-api",
+        "integrar-gmail-api",
+        "integrar-google-calendar-api",
+        "integrar-google-meet-api",
+        "integrar-google-docs-api",
+        "integrar-google-sheets-api",
+        "integrar-google-slides-api",
+        "integrar-google-contacts-api",
+        "preparar-verificacao-google-oauth"
       ]
     },
     "Will": {
@@ -2372,7 +2528,12 @@
         "validar-migracao-banco",
         "auditar-fronteiras-dados",
         "configurar-supabase-por-ambiente",
-        "definir-cache"
+        "definir-cache",
+        "configurar-dlq",
+        "configurar-filas-bullmq",
+        "definir-contrato-eventos",
+        "desenhar-microsservicos",
+        "unificar-usuarios-contas"
       ],
       "plugins": [
         "supabase",
@@ -2720,8 +2881,10 @@
         "validar-elegibilidade-contato",
         "revisar-decisao-brain",
         "refatorar-decisoes-antigas",
-        "gerenciar-politicas",
-        "processar-aprovacoes"
+        "processar-aprovacoes",
+        "gerenciar-regras",
+        "registrar-decisao",
+        "registrar-regras-infra"
       ],
       "plugins": [
         "drive",
@@ -2742,8 +2905,10 @@
         "atualizar-matriz-de-governanca",
         "gerenciar-consentimento-comunicacao",
         "validar-elegibilidade-contato",
-        "gerenciar-politicas",
-        "processar-aprovacoes"
+        "processar-aprovacoes",
+        "gerenciar-regras",
+        "registrar-decisao",
+        "registrar-regras-infra"
       ]
     },
     "Vera": {
@@ -4665,8 +4830,8 @@
       "Registrar referência documental",
       "Register a document link"
     ],
-    "gerenciar-politicas": [
-      "Gerenciar políticas empresariais",
+    "gerenciar-regras": [
+      "Gerenciar regras empresariais",
       "Manage business policies"
     ],
     "reorganizar-trabalho": [
@@ -4708,6 +4873,234 @@
     "realizar-analise": [
       "Realizar uma análise com evidências",
       "Analyze evidence and record findings"
+    ],
+    "preparar-demonstracao-sistema": [
+      "Preparar demonstração no sistema existente",
+      "Prepare a product demonstration"
+    ],
+    "criar-estrutura-pastas": [
+      "Criar estrutura de pastas",
+      "Create a folder structure"
+    ],
+    "registrar-conversa": [
+      "Registrar conversa",
+      "Record a conversation"
+    ],
+    "registrar-conhecimento": [
+      "Registrar conhecimento verificável",
+      "Record verified knowledge"
+    ],
+    "registrar-decisao": [
+      "Registrar decisão ou proposta",
+      "Record a decision or proposal"
+    ],
+    "criar-tarefa": [
+      "Criar tarefa em rascunho",
+      "Create a draft task"
+    ],
+    "criar-subjornada": [
+      "Criar subjornada",
+      "Create a subjourney"
+    ],
+    "criar-jornada": [
+      "Criar jornada",
+      "Create a journey"
+    ],
+    "revisar-analise": [
+      "Revisar análise",
+      "Review an analysis"
+    ],
+    "validar-insight": [
+      "Validar hipótese de um insight",
+      "Validate an insight"
+    ],
+    "investigar-pergunta": [
+      "Investigar pergunta de uma análise",
+      "Investigate an analysis question"
+    ],
+    "consolidar-analises": [
+      "Consolidar análises",
+      "Consolidate analyses"
+    ],
+    "revisar-aprendizados": [
+      "Revisar aprendizados",
+      "Review lessons learned"
+    ],
+    "consultar-resultados-analises": [
+      "Consultar resultados de análises",
+      "Browse analysis results"
+    ],
+    "refatorar-estrutura-pastas": [
+      "Refatorar estrutura de pastas",
+      "Refactor a directory layout"
+    ],
+    "refatorar-banco-dados": [
+      "Refatorar banco de dados",
+      "Refactor database contracts"
+    ],
+    "configurar-google-oauth": [
+      "Configurar OAuth do Google para clientes externos",
+      "Set up external Google OAuth"
+    ],
+    "integrar-google-drive-api": [
+      "Integrar Google Drive via API",
+      "Integrate Google Drive via API"
+    ],
+    "integrar-google-meet-api": [
+      "Integrar Google Meet via API",
+      "Integrate Google Meet via API"
+    ],
+    "integrar-google-calendar-api": [
+      "Integrar Google Calendar via API",
+      "Integrate Google Calendar via API"
+    ],
+    "integrar-gmail-api": [
+      "Integrar Gmail via API",
+      "Integrate Gmail via API"
+    ],
+    "integrar-google-slides-api": [
+      "Integrar Google Slides via API",
+      "Integrate Google Slides via API"
+    ],
+    "integrar-google-sheets-api": [
+      "Integrar Google Sheets via API",
+      "Integrate Google Sheets via API"
+    ],
+    "integrar-google-docs-api": [
+      "Integrar Google Docs via API",
+      "Integrate Google Docs via API"
+    ],
+    "integrar-google-contacts-api": [
+      "Integrar Google Contacts pela People API",
+      "Integrate Google Contacts pela People API"
+    ],
+    "integrar-google-analytics-api": [
+      "Integrar Google Analytics GA4 via API",
+      "Integrate Google Analytics GA4 via API"
+    ],
+    "integrar-google-ads-api": [
+      "Integrar Google Ads via API",
+      "Integrate Google Ads via API"
+    ],
+    "preparar-verificacao-google-oauth": [
+      "Preparar verificação do Google OAuth",
+      "Prepare Google OAuth verification"
+    ],
+    "validar-google-oauth": [
+      "Validar acesso OAuth do Google",
+      "Validate Google OAuth access"
+    ],
+    "criar-central-produtos": [
+      "Criar uma central de produtos modular",
+      "Build a modular product launcher"
+    ],
+    "criar-tela-account": [
+      "Criar a tela Account unificada",
+      "Build a unified account page"
+    ],
+    "implementar-login-unico": [
+      "Implementar login único entre subdomínios",
+      "Implement single sign-on across subdomains"
+    ],
+    "sincronizar-progresso-brain": [
+      "Registrar progresso no Brain e no projeto executor",
+      "Reconcile Brain and project progress"
+    ],
+    "coordenar-chats-projetos": [
+      "Coordenar a execução em outros chats",
+      "Coordinate execution across project chats"
+    ],
+    "planejar-jornada-multirrepo": [
+      "Planejar uma jornada entre repositórios",
+      "Plan a cross-repository journey"
+    ],
+    "publicar-worker-cloudflare": [
+      "Configurar e publicar um Cloudflare Worker",
+      "Deploy a Cloudflare Worker"
+    ],
+    "configurar-dns-cloudflare": [
+      "Configurar DNS e subdomínios na Cloudflare",
+      "Configure Cloudflare DNS and subdomains"
+    ],
+    "publicar-cloudflare-pages": [
+      "Publicar frontend no Cloudflare Pages",
+      "Deploy a frontend to Cloudflare Pages"
+    ],
+    "consumir-segredo-infisical": [
+      "Consumir segredos do Infisical em execução",
+      "Inject Infisical secrets at runtime"
+    ],
+    "cadastrar-segredo-infisical": [
+      "Cadastrar uma chave no Infisical",
+      "Store an Infisical secret"
+    ],
+    "unificar-usuarios-contas": [
+      "Unificar usuários e contas em vários módulos",
+      "Unify user and account identities across modules"
+    ],
+    "definir-contrato-eventos": [
+      "Definir contratos de eventos entre serviços",
+      "Define cross-service event contracts"
+    ],
+    "desenhar-microsservicos": [
+      "Desenhar arquitetura de microsserviços",
+      "Design microservice boundaries"
+    ],
+    "registrar-regras-infra": [
+      "Registrar e recuperar regras de infraestrutura",
+      "Record and retrieve infrastructure rules"
+    ],
+    "separar-ambientes-infra": [
+      "Separar beta, homologação e produção",
+      "Separate staging and production"
+    ],
+    "reagendar-retry-manual": [
+      "Reagendar retry manual de um job",
+      "Schedule a manual job retry"
+    ],
+    "destravar-fila": [
+      "Diagnosticar e liberar fila travada",
+      "Diagnose and unblock a stuck queue"
+    ],
+    "configurar-dlq": [
+      "Configurar e conferir a DLQ",
+      "Configure and inspect dead-letter queues"
+    ],
+    "configurar-retries-filas": [
+      "Configurar tentativas e espera das filas",
+      "Configure queue retries and backoff"
+    ],
+    "analisar-filas": [
+      "Analisar filas e tentativas",
+      "Inspect queues and retries"
+    ],
+    "configurar-filas-bullmq": [
+      "Configurar filas BullMQ e consumidores",
+      "Configure BullMQ queues and consumers"
+    ],
+    "provisionar-grafana": [
+      "Provisionar Grafana e painéis",
+      "Provision Grafana dashboards"
+    ],
+    "configurar-prometheus": [
+      "Configurar Prometheus e exporters",
+      "Configure Prometheus and exporters"
+    ],
+    "diagnosticar-servicos-docker": [
+      "Diagnosticar serviços Docker",
+      "Diagnose Docker services"
+    ],
+    "implantar-backend-hostinger": [
+      "Subir backend na Hostinger",
+      "Deploy a backend on Hostinger"
+    ],
+    "preparar-vps-hostinger": [
+      "Preparar ou revisar uma VPS Hostinger",
+      "Prepare a Hostinger VPS"
+    ],
+    "escrever-terraform": [
+      "Escrever e editar Terraform",
+      "Write and edit Terraform"
     ]
   },
   "plugins": {

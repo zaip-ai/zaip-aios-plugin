@@ -5,6 +5,8 @@ description: "Escolha subdomínios de uma VPS, planeje a adoção de DNS existen
 
 # Configurar domínios da stack
 
+Para um registro isolado use configurar-dns-cloudflare. Separe por ambiente o host do provedor de identidade, Account, central de produtos e módulos. Liste hospedeiro, responsável, callback exato e origem permitida por produto. Não propague cookies para o domínio pai.
+
 Leia o inventário atual de DNS, projetos Pages, callbacks e serviços do projeto. Receba o domínio, o IP de uma VPS já contratada e os nomes que devem ser preservados. Use o perfil `single` de [Instalar stack em uma VPS](../instalar-stack-1-vps/SKILL.md). O mapa padrão reserva admin e conserva Core, Redis e workers na rede privada.
 
 Execute `python scripts/render.py infra.config.json` para mostrar o mapa. Para gerar apenas esta etapa, acrescente o caminho de uma pasta vazia. O [exemplo](assets/config.example.json) mostra a forma das opções. O gerador principal também chama a função `render(config)` e integra os arquivos em `edge/`. O plano local opera sobre o inventário informado. Confira seu conteúdo na conta de destino antes de aplicar.

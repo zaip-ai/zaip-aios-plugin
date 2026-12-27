@@ -8,7 +8,7 @@ Abra `Portfólio`. Em `Produtos e ofertas`, procure pelo nome e filtre por famí
 
 ### Leia o estágio com cuidado
 
-Consulte `Como interpretar os estágios`. Compare o problema atendido, o funcionamento descrito, a situação registrada e o próximo passo sugerido. Confira a data da base.
+Em `Produtos e ofertas`, consulte `Como interpretar os estágios`. Compare o problema atendido, o funcionamento e a situação registrada. Em `Projetos`, confira o objetivo, o próximo passo e as evidências técnicas. Confira a data da base.
 
 ### Verifique os vínculos
 

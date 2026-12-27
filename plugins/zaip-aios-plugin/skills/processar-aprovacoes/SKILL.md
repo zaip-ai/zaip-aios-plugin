@@ -14,3 +14,5 @@ Compare cada referência e revisão com a prévia já apresentada. Separe dúvid
 Releia os resultados, confira o registro de cada ação e informe as pendências por ID. Se a gravação falhar, identifique o que persistiu e reconcilie as alterações antes de tentar novamente. Uma tarefa refinada permanece no backlog. Não inicie execução nem promova a proposta a política sem autorização específica.
 
 Diferencie aprovação de escolha, aprovação de cada efeito e autorização de tarefa. Consulte `curadoria relacoes` antes de substituir ou alterar parte de uma escolha. Confira `guia policies`.
+
+Em pedidos compostos, procure a jornada pelo objetivo. Mostre a raiz, os resultados das filhas e cada tarefa com seu aceite. Use criar-jornada, criar-subjornada e criar-tarefa para o que faltar. Sugestão de vínculo não vale como confirmação. Confira a revisão do índice antes de alterar relações. Mudança concorrente exige nova leitura. Em Work o refinamento leva ao Backlog. Só uma autorização da tarefa na revisão vigente libera a execução. Aprovar uma regra deixa as tarefas no estado anterior.

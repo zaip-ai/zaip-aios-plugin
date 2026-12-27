@@ -24,6 +24,9 @@ Transforma especificações de produto em interfaces que funcionam no navegador.
 - Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
 - Extrair um design system de uma URL e gerar DESIGN.md e diagnóstico em PDF — `design-system-maker`
 - Otimizar imagens para entrega web — `otimizar-imagens`
+- Criar uma central de produtos modular — `criar-central-produtos`
+- Criar a tela Account unificada — `criar-tela-account`
+- Publicar frontend no Cloudflare Pages — `publicar-cloudflare-pages`
 
 ## Plugins da especialidade
 

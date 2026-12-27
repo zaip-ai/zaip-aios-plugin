@@ -29,8 +29,10 @@ Traduz políticas internas em controles que podem ser acompanhados e revisados. 
 - Validar elegibilidade de contato — `validar-elegibilidade-contato`
 - Revisar uma decisão do Brain — `revisar-decisao-brain`
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
-- Gerenciar políticas empresariais — `gerenciar-politicas`
 - Processar aprovações de curadoria — `processar-aprovacoes`
+- Gerenciar regras empresariais — `gerenciar-regras`
+- Registrar decisão ou proposta — `registrar-decisao`
+- Registrar e recuperar regras de infraestrutura — `registrar-regras-infra`
 
 ## Plugins da especialidade
 

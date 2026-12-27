@@ -210,6 +210,9 @@ def verify(row, *, root=None):
         raise ValueError("Tipo de registro ausente")
     if row["kind"] in DERIVED:
         origin = validate_origin(root, row)
+        if "reviews" in row:
+            from analysis import state_of
+            state_of(row)
         if row["kind"] == "learnings" and origin.suffix == ".json":
             parent = document(origin)
             if "inquiry" in parent:
@@ -257,7 +260,13 @@ def save(root, row, *, create=True):
         if row != previous:
             from analysis import check_item
             origin = analysis_path(root, row["analysis_id"])
-            check_item(row, document(origin) if origin.suffix == ".json" else {}, root=root)
+            history = (previous or {}).get("reviews", [])
+            if row.get("reviews", [])[:len(history)] != history:
+                raise ValueError("Não altere revisões anteriores")
+            def content(value):
+                return {k: v for k, v in value.items() if k != "reviews"}
+            review_only = previous and content(previous) == content(row)
+            check_item(row, document(origin) if origin.suffix == ".json" else {}, root=None if review_only else root)
     elif row["kind"] == "analyses" and "meeting_id" in row:
         from meeting_analysis import validate_source
         validate_source(root, row["meeting_id"], row["meeting_revision"], current=True)
@@ -266,7 +275,7 @@ def save(root, row, *, create=True):
     return path
 
 
-def record_paths(root, kinds):
+def record_paths(root, kinds, *, rejected_paths=None):
     """O índice lê somente os nomes. Uma migração parcial pode deixar duas cópias."""
     for kind in dict.fromkeys(kinds):
         for area in (AREAS if kind in CONTEXT else [None]):
@@ -278,7 +287,13 @@ def record_paths(root, kinds):
                     if path.suffix != ".json":
                         continue
                     local(path)
-                    key = identifier(path.stem).casefold()
+                    try:
+                        key = identifier(path.stem).casefold()
+                    except ValueError:
+                        if rejected_paths is None:
+                            raise
+                        rejected_paths.append(path)
+                        continue
                     if key in seen:
                         prior, previous_owner = seen[key]
                         if _read(root, prior, kind, previous_owner) != _read(root, path, kind, owner):

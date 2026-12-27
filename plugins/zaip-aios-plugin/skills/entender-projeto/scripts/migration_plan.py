@@ -157,7 +157,7 @@ def diagnose(root):
         return dict(partial=True,revision=revision,blockers=["Retome ou reverta a migração " + revision])
     layout=detect(root)
     files=inventory(root)
-    previous,baseline,*_=read_record((root/MARKER).read_bytes() if MARKER in files else None,"6.2.0")
+    previous,baseline,*_=read_record((root/MARKER).read_bytes() if MARKER in files else None,"6.3.0")
     state=snapshot(layout)
     blockers=[]
     for k,c in state["cards"].items():

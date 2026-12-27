@@ -40,6 +40,7 @@ Avalia quais campanhas trazem oportunidades qualificadas e quanto custa cada res
 - Pausar anúncios deficitários — `pausar-anuncios-deficitarios`
 - Publicar campanha autorizada — `publicar-campanha-autorizada`
 - Redistribuir verba de mídia — `redistribuir-verba-midia`
+- Integrar Google Ads via API — `integrar-google-ads-api`
 
 ## Plugins da especialidade
 

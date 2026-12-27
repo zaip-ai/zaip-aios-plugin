@@ -7,7 +7,7 @@ description: "Vincule um lead ou uma interação do canal a um contato e oportun
 
 Na edição pública faça apenas diagnóstico e planejamento interno. Simule a associação em leitura e apresente as mudanças previstas, sem escrever no CRM. Para cada evento, confira empresa, sistema, ID de origem, contato, oportunidade, data do fato e data de chegada. Um evento atrasado deve preservar a etapa vigente e o responsável histórico.
 
-Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
+Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 
 Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/operations/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 

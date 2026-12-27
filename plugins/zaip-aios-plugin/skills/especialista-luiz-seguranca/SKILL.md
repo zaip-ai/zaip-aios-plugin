@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Luiz](../entender-projeto/assets/manual/agente
 - Revisa concessão e revogação de acessos, credenciais de serviço e isolamento entre contas.
 - Verifica criptografia, registros de acesso e controles de retenção. Acompanha as correções com o dono de cada sistema.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -30,6 +30,20 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Liberar acesso ao produto — `liberar-acesso-produto`
 - Revogar acesso ao produto — `revogar-acesso-produto`
 - Priorizar achados existentes do Daybreak — `triar-achados-daybreak`
+- Preparar demonstração no sistema existente — `preparar-demonstracao-sistema`
+- Configurar OAuth do Google para clientes externos — `configurar-google-oauth`
+- Preparar verificação do Google OAuth — `preparar-verificacao-google-oauth`
+- Validar acesso OAuth do Google — `validar-google-oauth`
+- Cadastrar uma chave no Infisical — `cadastrar-segredo-infisical`
+- Configurar DNS e subdomínios na Cloudflare — `configurar-dns-cloudflare`
+- Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
+- Criar a tela Account unificada — `criar-tela-account`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Preparar ou revisar uma VPS Hostinger — `preparar-vps-hostinger`
+- Reagendar retry manual de um job — `reagendar-retry-manual`
+- Separar beta, homologação e produção — `separar-ambientes-infra`
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-security-auditor` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

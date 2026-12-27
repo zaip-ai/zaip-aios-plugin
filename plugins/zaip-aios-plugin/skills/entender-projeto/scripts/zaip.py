@@ -18,6 +18,7 @@ ROOT = BASE.resolve()
 TOOLS = ROOT / HERE.relative_to(BASE)
 COMMANDS = {name: name + ".py" for name in
             ("buscar", "orchestration", "conversation", "task_queue", "project_config", "confianca", "otimizar", "brain", "trilha", "context_index")}
+COMMANDS["paineis"] = "metrics630.py"
 COMMANDS["jornadas"] = "journeys.py"
 COMMANDS["regras"] = "rule_review.py"
 COMMANDS["curadoria"] = "curation.py"
@@ -95,6 +96,9 @@ def select_python(blocked=()):
 
 
 SECTIONS = {
+    "escopo": ("R06-curation", "Contexto antes de aplicar a skill"),
+    "recorte": ("R06-curation", "Leitura mínima por escopo"),
+    "custos": ("R06-curation", "Rotinas com leitura seletiva"),
     "contexto": ("R01-workflow", "Onde procurar"),
     "prd": ("R01-workflow", "Execução"), "spec": ("R01-workflow", "Execução"),
     "fila": ("R04-queue", "Antes de criar uma tarefa"),
@@ -135,7 +139,30 @@ SECTIONS = {
 }
 
 
+# Extratos optativos. Preserve o preâmbulo e falhe se a estrutura do guia mudar.
+SLICES = {
+    "origem-reuniao": ("reunioes", ("Descobrir e conferir a origem", "Escolher o modo")),
+    "ata": ("reunioes", ("Registrar sem liberar execução",)),
+    "preparar-analise": ("analises", ("Preparar e conferir", "Salvar, ler e retomar")),
+    "retomar-analise": ("analises", ("Salvar, ler e retomar",)),
+    "itens-analise": ("analises", ("Destacar resultados opcionais",)),
+    "revisar-resultado": ("analises", ("Consultar, comparar e revisar",)),
+}
+
+
 def section(folder, key):
+    if key in SLICES:
+        parent, topics = SLICES[key]
+        text = section(folder, parent)
+        parts = re.split(r"(?m)(?=^### )", text)
+        output = [parts[0].strip()]
+        for topic in topics:
+            found = [x for x in parts[1:] if x.splitlines()[0] == "### " + topic]
+            if len(found) != 1:
+                raise SystemExit("Trecho ausente ou ambíguo. Confira o guia " + parent)
+            output.append(found[0].strip())
+        return "\n\n".join(output)
+
     filename, title = SECTIONS[key]
     path = folder / (filename + ".md")
     if path.resolve() != path.absolute() or not path.is_file():
@@ -152,8 +179,8 @@ def section(folder, key):
 def main(args):
     if not PACKAGE and args[:1] == ["guia"]:
         if len(args) == 1:
-            print(" ".join(SECTIONS))
-        elif len(args) == 2 and args[1] in SECTIONS:
+            print(" ".join((*SECTIONS, *SLICES)))
+        elif len(args) == 2 and (args[1] in SECTIONS or args[1] in SLICES):
             print(section(ROOT / ".agents/zaip-aios/guide", args[1]))
         else:
             raise SystemExit("Use guia com um dos assuntos disponíveis.")

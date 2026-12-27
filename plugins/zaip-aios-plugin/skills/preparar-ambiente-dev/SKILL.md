@@ -5,7 +5,7 @@ description: "Diagnostique a inicialização local e prepare um ambiente reprodu
 
 # Preparar ambiente de desenvolvimento
 
-Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
+Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 
 Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/knowledge/development/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
@@ -16,3 +16,5 @@ Leia o manifesto, o lockfile, o guia e a entrada real. Diferencie ferramenta pre
 Com as ferramentas já disponíveis, faça o menor teste local que percorra a inicialização. Quando faltar um pré-requisito, indique o efeito e como obtê-lo dentro do escopo do projeto. Preserve configurações pessoais. Entregue passos reproduzíveis, resultado observado e a ação necessária para encerrar a sessão de teste.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+Para uma conta ou usuário demo, use [preparar demonstração](../preparar-demonstracao-sistema/SKILL.md). Reuse o cadastro e o login existentes. Se a modalidade estiver incerta, esclareça antes de alterar dados ou criar infraestrutura.

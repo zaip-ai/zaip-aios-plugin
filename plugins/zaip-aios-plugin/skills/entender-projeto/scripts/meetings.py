@@ -111,6 +111,14 @@ def process(root,url,revision,summary=None,*,provider=None,mode=None,decisions=N
     return review.follow_up(root,result,assessment,payload,analysis)
 
 
+def select_link(candidates, wanted, default):
+    if wanted:
+        return wanted
+    if len(candidates)>1:
+        raise ValueError("Vínculo ambíguo. Confira a área e o escopo e informe existing.")
+    return candidates[0] if candidates else default
+
+
 def _record(root,source,row,decisions,tasks):
     key=source["id"]
     if not writable(detect(root)).version:
@@ -124,12 +132,13 @@ def _record(root,source,row,decisions,tasks):
     queue.no_analysis_fields(old)
     row["previous_revisions"]=[*old.get("previous_revisions",[]),*([old["revision"]] if old else [])]
     row["related"]=old.get("related",[]).copy()
-    layout=queue.paths(root)
-    cards=queue.read_cards(layout)
-    before=journeys.revision(root)
-    data=journeys.load(root)
-    history=len(data["history"])
-    existing={d["id"]:d for _,d in records(root,["decisions"])}
+    if tasks:
+        layout=queue.paths(root)
+        cards=queue.read_cards(layout)
+        before=journeys.revision(root)
+        data=journeys.load(root)
+        history=len(data["history"])
+    existing={d["id"]:d for _,d in records(root,["decisions"])} if decisions else {}
     pending, drafts=[],[]
     for entry in decisions or []:
         label,extra=item(entry,row)
@@ -144,9 +153,13 @@ def _record(root,source,row,decisions,tasks):
         if any(limits.values()):
             from effects import revision as digest
             did=token("DEC",did,digest(limits))
-        match=wanted or next((k for k,d in existing.items() if d["area"]==area and d["status"]=="pending"
-                             and all(d.get(key,[])==values for key,values in limits.items())
-                             and normalize(d.get("text",d["original"]))==normalize(label)),did)
+        def same_scope(d):
+            return d["area"]==area and all(set(d.get(k,[]))==set(values) for k,values in limits.items())
+        if wanted and not same_scope(existing[wanted]):
+            raise ValueError("Proposta fora da área ou escopo da reunião")
+        candidates=[k for k,d in existing.items() if same_scope(d) and d["status"]=="pending"
+                    and normalize(d.get("text",d["original"]))==normalize(label)]
+        match=select_link(candidates,wanted,did)
         if match not in existing:
             decision=proposal(did,label,label,area,"Reunião",topics=row["topics"],entities=row["entities"],
                               sources=["meetings/"+key],classification=classify(label)["classification"],
@@ -162,9 +175,12 @@ def _record(root,source,row,decisions,tasks):
         if wanted and wanted not in cards:
             raise ValueError("Tarefa vinculada ausente")
         card=draft(row,label,extra,entry.get("criteria",["Confirmar resultado e teste no refinamento"]))
-        match=wanted or next((k for k,c in cards.items() if c["area"]==area
-                            and c["estado"] not in (queue.DONE,"Cancelado","Falhado")
-                            and normalize(c["escopo"])==normalize(label)),card["id"])
+        if wanted and cards[wanted]["area"]!=area:
+            raise ValueError("Tarefa fora da área da reunião")
+        candidates=[k for k,c in cards.items() if c["area"]==area
+                    and c["estado"] not in (queue.DONE,"Cancelado","Falhado")
+                    and normalize(c["escopo"])==normalize(label)]
+        match=select_link(candidates,wanted,card["id"])
         if match not in cards:
             cards[match]=card
             drafts.append(card)
@@ -175,13 +191,14 @@ def _record(root,source,row,decisions,tasks):
                 journeys.remember(data,"meeting-link",match,None,link)
         row["related"].append("tasks/"+match)
     row["related"]=list(dict.fromkeys(row["related"]))
-    journeys.validate(data)
-    queue.graph(cards)
+    if tasks:
+        journeys.validate(data)
+        queue.graph(cards)
     for decision in pending:
         save(root,decision)
     for card in drafts:
         queue.save(layout,card,create=True)
-    if len(data["history"])>history:
+    if tasks and len(data["history"])>history:
         journeys.store(root,data,before)
     save(root,row,create=not old)
     from dashboard import refresh_project

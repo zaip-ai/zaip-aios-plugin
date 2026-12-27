@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Manu](../entender-projeto/assets/manual/agente
 - Compara oportunidades, dependências e custo de adiar uma decisão.
 - Define escopo e critérios de sucesso e acompanha o resultado após a entrega.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -35,6 +35,12 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 - Reorganizar jornadas e tarefas — `reorganizar-trabalho`
+- Criar jornada — `criar-jornada`
+- Criar subjornada — `criar-subjornada`
+- Criar tarefa em rascunho — `criar-tarefa`
+- Coordenar a execução em outros chats — `coordenar-chats-projetos`
+- Criar uma central de produtos modular — `criar-central-produtos`
+- Planejar uma jornada entre repositórios — `planejar-jornada-multirrepo`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-orchestrator` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

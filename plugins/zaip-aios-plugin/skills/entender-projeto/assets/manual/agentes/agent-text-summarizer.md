@@ -48,6 +48,11 @@ Transforma decisões e conhecimento disperso em documentos que a equipe consegue
 - Registrar uma reunião — `registrar-reuniao`
 - Resumir decisões recentes do Brain — `resumir-decisoes-brain`
 - Realizar uma análise com evidências — `realizar-analise`
+- Registrar conhecimento verificável — `registrar-conhecimento`
+- Registrar conversa — `registrar-conversa`
+- Consultar resultados de análises — `consultar-resultados-analises`
+- Registrar progresso no Brain e no projeto executor — `sincronizar-progresso-brain`
+- Registrar e recuperar regras de infraestrutura — `registrar-regras-infra`
 
 ## Plugins da especialidade
 

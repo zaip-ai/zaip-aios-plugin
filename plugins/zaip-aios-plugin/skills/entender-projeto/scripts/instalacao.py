@@ -22,6 +22,7 @@ PRIVATE_RULES = b"*\n"
 
 # Interfaces oficiais anteriores, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "3c72577085d3e92eed0bf60e6e81b375423c26884bb569a7f29f09ff27bfde1c",  # 6.2.0 r3
     "2fabcc750735dc82f9578f6f5ea289814121467b7c4a8678da76e54d2bc1f050",  # 6.2.0 r2
     "a11af179f2da45caccc0e43cd8e6fc91bb136d735629c14102d361bd57ea63b6",  # 6.0.1
     "89fe35a850a6043f4cd291e70428b4ea47d676494c4cef180f4ce30cfd0b39c4",  # 5.9.6 e RC3
@@ -183,6 +184,9 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "3a4fe38ae28ef27dfbb3c16bf19abd3d936e58259b18fa6d9d568904f2a3ae1b",  # 6.2.0 r3 zaip-aios-plugin
+    "652ca798e621599f44a4968c98bafc64f76695ac19a0df7bf2e8f2fd5f4c5a74",  # 6.2.0 r3 zaip-aios-plugin-mcp
+    "01d6627adca35e5eaece8ed4b4f718823bc698c4d15629347449abfa28492b98",  # 6.2.0 r3 zaip-aios-v6-2
     "576104e7306f4e193d9621df18c0e428763bac824dbfee5fe2cfc437194c1cb4",  # 6.2.0 r2 cadastro original
     "6c914f96cf53a713f36b14ea63776f4556a5b402871e924991df6d1b064e9f21",  # 6.2.0 r2 Codex CLI
     "913bfaf1ee59c12edc66f66c8c289ecf2e4ac85a2f184225be25d024c2d22a4b",  # 6.2.0 r2 portal
@@ -296,7 +300,8 @@ def mirror_plan(root):
     if previous not in MIRROR_BASES and previous != identity:
         raise ValueError("Metadados de .agents personalizados ou desconhecidos. Confira plugin.json, mcp.json e assets.")
     before, after = old.get("name"), new.get("name")
-    if before != after and not (before in ("zaip-aios-v5-9","zaip-aios-v6-0","zaip-aios-v6-1") and after == "zaip-aios-v6-2"):
+    series = ("zaip-aios-v5-9","zaip-aios-v6-0","zaip-aios-v6-1","zaip-aios-v6-2","zaip-aios-v6-3")
+    if before != after and not (before in series and after in series[-2:] and series.index(before)<series.index(after)):
         raise ValueError("Edições diferentes no espelho e no instalador. Use o mesmo canal.")
     # Os cinco guias renomeados na revisão 2 ficam intactos, inclusive se
     # personalizados. Só os destinos numerados passam a ser gerenciados.
@@ -305,6 +310,8 @@ def mirror_plan(root):
         ("01", "workflow"), ("02", "agent-effort"), ("05", "decisions"),
         ("06", "curation"), ("08", "stack"))
         if f"{guide}R{number}-{slug}.md" in index}
+    if "skills/gerenciar-regras/SKILL.md" in index:
+        renamed.add("skills/gerenciar-politicas/SKILL.md")
     if baseline.keys() - index.keys() - renamed:
         raise ValueError("O espelho anterior inclui arquivos retirados. Preserve-os e revise o inventário.")
     changes = []
@@ -382,7 +389,7 @@ def search_targets(agents):
     names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py", "semantica.py",
              "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl",
              "resumo_decisoes.py",
-             "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "analysis.py", "meeting_analysis.py", "migration_analyses.py", "context_layout.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py", "promotion.py", "rule_review.py")
+             "context_gate.py", "metrics630.py", "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "analysis.py", "meeting_analysis.py", "migration_analyses.py", "context_layout.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py", "promotion.py", "rule_review.py")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()
             for name in names}

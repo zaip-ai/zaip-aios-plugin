@@ -5,7 +5,7 @@ description: "Guarde um fato, encontre uma foto ou relatório, corrija a versão
 
 # Atualizar memória da empresa
 
-Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
+Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 
 Para encontrar informação, identifique a empresa e consulte as fontes existentes da área pertinente conforme o [mapa por assunto](./references/memoria.md). Arquivos genéricos antigos podem ser consultados quando pertinentes, mas não são obrigatórios. Em consulta, apenas leia.
 
@@ -20,3 +20,5 @@ Não crie índice geral, ficha genérica ou catálogo para cada entrega. Não du
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
 
 Um sinal do painel ou uma anotação do navegador é local. Para gravar um insight, aprendizado ou pergunta no projeto, exija uma análise real já registrada e autorização para a gravação. Use `curadoria importar-derivado` com `analysis_id` conforme `guia analises`. A ficha fica em `.agents/memories/analyses/`, em `insights/`, `learnings/` ou `questions/`. Uma análise pode ter zero ou vários resultados. Preserve o relato original e evite listas paralelas em conversas, tarefas e atas.
+
+Use registrar-conversa para uma síntese de chat e registrar-conhecimento para um fato com fonte verificável. Para mudanças, confira primeiro a revisão vigente. Não extraia derivados de uma conversa sem análise.

@@ -108,6 +108,7 @@ function choiceItem(list,x,renderRow){
   copy(context,x.id,x.id)
   const action=context.lastElementChild
   action.title=action.ariaLabel=t('Copiar ID','Copy ID')+' · '+x.id
+  brainLink630(context,'choice',x.id)
   const statement=box(body,'choiceStatement')
   const heading=x.status==='pending'?t('Proposta','Proposal'):x.status==='rejected'?t('Proposta rejeitada','Rejected proposal'):t('Decisão registrada','Recorded decision')
   el(statement,'h3','',heading)
@@ -222,6 +223,7 @@ function logPage(index){
  const hint=index===7?t('Buscar por decisão, ID, área ou responsável','Search by decision, ID, area or owner'):t('Buscar por assunto, ID, agente ou rotina','Find by subject, ID, agent or routine')
  const {search,warning}=listFilters(p,top,hint,draw)
  const list=box(p,'')
+ const origin=memory?pick(p,{'':t('Todas as análises de origem','All source analyses'),...Object.fromEntries(P.memories.filter(x=>x.kind==='analyses'&&x.analysisKey).map(x=>[x.analysisKey,x.analysisKey+' · '+x.title]))},'',()=>draw(true),t('Análise de origem','Source analysis')):null
  const getItems=memory?records:index===6?actions:projectDecisionRows
  let items
  function draw(refresh=false){
@@ -233,6 +235,7 @@ function logPage(index){
   }
   if(refresh||!items){
    items=getItems()
+   if(origin?.value)items=items.filter(x=>x.analysisKey===origin.value)
    if(memory){
     const totals=new Map()
     for(const row of items)totals.set(row.kind,(totals.get(row.kind)||0)+(row._weight||1))
@@ -491,10 +494,17 @@ function team(){
  const grid=box(v,'grid')
  function draw(){
   grid.replaceChildren()
+  const groups630=new Map()
   for(const x of d.team.filter(x=>(!state.area||x.tribe===state.area)&&match([x.name,x.title,x.tribe,d.squads[x.squad],agentTitle(x),agentSquad(x),agentArea(x.tribe)],search.value))){
    const r=visibleRoutines().filter(r=>r.owner===x.name)
    const list=events().filter(e=>e.owner===x.name||r.some(row=>row.id===e.routine))
-   const a=box(grid,'card agentCard'),head=box(a,'agentHead')
+   if(!groups630.has(x.tribe)){
+    const fold=el(grid,'details','card agents630')
+    fold.open=true
+    el(fold,'summary','',agentArea(x.tribe))
+    groups630.set(x.tribe,box(fold,'grid'))
+   }
+   const a=box(groups630.get(x.tribe),'card agentCard'),head=box(a,'agentHead')
    agentFace(head,x)
    const info=box(head,''),name=box(info,'row')
    el(name,'h2','',x.name);badge(name,agentArea(x.tribe))
@@ -504,6 +514,8 @@ function team(){
    text(info,agentTitle(x),'muted')
    small(a,agentSquad(x))
    const f=box(a,'row sep')
+   const owned=visibleTasks().filter(q=>norm(q.owner)===norm(x.name)||norm(q.attempts?.at(-1)?.executor)===norm(x.name))
+   btn(f,weight(owned)+' '+t('tarefas','tasks'),()=>drill(x.name,owned,'tasks'))
    btn(f,r.length+' '+t('rotinas','routines'),()=>{const {body}=popup(x.name,x.title,'reader');routineList(body,r)})
    btn(f,weight(list)+' '+t('eventos','events'),()=>{const {body}=popup(x.name,x.title,'reader');feed(body,list)})
   }
@@ -777,6 +789,28 @@ function updateExecutorState(){
    t('Dados da última leitura. Atualize o estado do executor para gerar novos pedidos.','Showing the last status. Refresh the executor status to create new requests.')
  document.querySelectorAll('[data-executor-order]').forEach(b=>b.disabled=!fresh)
 }
+function runHistory630(host,events){
+ const runs=events.filter(x=>x.routine&&['round','failure','block','close','action'].includes(x.kind))
+ const fold=el(host,'details','reviewFold runHistory630')
+ el(fold,'summary','',t('Histórico de rotinas','Routine history')+' · '+fmt(weight(runs)))
+ fold.open=!!runs.length
+ small(fold,t('A política permite executar. Confirme o agendamento no Codex. Cada linha mostra um evento registrado.','Policy allows runs. Verify schedules in Codex. Each row represents one recorded event.'))
+ if(!runs.length)return empty(fold,t('Nenhum evento de rotina no período.','No routine events in this period.'))
+ paged(fold,runs,12,(list,rows)=>{
+  for(const x of rows){
+   const duration=x.duration_ms??(Date.parse(x.finished_at)-Date.parse(x.started_at))
+   const elapsed=Number.isFinite(duration)&&duration>=0?(duration/1000).toLocaleString(locale())+' s':'—'
+   const failure=['failure','block'].includes(x.kind)
+   const label=failure?t('Falha ou bloqueio','Failure or block'):x.kind==='round'?t('Execução','Run'):x.kind==='close'?t('Fechamento','Close'):t('Ação','Action')
+   const status=eventReceipt(x)?.state
+   const note=x.result||x.reason||x.decision||x.action||status||'—'
+   link(list,x.routine+' · '+label,[dt(x.at,true),x.event,t('Duração','Duration')+' '+elapsed,note].filter(Boolean).join(' · '),()=>{
+    const {body}=popup(x.routine,dt(x.at,true),'reader')
+    feed(body,[x],null,true)
+   },failure?'Falhado':'Registrado')
+  }
+ })
+}
 function governance(){
  const a=box(v,'card controlPanel')
  const summary=box(a,'autonomySummary')
@@ -845,6 +879,7 @@ function governance(){
  small(title,compact(total)+unit).title=fmt(total)+unit
  if(s.tip)small(c,s.tip)
  const log=matchRows(d.events).filter(x=>!x.example)
+ runHistory630(c,log)
  if(log.length){
   const bar=box(c,'row spread auditEvents')
   small(bar,t('Último evento no período','Latest event in range')+' · '+dt(updated(log[0]),true))

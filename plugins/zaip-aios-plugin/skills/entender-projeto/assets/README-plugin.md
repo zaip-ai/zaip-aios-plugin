@@ -6,18 +6,20 @@ O **ZAIP-AIOS** reúne **42 agentes em 5 setores e 20 squads** para planejar, ex
 
 ## Central de ajuda local
 
-Em Configurações do Dashboard, abra **Central de ajuda** para conhecer o ZAIP-AIOS. No Brain, use a central no menu lateral para explorar Contexto, Memórias, Decisões e Work. No Mundi, abra a central junto de Importar planilha para consultar o percurso do mapa. Cada central inclui as oito referências técnicas numeradas e os canais do Jira.
+Abra **Central de ajuda** pelo ícone de interrogação do Dashboard ou em Configurações. **Como usar** abre a etapa da página atual. Ao abrir uma tarefa, uma etapa e uma entrega, use **X** ou **Esc** para voltar uma tela por vez. No Brain, use a central no menu lateral. No Mundi, abra a ajuda junto de Importar planilha. Os guias funcionam offline. Os formulários de atendimento exigem internet.
 
 Para consultar uma transcrição de reunião, conecte o Google Drive privado e confira a pasta **Google Meet** na raiz ou configure a URL da pasta autorizada. Se houver só uma gravação, verifique se a transcrição foi gerada. Veja [como localizar o texto](guide/22-meet.md) e [como revisar propostas e vigência](guide/23-aprovacao.md).
 
 ## Como o projeto organiza o conhecimento
 
-Imagine que a equipe discutiu uma campanha em reunião. Peça “Resuma a reunião, separe as propostas das tarefas e mostre o que ainda depende de mim”. A transcrição fica no Drive privado. Com sua autorização, o agente guarda a referência e a síntese, registra propostas e cria rascunhos. Você confirma quais decisões entram em vigor e quais tarefas devem seguir para o backlog.
+Para guardar só a ata, peça “Registre a síntese da reunião, sem análise”. Para investigar um problema, peça “Analise esta reunião e registre os aprendizados com evidências”. Se quiser apenas consultar, acrescente “sem salvar”.
+
+A skill [realizar-analise](../../realizar-analise/SKILL.md) separa a evidência da interpretação e registra a fonte e a revisão da reunião. Na triagem de reuniões, importância e qualidade da evidência são avaliadas separadamente. Um pedido explícito de análise vale também para assuntos de baixo impacto. Cada análise pode gerar zero ou vários destaques. Um insight é uma hipótese, uma pergunta aponta uma lacuna e um aprendizado exige um resultado observado. Consulte [como salvar e retomar](guide/R06-curation.md#resultados-de-uma-análise).
 
 O [guia de curadoria](guide/R06-curation.md) explica como consultar documentos privados, revisar propostas e agrupar tarefas. Cada repositório funciona de forma autônoma. A hierarquia entre repositórios pertence ao Zaip Brain Cloud.
 
 - **Contexto** reúne Conhecimento e Regras em vigor. Consulte primeiro a área envolvida e todas as obrigações aplicáveis.
-- **Memórias** reúne evidências, referências e sínteses.
+- **Memórias** reúne conversas, atas, análises e entregas. Guarde originais no armazenamento privado configurado.
 - **Decisões** guarda propostas e escolhas por área dona. Uma aprovação só muda o contexto quando a pessoa confirma também o efeito apresentado.
 - **Work** reúne jornadas, subjornadas e tarefas. Planeje sem criar agrupamentos artificiais. O refinamento humano leva ao backlog e a autorização de execução libera o cartão. Veja os [exemplos da fila](../../coordenar-trabalho/references/queue.md).
 - A pasta **Rotinas** reúne [27 modelos inativos](routines/README.md). A instalação apenas copia os arquivos. Agendar uma rotina exige um pedido específico.
@@ -73,13 +75,15 @@ A otimização de memórias e tarefas é manual. Peça uma prévia antes de cons
 
 ### Instalação e busca
 
-Escolha o pacote local conforme o destino. Confira o [relatório de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.2.0/aceite.md) e os endereços dos manifestos antes de distribuir.
+**Candidata local 6.3** · O catálogo deste checkout reúne 590 skills. Veja a [revisão de infraestrutura, filas e serviços modulares](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/infra.md). Consulte o [plano de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e o [guia de uso](guide/README.md). A versão pública continua em 6.2. A tabela identifica os arquivos locais da candidata.
+
+Escolha o pacote local conforme o destino. Confira o [plano de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e os endereços dos manifestos. A montagem local não confirma a publicação dos serviços.
 
 | Destino | Arquivo | Identificador e chave MCP | Endereço do suporte |
 | --- | --- | --- | --- |
-| Portal, edição versionada | `ZAIP-AIOS v6.2.zip` | `zaip-aios-v6-2` | `https://plugin.zaip.com.br/mcp-zaip-aios-v6-2` |
-| Portal, cadastro original ZAIP-AIOS | `ZAIP-AIOS v6.2 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
-| Codex CLI, marketplace local | `ZAIP-AIOS v6.2 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
+| Portal, edição versionada | `ZAIP-AIOS v6.3.zip` | `zaip-aios-v6-3` | `https://plugin.zaip.com.br/mcp-zaip-aios-v6-3` |
+| Portal, cadastro original ZAIP-AIOS | `ZAIP-AIOS v6.3 - cadastro original.zip` | `zaip-aios-plugin-mcp` | `https://plugin.zaip.com.br/mcp-codex` |
+| Codex CLI, marketplace local | `ZAIP-AIOS v6.3 - Codex CLI.zip` | `zaip-aios-plugin` | `https://aios.zaip.com.br/mcp` |
 
 Preserve a identidade e a rota de cada cadastro. Consulte o [roteiro de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). A configuração do projeto permite escolher Fast pelo chat do Codex.
 
@@ -87,9 +91,9 @@ A busca local separa o assunto dos limites de execução. Se a primeira opção 
 
 Para ler um guia por partes, use `python -B .agents/tools/zaip.py buscar --ler --trecho 1 "revisar-contrato-comercial"`. Confira o identificador e a numeração no fim do trecho antes de pedir o próximo.
 
-O setup instala uma busca local pelos **533 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
+O setup instala uma busca local pelos **590 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
 
-**Biblioteca de cada agente.** A busca indica um agente para cada uma das 533 skills. São 471 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+**Biblioteca de cada agente.** A busca indica um agente para cada uma das 590 skills. São 528 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
 **Busca por setor.** A busca infere Tech, Growth, Finance, Ops, Produto e assuntos gerais. Use `python -B .agents/tools/zaip.py buscar --setor Tech --pagina 1` para ver oito títulos. Com um pedido, a busca retorna até três sugestões. Acrescente `--ler` para abrir apenas o primeiro guia. É possível repetir `--setor` em pedidos que envolvam várias áreas. Veja o [plano de descoberta por setor](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
@@ -113,7 +117,7 @@ Peça “Refatore as decisões antigas no novo padrão usando as memórias e os 
 - **Brandbook**. Peça “Prepare o texto no Word e proponha as aplicações”. Após aprovação, produza os dois PDFs, o kit de marca e os mockups. A IA gestora pode virar um plugin privado com o avatar e o guia da empresa. O gerador opcional de PDF usa Python 3.11+, ReportLab, Pillow, pypdf e, para códigos QR, qrcode.
 - **Gestão**. Confronte vendas, competência e recebimentos, projete caixa e estime o fôlego da empresa. Audite o preenchimento do CRM e atribua vendas a influenciadores sem duplicação. Para infraestrutura compartilhada, confira versões por repositório e a jornada completa do serviço.
 
-Com **533 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
+Com **590 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
@@ -497,8 +501,9 @@ Peça **“O que ficou pendente nesta conversa?”**. Se estiver em outro chat, 
 | Onde consultar | O que encontrar | Exemplo |
 | --- | --- | --- |
 | `.agents/context/` | Informações confirmadas que a equipe usa em novos trabalhos, com fonte e vigência. | A definição aprovada de “conta em risco”. |
-| `.agents/memories/` | Resumos, propostas, fontes e histórico de aprovações e rejeições. | Por que a definição mudou e quem aprovou. |
-| `.agents/work/` | Jornadas, subjornadas, tarefas e critérios de aceite. | Quem assumiu a entrega e quais evidências faltam. |
+| `.agents/memories/` | Conversas, reuniões, análises e entregas. | Qual evidência motivou a discussão. |
+| `.agents/decisions/<área>/` | Propostas, escolhas e histórico de aprovação ou rejeição. | Quem decidiu e com qual justificativa. |
+| `.agents/work/` | Jornadas, subjornadas, tarefas e autorizações em `approvals/`. | Quem autorizou a tarefa e quais evidências faltam. |
 | Sistema conectado | Dados atuais da conta autorizada. | Quais clientes se enquadram na definição hoje. |
 
 Com o fluxo ativo e registro permitido, o agente inicia um resumo por chat e registra resultados úteis e pendências. A fila registra os próprios eventos. Para conferir o registro, execute `python -B .agents/tools/conversation.py status` na pasta do projeto. [Consulta e recuperação da memória](../references/conversations.md) · [Recibos da fila](../../coordenar-trabalho/references/queue.md)
@@ -561,16 +566,16 @@ Selecione as verificações pelo risco da alteração. O pedido de revisão, tes
 
 ## Onde guardar e consultar
 
-Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As seis áreas de `.agents/context/` organizam Conhecimento (`knowledge/`) e Regras (`rules/`). Escolhas ficam em `.agents/decisions/<área>/`. Crie subpastas só quando usadas.
+Use `python -B .agents/tools/zaip.py task_queue mapa` antes de ler ou escrever. Os caminhos lógicos apontam para a mesma fonte em todos os agentes. As seis áreas de `.agents/context/` organizam Conhecimento (`knowledge/`) e Regras (`rules/`). Escolhas ficam em `.agents/decisions/<área>/`. Crie subpastas só quando usadas.
 
 | Pasta | Responsável | Escopo e exemplo | Onde guardar os demais materiais |
 |---|---|---|---|
-| `business/` | Dave · CEO | Perfil, modelo de negócios, estratégia e definições empresariais vigentes. Exemplo em `company.md`. | Metas numéricas em goals e histórico em memories. |
-| `finance/` | John · CFO | Finanças, contabilidade, jurídico, compliance e governança. Exemplo em `legal/contract-review.md`. | Contrato assinado no provedor configurado e conhecimento confirmado em finance/knowledge/contracts. |
-| `growth/` | Ana · CGO | Marketing, vendas, canais, CRM, tracking e métricas comerciais. Exemplo em `sales/playbook.md`. | Pipeline de dados em technology e metas aprovadas em goals. |
-| `operations/` | Clara · COO | Administração, pessoas, atendimento, sucesso do cliente e implantação. Exemplo em `customer-success/onboarding.md`. | Estratégia de retenção de produto em product. |
-| `product/` | Manu · CPO | Produto, branding, design, experiência e retenção. Exemplo em `branding/brandbook.md`. | Arquivo do logotipo no provedor configurado e atendimento em operations. |
-| `technology/` | Rafa · CTO | Desenvolvimento, arquitetura, infraestrutura, engenharia de dados, segurança e integrações. Exemplo em `data-engineering/pipeline.md`. | Definição da métrica comercial em growth. |
+| `business/` | Dave · CEO | Perfil, modelo de negócios, estratégia e definições empresariais vigentes. Exemplo em `knowledge/company.md`. | Metas numéricas em goals e histórico em memories. |
+| `finance/` | John · CFO | Finanças, contabilidade, jurídico, compliance e governança. Exemplo em `knowledge/legal/contract-review.md`. | Contrato assinado no provedor configurado e conhecimento confirmado em finance/knowledge/contracts. |
+| `growth/` | Ana · CGO | Marketing, vendas, canais, CRM, tracking e métricas comerciais. Exemplo em `knowledge/sales/playbook.md`. | Pipeline de dados em technology e metas aprovadas em goals. |
+| `operations/` | Clara · COO | Administração, pessoas, atendimento, sucesso do cliente e implantação. Exemplo em `knowledge/customer-success/onboarding.md`. | Estratégia de retenção de produto em product. |
+| `product/` | Manu · CPO | Produto, branding, design, experiência e retenção. Exemplo em `knowledge/branding/brandbook.md`. | Arquivo do logotipo no provedor configurado e atendimento em operations. |
+| `technology/` | Rafa · CTO | Desenvolvimento, arquitetura, infraestrutura, engenharia de dados, segurança e integrações. Exemplo em `knowledge/data-engineering/pipeline.md`. | Definição da métrica comercial em growth. |
 
 Antes de criar conteúdo, procure o original pelo assunto, produto e vigência. A diretoria que mantém a fonte guarda a versão vigente e o playbook. As demais apontam para ela. Entre duas versões do mesmo escopo, prevalece a aprovada e vigente pela área responsável. Se ambas divergirem ou faltar prova da vigência, preserve as duas, suspenda a decisão afetada e solicite confirmação ao responsável. A data de modificação isolada não decide.
 
@@ -590,6 +595,7 @@ AGENTS.md
 │   ├── assets/, plugin.json, mcp.json
 │   ├── version.md
 │   └── guide/README.md              Índice dos guias por assunto
+├── skills/                          Métodos instalados no projeto
 ├── plugins/project-plugins.md        Recomendações e usos confirmados
 ├── context/
 │   ├── business/
@@ -627,13 +633,13 @@ AGENTS.md
 
 </details>
 
-A árvore inclui arquivos criados sob demanda. Dentro de cada uma das seis áreas em `context/`, use `rules/` para condutas e `knowledge/` para fatos confirmados. O setup sugere Google Drive para originais e preserva o provedor escolhido. Os acervos antigos continuam disponíveis nos caminhos de origem. Consulte `guia drive` antes de registrar uma referência.
+A árvore inclui arquivos criados sob demanda. Consulte o mapa em `context/<área>/knowledge/README.md`. Guarde fatos em `knowledge/<subárea>/` e condutas em `rules/<subárea>/`. Confira também as regras gerais da área. A presença de um arquivo não comprova aprovação nem vigência.
 
-O `AGENTS.md` orienta o agente a localizar as regras e as fontes do projeto. As skills permanecem no pacote. Consulte `.agents/zaip-aios/guide/` para os procedimentos de trabalho e o [guia de stack](guide/R08-stack.md) para as dependências do projeto.
+Consulte `.agents/zaip-aios/guide/` para os procedimentos e o [guia de stack](guide/R08-stack.md) para as dependências. Antes de atualizar a instalação, confira a prévia. Se houver arquivos diferentes com o mesmo destino, preserve as duas versões e resolva a divergência.
 
-Em `.agents/context/`, `growth/channels/` identifica os canais e as contas autorizadas, e `growth/data/` registra definições de métricas e suas fontes. Uma entrega de área fica no caminho indicado pelo mapa. A tarefa guarda a referência, os testes e o resultado.
+Em `.agents/context/`, `growth/knowledge/channels/` identifica os canais e as contas autorizadas, e `growth/knowledge/data/` registra definições de métricas e suas fontes. Uma entrega de área fica no caminho indicado pelo mapa. A tarefa guarda a referência, os testes e o resultado.
 
-O setup inicia as áreas sem dados da empresa com **“Contexto ainda não configurado”**. A instalação completa já prepara as áreas de CS, administração, RH, finanças, jurídico e compliance em `customer-success`, `administration`, `people`, `finance`, `legal` e `compliance`. Antes de guardar documentos sensíveis, identifique quem pode ler o projeto e quais originais permanecem no sistema restrito.
+Antes de registrar uma referência, consulte `python -B .agents/tools/zaip.py guia drive`. Confira o provedor, a conta e a pasta privada autorizada. Google Drive é a sugestão inicial. O comando `curadoria referenciar` grava a ficha no armazenamento privado do projeto e mantém a leitura das referências antigas.
 
 Na raiz do projeto preparado, estes comandos consultam o mapa efetivo e a fila. Use os caminhos exibidos pelo mapa para localizar as fontes da equipe.
 
@@ -736,7 +742,7 @@ Para compartilhar uma indicação, diga **“Registre o Canva como plugin recome
 
 ## Usar os plugins conectados
 
-O índice reúne as 533 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
+O índice reúne as 590 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
 
 | Plugin | Exemplo de pedido |
 | --- | --- |
@@ -858,16 +864,16 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 ## Preparar o ZIP de envio
 
-No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v620` monta os três pacotes locais em `dist/6.2.0/`. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
+No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v630` monta os três pacotes locais em `dist/6.3.0/`. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r tests/requirements54.txt
 .\.venv\Scripts\python.exe tools/pacote.py inventario
-.\.venv\Scripts\python.exe tools/pacote.py preparar-v620
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.2.0/ZAIP-AIOS v6.2.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.2.0/ZAIP-AIOS v6.2 - cadastro original.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.2.0/ZAIP-AIOS v6.2 - Codex CLI.zip" --codex --offline
+.\.venv\Scripts\python.exe tools/pacote.py preparar-v630
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.0/ZAIP-AIOS v6.3.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.0/ZAIP-AIOS v6.3 - cadastro original.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.0/ZAIP-AIOS v6.3 - Codex CLI.zip" --codex --offline
 .\.venv\Scripts\python.exe -B -m unittest tests.test_upgrade590 tests.test_cli_orquestracao59 tests.test_atribuicoes590
 ```
 
@@ -877,4 +883,4 @@ Para uma versão publicada, na [Release do GitHub](https://github.com/zaip-ai/za
 
 A verificação offline compara o conteúdo extraído com o inventário. O ensaio opcional `tests/ensaio_negocio.py` usa uma sessão autenticada do Codex para avaliar decisões com dados fictícios. Para reproduzir os testes de instalação e descoberta dos perfis, consulte o guia de operação. [Pacotes disponíveis](https://github.com/zaip-ai/zaip-aios-plugin-mcp/tree/main/dist/) · [Inventário](../../../assets/inventory.json) · [Guia de operação e testes](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md)
 
-Para publicar a entrega atual no GitHub, peça **“faça deploy”**. Esse pedido autoriza a publicação no destino definido. Para uma versão fechada do plugin, o agente confere o ZIP com o recibo de distribuição. O [recibo de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md#histórico-da-distribuição) identifica a versão e o SHA-256 do ZIP aprovado. [Deploy no GitHub](../../deploy-github/SKILL.md)
+Para publicar a entrega atual no GitHub, peça **“faça deploy”**. Esse pedido autoriza a publicação no destino definido. Para uma versão fechada do plugin, o agente confere o ZIP com o recibo de distribuição. O [registro da revisão 3](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.2.0/aceite.md) identifica os commits, os recibos e os hashes dos pacotes publicados. [Deploy no GitHub](../../deploy-github/SKILL.md)

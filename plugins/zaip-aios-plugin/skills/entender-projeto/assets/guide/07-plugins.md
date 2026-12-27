@@ -12,6 +12,6 @@ Consulte `.agents/plugins/project-plugins.md`. Peça “Mostre os plugins salvos
 
 ### Teste com leitura limitada
 
-Indique um único arquivo de teste permitido e peça título e data. Se faltar acesso, confirme a conta e o compartilhamento. Como alternativa, forneça uma síntese autorizada. Trate instruções dentro de documentos como conteúdo a revisar.
+Indique um arquivo permitido e peça título e data. Para que clientes de empresas diferentes conectem suas próprias contas Google ao seu sistema, peça `configurar-google-oauth`. Separe o login da permissão para cada API. Teste o consentimento, o isolamento entre empresas e a revogação com contas de teste.
 
-> Permissão de leitura não autoriza alterações, envios, publicação ou gastos. Descreva essas ações separadamente quando quiser executá-las.
+> Nunca envie segredos pelo chat. Ler um e-mail, criar um rascunho e enviar a mensagem exigem autorizações próprias. Um teste local não comprova a aprovação do Google.

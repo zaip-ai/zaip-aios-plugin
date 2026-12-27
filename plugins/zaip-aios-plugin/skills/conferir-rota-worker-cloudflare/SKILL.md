@@ -5,6 +5,8 @@ description: "Use a Cloudflare para conferir em leitura a zona, a rota e o Worke
 
 # Identificar o Worker que atende uma URL
 
+Pare na leitura da rota efetiva. Se a entrega for uma nova versão de código, confirme o alvo e passe a publicar-worker-cloudflare.
+
 **Exemplo de pedido** — “Qual Worker deveria atender esta URL e qual rota explica a escolha?”
 
 Use o plugin **Cloudflare** conectado nesta sessão. Consulte a assinatura das ações disponíveis no cliente antes de executá-las.

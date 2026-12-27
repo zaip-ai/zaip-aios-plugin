@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Rafa](../entender-projeto/assets/manual/agente
 - Explicita dependências, interfaces e critérios técnicos antes da implementação.
 - Revê riscos de implantação e combina testes, observabilidade e recuperação.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -43,6 +43,14 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 - Analisar impactos no Brain — `analisar-impactos-brain`
 - Planejar rollback no Brain — `planejar-rollback-brain`
+- Coordenar a execução em outros chats — `coordenar-chats-projetos`
+- Criar uma central de produtos modular — `criar-central-produtos`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Planejar uma jornada entre repositórios — `planejar-jornada-multirrepo`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Separar beta, homologação e produção — `separar-ambientes-infra`
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-builder` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -26,6 +26,7 @@ Constrói páginas e jornadas públicas que ajudam o visitante a encontrar infor
 - Criar uma LP com o template padrão — `criar-lp-com-template-padrao`
 - Otimizar conversão de uma página — `otimizar-conversao-lp`
 - Otimizar imagens para entrega web — `otimizar-imagens`
+- Publicar frontend no Cloudflare Pages — `publicar-cloudflare-pages`
 
 ## Plugins da especialidade
 

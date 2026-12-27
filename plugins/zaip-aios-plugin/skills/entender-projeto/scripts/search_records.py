@@ -199,11 +199,24 @@ def _context(rows, vocab, area, at, activity, entity, environment, execution, al
     from rule_review import exemption
     live, groups, blocked, references = [], {}, set(), set()
     inherited_titles = {}
+    # Não trate uma expressão livre desconhecida como evidência de exclusão.
+    # O teste vale só para a consulta, nunca amplia a alçada de uma exceção.
+    aliases = vocab.get("activities", {})
+    word = normalize(activity or "")
+    actions = {normalize(a) for r in rows if r.get("kind") == "policies"
+               and isinstance(r.get("applies_to"), list) for a in r["applies_to"] if isinstance(a, str)}
+    unknown = word and word not in aliases and word not in actions
     for row in rows:
         try:
             if not _live(row, area, at):
                 continue
-            fit = scope(row, vocab, activity, entity, environment)
+            action = None if unknown and row["kind"] == "policies" else activity
+            fit = scope(row, vocab, action, entity, environment)
+            # "Publicar agora" também pode ser uma implantação. Inclua obrigações de
+            # deploy na prévia, sem trocar a atividade usada para verificar exceções.
+            if (fit is False and row["kind"] == "policies" and area == "technology"
+                    and word in {"publicar agora", "publique agora"}):
+                fit = scope(row, vocab, "deploy", entity, environment)
             if fit is False:
                 continue
             if fit is not True:

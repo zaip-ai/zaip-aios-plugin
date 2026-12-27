@@ -5,6 +5,8 @@ description: "Valide a compatibilidade de versões de frontend, backend e servi�
 
 # Validar contratos entre módulos
 
+Teste produtor novo com consumidor anterior, duplicidade e evento atrasado via definir-contrato-eventos. Para identidade compartilhada confira unificar-usuarios-contas e autorização no objeto de destino.
+
 Consulte o [mapa de dependências](../mapear-dependencias-codigo/SKILL.md). Localize o contrato público versionado, produtor, todos os consumidores e versões ainda suportadas. Inclua aplicativos em cache, trabalhadores assíncronos e retornos de fornecedores. Para testar a extração de um único módulo, use [isolamento](../validar-isolamento-modulo/SKILL.md).
 
 1. Compare nomes, tipos, obrigatoriedade, nulabilidade, unidades, valores permitidos, autenticação, paginação, erros e semântica. Inclua eventos, repetição, ordem e idempotência onde aplicável.

@@ -13,7 +13,7 @@ from registro_instalacao import MARKER, read_record
 from task_queue import local
 from velocidade import chat_policy, check_speed
 
-VERSION = "6.2.0"
+VERSION = "6.3.0"
 CATALOG = {
   "zaip-agent-marketing-analyst": {
     "name": "Lucia",
@@ -973,6 +973,8 @@ if __name__ == "__main__":
     parser.add_argument("--subagente", action="store_true")
     parser.add_argument("--host", choices=("chat", "sequencial", "aninhado"), default="chat")
     parser.add_argument("--velocidade-chat", choices=("standard", "fast", "ultrafast"))
+    import context_gate
+    context_gate.options(parser)
     args = parser.parse_args()
     try:
         root = args.projeto.resolve()
@@ -982,6 +984,9 @@ if __name__ == "__main__":
                      method=args.metodo, independent=args.independentes, prohibitions=args.veto, compact=args.resumo,
                      no_delegate=args.sem_delegar, host=args.host, child=args.subagente, speed=args.velocidade_chat)
         verify(root, config, route)
+        if args.metodo:
+            from buscar import carregar
+            context_gate.attach(route, carregar()["context_profiles"], args.metodo, args, root)
         print(json.dumps(route, ensure_ascii=True))
     except (OSError, ValueError) as exc:
         parser.exit(1, f"Rota: {exc}\n")

@@ -26,6 +26,7 @@ Cuida da medição da jornada de uso do produto. Com Mel, define eventos para ca
 - Revisar e preparar um contêiner GTM — `configurar-gtm`
 - Conferir Pixel e Conversions API — `medir-conversoes-meta`
 - Validar tracking do evento de origem ao destino — `validar-tracking-ponta-a-ponta`
+- Integrar Google Analytics GA4 via API — `integrar-google-analytics-api`
 
 ## Plugins da especialidade
 

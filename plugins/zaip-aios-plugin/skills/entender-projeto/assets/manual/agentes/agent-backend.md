@@ -28,6 +28,11 @@ Transforma o histórico recebido no lakehouse em tabelas consistentes. No data w
 - Auditar fronteiras de dados entre produtos — `auditar-fronteiras-dados`
 - Configurar Supabase por ambiente — `configurar-supabase-por-ambiente`
 - Definir uma estratégia de cache — `definir-cache`
+- Configurar e conferir a DLQ — `configurar-dlq`
+- Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
 
 ## Plugins da especialidade
 

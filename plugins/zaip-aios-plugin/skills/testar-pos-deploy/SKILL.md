@@ -13,3 +13,5 @@ Para apenas confirmar a versão ativa, use [checar o deploy](../checar-deploy-pr
 4. Compare sucessos, erros por tentativa, latência p95 e filas com o período de referência. Informe amostra e limites. Trate ausência de tráfego ou telemetria como inconclusiva.
 
 Interrompa ao primeiro efeito inesperado ou gatilho crítico. Entregue evidências por jornada, versão e ambiente. Indique [análise de incidente](../analisar-incidente-producao/SKILL.md) e [plano de reversão](../planejar-reversao-release/SKILL.md) quando necessário. Não republique nem reverta automaticamente.
+
+Para uma conta ou usuário demo, use [preparar demonstração](../preparar-demonstracao-sistema/SKILL.md). Reuse o cadastro e o login existentes. Se a modalidade estiver incerta, esclareça antes de alterar dados ou criar infraestrutura.

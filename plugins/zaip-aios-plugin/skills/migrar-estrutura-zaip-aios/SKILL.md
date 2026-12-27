@@ -18,3 +18,5 @@ Para migrar também os registros de Trabalho, siga as etapas abaixo.
 4. Compare cartões, vínculos, aprovações, tentativas e arquivos por hash. Revise as propostas históricas com um humano. Confira personalizações e atualize os índices e as páginas com a permissão aplicável. Registre separadamente o que foi preservado, as pendências e o resultado da validação.
 
 A prévia inclui escolhas em decisions por área e efeitos em knowledge e rules. Compare IDs, histórico e relações. Use `action=resume` após pausa e `action=undo` para retorno com a revisão original. Preserve referências antigas e os originais externos.
+
+Diferencie o objeto antes de mover dados. Para código com o mesmo comportamento use refatorar-projeto. Extração de módulo usa modularizar-funcionalidade. Para diretórios use refatorar-estrutura-pastas e para esquema use refatorar-banco-dados. Para métodos use atualizar-skill. No acervo ZAIP use migrar-estrutura-zaip-aios e preserve o mérito em refatorar-decisoes-antigas. Caracterize consumidores, permissões e retorno antes de escrever.

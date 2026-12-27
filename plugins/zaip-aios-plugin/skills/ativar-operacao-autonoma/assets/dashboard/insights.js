@@ -140,7 +140,9 @@ document.addEventListener('keydown',e=>{
   e.preventDefault()
   if(!e.repeat)dismissPopup(document.querySelector('dialog[open]'))
  }else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
-  e.preventDefault();globalSearch()
+  e.preventDefault()
+  const modal=document.querySelector('dialog[open]')
+  if(!modal || modal.trail)globalSearch()
  }
 },true)
 
@@ -168,17 +170,29 @@ function digestStats(rows,kind){
 function pendingPage(){
  const panel=box(v,'card stack')
  const ts=visibleTasks(),notDone=ts.filter(x=>!['Concluído','Cancelado'].includes(x.coluna))
+ el(panel,'h2','',t('Fila atual','Current queue'))
+ small(panel,t('Todos os períodos. As datas filtram somente as verificações abaixo.','All dates. The period only filters the checks below.'))
  const groups=[
-  [t('Bloqueadas','Blocked'),ts.filter(x=>x.coluna==='Bloqueado')],
-  [t('Falhas','Failures'),ts.filter(x=>x.coluna==='Falhado')],
-  [t('A verificar','Awaiting verification'),ts.filter(x=>x.coluna==='Verificação')],
-  [t('Recibos pendentes','Pending receipts'),matchRows(d.receipts).filter(x=>x.state==='pending')]
+  [t('Decisões propostas','Proposed decisions'),projectChoices().filter(x=>x.status==='pending'),'choices'],
+  [t('Rascunhos','Drafts'),tasks.filter(x=>x.estado==='Rascunho')],
+  [t('Bloqueadas','Blocked'),tasks.filter(x=>x.coluna==='Bloqueado')],
+  [t('Falhas','Failures'),tasks.filter(x=>x.coluna==='Falhado')],
+  [t('A verificar','Awaiting verification'),tasks.filter(x=>x.coluna==='Verificação')],
+  [t('Recibos pendentes','Pending receipts'),d.receipts.filter(x=>x.state==='pending'),'receipts']
  ]
- const grid=box(panel,'stats')
- for(const [name,rows] of groups){
-  const b=btn(grid,'',()=>{if(rows===groups[3][1]){const {body}=popup(name,fmt(weight(rows)));receiptList(body,rows)}else drill(name,rows,'tasks')},'stat')
-  el(b,'span','tiny',name);el(b,'strong','',fmt(weight(rows)));icon(b,'arrow',16)
+ const grid=box(panel,'stats reviewQueue630')
+ for(const [name,rows,kind] of groups){
+  const b=btn(grid,'',()=>{
+   if(!kind)return drill(name,rows,'tasks')
+   const {body}=popup(name,fmt(weight(rows)))
+   if(kind==='receipts')receiptList(body,rows)
+   else rows.forEach(x=>choiceItem(body,x))
+  },'stat')
+  b.disabled=!rows.length
+  el(b,'span','tiny',name);el(b,'strong','',fmt(weight(rows)));if(rows.length)icon(b,'arrow',16)
  }
+ if(!groups.some(([,rows])=>rows.length))small(panel,t('Fila em dia. Confira os prazos e as evidências do período.','Queue clear. Check deadlines and evidence below.'))
+ el(panel,'h2','',t('Verificações do período','Checks in the selected period'))
  const overdue=visibleGoals().filter(x=>!x.example&&x.status==='approved'&&Date.parse(x.end)<Date.now())
  if(!overdue.length&&!groups.some(([,rows])=>rows.length)&&!ts.length&&!records().some(x=>x.kind==='deliveries')){
   const earlier=tasks.length||P.memories.some(x=>x.kind==='deliveries')||d.receipts.some(x=>x.state==='pending')

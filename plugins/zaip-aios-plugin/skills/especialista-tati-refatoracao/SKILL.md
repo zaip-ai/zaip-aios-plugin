@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Tati](../entender-projeto/assets/manual/agente
 - Mapeia dependências e identifica os contratos que precisam ser preservados.
 - Compara o comportamento antes e depois da mudança e revisa o plano de retorno.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -32,6 +32,8 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
 - Migrar o acervo para Trabalho, Conhecimento e Regras — `migrar-estrutura-zaip-aios`
+- Refatorar estrutura de pastas — `refatorar-estrutura-pastas`
+- Refatorar banco de dados — `refatorar-banco-dados`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-refactoring-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

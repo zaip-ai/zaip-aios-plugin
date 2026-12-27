@@ -8,7 +8,7 @@ from project_config import consultar
 from task_queue import exclusive, BACKLOG
 from work_layout import unique, migration_guard
 
-COMMANDS = ["analisar","importar-derivado","classificar","relacoes","previa-contexto","promover-contexto","avisos","previa-vinculo","vincular-work","original",
+COMMANDS = ["resultados-analises","comparar-analises","revisar-resultado","analisar","importar-derivado","classificar","relacoes","previa-contexto","promover-contexto","avisos","previa-vinculo","vincular-work","original",
             "prever-migracao", "migrar", "reindexar", "validar", "propor", "previa", "decidir", "reconciliar", "planejar", "reagrupar",
             "detalhar", "salvar-detalhes", "aceite", "resultado", "armazenamento", "configurar-drive",
             "localizar", "referenciar", "consultar", "capacidades",
@@ -17,6 +17,15 @@ COMMANDS = ["analisar","importar-derivado","classificar","relacoes","previa-cont
 
 
 def dispatch(root, command, payload):
+    if command == "revisar-resultado":
+        from analysis import review_item
+        return review_item(root, **payload)
+    if command == "comparar-analises":
+        from analysis import compare_analyses
+        return compare_analyses(root, **payload)
+    if command == "resultados-analises":
+        from analysis import results
+        return results(root, **payload)
     if command == "analisar":
         from analysis import analyze
         return analyze(root, **payload)

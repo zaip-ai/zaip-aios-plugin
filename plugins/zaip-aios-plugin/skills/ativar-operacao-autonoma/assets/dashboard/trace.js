@@ -66,6 +66,7 @@ function detail(r){
  const links=box(title.parentNode,'row traceLinks')
  badge(links,stage(r.coluna),tone(r.coluna))
  copy(links,r.id,r.id)
+ brainLink630(links,'task',r.id)
  const first=box(body,'stats taskFacts')
  stat(first,t('Responsável','Owner'),r.owner||'—',r.area)
  stat(first,t('Criada em','Created'),dt(r.created,true))
@@ -305,6 +306,7 @@ function memoryView(x){
  const heading=info.label?t('Decisão sobre a tarefa','Task decision'):kind
  const {body}=popup(heading,[x.task,dt(x.at,true)].filter(Boolean).join(' · '),'reader memoryReader',key)
  const main=box(body,'memoryContent')
+ if(x.kind==='deliveries')brainLink630(main,'delivery',delivery630(x.file))
  if(info.label){
   const meta=box(main,'row')
   badge(meta,info.label,info.color)
@@ -489,6 +491,9 @@ function workBoard610(panel,model){
   refine()
   search.focus()
  }
+ presets630(fields,'journeys',()=>({q:search.value,values:filters.map(f=>f.input.value)}),x=>{
+  search.value=x.q;filters.forEach((f,i)=>f.input.value=x.values[i]||'');refine()
+ })
  search.oninput=refine
  function draw(auto=false){
   const q=norm(search.value.trim().replace(/^#/,''))
@@ -668,6 +673,27 @@ function workSettings610(body,m){
  text(section,[({google:'Google Drive',onedrive:'OneDrive',icloud:'iCloud Drive'})[m.provider],m.folder,t('Pastas configuradas','Configured folders')+' · '+m.count].join(' · '))
  text(section,t('Consulta sob demanda. Peça ao agente para configurar a pasta de reuniões.','On demand. Ask the agent to configure the meeting folder.'),'muted')
 }
+function presets630(host,section,values,restore){
+ const id='filters630_'+section
+ const picker=el(host,'select','filter630')
+ const label=t('Filtros salvos','Saved filters')
+ picker.ariaLabel=label
+ const rows=Array.isArray(pref[id])?pref[id].slice(0,10):[]
+ function paint(){
+  picker.replaceChildren(new Option(label,''))
+  rows.forEach((x,i)=>picker.add(new Option(x.name,String(i))))
+ }
+ paint()
+ picker.onchange=()=>{if(picker.value!=='')restore(rows[+picker.value].data)}
+ const add=btn(host,'',()=>{
+  const name=prompt(t('Nome do filtro','Filter name'))?.trim().slice(0,55)
+  if(!name)return
+  pref[id]=[{name,data:values()},...rows.filter(x=>x.name!==name)].slice(0,10)
+  rows.splice(0,rows.length,...pref[id])
+  save();paint();picker.value='0'
+ },'filterSave630','plus')
+ add.textContent='＋';add.title=add.ariaLabel=t('Salvar filtro','Save filter')
+}
 function board(traceOnly=false){
  const toolbar=$('tools')
  if(!traceOnly)seg(toolbar,{board:'Kanban',list:t('Lista','List'),work:t('Jornadas e curadoria','Journeys and review')},state.work610?'work':state.list?'list':'board',x=>{state.work610=x==='work';state.list=x==='list';render()})
@@ -683,9 +709,33 @@ function board(traceOnly=false){
   ['ID',t('Título','Title'),t('Tipo','Type'),t('Estado','Status'),'SPEC','PRD',t('Responsável','Owner'),t('Prazo','Deadline'),t('Arquivo','File')],
   r=>[r.id,r.title,type(r),stage(r.coluna),r.spec,parentId(r),r.owner,r.due,r.arquivo])
  if(!traceOnly)seg(panel,{'':t('Tudo','All'),task:t('Tarefas','Tasks'),single:t('Tarefa avulsa','Standalone'),prd:'PRDs',spec:'SPECs'},state.type,x=>{state.type=x;render()})
- const target=box(panel,'')
+ const split=box(panel,traceOnly?'split630':'')
+ const target=box(split,'')
+ const preview=traceOnly?box(split,'preview630'):null
+ presets630(inputs,traceOnly?'trace':'board',()=>({q:search.value,stage:f.value,type:state.type,period:state.period,start:state.start,end:state.end}),x=>{
+  const {q,stage,type,period,start,end}=x
+  Object.assign(state,{q,stage,type,period,start,end});render()
+ })
+ function traceItem(host,row){
+  if(!traceOnly||!matchMedia('(min-width:900px)').matches)return taskLink(host,row)
+  const b=btn(host,'',show,'item traceItem630')
+  el(b,'b','',docName(row));small(b,row.id+' · '+stage(row.coluna))
+  function show(){
+   target.querySelector('[aria-current]')?.removeAttribute('aria-current')
+   b.setAttribute('aria-current','true')
+   preview.replaceChildren()
+   badge(preview,workStatus(row),tone(row.coluna))
+   el(preview,'h2','',docName(row))
+   text(preview,[row.id,row.owner,row.area,dt(row.at,true)].filter(Boolean).join(' · '),'muted')
+   const last=row.attempts?.at(-1)
+   if(last?.resultado)text(preview,last.resultado)
+   if(last?.proximo)text(preview,last.proximo,'nextAction')
+   btn(preview,t('Abrir rastreabilidade','Open trace'),()=>detail(row),'','arrow')
+  }
+  if(!preview.children.length)show()
+ }
  function draw(){
-  target.replaceChildren();target.scrollTo(0,0)
+  preview?.replaceChildren();target.replaceChildren();target.scrollTo(0,0)
   const subset=matchRows(traceOnly?tasks:all).filter(x=>(traceOnly||!state.type||x.tipo===state.type||state.type==='single'&&x.tipo==='task'&&!x.spec)
     &&(!f.value||x.coluna===f.value) )
   setExport([])
@@ -700,10 +750,11 @@ function board(traceOnly=false){
   }
   if(state.list||traceOnly){
    target.className='listing'
-   if(archived(subset))return paged(target,subset,50,(host,page)=>{for(const x of page)taskLink(host,x)})
+   preview?.replaceChildren()
+   if(archived(subset))return paged(target,subset,50,(host,page)=>{preview?.replaceChildren();for(const x of page)traceItem(host,x)})
    let offset=0
    function more(){
-    for(const x of subset.slice(offset,offset+24))taskLink(target,x)
+    for(const x of subset.slice(offset,offset+24))traceItem(target,x)
     offset+=24
     if(offset<subset.length){const b=btn(target,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
    }

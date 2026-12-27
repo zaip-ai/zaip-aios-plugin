@@ -11,7 +11,7 @@ Consulte a [ficha de atuação de Danilo](../entender-projeto/assets/manual/agen
 - Detecta atrasos, mudanças de formato e duplicidades. Reprocessa cargas com falha sem contar o mesmo evento duas vezes.
 - Limita a coleta aos campos necessários e combina com TI as credenciais de cada fonte e o prazo de retenção.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -45,6 +45,17 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Revisar uma integração da plataforma Meta — `revisar-integracao-meta`
 - Registrar uma interação no CRM — `sincronizar-lead-crm`
 - Submeter template à aprovação da Meta — `submeter-template-aprovacao-meta`
+- Configurar OAuth do Google para clientes externos — `configurar-google-oauth`
+- Integrar Google Drive via API — `integrar-google-drive-api`
+- Integrar Gmail via API — `integrar-gmail-api`
+- Integrar Google Calendar via API — `integrar-google-calendar-api`
+- Integrar Google Meet via API — `integrar-google-meet-api`
+- Integrar Google Docs via API — `integrar-google-docs-api`
+- Integrar Google Sheets via API — `integrar-google-sheets-api`
+- Integrar Google Slides via API — `integrar-google-slides-api`
+- Integrar Google Contacts pela People API — `integrar-google-contacts-api`
+- Preparar verificação do Google OAuth — `preparar-verificacao-google-oauth`
+- Validar acesso OAuth do Google — `validar-google-oauth`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-integrator` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

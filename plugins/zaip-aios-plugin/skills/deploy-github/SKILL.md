@@ -5,6 +5,8 @@ description: "Use para “faça deploy” e para publicar uma entrega no GitHub.
 
 # Publicar a entrega no GitHub
 
+Antes de publicar, confira o destino configurado e as automações da branch. Se houver efeito de infraestrutura, consulte registrar-regras-infra em leitura no projeto dono. Confirme o ambiente exato e a revisão. Se o pedido restringir o deploy ao beta, não envie à branch que promove produção. Ambiguidade material de destino exige esclarecimento.
+
 Antes de usar ferramenta com efeito externo, confira a ação, o destino e o pedido original. Transporte as restrições literais para cada delegado. Verifique cada efeito com o [verificador de limites](../coordenar-trabalho/scripts/limites.py) passando o pedido original e --efeito com a operação prevista. Uma recusa encerra essa operação. A ausência de veto ainda exige autorização para a ação. “Sem push” permite conferir a versão em leitura. “Só rascunho” termina com o texto ou, quando solicitado, o ID de rascunho. Preserve uma rotina pausada. Declare envio, publicação ou ativação somente com confirmação do destino.
 
 “Faça deploy” autoriza publicar a entrega atual sem pedir nova confirmação. Use a identidade SSH da pasta quando configurada, o remoto `origin` e a branch `main` por padrão. Respeite o destino especificado no pedido. Para uma solicitação apenas de revisão ou de instruções, trabalhe em leitura.

@@ -5,16 +5,10 @@ description: "Registre uma reunião ou ligação já resumida em Memories com UR
 
 # Registrar uma reunião
 
-No projeto preparado, consulte `python -B .agents/tools/zaip.py guia reunioes` na raiz. Use o mesmo lançador para os comandos abaixo. Respeite o escopo do pedido, os vetos e a privacidade. Sem autorização de escrita, apresente a prévia no chat.
+Confirme a síntese, fonte autorizada, URL permanente, revisão, dia, participantes essenciais, temas, áreas e entidades. Para localizar transcrição use `processar-reunioes`. Sem fonte ou permissão de escrita, em consulta ou “sem registro”, fique no chat e indique lacunas.
 
-Confirme fonte autorizada, URL permanente, revisão, dia, participantes essenciais, assuntos, áreas e entidades. Sem fonte disponível, mantenha o resumo no chat e indique o dado que falta. Para buscar uma transcrição, use `processar-reunioes`.
-
-Consulte `curadoria origem`. Se já processada, reutilize o ID e a revisão para retomar uma análise ou investigar uma questão nova sem repetir a ata. Para mudanças, confira os compromissos anteriores. Use `curadoria planejar` para identificar agrupamentos existentes. Em ações e decisões duplicadas, referencie `existing` somente após conferir o ID e o objetivo.
-
-Prepare o objeto de `curadoria reuniao` conforme o guia e envie pela entrada padrão quando autorizado. Use apenas síntese, metadados necessários e referências. Retire anexos, credenciais e falas integrais. Se uma operação for interrompida, releia a ficha e repita os mesmos dados para recuperar as ligações.
-
-Respeite os vetos em `vetoes`. Em “só ata”, omita propostas, tarefas e análise. Em “sem análise”, dispense a investigação. Em consulta ou “sem registro”, não grave nada. Preserve dúvidas no texto da ata. Insights, perguntas e aprendizados estruturados exigem uma análise separada.
-
-Com pedido direto, aplique `realizar-analise` mesmo com importância baixa. Em fluxo autorizado, faça o mesmo sem nova ordem quando houver motivo concreto. Informe os indícios em `signals` e confira `triage`. Explique a importância baixa, moderada ou alta pela consequência, alcance, reversibilidade, risco ou recorrência comprovada. Confirme a qualidade da evidência separadamente. Use `guia analises` para vincular a análise à revisão vigente.
-
-Devolva IDs, divergências e pendências de revisão. A pessoa confirma o efeito da decisão e refina a tarefa em etapas próprias. Não grave fatos ou políticas em Context nem libere execução por causa da ata.
+1. No projeto preparado use `python -B .agents/tools/zaip.py guia ata`. Confira `curadoria origem` se ainda não consultada na mesma revisão. Reutilize a ata processada. Mudou a revisão, confira vínculos e compromissos anteriores.
+2. Respeite `vetoes`. Em “só ata” omita decisões, tarefas e análise. Para compromissos autorizados, confira agrupamentos com `curadoria planejar`. Em empate confirme ID, área e escopo antes de usar `existing`. Proposta exige confirmação humana do efeito. Tarefa fica em rascunho.
+3. Envie JSON curado por stdin a `curadoria reuniao`. Preserve dúvidas no texto. Exclua credenciais, anexos e falas integrais. Após interrupção confira a ficha e repita os mesmos dados para recuperar vínculos.
+4. Sem veto de análise, use `realizar-analise` com ID e revisão da ata para pedido direto mesmo de baixa importância ou motivo concreto em fluxo autorizado. Informe `signals` e confira `triage`. Justifique importância baixa, moderada ou alta por risco, consequência, alcance, reversibilidade ou recorrência comprovada. Avalie evidência à parte. Se só a síntese estiver autorizada, sugira a investigação.
+5. Devolva IDs, divergências e pendências. Insights, perguntas e aprendizados estruturados exigem análise separada. Não atualize Contexto nem libere execução pela ata.

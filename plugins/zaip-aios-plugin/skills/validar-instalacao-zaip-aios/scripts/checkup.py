@@ -22,7 +22,7 @@ from velocidade import check_speed
 from identidades import check_duplicates
 from instalacao import BRAIN_SHELLS, brain_parts, brain_shell, mirror_plan
 
-VERSION = "6.2.0"
+VERSION = "6.3.0"
 TOOLS = ("zaip", "confianca", "buscar", "busca_motor", "limites", "calibrar_esforco", "otimizar",
          "authority", "brain", "context_index", "conversation", "dashboard", "dashboard_pages",
          "environment", "evidence", "kanban", "orchestration", "project_config",
@@ -117,8 +117,11 @@ def inspect(root, *, panel=False):
         require(block and guide.count("<!-- zaip-aios:projeto:") == 2 and
                 sha256(block[0].encode()).hexdigest() == hashes.get("AGENTS.md#zaip-aios"),
                 "Confira o bloco ZAIP-AIOS em AGENTS.md.")
-        for name in (".agents/rules/zaip-workflow.md", ".agents/requirements/zaip-queue.md"):
-            require(name in block[0] and verified(name).strip(), f"Instruções ausentes em {name}.")
+        workflow = ".agents/rules/zaip-workflow.md"
+        queue = ".agents/requirements/zaip-queue.md"
+        require(workflow in block[0], f"Instruções ausentes em {workflow}.")
+        instructions_text = verified(workflow).decode("utf-8-sig")
+        require(queue in instructions_text and verified(queue).strip(), f"Instruções ausentes em {queue}.")
         for name in ("busca.json", "organograma.json", "guias.jsonl"):
             data = verified(f".agents/tools/{name}")
             if name == "busca.json":

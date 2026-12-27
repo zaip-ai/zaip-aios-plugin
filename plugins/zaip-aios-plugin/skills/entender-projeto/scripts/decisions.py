@@ -62,6 +62,8 @@ def proposal(key, title, text, area, author, *, created_at=None, **metadata):
     if created_at:
         instant(created_at)
     metadata["impact"] = assessed(metadata)
+    if metadata["impact"] == "moderate" and not nonempty(metadata.get("impact_reason")):
+        metadata["impact_reason"] = "Impacto moderado por precaução. Faltam elementos para diferenciar os extremos."
     return verify(dict(version=1, kind="decisions", id=identifier(key), area=area, title=title,
                        original=text, created_by=author, created_at=created_at or now(), status="pending",
                        validity="inactive", history=[], **metadata))

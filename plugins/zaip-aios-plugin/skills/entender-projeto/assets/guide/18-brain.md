@@ -6,7 +6,7 @@
 
 Abra `ZAIP-AIOS Brain.html` e confira o projeto e a data da última atualização. Se estiver vendo a demonstração, peça ao Codex para gerar a cópia local com os dados autorizados. Guarde esse HTML em local privado.
 
-![Brain v6.2 com dados de demonstração. Exemplo de recorte por decisões com filtros de impacto, situação, áreas e tipos de nó.](images/brain.png)
+![Brain v6.3 com dados de demonstração e filtros de tipos de nó e áreas.](images/brain.png)
 
 ### Explore todos os nós
 
@@ -14,6 +14,6 @@ O `Cérebro` abre com Contexto, Memórias, Decisões e Trabalho nas seis áreas.
 
 ### Volte ao ponto de partida
 
-Ao mudar de página com um nó selecionado, use `Voltar ao Cérebro` para retomá-lo. Para voltar uma ligação por vez, use a seta da ficha. No celular, abra `Menu` para trocar de página.
+Use `Voltar ao Cérebro` para retomar o nó e a seta da ficha para voltar uma ligação por vez. Os atalhos entre Dashboard e Brain abrem outra aba. Confira o projeto e o ID do registro. Para voltar, selecione a aba anterior. No celular, use `Menu` para trocar de página.
 
-> Recarregar abre a cópia já gerada. Se os arquivos do projeto mudaram, peça ao Codex para atualizar o Brain local e confira o novo horário.
+> Abra `Base dos indicadores` nos dois painéis. Compare a revisão, o fuso, a área e as datas de criação. Se aparecer `Atualização independente`, gere as duas cópias com `python -B .agents/tools/zaip.py paineis`.

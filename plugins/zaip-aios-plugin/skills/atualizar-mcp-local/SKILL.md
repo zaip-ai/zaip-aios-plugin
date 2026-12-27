@@ -7,7 +7,7 @@ description: Atualize MCP local já existente no projeto. Preserve seus consumid
 
 Nos MCPs gerados pelo [maker distribuído](../criar-mcp-local/references/maker.md), atualize o adaptador ou o módulo do provedor. Gere a nova saída em uma pasta temporária e aplique apenas as diferenças de código, contrato e configuração necessárias. Preserve o `.env` da pessoa e teste o pacote fora do checkout com uma API simulada.
 
-Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
+Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 
 Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/knowledge/development/`, `.agents/context/technology/knowledge/architecture/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
@@ -19,9 +19,9 @@ Aplique o método desta edição em [Stack e convenções de desenvolvimento](./
 
 ## Escolher o modo uma única vez
 
-Identifique finalidade, projeto, empresa e eventual período ou versão. Confira caminho e fontes vigentes, inclusive com outros nomes. Histórico só a pedido, no recorte solicitado. Use modelos internos úteis. Grave só se necessário no destino acordado. Preserve guias do plugin, compare a referência incluída e respeite decisões da equipe. Em dúvida sobre versões, empresas ou fontes inacessíveis, peça identificação mínima. Ilegibilidade não prova ausência.
+Confirme escopo e versão. Procure o objeto e seus outros nomes nas fontes do projeto. Preserve guias, dados e decisões. Se a leitura falhar, esclareça antes de criar.
 
-Use o estado verificado neste chat. Preserve pedido, destino, evidência e limites. Antes de gravar, releia e concilie edições concorrentes. Orientação é só leitura.
+Escolha pela existência comprovada, no mesmo chat. Preserve destino, vetos e evidências. Antes de gravar, concilie alterações concorrentes. Orientação é só leitura.
 
 Confira o projeto do servidor, a ferramenta e o protocolo negociado. Se a ausência estiver confirmada, aplique `criar-mcp-local` diretamente em modo de criação no mesmo chat. Em presença do objeto, trabalhe na versão existente. Uma solicitação de versão paralela define outro destino.
 

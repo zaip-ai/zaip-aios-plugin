@@ -12,6 +12,6 @@ Use `R06-curation.md` para reuniões, regras e migração, `R04-queue.md` para e
 
 ### Escolha o canal
 
-Volte à Central de ajuda. Use Suporte técnico para erros e acesso, Financeiro para cobranças ou Vendas para planos. O formulário do Jira abre em outra aba e precisa de internet. Revise os dados antes de enviar.
+Volte à Central de ajuda. Use Suporte técnico para erros e acesso, Financeiro para cobranças ou Vendas para planos. O formulário abre em outra aba para você entrar em contato com a Zaip. Revise os dados antes de enviar.
 
 > Para relatar um problema, inclua a tela, o passo, o resultado esperado e o observado. Oculte dados pessoais e segredos em capturas de tela.

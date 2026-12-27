@@ -18,4 +18,4 @@ Sem ferramenta, compare manualmente o recorte autorizado e informe as lacunas. S
 
 ## Acervo 6.2
 
-Para a estrutura 6.2 use o guia policies e gerenciar-politicas. Mostre a alteração consolidada e a origem. Exija confirmação humana, data e responsável antes de alterar texto vigente.
+Para a estrutura atual use o guia policies e gerenciar-regras. Mostre a alteração consolidada e a origem. Exija confirmação humana, data e responsável antes de alterar texto vigente.

@@ -8,10 +8,10 @@ Peça “Liste as decisões pendentes, as tarefas bloqueadas e as regras próxim
 
 ### Configure uma rotina quando necessário
 
-Os modelos em `.agents/routines/` começam inativos. Para automatizar uma revisão, indique origem, responsável, frequência, fuso e formato. Autorize o agendamento separadamente e confira no aplicativo se a rotina está ativa no projeto certo.
+Os modelos de `.agents/routines/` começam inativos. Indique fonte, responsável, frequência, fuso e limites. Autorize o agendamento separadamente e confira no aplicativo o projeto e o horário. Para trabalho autônomo, confirme também a ativação do projeto e da política de autonomia.
 
-### Resuma por período
+### Confira os recibos e o histórico
 
-Para um histórico longo, peça uma prévia mensal ou anual. Separe itens encerrados de pendências e confira IDs, fontes e vínculos. Autorize o arquivamento apenas depois dessa conferência. Os arquivos históricos ficam fora da contagem ativa de Memórias.
+No Dashboard, abra `Governança` para conferir a leitura do executor e os recibos de rotinas. Para consolidar o histórico, peça uma prévia mensal ou anual. Confira IDs, fontes e pendências antes de autorizar o arquivamento. O histórico fica fora da contagem ativa de Memórias.
 
 > Use `Arquivos` para recuperar uma fonte histórica disponível na cópia. Preserve as decisões, as regras vigentes e as tarefas abertas ao consolidar o período.

@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 533
-INVENTORY_SHA256 = "db289b4055bd458ce1a182940844fdfe65d233050094dbb153fe4f1b14850732"
+SKILL_COUNT = 590
+INVENTORY_SHA256 = "cea5297d8b20a9034672c55fb99c663e30ae2d78252ae223f887d3ea55c5339d"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -2808,6 +2808,208 @@ BRAIN_PREFIX = re.compile(r"^\s*zaip\s+brain\s*\|\s*skill\b", re.I)
 BRAIN_HEADER = re.compile(r"zaip brain \| skill: ([a-z0-9-]+)", re.I)
 
 
+def delivery_route(text):
+    """Interpretar o objeto da entrega antes de pontuar palavras comuns dos guias."""
+    def has(pattern):
+        return bool(re.search(r"\b(?:" + pattern + r")\b", text))
+
+    create = has(r"cri[ea]r?|cadastr\w+|registr\w+|salv\w+|ger[ae]r?|adicion\w+|inclu[ia]r?|grav[ea]r?")
+    refactor = has(r"refator\w+|reestrutur\w+")
+    if has("skills?"):
+        return "atualizar-skill" if refactor else None
+    # Roteiro por resultado. A consulta de estado não deve sugerir uma mutação.
+    if has("infra|infraestrutura|deploy|implantacao|hostinger|vps|terraform") and has("regra|regras|politicas?") and has(r"contexto|context|salv\w+|grav\w+|registr\w+|consulte|consultar"):
+        return "registrar-regras-infra"
+    if has("ambientes?|homologacao|homolog|beta|staging") and has("prod|producao|production") and has(r"separ\w+|isol\w+|segreg\w+|diferenc\w+|compar\w+"):
+        return "separar-ambientes-infra"
+    if has("usuarios?|users?|identidade") and has("contas?|accounts?|organizacoes") and has(r"unifi\w+|centraliz\w+|multiplos modulos|entre servicos"):
+        return "unificar-usuarios-contas"
+    if has("eventos?|outbox|mensageria") and has(r"contratos?|micro ?s?servicos?|modulos|entre servicos|outbox|mensageria"):
+        return "definir-contrato-eventos"
+    if has("micro ?s?servicos?|microservices?") and has(r"arquitetura|limites|desenh\w+|model\w+|planej\w+|divid\w+"):
+        return "desenhar-microsservicos"
+    if has(r"terraform|hcl"):
+        if has(r"adot\w+|reconcili\w+|drift|importar|importe|importacao"):
+            return "reconciliar-infra-terraform"
+        if has(r"escrev\w+|edit\w+|alter\w+|atualiz\w+|cri\w+|refator\w+|modulos?|hcl"):
+            return "escrever-terraform"
+    if has("bull board|bullboard"):
+        return "configurar-bull-board"
+    if has(r"filas?|bullmq|dlq|dead letter|retrys?|retries|job travado") and not has("fila de tarefas|fila de trabalho|fila de atendimento|fila de vendas|fila do zaip|task queue|fila de aprovacao"):
+        if has(r"(?:sem|nao) (?:reprocessar|reenviar|liberar|executar|repetir|reagendar)|somente leitura|apenas analisar"):
+            return "analisar-filas"
+        if has(r"reagend\w+|agend\w+|reprocess\w+|reenvi\w+|manua\w+|repita|repetir") and has("jobs?|retrys?|retries|tentativas?|dlq|mensagem"):
+            return "reagendar-retry-manual"
+        if has(r"destrav\w+|liber\w+|retom\w+|despaus\w+|desbloque\w+|corrig\w+|corrija|recuper\w+"):
+            return "destravar-fila"
+        if has(r"analis\w+|analise|diagnost\w+|investig\w+|confira|verifi\w+|status|quantos|backlog|atraso|travada|inspecion\w+"):
+            return "analisar-filas"
+        if has("dlq|dead letter"):
+            return "configurar-dlq"
+        if has("retrys?|retries|backoff|tentativas"):
+            return "configurar-retries-filas"
+        if has(r"bullmq|redis|consumidores|workers|prioridades?|concorrencia|configur\w+"):
+            return "configurar-filas-bullmq"
+    if has("docker|containers?|compose") and has(r"analis\w+|analise|status|diagnost\w+|verifi\w+|inspecion\w+|reiniciando|saude|investig\w+"):
+        return "diagnosticar-servicos-docker"
+    if has("grafana") and has("acesso|permissao|token|credencial|login"):
+        return "configurar-acesso-grafana"
+    if has("grafana") and has("cobertura|lacunas"):
+        return "auditar-cobertura-grafana"
+    if has("grafana|prometheus|promethes|infra|infraestrutura") and has(r"analis\w+|analise|consult\w+|compare|investig\w+") and has("metricas|series|dados|cpu|memoria|latencia|consumo"):
+        return "consultar-metricas-grafana" if has("grafana") else "monitorar-infraestrutura"
+    if has("grafana") and has(r"configur\w+|provision\w+|instal\w+|datasource|paineis|dashboard"):
+        return "provisionar-grafana"
+    if has("prometheus|promethes|exporters?|cadvisor|promtool") and has(r"configur\w+|provision\w+|instal\w+|coleta|scrape|alertas|targets"):
+        return "configurar-prometheus"
+    if has("hostinger|vps") and not has("checkup|contingencia|failover|backup|restauracao|proteger|seguranca"):
+        if has("duas vps|2 vps"):
+            return "instalar-stack-2-vps"
+        if has("backend|api|servico") and has(r"suba|subir|deploy|public\w+|implan\w+|atuali\w+|instal\w+"):
+            return "implantar-backend-hostinger"
+        if has("stack|infraestrutura|infra") and has(r"suba|subir|monte|montar|instal\w+"):
+            return "instalar-stack-1-vps"
+        if has("hostinger") and has("vps") and has(r"prepar\w+|contrat\w+|capacidade|confira|revis\w+|verifi\w+"):
+            return "preparar-vps-hostinger"
+    # Separe a entrega solicitada do provedor, da tela e do local de execução.
+    distributed = has(r"multi ?repo\w*|entre (?:os )?(?:projetos|repositorios|repos|chats)|(?:respectivos|devidos|outros|varios|diferentes|cada|demais|dois|tres) (?:repositorios?|repos?|projetos?|chats?)")
+    if has("brain") and has(r"sincroniz\w+|reconcili\w+|guard\w+|salv\w+|registr\w+|consolid\w+|espelh\w+") and (
+            distributed or has("executor|executores|repositorio de origem|nos dois lados")) and has("retornos?|marcos?|progresso|memorias?|resultados?|decisoes|contexto|entregas?"):
+        return "sincronizar-progresso-brain"
+    if distributed and has(r"planej\w+|jornadas?|tarefas?|coordene|orquestr\w+|deleg\w+|execu\w+|distribu\w+|retom\w+|acompanhe"):
+        if has(r"planej\w+|plano|sem executar|sem enviar") and not has("execute tambem|e execute"):
+            return "planejar-jornada-multirrepo"
+        if has(r"chats?|coordene|orquestr\w+|deleg\w+|execu\w+"):
+            return "coordenar-chats-projetos"
+        return "planejar-jornada-multirrepo"
+    if has("infisical"):
+        if has(r"inventario|inventari\w+|list\w+|mape\w+|audit\w+"):
+            return "gerir-segredos"
+        if has(r"cadastr\w+|guard\w+|salv\w+|grav\w+|cri[ea]r?|substitu\w+|atualiz\w+|rotacion\w+|adicion\w+") and has("segredos?|chaves?|tokens?|credenciais|variaveis|senha"):
+            return "cadastrar-segredo-infisical"
+        if has(r"consum\w+|injet\w+|carreg\w+|obter|obtenha|ler|leia|usar?|use|busc\w+|acessar?|acesse|integr\w+|ci|runtime"):
+            return "consumir-segredo-infisical"
+        return "gerir-segredos"
+    if has("tela|pagina|interface|painel|central") and has("account|minha conta|conta unificada|perfil unificado"):
+        return "criar-tela-account"
+    if has("central de produtos|seletor de produtos|hub de produtos|portal de produtos|launcher de produtos") or (
+            has("pagina|tela|menu|painel") and has("produtos|modulos") and has(r"centraliz\w+|subdominios?|unificad\w+|aplicativos|acessos")):
+        return "criar-central-produtos"
+    if has("login unico|salto logado|sso|single sign on|oidc|ja logado|sessao entre subdominios"):
+        return "implementar-login-unico"
+    if has("cloudflare|wrangler"):
+        if has("stack|vps") and has("subdominios|dominios da stack"):
+            return "configurar-dominios-da-stack"
+        if has("worker|workers") and has("url|rota|caminho|responde|atende") and has(r"qual|confer\w+|confira|verifi\w+|consult\w+|descubr\w+|identifi\w+") and not has(r"publi\w+|implante|atualize"):
+            return "conferir-rota-worker-cloudflare"
+        if has("dns|cname|registro a|registro aaaa|registro txt") and not has("deploy|publique|publicar"):
+            return "configurar-dns-cloudflare"
+        if has("pages") and not has("workers|worker"):
+            return "publicar-cloudflare-pages"
+        if has("worker|workers") and not has("pages"):
+            return "publicar-worker-cloudflare"
+        if has("subdominio|subdominios"):
+            return "configurar-dns-cloudflare"
+        return "preparar-cloudflare"
+    if refactor or has(r"mova|mover|reorganiz\w+"):
+        if has("pastas?|diretorios?|imports"):
+            return "refatorar-estrutura-pastas"
+        if refactor and has("banco|schema|tabelas?|database"):
+            return "refatorar-banco-dados"
+        if refactor and has("contexto|memorias?"):
+            return "migrar-estrutura-zaip-aios"
+        return None
+    if has("video|gravacao") and has("concorrencia|concorrentes?"):
+        return "analisar-video-concorrente"
+    if has("demo|demonstracao|conta de testes?|usuario de testes?") and not has(
+            r"gravada|gravacao|video|analise|analisar|avaliar|avalie|pitch|roteiro|apresentacao comercial"):
+        return "preparar-demonstracao-sistema"
+    if has("ambiente de desenvolvimento|ambiente dev") and create:
+        return "preparar-ambiente-dev"
+    if has("google|gmail|ga4|oauth") and not has("mcp|plugin|api http|chatgpt"):
+        if has("verificacao|justificativa|avaliacao|submissao") and has("escopos?|oauth|consentimento"):
+            return "preparar-verificacao-google-oauth"
+        if has("oauth") and has(r"valid\w+|teste|testar|renovacao|revogacao|diagnostiqu\w+"):
+            return "validar-google-oauth"
+        if has(r"apis?|oauth|sistema proprio|meu sistema|saas|clientes externos|implemente|para cada empresa"):
+            for pattern, key in (
+                ("drive", "google-drive"), ("gmail", "gmail"), ("calendar|agenda", "google-calendar"),
+                ("meet", "google-meet"), ("docs", "google-docs"), ("sheets", "google-sheets"),
+                ("slides", "google-slides"), ("people|contacts|contatos", "google-contacts"),
+                ("google ads", "google-ads"), ("analytics|ga4", "google-analytics"),
+            ):
+                if has(pattern):
+                    return f"integrar-{key}-api"
+            if has("oauth|clientes externos|autenticacao|consentimento|saas"):
+                return "configurar-google-oauth"
+    if has(r"experimentos?|vendas|campanhas?") and has(r"aprendizados?|analise de vendas"):
+        return None
+    if has("analises?|insights?|aprendizados?|perguntas?|a [0-9]+"):
+        if has(r"compar\w+|consolid\w+|cruz[ae]r?") and (has("analises") or len(re.findall(r"\ba [0-9]+\b", text)) > 1):
+            return "consolidar-analises"
+        if has("pergunta|lacuna") and has(r"respon\w+|investig\w+|solucion\w+"):
+            return "investigar-pergunta"
+        if has("insights?") and has(r"valid\w+|test[ea]r?|refut\w+"):
+            return "validar-insight"
+        if has("aprendizados?") and has(r"revis\w+|valido|validade|contradiz"):
+            return "revisar-aprendizados"
+        if has(r"revis\w+|reavalie") and has("analise|a [0-9]+") and not has("plano"):
+            return "revisar-analise"
+        if has("perguntas?|insights?|aprendizados?|resultados") and has("analise|analises") and has(
+                r"list\w+|consult\w+|mostr\w+|localiz\w+"):
+            return "consultar-resultados-analises"
+        if create and has("insights?|aprendizados?|perguntas?") and not has("pauta|questionario|entrevista|faq|roteiro"):
+            return "realizar-analise"
+        if has(r"(?:crie|criar|faca|registre) (?:uma )?analise$"):
+            return "realizar-analise"
+    if has("atualize|atualizar") and has("contexto") and not has("regra|decisao"):
+        return "atualizar-memoria-empresa"
+    if has("regras?|politicas?") and has(r"gerenci\w+|cadastr\w+|registr\w+|cri[ea]r?|aplique|aplicar|alter\w+|transform\w+") and not has("privacidade|cookies|acesso|firewall|rls"):
+        return "gerenciar-regras"
+    if not create:
+        return None
+    if has("pasta|pastas|diretorio|diretorios") and not has("zaip aios|setup|instalacao"):
+        return "criar-estrutura-pastas"
+    if has("ata|pauta|reuniao|transcricao"):
+        return None
+    if has("decisao") and not has("apoio|apoiar|matriz|arvore"):
+        return "registrar-decisao"
+    if has("conhecimento|contexto") and not has("memoria|tarefa|jornada|documento|guia"):
+        return "registrar-conhecimento"
+    if has("conversa") and not has("analise|roteiro"):
+        return "registrar-conversa"
+    if has("subjornadas?|jornadas?") and has("tarefas?"):
+        return "coordenar-trabalho"
+    if has("subjornada"):
+        return "criar-subjornada"
+    if has("jornada") and not has("cliente|usuario|compra|onboarding"):
+        return "criar-jornada"
+    if has("tarefa") and not has("automacao|rotina|github"):
+        return "criar-tarefa"
+    return None
+
+
+def route_question(slug, text):
+    if slug == "reagendar-retry-manual":
+        return "Qual ambiente, fila, job e horário com fuso, e o efeito anterior já foi conciliado?"
+    if slug == "instalar-stack-1-vps" and not re.search(r"\b(uma|1|unica) vps\b", text):
+        return "A stack vai para uma VPS, duas em contingência ou uma base já instalada?"
+    if slug == "gerir-segredos" and "infisical" in text and not re.search(r"\b(invent\w+|list\w+|mape\w+|audit\w+)\b", text):
+        return "Quer configurar a instância, cadastrar uma chave ou usá-la em um serviço?"
+    if slug == "preparar-cloudflare" and "cloudflare" in text:
+        return "Quer trabalhar com DNS, frontend no Pages, Worker ou revisar a topologia?"
+    if slug == "coordenar-chats-projetos" and "brain" not in text:
+        return "Quais chats e repositórios estão autorizados e qual projeto deve receber o retorno?"
+    if slug == "preparar-demonstracao-sistema" and not re.search(
+            r"\b(conta|usuario|ambiente|prototipo|apresentacao)\b", text):
+        return "Quer uma conta no sistema existente, uma apresentação, um protótipo ou um ambiente separado?"
+    if slug == "gerenciar-regras" and re.search(r"\b(aplique|aplicar)\b", text):
+        return "Qual regra está vigente e quem pode autorizar a condição?"
+    if slug == "criar-estrutura-pastas" and not re.search(r"\b(drive|projeto|modulo|codigo|contexto|repositorio)\b", text):
+        return "Em qual projeto, diretório de código ou armazenamento privado?"
+    return None
+
+
 def analysis_route(text):
     """Diferencie a ata, a apuração de uma questão e as análises de domínio."""
     def has(pattern):
@@ -2861,7 +3063,7 @@ def curation_route(text):
         if has(r"registr\w*|referenci\w*|salv\w*"):
             return "registrar-documento"
     if has(r"gerenci\w*|consolid\w*|revog\w*|revis\w*") and has("policies|politicas vigentes|politica empresarial"):
-        return "gerenciar-politicas"
+        return "gerenciar-regras"
     if has(r"reorganiz\w*|vincul\w*|desvincul\w*|reagrup\w*|mov[ae]") and has("jornadas?|subjornadas?"):
         return "reorganizar-trabalho"
     if has("pendencias|pendentes") and has("decisoes|curadoria|aprovacao|rascunhos"):
@@ -3485,6 +3687,8 @@ class Catalog:
         return self._search(query.strip().lower(), 1, confirmed=method)
 
     def _search(self, query: str, page: int, *, confirmed=None) -> dict:
+        if query in ("gerenciar-politicas", PLUGIN_ID + ":gerenciar-politicas"):
+            query = "gerenciar-regras"
         if ":" in query and re.fullmatch(r"[a-z0-9-]+:[a-z0-9-]+", query):
             origin, slug = query.split(":")
             if origin != PLUGIN_ID or slug not in self.options:
@@ -3498,7 +3702,7 @@ class Catalog:
         query = subject(query) if subject else positive_request(search_subject(limits(query)[0]))
         phrase = normalize(query)
         access_token = re.search(r"\b(?:tokens? (?:de |da |do )?(?:acesso|api|autenticacao|oauth)|oauth|credencia(?:l|is))\b", phrase)
-        unspecified_draft = blocked and not (terms(query) - ACTIONS - {"so", "apena", "somente", "rascunho", "leitura", "modo"})
+        unspecified_draft = blocked and delivery_route(phrase) != "realizar-analise" and not (terms(query) - ACTIONS - {"so", "apena", "somente", "rascunho", "leitura", "modo"})
         # A classificação de uma pergunta conceitual não demanda execução.
         if not confirmed and phrase.startswith(("como ", "qual ", "explique ", "o que ")) and re.search(r"\b(?:diferenca|difere de)\b", phrase):
             return {"estado": "sem_correspondencia", "total": 0, "opcoes": [], "efeitos_proibidos": blocked}
@@ -3537,6 +3741,7 @@ class Catalog:
         if confirmed and notice and confirmed != "conectar-whatsapp-cloud-api":
             return {"estado": "sem_correspondencia", "total": 0, "opcoes": [],
                     "efeitos_proibidos": blocked, "mensagem": notice}
+        delivery = delivery_route(phrase) if not confirmed and not self.profile and not notice else None
         if confirmed:
             matches = [confirmed]
         elif query in self.options:
@@ -3548,6 +3753,8 @@ class Catalog:
         elif ("sintetizar-conhecimento-empresa" in self.options and re.search(r"\bbrain\b", phrase)
               and re.search(r"\b(?:sintetize|consolide) (?:as |os )?(?:atas|documentos|relatorios|fontes)\b", phrase)):
             matches = ["sintetizar-conhecimento-empresa"]
+        elif delivery in self.options:
+            matches = [delivery]
         elif (analysis := analysis_route(phrase)) and analysis in self.options:
             matches = [analysis]
         elif (special := brain_action(phrase)) and special in self.options:
@@ -3893,7 +4100,8 @@ class Catalog:
         start = (page - 1) * OPTIONS_PAGE
         return {
             "estado": "resultados", "efeitos_proibidos": blocked, "total": len(matches), **pagination(page, pages),
-            "mensagem": notice or preview or "Escolha o identificador que corresponde ao resultado desejado.",
+            **({"rota_explicita": True} if delivery and matches[0] == delivery else {}),
+            "mensagem": notice or preview or route_question(matches[0], phrase) or "Escolha o identificador que corresponde ao resultado desejado.",
             "opcoes": [self.options[i] for i in matches[start:start + OPTIONS_PAGE]],
         }
 
@@ -3970,6 +4178,8 @@ class Catalog:
             return error("Use um identificador do catálogo ZAIP.")
         if normalize(identificador) in self.squad_splits:
             return self._search(identificador, pagina)
+        if identificador == "gerenciar-politicas":
+            identificador = "gerenciar-regras"
         identificador = self.aliases.get(normalize(identificador), identificador)
         if identificador not in self.options:
             return {"estado": "sem_correspondencia", "opcoes": [], "total": 0,

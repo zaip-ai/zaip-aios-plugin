@@ -27,8 +27,8 @@ function metrics(){
  const latest=rows=>rows.length?t('Última em ','Latest on ')+dt(calendar(rows[0].at)):t('Sem registros no período','None in this period')
  const targetValue=brief=>target?money(g.target,g.unit,brief):'—'
  const realized=brief=>g?.example?money(actual,g.unit,brief)+' · '+percent(actual,g.target):target?t('Realizado','Actual')+' · '+money(actual,g.unit,brief)+(report?' · '+report.campaign:''):t('Definir meta de receita','Set revenue goal')
- metric(t('Receita-alvo','Revenue target'),targetValue(true),realized(true),()=>go(8),'money','money',targetValue(false),realized(false))
- metric(t('Prazo','Deadline'),g?dt(g.example?g.last:g.end):'—',g?.example?g.duration+t(' dias',' days')+' · '+g.owner:g?g.owner+' · '+g.id:t('Sem meta vigente','No active goal'),()=>go(8),'date','money')
+ if(target)metric(t('Receita-alvo','Revenue target'),targetValue(true),realized(true),()=>go(8),'money','money',targetValue(false),realized(false))
+ if(g&&(g.last||g.end))metric(t('Prazo','Deadline'),g?dt(g.example?g.last:g.end):'—',g?.example?g.duration+t(' dias',' days')+' · '+g.owner:g?g.owner+' · '+g.id:t('Sem meta vigente','No active goal'),()=>go(8),'date','money')
  function countMetric(label,n,description,open,ic){
   metric(label,compact(n),description(compact),open,ic,'',fmt(n),description(fmt))
   if(ic!=='clock')compareMetric(p.lastElementChild,ic==='tasks'?tasks:P.memories.filter(x=>x.kind===(ic==='chat'?'conversations':'deliveries')))
@@ -141,6 +141,7 @@ function donutChart(charts,mem,info){
  const display=n=>revenue?money(n/info.factor):fmt(n)
  const brief=n=>revenue?money(n/info.factor,d.currency,true):compact(n)
  const labels=work?{task:'Task',spec:'SPEC',prd:'PRD'}:kinds()
+ if(!work)delete labels.decisions
  const groups=revenue?splitRevenue(info,state.ring):Object.entries(labels).map(([key,label])=>{
   const subset=rows.filter(x=>(work?x.tipo:x.kind)===key)
   return {key,label,n:weight(subset),rows:subset}
@@ -459,22 +460,21 @@ function watchPanel(parent,ts,mem){
  guideLink(r,t('Ajuda','Help'),'watchHelp')
 }
 function overview(){
- const ts=visibleTasks(),mem=records()
+ const ts=visibleTasks(),mem=records().filter(x=>x.kind!=='decisions')
  if(!ts.length&&!mem.length&&!matchRows(projectChoices()).length&&!events().length&&!visibleReports().length&&!visibleGoals().length&&!visibleRoutines().length&&!d.receipts.length){
   const earlier=tasks.length||P.memories.length||P.work610?.choices?.length||d.events.length||demo.goals.length||demo.events.length
   pageEmpty(v,{filtered:earlier,period:earlier})
   if(!earlier)return
  }
- const charts=box(v,'charts')
- statusChart(charts,ts)
- const info=chartData()
- donutChart(charts,mem,info)
- dailyChart(charts,mem,ts,info)
  const bottom=box(v,'grid overviewPanels')
  const focus=overviewPanel(bottom,t('Prioridades do projeto','Project priorities'),t('Bloqueios primeiro · hora da última atualização','Blockers first · last update time'),'tasks')
  const order=[6,3,4,2,1,0,8]
  const open=tasks.filter(x=>!x._group?.model.simulation&&order.includes(stages.indexOf(x.coluna))).sort((a,b)=>order.indexOf(stages.indexOf(a.coluna))-order.indexOf(stages.indexOf(b.coluna)))
- const queue=box(focus,'listing')
+ const queue=box(focus,'listing priority630')
+ const pending=projectChoices().filter(x=>x.status==='pending')
+ if(pending.length)btn(queue,t('Decisões pendentes','Pending decisions')+' · '+pending.length,()=>go(14),'','decision')
+ const next=open.find(x=>x.attempts?.at(-1)?.proximo)
+ if(next)btn(queue,t('Próximo passo','Next step')+' · '+next.attempts.at(-1).proximo,()=>detail(next),'','arrow')
  if(range[0]||range[1])small(focus,t('Pendências de todos os períodos','Open items from all periods'))
  if(archived(open)){
   let remaining=4
@@ -492,4 +492,10 @@ function overview(){
  btn(box(focus,'row sep'),t('Abrir tarefas','Open tasks'),()=>go(1),'','board')
  recentPanel(bottom,ts,mem)
  watchPanel(bottom,ts,mem)
+ const charts=box(v,'charts')
+ statusChart(charts,ts)
+ const info=chartData()
+ donutChart(charts,mem,info)
+ dailyChart(charts,mem,ts,info)
+
 }

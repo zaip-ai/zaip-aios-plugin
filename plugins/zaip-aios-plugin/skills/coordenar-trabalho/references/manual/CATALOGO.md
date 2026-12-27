@@ -1,9 +1,19 @@
-# Catálogo de tarefas da edição 6.2.0
+# Catálogo de tarefas da edição 6.3.0
 
-São 533 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 590 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
-## Primeiro uso e coordenação · 25
+## Primeiro uso e coordenação · 35
 
+- Registrar progresso no Brain e no projeto executor — `sincronizar-progresso-brain`
+- Coordenar a execução em outros chats — `coordenar-chats-projetos`
+- Planejar uma jornada entre repositórios — `planejar-jornada-multirrepo`
+- Criar tarefa em rascunho — `criar-tarefa`
+- Criar subjornada — `criar-subjornada`
+- Criar jornada — `criar-jornada`
+- Registrar decisão ou proposta — `registrar-decisao`
+- Registrar conversa — `registrar-conversa`
+- Registrar conhecimento verificável — `registrar-conhecimento`
+- Criar estrutura de pastas — `criar-estrutura-pastas`
 - Otimizar o contexto do projeto — `otimizar-contexto-projeto`
 - Otimizar as decisões do projeto — `otimizar-decisoes-projeto`
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
@@ -23,15 +33,44 @@ São 533 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Configurar armazenamento de referências — `configurar-armazenamento`
 - Localizar documentos e pastas — `localizar-documento`
 - Registrar referência documental — `registrar-documento`
-- Gerenciar políticas empresariais — `gerenciar-politicas`
+- Gerenciar regras empresariais — `gerenciar-regras`
 - Reorganizar jornadas e tarefas — `reorganizar-trabalho`
 - Revisar pendências de curadoria — `revisar-pendencias`
 - Processar aprovações de curadoria — `processar-aprovacoes`
 - Otimizar o histórico sob demanda — `otimizar-historico`
 - Migrar o acervo para Trabalho, Conhecimento e Regras — `migrar-estrutura-zaip-aios`
 
-## Arquitetura de software · 32
+## Arquitetura de software · 61
 
+- Registrar e recuperar regras de infraestrutura — `registrar-regras-infra`
+- Separar beta, homologação e produção — `separar-ambientes-infra`
+- Reagendar retry manual de um job — `reagendar-retry-manual`
+- Diagnosticar e liberar fila travada — `destravar-fila`
+- Configurar e conferir a DLQ — `configurar-dlq`
+- Configurar tentativas e espera das filas — `configurar-retries-filas`
+- Analisar filas e tentativas — `analisar-filas`
+- Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`
+- Provisionar Grafana e painéis — `provisionar-grafana`
+- Configurar Prometheus e exporters — `configurar-prometheus`
+- Diagnosticar serviços Docker — `diagnosticar-servicos-docker`
+- Subir backend na Hostinger — `implantar-backend-hostinger`
+- Preparar ou revisar uma VPS Hostinger — `preparar-vps-hostinger`
+- Escrever e editar Terraform — `escrever-terraform`
+- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Configurar DNS e subdomínios na Cloudflare — `configurar-dns-cloudflare`
+- Publicar frontend no Cloudflare Pages — `publicar-cloudflare-pages`
+- Preparar verificação do Google OAuth — `preparar-verificacao-google-oauth`
+- Integrar Google Analytics GA4 via API — `integrar-google-analytics-api`
+- Integrar Google Ads via API — `integrar-google-ads-api`
+- Integrar Google Contacts pela People API — `integrar-google-contacts-api`
+- Integrar Google Slides via API — `integrar-google-slides-api`
+- Integrar Google Sheets via API — `integrar-google-sheets-api`
+- Integrar Google Docs via API — `integrar-google-docs-api`
+- Integrar Google Meet via API — `integrar-google-meet-api`
+- Integrar Google Calendar via API — `integrar-google-calendar-api`
+- Integrar Gmail via API — `integrar-gmail-api`
+- Integrar Google Drive via API — `integrar-google-drive-api`
+- Configurar OAuth do Google para clientes externos — `configurar-google-oauth`
 - Integrar aplicação à infraestrutura compartilhada — `integrar-aplicacao-infra-compartilhada`
 - Instalar a stack em uma VPS — `instalar-stack-1-vps`
 - Proteger uma VPS e os seus painéis — `proteger-stack-1-vps`
@@ -101,8 +140,16 @@ São 533 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Preparar entrega com GitHub Actions — `preparar-pipeline-github`
 - Revisar uma entrega — `revisar-entrega`
 
-## Engenharia de software modular · 6
+## Engenharia de software modular · 14
 
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Criar uma central de produtos modular — `criar-central-produtos`
+- Criar a tela Account unificada — `criar-tela-account`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Refatorar banco de dados — `refatorar-banco-dados`
+- Refatorar estrutura de pastas — `refatorar-estrutura-pastas`
 - Auditar a arquitetura e as pastas do projeto — `auditar-arquitetura-projeto`
 - Iniciar um projeto de software na stack da equipe — `iniciar-projeto-software`
 - Criar um módulo de negócio com contratos e testes — `criar-modulo`
@@ -110,8 +157,12 @@ São 533 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Modularizar uma funcionalidade existente por etapas — `modularizar-funcionalidade`
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 
-## Qualidade, segurança e operação de software · 12
+## Qualidade, segurança e operação de software · 16
 
+- Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
+- Cadastrar uma chave no Infisical — `cadastrar-segredo-infisical`
+- Validar acesso OAuth do Google — `validar-google-oauth`
+- Preparar demonstração no sistema existente — `preparar-demonstracao-sistema`
 - Testar regressão entre versões — `testar-regressao`
 - Validar a segurança da versão candidata — `validar-seguranca-release`
 - Testar jornadas após o deploy — `testar-pos-deploy`
@@ -264,8 +315,14 @@ São 533 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Preparar notas de versão — `preparar-notas-de-versao`
 - Preparar reunião e registrar decisões — `preparar-reuniao`
 
-## Análise de dados e indicadores · 11
+## Análise de dados e indicadores · 17
 
+- Consultar resultados de análises — `consultar-resultados-analises`
+- Consolidar análises — `consolidar-analises`
+- Revisar aprendizados — `revisar-aprendizados`
+- Validar hipótese de um insight — `validar-insight`
+- Investigar pergunta de uma análise — `investigar-pergunta`
+- Revisar análise — `revisar-analise`
 - Analisar dados fornecidos — `analisar-dados`
 - Analisar dados do Google Analytics 4 — `analisar-dados-ga4`
 - Atualizar plano de análise de dados — `atualizar-plano-de-analise`

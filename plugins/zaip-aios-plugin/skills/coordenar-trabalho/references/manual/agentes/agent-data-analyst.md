@@ -41,6 +41,11 @@ Traduz os dados de marketing, vendas e faturamento em indicadores de receita. Co
 - Analisar insights do Brain — `analisar-insights-brain`
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 - Realizar uma análise com evidências — `realizar-analise`
+- Revisar análise — `revisar-analise`
+- Investigar pergunta de uma análise — `investigar-pergunta`
+- Consolidar análises — `consolidar-analises`
+- Analisar filas e tentativas — `analisar-filas`
+- Provisionar Grafana e painéis — `provisionar-grafana`
 
 ## Plugins da especialidade
 

@@ -8,7 +8,7 @@ Um pedido como “Descubra por que as vendas caíram” pode mobilizar análise,
 
 ### Escolha o nível de participação
 
-Há 42 agentes em 5 áreas, organizados em 20 squads. O pacote reúne mais de 500 skills (533 no catálogo desta distribuição). Elas oferecem métodos para atividades específicas. Um agente representa uma função, um squad reúne funções e uma skill descreve como executar um tipo de trabalho. O pedido determina quais serão usados.
+O catálogo da v6.3 reúne 590 skills. São 528 métodos de trabalho, 42 perfis de agentes e 20 squads em 5 áreas. Peça uma entrega específica ou escolha quem deve participar. Por exemplo, “Quero que a Gabi revise a análise de vendas com os resultados de maio”.
 
 ### Separe consulta, plano e execução
 

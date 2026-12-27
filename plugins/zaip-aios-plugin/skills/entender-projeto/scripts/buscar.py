@@ -545,7 +545,7 @@ def setor(text):
 
 def carregar():
     raw = Path(__file__).with_name("busca.json").read_bytes()
-    if sha256(raw).hexdigest() != "72f203be3c49047a5d6d4a21890478841fddbad2b37d96ccab38cfce93466945":
+    if sha256(raw).hexdigest() != "36f894e96a4e7793d93170fc13a6b1590b4294cf83f6140b9f9cb31446d7ec91":
         raise ValueError("Índice alterado. Confira a instalação antes de usar a busca.")
     data = json.loads(raw)
     guides = data["guias"]
@@ -801,6 +801,8 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
         teams = [name for name, pattern in KEYWORDS.items() if re.search(r"\b(?:" + pattern + r")\b", phrase)]
     levels, weights = afinidades(data, person, teams)
     index = data["indice"]
+    if metodo == "gerenciar-politicas":
+        metodo = "gerenciar-regras"
     if metodo is not None:
         if metodo not in index:
             raise ValueError("Método ausente nesta edição. Confira o identificador.")
@@ -829,6 +831,13 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
         result["agente"] = person["name"]
     result["opcoes"] = [opcao(data, item["identificador"], owners, levels if person else None)
                         for item in result.get("opcoes", [])[:3]]
+    if (metodo is None and not profile_owner and "criar-promocao-comercial" not in index and
+            re.match(r"^(?:por favor )?(?:crie|criar|monte|elabore|prepare) (?:uma |a )?promocao comercial\b", phrase)):
+        # Preserve a intenção sem sugerir outra ação, nem habilitar um método retirado do portal.
+        result.update(estado="sem_correspondencia", total=0, opcoes=[], indisponivel=True,
+                      intencao="criar-promocao-comercial",
+                      mensagem="Esta edição permite somente diagnóstico e planejamento interno. Quer analisar a sazonalidade da oferta sem criar a promoção?")
+        return result
     if (metodo is None and not profile_owner and unavailable_action(phrase, index)):
         result.update(estado="sem_correspondencia", total=0, opcoes=[], indisponivel=True,
                       mensagem="A edição oferece apenas análise local para essa operação.")
@@ -836,7 +845,7 @@ def consultar(data, pedido, setores=(), agente=None, *, metodo=None):
     confirmed = metodo is not None or named in index
     lexical = [] if confirmed or not result["opcoes"] else rank_results(phrase, index)
     signal = certainty(phrase, result["opcoes"], index, confirmed, lexical=lexical)
-    if not confirmed and not profile_owner and not BRAIN_PREFIX.match(query):
+    if not confirmed and not profile_owner and not result.get("rota_explicita") and not BRAIN_PREFIX.match(query):
         if ("entender-projeto" in index and result.get("estado") in ("resultados", "sem_correspondencia")
                 and not result.get("indisponivel") and not result.get("efeitos_proibidos")
                 and _setup_request(phrase)):
@@ -909,6 +918,8 @@ def main(load=carregar, read=ler, prefix="Guia do pacote · "):
     parser.add_argument("--indexar-embeddings", action="store_true",
                         help="Gere o índice offline com o E5 em ZAIP_EMBEDDINGS_DIR.")
     parser.add_argument("--trecho", type=int, help="Ler uma parte numerada do guia selecionado, a partir de 1.")
+    import context_gate
+    context_gate.options(parser)
     args = parser.parse_args()
     if args.trecho is not None and (not args.ler or args.trecho < 1):
         parser.error("Use --trecho com --ler e um número positivo.")
@@ -942,7 +953,9 @@ def main(load=carregar, read=ler, prefix="Guia do pacote · "):
                 start = (args.trecho - 1) * size
                 guide = guide[start:start + size]
             result["leitura"] = {"skill": slug, "trecho": args.trecho, "total_trechos": total}
-        print(json.dumps(result, ensure_ascii=False))
+        if result["opcoes"] and (args.ler or args.metodo):
+            context_gate.attach(result, data["context_profiles"], result["opcoes"][0]["skill"], args)
+        print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         if guide is not None:
             print(f"{prefix}skills/{slug}/SKILL.md")
             print(guide)

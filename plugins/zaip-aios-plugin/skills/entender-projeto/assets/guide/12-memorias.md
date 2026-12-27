@@ -4,14 +4,14 @@
 
 ### Localize a evidência
 
-Em `Cérebro`, ative `Memórias`. Abra a conversa, reunião ou análise relevante. Compare o trecho com a data e a autoria. Uma sugestão continua pendente até a pessoa responsável confirmar a escolha.
+Em `Cérebro`, abra a conversa, reunião ou análise em `Memórias`. Confira a data, a autoria e as fontes. Para guardar uma síntese, peça `registrar-conversa` e indique a origem. Para investigar um ponto só no chat, peça “Analise os atrasos desta semana sem registro”.
 
 ### Abra a decisão
 
-Em `Decisões`, busque pelo tema ou responsável. Cada escolha tem um ID e uma área dona. Outras áreas se vinculam à mesma ficha. O histórico conserva propostas, aprovações, rejeições e mudanças.
+Em `Decisões`, busque pelo tema ou responsável. Ao pedir `registrar-decisao`, indique a área e a fonte. Sem comprovação da escolha, mantenha a proposta em revisão. Outras áreas podem se vincular ao mesmo ID.
 
 ### Confira o que veio depois
 
-Uma decisão pode gerar tarefas, atualizar o Contexto ou apenas registrar uma escolha pontual. Abra a ficha da tarefa para consultar a autorização de execução e as verificações. Em Memórias, selecione `Entregas` para localizar o que foi entregue.
+Confira em `Trabalho` a tarefa, a autorização de execução e as verificações. Procure o resultado em `Memórias` → `Entregas`. Para saber se a decisão gerou uma regra, abra o vínculo com o Contexto e confira a vigência.
 
 > “Vamos testar um desconto?” é uma proposta. “Aprovamos 5% neste pedido” registra uma escolha pontual. Conceder o mesmo desconto em pedidos futuros exige uma regra aplicável.

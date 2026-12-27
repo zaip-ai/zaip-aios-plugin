@@ -16,20 +16,22 @@ A fila já registra seus eventos. Confira uma entrega com `python .agents/tools/
 
 ```sh
 python -B .agents/tools/conversation.py registrar --area marketing --tipo analise --resumo "A queda ocorreu no formulário." --fonte "Relatório da campanha"
-python -B .agents/tools/conversation.py registrar --area sales --tipo decisao --resumo "Priorizar empresas acima de 50 pessoas" --escopo "Prospecção do piloto" --cenario "A agenda de demonstrações está cheia" --motivo "Atender primeiro os contratos de maior porte" --aprovado-por "Joana Lima" --fonte "Ata do piloto, item 2"
+python -B .agents/tools/zaip.py guia analises
 python -B .agents/tools/conversation.py registrar --area sales --tipo retomada --resumo "Aguardar o arquivo de vendas."
 python -B .agents/tools/conversation.py registrar --area sales --tipo entrega --resumo "Relatório conferido" --arquivo sales-report.md --encerrar-retomada
 ```
 
+Uma síntese de conversa, uma ata ou a conclusão de uma tarefa não gera destaques. Para investigar uma questão, siga `guia analises`. O registro de cada destaque exige o campo `analysis_id` de uma análise existente.
+
 Omita `--arquivo` em entregas no chat. Confira revisão e recibo. A retomada fica só no resumo. Repetir a operação recupera um recibo ausente sem duplicar o marco. Para distinguir resultados com texto igual, use `--marco ID`.
 
-## Atualizar uma regra aprovada
+## Conferir o efeito de uma decisão
 
-Leia a fonte da área. Para uma decisão fora da fila, acrescente `--contexto knowledge/README.md --anterior "trecho único" --fonte "origem confirmada" --vigencia "data ou condição" --revisao-contexto SHA256`. O caminho é relativo à área indicada por `task_queue mapa`. Para uma subárea, confira se o mapa já inclui `knowledge/` e use o nome do arquivo dentro dela. O resumo substitui o trecho com fonte e vigência. Se a revisão mudar, releia antes de tentar novamente. Se `status` indicar interrupção, retome a mesma operação. Para uma decisão de tarefa, use a fila.
+Um registro `conversation registrar --tipo decisao` fora da fila guarda um marco histórico em `.agents/memories/historical/milestones/`. Uma proposta tem ficha em `.agents/decisions/<área>/`. Consulte `python -B .agents/tools/zaip.py guia policies`. Confira a prévia, a revisão e o efeito confirmado em `knowledge/` ou `rules/`. Um marco histórico de conversa não cria uma regra. Para autorizar uma tarefa, use a fila.
 
 ## Conferir integridade
 
-- `python -B .agents/tools/conversation.py --contar` aceita `--data AAAA-MM-DD`. Em `.agents/memories/`, procure `conversations/`, `decisions/`, `deliveries/` e `analyses/` por ano, mês e dia UTC do primeiro registro.
+- `python -B .agents/tools/conversation.py --contar` aceita `--data AAAA-MM-DD`. Em `.agents/memories/`, procure os marcos de `conversations/`, `deliveries/` e `analyses/` por data UTC do registro. A fila mantém as autorizações em `.agents/work/approvals/`.
 - `python -B .agents/tools/conversation.py --auditar` verifica os resumos em leitura. Saída 0 indica conformidade e 2 aponta itens a revisar. Versione o Markdown de até 4.096 bytes UTF-8 com `.indices/<nome-sem-extensão>/`. O cabeçalho identifica a revisão e o índice ativo, `0.json` ou `1.json`.
 - Para converter um legado reconhecido, use `python -B .agents/tools/conversation.py --compactar --id ID --revisao SHA256` com o hash da auditoria. O original fica em `original.utf8` no índice. Concilie formatos desconhecidos manualmente.
 - Para substituir a síntese inteira, preserve os fatos válidos e forneça JSON pela entrada padrão com `--id ID --revisao SHA256` de `status`. A síntese admite até 1.700 bytes com rótulos. Consulte `python -B .agents/tools/conversation.py --help`.

@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Bia](../entender-projeto/assets/manual/agentes
 - Escreve briefs com público, problema, escopo e critérios de aceite.
 - Valida hipóteses com as equipes e registra as perguntas ainda em aberto.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -40,6 +40,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Analisar insights do Brain — `analisar-insights-brain`
 - Perguntar ao Brain — `perguntar-ao-brain`
 - Realizar uma análise com evidências — `realizar-analise`
+- Revisar aprendizados — `revisar-aprendizados`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-analyst` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

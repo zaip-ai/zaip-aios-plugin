@@ -28,6 +28,20 @@ Audita quem pode acessar os sistemas e os dados corporativos. Trabalha com TI e 
 - Liberar acesso ao produto — `liberar-acesso-produto`
 - Revogar acesso ao produto — `revogar-acesso-produto`
 - Priorizar achados existentes do Daybreak — `triar-achados-daybreak`
+- Preparar demonstração no sistema existente — `preparar-demonstracao-sistema`
+- Configurar OAuth do Google para clientes externos — `configurar-google-oauth`
+- Preparar verificação do Google OAuth — `preparar-verificacao-google-oauth`
+- Validar acesso OAuth do Google — `validar-google-oauth`
+- Cadastrar uma chave no Infisical — `cadastrar-segredo-infisical`
+- Configurar DNS e subdomínios na Cloudflare — `configurar-dns-cloudflare`
+- Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
+- Criar a tela Account unificada — `criar-tela-account`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Preparar ou revisar uma VPS Hostinger — `preparar-vps-hostinger`
+- Reagendar retry manual de um job — `reagendar-retry-manual`
+- Separar beta, homologação e produção — `separar-ambientes-infra`
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
 
 ## Plugins da especialidade
 

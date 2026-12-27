@@ -35,3 +35,5 @@ Ao criar, recriar ou atualizar o plugin próprio da ZAIP, use o nome de exibiç�
 - **Resultado.** Relate separadamente a disponibilidade do plugin, o vínculo Google, a leitura realizada e a operação de edição efetivamente verificada. No fluxo local, confira as capacidades específicas da versão do MCP oficial. [Guia do servidor do Google](https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server)
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.
+
+Para integrar a aplicação do cliente com usuários externos, comece por configurar-google-oauth e use integrar-google-ads-api ou integrar-google-analytics-api. O acesso do conector pertence à sessão autorizada.

@@ -43,9 +43,18 @@ def taxonomy(root):
                 if not word or aliases.setdefault(word, key) != key:
                     raise ValueError("Sinônimo ambíguo")
     # Uma grafia conhecida não pode ser redefinida para contornar uma regra.
+    # Apenas grafias do mesmo ambiente. Nunca inferir que beta é homologação.
+    index["environments"] = {
+        term: group[0]
+        for group in (("prod", "producao", "production"), ("homolog", "homologacao"))
+        for term in group
+    }
     acts = index["activities"]
     for group in (("venda", "vendas", "vender"), ("compra", "compras", "comprar"),
-                  ("publicar", "publicacao", "publicacoes"), ("reembolso", "reembolsos", "reembolsar")):
+                  ("publicar", "publicacao", "publicacoes", "publicar agora", "publique agora", "publique"),
+                  ("deploy", "implantar", "fazer deploy", "faca deploy", "deploy agora"),
+                  ("configurar", "configure", "configuracao"), ("enviar", "envie", "envio"),
+                  ("excluir", "exclusao", "exclua"), ("reembolso", "reembolsos", "reembolsar")):
         keys = {acts[s] for s in group if s in acts}
         if len(keys) > 1:
             raise ValueError("Atividade ambígua")

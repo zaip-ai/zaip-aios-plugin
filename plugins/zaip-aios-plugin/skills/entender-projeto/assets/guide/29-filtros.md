@@ -4,11 +4,11 @@
 
 ### Monte o recorte
 
-Abra `Filtros`. Em `Tipos de nó`, combine Contexto, Memórias, Decisões e Trabalho. Use as caixas laterais para selecionar áreas e subtipos. Em Decisões, alterne entre `Impacto` e `Situação`. Fechar os filtros esconde as caixas e mantém o recorte.
+Abra `Filtros` e escolha os `Tipos de nó` e as áreas. Em `Decisões`, alterne entre `Impacto` e `Situação`. Em `Trabalho`, use `Tipo` para escolher `Jornadas`, `Subjornadas` e `Tarefas` ou `Situação` para filtrar o estado das tarefas. Fechar os filtros mantém a seleção.
 
 ### Escolha como enxergar as relações
 
-Abra uma decisão no Cérebro e selecione `Conexões`. Se houver vínculos, use `Ver mapa desta decisão` para explorá-los. Em `Visualização`, alterne entre Cérebro, Constelação 3D e Grafo 2D. Ajuste as quatro cores pelo campo HEX. Os controles de rótulos e áreas ajudam a reduzir o excesso de informação.
+Em `Visualização`, escolha Cérebro, Constelação 3D ou Grafo 2D e uma paleta ou cores em HEX. Abra `Legibilidade e vistas`. Em `Conexões`, escolha `Todas` para ver os vínculos disponíveis ou `Selecionadas` para destacar os do nó selecionado. Ajuste brilho, malha e tamanho. Use `Salvar vista` e depois `Recuperar` para repetir o recorte.
 
 ### Reproduza um período
 

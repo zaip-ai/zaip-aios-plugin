@@ -8,7 +8,7 @@ Nos plugins do Codex, procure ZAIP-AIOS, instale e habilite o plugin. Para um pe
 
 ### Confira a prévia
 
-Peça “Mostre a prévia de instalação do ZAIP-AIOS nesta pasta”. Confira o caminho, os arquivos existentes e os conflitos. O instalador pode preservar o `AGENTS.md` da equipe e acrescentar um bloco delimitado. Se já existe uma instalação, peça a prévia de atualização e confira as personalizações.
+Peça “Mostre a prévia de instalação do ZAIP-AIOS nesta pasta”. Confira o caminho, os conflitos e a preservação do `AGENTS.md` da equipe. Se o projeto já usa o ZAIP-AIOS, faça uma cópia privada e peça a prévia de atualização. Revise as mudanças em Contexto, Regras e Memórias antes de aplicar. Se houver arquivos personalizados em conflito, confirme com o responsável qual versão manter.
 
 ### Instale e verifique
 

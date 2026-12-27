@@ -4,7 +4,7 @@
 
 ### Escolha o período
 
-Em `Calendário`, selecione a área e o projeto. Avance ou volte um mês e escolha o dia que quer investigar. A contagem representa os nós distintos com atividade registrada naquele dia.
+Em `Calendário`, escolha a área. Na cópia local de um único projeto, refine por subárea quando houver dados. Alterne entre `Mês` e `Semana`. Use as setas para mudar o período e selecione um dia. A contagem mostra os nós distintos com atividade naquela data.
 
 ### Separe os eventos
 

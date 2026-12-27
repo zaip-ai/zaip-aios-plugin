@@ -47,6 +47,9 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
 - Revisar pendências de curadoria — `revisar-pendencias`
 - Analisar progresso do trabalho no Brain — `analisar-progresso-brain`
+- Coordenar a execução em outros chats — `coordenar-chats-projetos`
+- Planejar uma jornada entre repositórios — `planejar-jornada-multirrepo`
+- Registrar progresso no Brain e no projeto executor — `sincronizar-progresso-brain`
 
 ## Plugins da especialidade
 

@@ -7,7 +7,7 @@ description: "Faça uma análise conjunta de Google Ads, Meta Ads e outros canai
 
 Ao incluir influenciadores, reconcilie as peças com `analisar-campanha-de-influenciadores`. Identifique anúncios que impulsionam conteúdo de criadores. Conte o gasto de impulsionamento uma vez no consolidado e mostre o critério de rateio das licenças. Ligue link, cupom e anúncio ao mesmo pedido. Se os canais disputarem o crédito, mantenha o pedido uma vez no total e mostre a disputa à parte até aplicar a regra previamente definida.
 
-Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
+Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 
 Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/growth/knowledge/marketing/`, `.agents/context/growth/knowledge/data/`, `.agents/context/growth/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 

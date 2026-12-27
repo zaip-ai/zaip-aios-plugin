@@ -4,14 +4,14 @@
 
 ### Confira a síntese e separe as falas
 
-Confira data, fonte, participantes e temas. “Talvez devêssemos limitar descontos” é uma sugestão. “Vou preparar uma tabela até sexta” indica uma entrega. Confira responsável e prazo. Peça “só ata” para dispensar análise, propostas e tarefas. Com “sem registro”, a resposta fica no chat.
+Em rotinas, confira primeiro a origem e a revisão. Reutilize a ata já processada. Leia novamente só para cobrir uma lacuna, nova pergunta ou mudança. Confira data, fonte, participantes e temas. “Talvez devêssemos limitar descontos” é uma sugestão. “Vou preparar uma tabela até sexta” indica uma entrega. Confira responsável e prazo. Peça “só ata” para dispensar análise, propostas e tarefas. Com “sem registro”, a resposta fica no chat.
 
 ### Quando vale investigar?
 
-Peça “Analise por que o repasse atrasou” mesmo se o impacto for pequeno. Em um fluxo autorizado, um gargalo ou uma falha recorrente já pode justificar a análise. O agente explica a importância baixa, moderada ou alta pelo risco, alcance e reversibilidade. Mesmo um risco alto pode ficar sem conclusão. Peça “sem análise” para seguir apenas com as outras etapas solicitadas.
+Em um fluxo autorizado, um gargalo recorrente ou risco relevante pode justificar uma análise. O agente explica a importância baixa, moderada ou alta e avalia as evidências separadamente. Para investigar mesmo um caso simples, peça “Analise esta reunião e registre os aprendizados com evidências”. Use “sem análise” para seguir somente com as outras etapas pedidas.
 
 ### Revise os vínculos
 
-Confira propostas e rascunhos antes de salvar. Use o ID da reunião para analisar uma ata existente. Cada análise identifica questão, revisão, evidências, limites, interpretação e conclusões. Só registre hipóteses ou perguntas relevantes. Um aprendizado exige resultado observado, escopo e ressalvas. No Brain, abra as conexões para consultar a origem.
+Com `realizar-analise`, indique o ID e a revisão da ata. Confira a pergunta, a evidência, os limites, a interpretação e a conclusão, que pode ficar em aberto. Se a gravação parar, retome pelo ID. Com nova evidência, peça `revisar-analise` para preservar a versão anterior. Uma nova pergunta gera uma análise independente.
 
-> A síntese por si só não altera regras nem libera a execução. Peça “Separe as decisões confirmadas, as propostas e os rascunhos por responsável”.
+> Separe as propostas dos rascunhos de tarefas e revise cada um antes de aprovar. A ata, por si só, não altera regras nem autoriza execução.

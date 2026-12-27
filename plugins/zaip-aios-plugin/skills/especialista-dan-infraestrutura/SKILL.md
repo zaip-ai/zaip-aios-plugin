@@ -10,7 +10,7 @@ Consulte a [ficha de atuação de Dan](../entender-projeto/assets/manual/agentes
 - Administra ambientes, monitora disponibilidade e atende incidentes de infraestrutura.
 - Executa rotinas de backup e testa a restauração dos conjuntos de dados com os responsáveis.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -47,6 +47,25 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Proteger a comunicação entre duas VPS — `proteger-stack-2-vps`
 - Resumir consumo do servidor — `resumir-consumo-servidor`
 - Configurar armazenamento de referências — `configurar-armazenamento`
+- Cadastrar uma chave no Infisical — `cadastrar-segredo-infisical`
+- Configurar DNS e subdomínios na Cloudflare — `configurar-dns-cloudflare`
+- Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
+- Publicar frontend no Cloudflare Pages — `publicar-cloudflare-pages`
+- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Analisar filas e tentativas — `analisar-filas`
+- Configurar e conferir a DLQ — `configurar-dlq`
+- Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`
+- Configurar Prometheus e exporters — `configurar-prometheus`
+- Configurar tentativas e espera das filas — `configurar-retries-filas`
+- Diagnosticar e liberar fila travada — `destravar-fila`
+- Diagnosticar serviços Docker — `diagnosticar-servicos-docker`
+- Escrever e editar Terraform — `escrever-terraform`
+- Subir backend na Hostinger — `implantar-backend-hostinger`
+- Preparar ou revisar uma VPS Hostinger — `preparar-vps-hostinger`
+- Provisionar Grafana e painéis — `provisionar-grafana`
+- Reagendar retry manual de um job — `reagendar-retry-manual`
+- Registrar e recuperar regras de infraestrutura — `registrar-regras-infra`
+- Separar beta, homologação e produção — `separar-ambientes-infra`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-cloud-engineer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

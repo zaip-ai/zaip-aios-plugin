@@ -11,7 +11,7 @@ Consulte a [ficha de atuação de Will](../entender-projeto/assets/manual/agente
 - Confere chaves, duplicidades e totais com as fontes. Documenta a origem de cada indicador e a data da última atualização.
 - Publica tabelas com acesso por função e dados sensíveis mascarados. Valida com Gabi os modelos usados em Growth.
 
-Para fatos da empresa ou projeto, consulte primeiro a fonte vigente em `.agents/context/` pelo assunto. Use `python -B .agents/tools/zaip.py guia contexto` e `task_queue mapa` para leitura ou escrita. Use `.agents/memories/` só para histórico, ID ou retomada solicitados ou continuidade autorizada da fila e dependências diretas. Nunca para preencher lacunas. Em context, siga regras vigentes da área. Propostas em decisions e evidências em memories não autorizam ações. Consulte work por ID ou jornada. Draft e backlog exigem refinamento e autorização antes de executar.
+Antes de usar a skill, confira consulta em buscar --ler ou trilha --ler. Some áreas com --area. Confira regras gerais, específicas, avisos e fontes. Use --assunto só para fatos necessários em `.agents/context/` (guia recorte). Suspenda a parte afetada por pendência. `.agents/memories/` só por ID ou histórico solicitados, retomada autorizada ou dependências diretas. Nunca para preencher lacunas. Propostas e evidências não autorizam. Em Work use ID ou jornada. Refine e obtenha autorização para executar.
 
 ## Como executar
 
@@ -30,6 +30,11 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Auditar fronteiras de dados entre produtos — `auditar-fronteiras-dados`
 - Configurar Supabase por ambiente — `configurar-supabase-por-ambiente`
 - Definir uma estratégia de cache — `definir-cache`
+- Configurar e conferir a DLQ — `configurar-dlq`
+- Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-backend` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

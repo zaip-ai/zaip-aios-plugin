@@ -41,6 +41,14 @@ Define as prioridades técnicas dos quatro squads de Tech. Equilibra a evoluçã
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 - Analisar impactos no Brain — `analisar-impactos-brain`
 - Planejar rollback no Brain — `planejar-rollback-brain`
+- Coordenar a execução em outros chats — `coordenar-chats-projetos`
+- Criar uma central de produtos modular — `criar-central-produtos`
+- Implementar login único entre subdomínios — `implementar-login-unico`
+- Planejar uma jornada entre repositórios — `planejar-jornada-multirrepo`
+- Definir contratos de eventos entre serviços — `definir-contrato-eventos`
+- Desenhar arquitetura de microsserviços — `desenhar-microsservicos`
+- Separar beta, homologação e produção — `separar-ambientes-infra`
+- Unificar usuários e contas em vários módulos — `unificar-usuarios-contas`
 
 ## Plugins da especialidade
 

@@ -5,6 +5,8 @@ description: "Instale ou revise o Bull Board para inspecionar filas e jobs BullM
 
 # Configurar Bull Board para BullMQ
 
+Confira a permissão efetiva. Operação somente leitura não libera pausar, esvaziar ou repetir jobs. Para atraso siga analisar-filas. Para um novo horário siga reagendar-retry-manual pelo controlador autorizado.
+
 Use esta skill para instalar o painel web de filas, ligar filas BullMQ existentes ao Bull Board ou revisar o acesso de operadores a `filas.dominio.com`. Para criar produtores e workers, definir retries ou reprocessar eventos de negócio, use [processar filas](../processar-filas/SKILL.md).
 
 ## Instalação nova

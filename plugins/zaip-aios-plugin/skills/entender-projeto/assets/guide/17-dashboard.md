@@ -4,16 +4,16 @@
 
 ### Abra o painel
 
-Na raiz, abra `ZAIP-AIOS Dashboard.html` ou use `.agents/dashboard/index.html`. Confira o projeto, o horário da última atualização, o período e os filtros. Se a leitura estiver vazia após clonar, selecione a pasta raiz para reconstruir os dados locais no navegador compatível.
+Na raiz, abra `ZAIP-AIOS Dashboard.html` ou use `.agents/dashboard/index.html`. Confira projeto, atualização e período. Veja os bloqueios em `Prioridades do projeto`. Se a leitura estiver vazia após clonar, selecione a pasta raiz para reconstruir os dados locais no navegador compatível.
 
 ![Visão geral do Dashboard de demonstração. Use o menu à esquerda para abrir Tarefas e o topo para conferir o período.](images/dashboard.png)
 
 ### Encontre o trabalho
 
-Na barra lateral, entre em Tarefas. Consulte o Kanban e abra o cartão para ver o estado e as provas. Em Jornadas e curadoria, filtre por área, tema e responsável. Verifique também as avulsas. Use Rastreabilidade para conferir relações e Pendências para preparar a revisão.
+Em `Tarefas`, alterne entre `Kanban`, `Lista` e `Jornadas e curadoria`. Use `Salvar filtro` e recupere a seleção em `Filtros salvos`. Em `Rastreabilidade`, selecione uma tarefa e confira a prévia antes de abrir a ficha. O X ou Esc volta um nível por vez. Em `Memórias`, filtre pela análise de origem.
 
-### Revise a configuração
+### Confira a operação
 
-Na engrenagem, abra Central de ajuda ou Configurar projeto. Exporte uma proposta se quiser mudar o setup e revise-a no Codex. Para atualizar o painel após edições manuais, rode `python -B .agents/tools/dashboard.py` na raiz.
+Revise decisões e tarefas em `Pendências`. Confira os agendamentos em `Rotinas`. Em `Governança`, consulte a autonomia, as pausas, os recibos e o `Histórico de rotinas`. Use `Como usar` para abrir a ajuda da página.
 
-> Se um cartão parecer ausente, limpe os filtros e confira a atualização antes de criar outro.
+> “Autonomia desativada” indica que o projeto ou a política de autonomia está desabilitado. O acompanhamento manual continua disponível. Para atualizar o Dashboard e o Brain juntos, rode `python -B .agents/tools/zaip.py paineis` na raiz.

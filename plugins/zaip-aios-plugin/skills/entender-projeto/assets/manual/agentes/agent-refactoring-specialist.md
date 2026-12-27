@@ -30,6 +30,8 @@ Simplifica código existente e prepara migrações mantendo os fluxos de uso com
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
 - Migrar o acervo para Trabalho, Conhecimento e Regras — `migrar-estrutura-zaip-aios`
+- Refatorar estrutura de pastas — `refatorar-estrutura-pastas`
+- Refatorar banco de dados — `refatorar-banco-dados`
 
 ## Plugins da especialidade
 
