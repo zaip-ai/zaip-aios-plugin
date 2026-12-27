@@ -90,7 +90,8 @@ def build(local=False, target=None, paired=False):
     if local:
         import sys
         from datetime import timezone
-        sys.path.insert(0, str(SOURCE / "tools"))
+        if "metrics630" not in sys.modules:
+            sys.path.insert(0, str(SOURCE / "tools"))
         from metrics630 import from_contents
         data["indicators"] = dict(from_contents(contents), paired=paired,
                                   generated=datetime.now(timezone.utc).isoformat(timespec="seconds"))

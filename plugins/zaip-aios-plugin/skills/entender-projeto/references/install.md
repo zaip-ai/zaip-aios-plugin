@@ -33,9 +33,13 @@ Na primeira instalação o perfil é Balanced. Para uma escolha expressa, use `-
 
 Para entender a empresa, leia as fontes indicadas pelo mapa. Registre apenas dados autorizados. Consulte o [organograma](../assets/manual/TRIBOS.md), as [alçadas](../assets/guide/R05-decisions.md) e o [guia de manutenção](./conversations.md) quando necessário. Para plugins adicionais, siga [Instalar plugins do projeto](../../instalar-plugins-do-projeto/SKILL.md) só a pedido.
 
+### Revisão 2 da v6.3.0
+
+Em uma atualização autorizada, o setup sincroniza Brain e Dashboard quando o Brain já usa dados locais. Preserve a cópia privada antes de atualizar. Projetos em demonstração continuam com dados de exemplo no Brain. Para sincronizar os painéis depois de alterar registros, use `python -B .agents/tools/zaip.py paineis` no projeto com Brain local.
+
 
 ### Visualizações offline
 
 Abra `ZAIP-AIOS Dashboard.html` ou `ZAIP-AIOS Brain.html` na raiz. Os visualizadores ficam em `.agents/brain/index.html` e `.agents/mundi/index.html`. Abra o Mundi pelo caminho interno para importar CSV ou XLSX. A planilha fica só na página.
 
-O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização renova os dois atalhos oficiais e a interface do Brain 6.3.0 sem reler documentos nem substituir os dados locais. HTMLs personalizados são preservados. A instalação limpa arquiva os anteriores no backup da prévia.
+O Brain começa em demonstração. Somente a pedido, execute `python -B .agents/brain/build.py --local` para incorporar documentos deste projeto. Mantenha essa cópia privada. A atualização renova os dois atalhos oficiais e a interface do Brain 6.3.0 e sincroniza os painéis se o Brain já usa dados locais.  HTMLs personalizados são preservados. A instalação limpa arquiva os anteriores no backup da prévia.

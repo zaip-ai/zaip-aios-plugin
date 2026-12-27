@@ -75,7 +75,7 @@ A otimização de memórias e tarefas é manual. Peça uma prévia antes de cons
 
 ### Instalação e busca
 
-**Candidata local 6.3** · O catálogo deste checkout reúne 590 skills. Veja a [revisão de infraestrutura, filas e serviços modulares](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/infra.md). Consulte o [plano de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e o [guia de uso](guide/README.md). A versão pública continua em 6.2. A tabela identifica os arquivos locais da candidata.
+**Candidata local 6.3** · O catálogo deste checkout reúne 590 skills. Confira a [consulta de regras e Knowledge por skill](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/contexto.md). Veja a [revisão de infraestrutura, filas e serviços modulares](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/infra.md). Consulte o [plano de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e o [guia de uso](guide/README.md). A versão pública continua em 6.2. A tabela identifica os arquivos locais da candidata.
 
 Escolha o pacote local conforme o destino. Confira o [plano de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e os endereços dos manifestos. A montagem local não confirma a publicação dos serviços.
 

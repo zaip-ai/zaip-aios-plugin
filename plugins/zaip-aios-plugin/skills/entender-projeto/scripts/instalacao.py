@@ -22,6 +22,7 @@ PRIVATE_RULES = b"*\n"
 
 # Interfaces oficiais anteriores, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "7a919ed39b5b3ea4dd1ff302709e095aa94ef48130172c53fac467203794cc57",  # 6.3.0 r1
     "3c72577085d3e92eed0bf60e6e81b375423c26884bb569a7f29f09ff27bfde1c",  # 6.2.0 r3
     "2fabcc750735dc82f9578f6f5ea289814121467b7c4a8678da76e54d2bc1f050",  # 6.2.0 r2
     "a11af179f2da45caccc0e43cd8e6fc91bb136d735629c14102d361bd57ea63b6",  # 6.0.1
@@ -184,6 +185,9 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "72efe9611565ba85531c7e828e81085ba84fbe599cfdca7fe7fe7c90877bcc41",  # 6.3.0 r1 zaip-aios-plugin-mcp
+    "bf230150968592305708b46fe759b2c3ae59d8e3ee5667e54b14e9718843db1c",  # 6.3.0 r1 zaip-aios-plugin
+    "0dc7d599dba59b557bc3a753b548fd372b7b792b553286b768970a531f67e37d",  # 6.3.0 r1 zaip-aios-v6-3
     "3a4fe38ae28ef27dfbb3c16bf19abd3d936e58259b18fa6d9d568904f2a3ae1b",  # 6.2.0 r3 zaip-aios-plugin
     "652ca798e621599f44a4968c98bafc64f76695ac19a0df7bf2e8f2fd5f4c5a74",  # 6.2.0 r3 zaip-aios-plugin-mcp
     "01d6627adca35e5eaece8ed4b4f718823bc698c4d15629347449abfa28492b98",  # 6.2.0 r3 zaip-aios-v6-2
@@ -327,6 +331,15 @@ def mirror_plan(root):
         if sha256(fresh).hexdigest() != digest:
             raise ValueError(f"Arquivo de origem divergente do inventário em {name}.")
         changes.append((target, current, fresh))
+    # A skill antiga só sai após conferir o destino e a cópia gerenciada.
+    retired = "skills/gerenciar-politicas/SKILL.md"
+    if retired in baseline and retired not in index and "skills/gerenciar-regras/SKILL.md" in index:
+        path = local(agents / retired)
+        if path.exists():
+            data = path.read_bytes()
+            if sha256(data).hexdigest() != baseline[retired]:
+                raise ValueError("Skill antiga personalizada. Preserve e revise gerenciar-politicas.")
+            changes.append((path, data, None))
     # Grave os metadados por último. O inventário antigo continua a reconhecer
     # as versões anteriores durante a cópia dos arquivos geridos.
     destination = agents / "zaip-aios"
@@ -356,8 +369,13 @@ def apply_mirror(root, changes, created):
             if fresh is None:
                 name = path.relative_to(root / ".agents").as_posix()
                 target = root / ".agents/zaip-aios" / name
-                if name not in MIRROR_META or not any(p == target and local(p).read_bytes() == data
-                                                       for p, _, data in saved):
+                if name == "skills/gerenciar-politicas/SKILL.md":
+                    target = local(root / ".agents/skills/gerenciar-regras/SKILL.md")
+                    if target.read_bytes() != (Path(__file__).resolve().parents[3] /
+                                               "skills/gerenciar-regras/SKILL.md").read_bytes():
+                        raise ValueError("Confira a nova skill de regras antes da migração.")
+                elif name not in MIRROR_META or not any(p == target and local(p).read_bytes() == data
+                                                        for p, _, data in saved):
                     raise ValueError("Confira a cópia dos metadados antes da retirada da origem.")
                 path.unlink()
             else:
@@ -549,6 +567,38 @@ def clean(root, options, plan, token, install):
     return result
 
 
+def sync_local_brain(root):
+    """Só a distribuição em uso fornece código. O projeto fornece os documentos."""
+    import subprocess
+    page = local(root / ".agents/brain/index.html").read_bytes()
+    head, payload, tail = brain_parts(page)
+    if b'data-mode="local"' not in head:
+        return False
+    assets = Path(__file__).resolve().parent.parent / "assets/frontends/brain"
+    public, _, end = brain_parts((assets / "index.html").read_bytes())
+    if brain_shell(head, tail) != brain_shell(public, end) or json.loads(payload).get("demo") is not False:
+        raise ValueError("Confira a interface do Brain local antes de sincronizar.")
+    # Evite importar build, chronology ou ferramentas de um projeto de destino.
+    program = """
+from pathlib import Path
+import sys
+scripts, assets, root = map(Path, sys.argv[1:])
+sys.path[:0] = [str(scripts), str(assets)]
+import metrics630, dashboard, brain_index
+from task_queue import exclusive, BACKLOG
+brain_index.SOURCE = root / '.agents'
+import build
+with exclusive(root, BACKLOG):
+    metrics630.publish_pair(root, lambda stage: build.build(local=True, target=stage, paired=True),
+                            dashboard.publish)
+"""
+    job = subprocess.run([sys.executable, "-I", "-B", "-c", program, str(Path(__file__).resolve().parent),
+                          str(assets), str(root)], capture_output=True)
+    if job.returncode:
+        raise ValueError("Falha na sincronização. Confira os registros e execute zaip.py paineis.")
+    return True
+
+
 def verify(args, result):
     from confianca import diagnosticar
     result["privacidade_local"] = private_status(args.projeto)
@@ -564,6 +614,8 @@ def verify(args, result):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "validar-instalacao-zaip-aios/scripts"))
     try:
         from checkup import inspect, message
+        if args.atualizar and result.get("ativo") and ".agents/brain/index.html" not in result.get("preservados", []):
+            result["paineis_sincronizados"] = sync_local_brain(args.projeto.resolve())
         score, errors = inspect(args.projeto, panel=True)
         result["nota"] = score
         result["checkup"] = message(score, errors)

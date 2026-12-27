@@ -125,14 +125,16 @@ Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plug
 
 ## Qual ZIP baixar
 
+A revisão 2 da v6.3.0 atualiza os guias numerados e sincroniza o Brain em modo local com o Dashboard durante a atualização. Antes de atualizar, faça uma cópia privada e confira a prévia.
+
 A versão 6.3 verifica as regras obrigatórias aplicáveis antes de usar uma skill e consulta o conhecimento quando precisa de fatos do projeto. Inclui novos métodos para integrações com o Google, infraestrutura e trabalho entre repositórios. Para análises, use `realizar-analise`. Para usá-la, peça “Analise esta reunião e registre os aprendizados que tenham evidências de resultado”. No Dashboard, o X de uma janela de detalhe retorna à tela anterior.
 
 Antes de atualizar o projeto, guarde uma cópia privada dos dados. Confira na prévia os caminhos de conhecimento, regras e análises. Revise os arquivos personalizados e as pendências de conciliação antes de aplicar.
 
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.3.0-codex.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-6.3.0-codex.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.3.0.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-plugin-mcp-6.3.0.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.3.0-codex-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-6.3.0-codex-r2.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.3.0-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-plugin-mcp-6.3.0-r2.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
@@ -149,8 +151,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.3.0-codex.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.3.0-codex-r2.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.3.0.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.3.0-r2.zip"
 ```

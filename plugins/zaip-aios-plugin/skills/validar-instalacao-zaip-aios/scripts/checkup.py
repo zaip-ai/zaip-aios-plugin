@@ -104,6 +104,12 @@ def inspect(root, *, panel=False):
         check_speed(root, settings["allow_fast"])
 
     def instructions():
+        from preparar_projeto import GUIDE_NAMES
+        for old, current in GUIDE_NAMES.items():
+            prefix = ".agents/zaip-aios/guide/"
+            if prefix + old in hashes and not local(root / prefix / old).exists():
+                raise ValueError(f"Registro antigo de {old}. Reaplique a atualização para usar {current}.")
+            verified(prefix + current)
         mirror, changes = mirror_plan(root)
         components["mirror"] = mirror
         for inventory in (".agents/zaip-aios/assets/inventory.json", ".agents/assets/inventory.json"):
@@ -191,13 +197,30 @@ def inspect(root, *, panel=False):
         require(team and json.JSONDecoder().raw_decode(team)[0].get("version") == VERSION,
                 "Atualize a versão do painel pelo instalador.")
         cache = local(root / ".local/dashboard", True)
-        require(local(cache / "revision.css").is_file() and "projectView" in dashboard_pages.read_snapshot(cache),
+        view = dashboard_pages.read_snapshot(cache).get("projectView")
+        require(local(cache / "revision.css").is_file() and isinstance(view, dict),
                 "Reconstrua os dados do painel pelo instalador.")
         writable_panel = True
         components["brain"] = brain_components(read(".agents/brain/index.html"),
                                                 SETUP / "assets/frontends/brain", read)
         require(components["brain"]["matches"] and components["brain"]["version"] == VERSION,
                 "Interface do Brain divergente. Confira .agents/brain/index.html e dist antes de atualizar.")
+
+        head, payload, _ = brain_parts(read(".agents/brain/index.html"))
+        if b'data-mode="local"' in head:
+            from work_layout import detect, task_paths
+            snapshot = json.loads(payload)
+            expected = view.get("work610", {}).get("indicators", {})
+            actual = snapshot.get("indicators", {})
+            require(snapshot.get("demo") is False and expected.get("revision") and
+                    all(actual.get(k) == expected.get(k) for k in
+                        ("revision", "tasks", "total", "scope", "done", "decisions")),
+                    "Brain e Dashboard em revisões diferentes. Execute zaip.py paineis.")
+            ids = set(task_paths(detect(root)))
+            files = {Path(name).stem for name in snapshot["contents"]
+                     if name.startswith(("work/tasks/", "memories/tasks/")) and name.endswith(".json")}
+            require(files == ids == {row["id"] for row in actual["tasks"]},
+                    "Tarefas fora de sincronia. Execute zaip.py paineis.")
 
     checks = {"Configuração": config, "Instruções e ferramentas": instructions, "Contexto e memória": memory,
               "Perfis": profiles, "Painel": dashboard_files}

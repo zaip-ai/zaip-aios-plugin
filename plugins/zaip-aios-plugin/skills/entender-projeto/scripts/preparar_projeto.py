@@ -690,6 +690,9 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                 destination = local(guide_dir / new_name)
                 old_id = source.relative_to(root).as_posix()
                 if not source.exists():
+                    # Uma atualização anterior pode já ter retirado o arquivo.
+                    if destination in expected and destination.read_bytes() == expected[destination]:
+                        hashes.pop(old_id, None)
                     continue
                 if (destination not in expected or destination.read_bytes() != expected[destination]
                         or sha256(source.read_bytes()).hexdigest() != baseline.get(old_id)):

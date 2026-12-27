@@ -2920,7 +2920,7 @@
     "validar-instalacao-zaip-aios": {
       "guia": "skills/validar-instalacao-zaip-aios/SKILL.md",
       "fonte": "catalog/skills/validar-instalacao-zaip-aios/SKILL.md",
-      "sha256": "ae6cfd16305066b05f7877f7493c237728e7ec50fe776ad951cde5ed57762e58"
+      "sha256": "6a03bcb09d0eef58bf279716715b34f1d5b5d6d89366c48fa6ac5eb74b3ad1bf"
     },
     "validar-isolamento-modulo": {
       "guia": "skills/validar-isolamento-modulo/SKILL.md",
