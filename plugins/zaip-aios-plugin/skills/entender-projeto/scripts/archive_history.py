@@ -5,6 +5,8 @@ import re
 
 from consolidation import historical
 from history_manual import diagnose, ensure_manual
+from knowledge import DERIVED, validate_origin
+from migration_analyses import protected_analyses
 from task_queue import BACKLOG, exclusive, identifier, local, atomic
 from work_layout import detect, document, writable
 
@@ -23,8 +25,10 @@ def locations(root,query,expected,entry):
     if kind not in ALLOWED[domain]:
         raise ValueError("Origem protegida")
     name=identifier(key)+".json"
-    origin=local(root/".agents"/domain/kind/name)
-    if entry["source"]!=origin.relative_to(root).as_posix():
+    base=root/".agents"/domain
+    origin=local((base/"analyses" if kind in DERIVED else base)/kind/name)
+    legacy = kind in DERIVED and entry["source"]==f".agents/memories/{kind}/{name}"
+    if not legacy and entry["source"]!=origin.relative_to(root).as_posix():
         raise ValueError("Origem divergente")
     copy=local(historical(root,query)/"originals"/expected[:24]/kind/name)
     return origin,copy
@@ -58,8 +62,16 @@ def restore(root,query,expected,refs,*,manual=False,authorized=False):
         for entry,path,copy in chosen:
             if digest(copy)!=entry["sha256"] or (path.exists() and digest(path)!=entry["sha256"]):
                 raise ValueError("Conflito ou arquivo alterado")
-            if document(copy)["id"]!=path.stem:
+            row=document(copy)
+            if row["id"]!=path.stem:
                 raise ValueError("Identidade divergente")
+            if query["domain"]=="memories":
+                if row.get("kind")!=path.parent.name:
+                    raise ValueError("Tipo de memória divergente")
+                if row["kind"] in DERIVED:
+                    validate_origin(root,row)
+                    if local(root/".agents/memories"/row["kind"]/path.name).exists():
+                        raise ValueError("Concilie primeiro a cópia anterior do resultado")
         if query["domain"]=="work":
             from task_queue import paths, read_cards, graph
             projected=read_cards(paths(root))
@@ -82,7 +94,11 @@ def referenced(root, entry, path):
     """Proteja referências explícitas em contexto, memórias e planejamento local."""
     label=entry["ref"]
     wanted=(label, entry["source"], "id:"+path.stem)
-    for name in ("context","memories","work"):
+    if label.startswith("analyses/"):
+        origins = protected_analyses(root)
+        if path.stem in origins or None in origins:
+            return True
+    for name in ("context","memories","decisions","work"):
         base=local(root/".agents"/name,True)
         if not base.exists():
             continue
@@ -135,6 +151,8 @@ def archive(root,query,expected,refs,*,manual=False,authorized=False,confirmed_p
             for entry,path,copy in chosen:
                 if digest(path)!=entry["sha256"] or digest(copy)!=entry["sha256"]:
                     raise ValueError("Edição concorrente")
+                if entry["ref"].startswith("analyses/") and referenced(root,entry,path):
+                    raise ValueError("Análise com referência ativa")
                 path.unlink()
                 removed.append((path,copy))
         except BaseException:

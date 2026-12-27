@@ -39,6 +39,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
 - Analisar insights do Brain — `analisar-insights-brain`
 - Perguntar ao Brain — `perguntar-ao-brain`
+- Realizar uma análise com evidências — `realizar-analise`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-analyst` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

@@ -14,7 +14,7 @@ Antes da aprovação, mantenha tudo no chat. Use o [procedimento local](./refere
 
 Mostre a versão final completa, incluindo referência e vigência. Separe inclusão, substituição e manutenção. Explique repercussões e a diferença entre registrar uma decisão já tomada e aprovar uma proposta de negócio. Registre em histórico uma análise datada ou uma decisão comprovada. Para regra vigente, identifique o documento responsável e a alteração exata. Se houver um par Word e Markdown, mostre os dois destinos.
 
-Para toda decisão que altere produto, módulo ou serviço, aplique `manter-catalogo-produtos` em modo de consulta. Na mesma prévia por ID, mostre o texto exato da alteração e o destino `.agents/context/product/product-catalog.md` junto do texto e destino da fonte vigente. Após aprovação dos textos e destinos, confirme a gravação principal e aplique apenas a diferença autorizada na ficha. Se a autorização cobrir só a fonte, deixe a ficha pendente no chat. Não repita a decisão para corrigir a ficha.
+Para toda decisão que altere produto, módulo ou serviço, aplique `manter-catalogo-produtos` em modo de consulta. Na mesma prévia por ID, mostre o texto exato da alteração e o destino `.agents/context/product/knowledge/product-catalog.md` junto do texto e destino da fonte vigente. Após aprovação dos textos e destinos, confirme a gravação principal e aplique apenas a diferença autorizada na ficha. Se a autorização cobrir só a fonte, deixe a ficha pendente no chat. Não repita a decisão para corrigir a ficha.
 
 Peça a escolha em linguagem natural. Por exemplo, “aprove A1 e A3, corrija A2 e descarte A4”. Aceite aprovação conjunta da lista identificada. Omissão, silêncio, autorização para pesquisar e pedidos de correção deixam os respectivos itens pendentes. Reapresente alterações antes de gravar. Preserve vetos. Descartar tudo encerra sem registro.
 
@@ -25,3 +25,5 @@ Releia os destinos e recibos. Devolva os IDs registrados, o caminho confirmado, 
 ## Acervo 6.2
 
 Para a revisão conjunta de decisões, rascunhos e dependências, use revisar-pendencias. Registre a resposta humana com processar-aprovacoes e confira os efeitos por ID.
+
+Um sinal do painel ou uma anotação do navegador é local. Para gravar um insight, aprendizado ou pergunta no projeto, exija uma análise real já registrada e autorização para a gravação. Use `curadoria importar-derivado` com `analysis_id` conforme `guia analises`. A ficha fica em `.agents/memories/analyses/`, em `insights/`, `learnings/` ou `questions/`. Uma análise pode ter zero ou vários resultados. Preserve o relato original e evite listas paralelas em conversas, tarefas e atas.

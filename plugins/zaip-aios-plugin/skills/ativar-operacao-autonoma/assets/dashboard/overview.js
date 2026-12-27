@@ -35,7 +35,7 @@ function metrics(){
  }
  const total=weight(ts)
  const runs=exampleEvents().filter(x=>x.kind==='round').length
- countMetric(t('Rotinas','Routines'),visibleRoutines().length,f=>runs?f(runs)+t(' execuções',' runs'):d.policyEnabled&&d.projectEnabled?f(d.routines.filter(r=>r.enabled).length)+t(' na política ativa',' in active policy'):t('Operação desativada','Operation disabled'),()=>go(5),'clock')
+ countMetric(t('Rotinas','Routines'),visibleRoutines().length,f=>runs?f(runs)+t(' execuções',' runs'):d.policyEnabled&&d.projectEnabled?f(d.routines.filter(r=>r.enabled).length)+t(' na política ativa',' in active policy'):t('Autonomia desativada','Automation off'),()=>go(5),'clock')
  countMetric(names.conversations,weight(chats),()=>latest(chats),()=>drill(names.conversations,chats,'memory'),'chat')
  countMetric(taskLabel,total,f=>total?f(done)+t(done===1?' concluída':' concluídas',' completed')+' · '+percent(done,total):t('Sem tarefas no período','No tasks in this period'),()=>drill(taskLabel,ts,'tasks'),'tasks')
  countMetric(names.deliveries,weight(deliveries),()=>latest(deliveries),()=>drill(names.deliveries,deliveries,'memory'),'delivery')
@@ -153,7 +153,8 @@ function donutChart(charts,mem,info){
  el(center,'strong',revenue?'amount':'',brief(total))
  small(center,revenue?t('no período','in period'):t('registros','records'))
  const list=box(panel,'legend')
- const byType={task:'#00b0f0',spec:'#ffbf24',prd:'#fa7074',decisions:'#fa7074',deliveries:'#ffbf24',analyses:'#9ca3af',conversations:'#00b0f0'}
+ const byType={task:'#00b0f0',spec:'#ffbf24',prd:'#fa7074',decisions:'#fa7074',deliveries:'#ffbf24',analyses:'#9ca3af',conversations:'#00b0f0',
+  insights:'#69e1ee',learnings:'#b0eb76',questions:'#b592ff'}
  const palette=['#fa7074','#ffbf24','#00b0f0','#2469ae','#c44550','#e99908','#6ad5ff']
  let angle=0
  for(const [i,g] of groups.entries()){
@@ -231,6 +232,7 @@ function dailySummary(panel,days,kind,info){
 }
 function dailyChart(charts,mem,ts,info){
  const options={deliveries:t('Entregas por dia','Deliveries by day'),revenue:t('Receita por dia','Daily revenue'),
+  insights:t('Insights por dia','Insights by day'),learnings:t('Aprendizados por dia','Learnings by day'),questions:t('Perguntas por dia','Questions by day'),
   task:t('Tarefas por dia','Tasks by day'),conversations:t('Conversas por dia','Conversations by day'),
   analyses:t('Análises por dia','Analyses by day'),spec:t('SPECs por dia','SPECs by day'),prd:t('PRDs por dia','PRDs by day')}
  const panel=chartCard(charts,t('Visão diária','Daily view'),options,'daily')
@@ -311,10 +313,11 @@ function recentPanel(parent,ts,mem){
   conversations:t('Últimas conversas','Recent conversations'),
   actions:t('Últimas ações','Recent actions'),
   runs:t('Últimas rotinas executadas','Recent routine runs'),
+  insights:t('Últimos insights','Recent insights'),learnings:t('Últimos aprendizados','Recent learnings'),questions:t('Últimas perguntas','Recent questions'),
   analyses:t('Últimas análises','Recent analyses')
  }
  const mode=Object.hasOwn(options,state.recent)?state.recent:'decisions'
- const glyph={decisions:'decision',tasks:'tasks',deliveries:'delivery',conversations:'chat',actions:'actions',runs:'clock',analyses:'book'}[mode]
+ const glyph={decisions:'decision',tasks:'tasks',deliveries:'delivery',conversations:'chat',actions:'actions',runs:'clock'}[mode]||'book'
  const subtitle=mode==='tasks'?t('Por última atualização','By last update'):
   mode==='runs'?t('Rodadas registradas no período','Runs recorded in this period'):t('Da mais recente para a mais antiga','Newest first')
  const panel=overviewPanel(parent,options[mode],subtitle,glyph)
@@ -380,10 +383,11 @@ function watchPanel(parent,ts,mem){
  const disabled=!d.projectEnabled||!d.policyEnabled
  const paused=s.locks?.length
  const fresh=isFresh()
- const status=disabled?t('Operação desativada','Operation disabled'):paused?t('Pausa registrada','Pause recorded'):fresh?t('Política habilitada','Policy enabled'):t('Sem confirmação','Unconfirmed')
+ const status=disabled?t('Autonomia desativada','Automation off'):paused?t('Pausa registrada','Pause recorded'):fresh?t('Política habilitada','Policy enabled'):t('Sem confirmação','Unconfirmed')
  const current=box(watch,'row spread watchState')
  small(current,period)
  badge(current,status,disabled?'#a5b8cf':paused||!fresh?'#ffc02d':'#34d399')
+ if(disabled)small(watch,t('O acompanhamento manual continua disponível. Consulte Rotinas para configurar a automação.','Manual tracking is available. See Routines to configure automation.'))
  if(s.authority)small(watch,t('Executor','Executor')+' · '+dt(s.as_of,true))
  for(const msg of d.alerts)text(watch,alertLabel(msg),'warn')
 
@@ -452,7 +456,7 @@ function watchPanel(parent,ts,mem){
  }else empty(watch,t('Nenhuma atividade no período selecionado.','No activity in the selected period.'))
  const r=box(watch,'row sep')
  btn(r,t('Ver governança','View governance'),()=>go(11),'','guard')
- btn(r,t('Ajuda','Help'),()=>help(),'','help')
+ guideLink(r,t('Ajuda','Help'),'watchHelp')
 }
 function overview(){
  const ts=visibleTasks(),mem=records()

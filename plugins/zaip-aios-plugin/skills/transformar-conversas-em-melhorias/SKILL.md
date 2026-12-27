@@ -5,7 +5,7 @@ description: "Converta objeções de contatos anonimizados em mudanças testáve
 
 # Transformar conversas em melhorias
 
-Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/customer-success/`.
+Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/knowledge/customer-success/`.
 
 Remova identificadores antes de agrupar dúvidas por jornada, versão e impacto. Conte clientes únicos. Confirme a resposta com a oferta e a documentação vigente. Se houver erro de produto abra uma melhoria. Senão escolha FAQ, página, criativo, e-mail, conteúdo ou script. Edite a fonte autorizada com versão anterior recuperável e compare resolução, conversão e reabertura antes de propagar para outras superfícies.
 

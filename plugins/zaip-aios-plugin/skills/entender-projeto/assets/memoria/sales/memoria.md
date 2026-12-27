@@ -2,7 +2,7 @@
 
 Qualificação, critérios de passagem, narrativa comercial e CRM. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/growth/sales/playbook.md e roteiros específicos na mesma pasta. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/growth/knowledge/sales/playbook.md e roteiros específicos na mesma pasta. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · O que permite passar da pré-qualificação ao closer? Onde estão regra aprovada, SLA e próximo passo?
 

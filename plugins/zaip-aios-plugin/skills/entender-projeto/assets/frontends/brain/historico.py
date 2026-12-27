@@ -40,7 +40,7 @@ LINK = re.compile(r"""(?:\]\(\s*<?|(?:href|src)=["'])([^"'<>)\s]+)""", re.I)
 
 
 def references(root, target):
-    for area in ("context", "memories", "goals", "policies"):
+    for area in ("context", "memories", "goals", "rules", "policies"):
         source = root / ".agents" / area
         if not source.exists() or linked(source.parent) or linked(source):
             continue

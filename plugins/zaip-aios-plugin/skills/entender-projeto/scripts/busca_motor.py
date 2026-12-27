@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 532
-INVENTORY_SHA256 = "4cc3effd8c105d2ab023f88b10f6d53b664f18e27146aaf098ade41a80197072"
+SKILL_COUNT = 533
+INVENTORY_SHA256 = "db289b4055bd458ce1a182940844fdfe65d233050094dbb153fe4f1b14850732"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -248,6 +248,8 @@ def restricoes(pedido: str) -> list[str]:
     blocked = set(limits(pedido)[1])
     blocked.update(_negative_list(pedido))
     text = normalize(pedido)
+    if re.search(rf"\b{_DENY} (?:registrar|registre|salvar|salve|gravar|grave|registro(?! de\b))\b", text):
+        blocked.update(("gravar", "abrir-tarefa"))
     for effect, pattern in _VETOES.items():
         if re.search(rf"\b{_DENY} (?:{pattern})\b", text):
             blocked.add(effect)
@@ -1482,6 +1484,7 @@ VOCABULARY = {
     "analisar-campanhas-meta": "interpretar relatório Meta Ads, comparar conjuntos e anúncios, resultados Facebook Instagram por posicionamento, explicar queda no retorno, CPM alcance frequência",
     "analisar-concorrencia": "pesquisar concorrentes diretos, alternativas do mercado, comparar preços e propostas rivais, diferenciais competitivos, posicionamento, público mal atendido, decidir segmento",
     "analisar-criativo-video": "avaliar vídeo publicitário, primeiros segundos do anúncio, força do gancho, promessa clara, ritmo da edição, oferta convincente, chamada para comprar",
+    "realizar-analise": "analisar esta reunião, investigar uma questão ou um gargalo, examinar evidências de uma conversa, registrar análise com insights, aprendizados e perguntas em aberto",
     "analisar-dados": "explorar tabela enviada, analisar planilha CSV, calcular indicadores, cruzar colunas, agrupar registros, encontrar padrões e desvios, interpretar dados fornecidos",
     "analisar-dados-ga4": "interpretar relatórios Google Analytics GA4, origem das visitas, canais de aquisição, sessões engajadas, páginas acessadas, caminho dos visitantes, eventos principais",
     "analisar-demonstracao-produto": "Avaliar gravação da demonstração do produto, clareza da demo, benefícios percebidos, dúvidas do público, funcionalidades mostradas e pontos de melhoria",
@@ -2805,6 +2808,35 @@ BRAIN_PREFIX = re.compile(r"^\s*zaip\s+brain\s*\|\s*skill\b", re.I)
 BRAIN_HEADER = re.compile(r"zaip brain \| skill: ([a-z0-9-]+)", re.I)
 
 
+def analysis_route(text):
+    """Diferencie a ata, a apuração de uma questão e as análises de domínio."""
+    def has(pattern):
+        return re.search(r"\b(?:" + pattern + r")\b", text)
+
+    if has(r"skills?|criar plugin|crie um plugin|roteamento"):
+        return None
+    meeting = has(r"reunioes|reuniao|atas?|transcricoe?s|transcricao|google meet")
+    if meeting and has(r"(?:so|apenas|somente) (?:a |uma )?(?:ata|sintese)|sem analise|nao (?:analise|analisar|faca analise)"):
+        return "processar-reunioes" if has(r"transcri\w*|google meet") else "registrar-reuniao"
+    analyze = has(r"analise|analisar|investigue|investigar|analisa|analises|apure|apurar")
+    if analyze and has(r"reuniao comercial gravada|gravacao (?:da |de )?reuniao comercial"):
+        return "analisar-ligacao-comercial"
+    if analyze and has(r"concorrentes?") and not has("simultaneos|requisicoes|servidor|carga"):
+        return "analisar-concorrencia"
+    if meeting and (analyze or has(r"(?:extraia|extrair|gere|registre|identifique) (?:os |as )?(?:aprendizados|insights|perguntas)")):
+        if has(r"analis\w* (?:a |o |os |as )?(?:campanhas?|vendas|funil|feedback|dados|indicadores|planilha|ga4|concorrencia|retencao)") and not has(r"analis\w* (?:esta |essa |a )?reuniao"):
+            return None
+        return "realizar-analise"
+    if meeting and has(r"processe|processar") and not has("diretoria|configurar|automatizar"):
+        return "processar-reunioes"
+    if meeting and has(r"resuma|resumir|sintetize|sintetizar") and not has("brain|diretoria"):
+        return "processar-reunioes" if has(r"transcri\w*|google meet") else "registrar-reuniao"
+    if analyze and not has(r"brain|plano de analise|ga4|analytics|campanhas?|planilhas?|csv|marketing|swot|concorrencia|funil|feedback|vendas|auditoria|incidente|conversoes|retencao|crm|dados|performance|desempenho"):
+        if has(r"(?:esta|essa|a|nossa) (?:conversa|hipotese|questao|situacao|evidencia|documentacao|analise)|(?:este|esse|o) (?:problema|gargalo|relato|caso|assunto|documento)|(?:essas|estas|as) (?:evidencias|fontes)|por que|analise se|o motivo|causa do|causas da|analise (?:de|do|da|sobre|com evidencias|das evidencias)|(?:registre|salve|grave|faca|quero|preciso de|realize) (?:uma |a )?analise"):
+            return "realizar-analise"
+    return None
+
+
 def curation_route(text):
     """O alvo do pedido diferencia organização de acervo, recorte atual e resumo."""
     def has(pattern):
@@ -3516,6 +3548,8 @@ class Catalog:
         elif ("sintetizar-conhecimento-empresa" in self.options and re.search(r"\bbrain\b", phrase)
               and re.search(r"\b(?:sintetize|consolide) (?:as |os )?(?:atas|documentos|relatorios|fontes)\b", phrase)):
             matches = ["sintetizar-conhecimento-empresa"]
+        elif (analysis := analysis_route(phrase)) and analysis in self.options:
+            matches = [analysis]
         elif (special := brain_action(phrase)) and special in self.options:
             matches = [special]
         elif self.profile and self.profile in self.options:

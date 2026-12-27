@@ -5,9 +5,9 @@ from storage import short, SENSITIVE
 from meeting_sources import MODES
 from retrieval import area_id, normalize
 from knowledge import verify
-from task_queue import now
+from task_queue import now, no_analysis_fields, analysis_field
 
-FIELDS=("topics","entities","participants","arguments","commitments","questions","evidence","learnings",
+FIELDS=("topics","entities","participants","arguments","commitments","evidence",
         "scope_entities","applies_to","environments")
 
 
@@ -35,10 +35,12 @@ def brief(mode):
     return dict(mode=mode,max_characters=MODES[mode],focus={
         "economic":"Sintetize resultado, ações e pendências essenciais.",
         "balanced":"Resuma argumentos, compromissos, dúvidas e trechos localizáveis.",
-        "complete":"Inclua também alternativas, riscos, aprendizados e referências temporais."}[mode])
+        "complete":"Inclua também alternativas, riscos e referências temporais. Derivados exigem uma análise separada."}[mode])
 
 
 def minutes(source, mode, *, title, day, area, summary, areas=None, **metadata):
+    no_analysis_fields(metadata)
+    metadata={k:v for k,v in metadata.items() if not analysis_field(k)}
     limit=brief(mode)["max_characters"]
     if (not isinstance(summary,str) or not summary.strip() or SENSITIVE.search(summary)
             or len(summary)>limit or set(metadata)-set(FIELDS)):

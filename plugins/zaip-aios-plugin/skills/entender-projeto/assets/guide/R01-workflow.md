@@ -15,7 +15,7 @@ A instalação não cria `.agents/history`, `.agents/archive` ou `.local/archive
 
 ## Catálogo de produtos e serviços
 
-Ao aprovar ou corrigir uma decisão sobre produto, módulo ou serviço, use `manter-catalogo-produtos`. Confira o que muda para o público, a entrega e as condições comerciais. Inclua o texto e o destino da ficha na prévia de memória. Com autorização, registre a decisão uma vez na fonte vigente e atualize a mesma ficha em `.agents/context/product/product-catalog.md`. Preserve a data, as exceções e os vínculos comprovados. Se faltar autorização, informe a pendência.
+Ao aprovar ou corrigir uma decisão sobre produto, módulo ou serviço, use `manter-catalogo-produtos`. Confira o que muda para o público, a entrega e as condições comerciais. Inclua o texto e o destino da ficha na prévia de memória. Com autorização, registre a decisão uma vez na fonte vigente e atualize a mesma ficha em `.agents/context/product/knowledge/product-catalog.md`. Preserve a data, as exceções e os vínculos comprovados. Se faltar autorização, informe a pendência.
 
 Para propor ou alterar uma orientação vigente, siga `guia policies`. Atualize o catálogo somente no alcance confirmado pela pessoa. Para um recibo histórico, consulte a [ficha curta](R05-decisions.md#registrar-uma-decisão-aprovada). Inclua escolha, escopo, cenário, motivo, nome do usuário ou agente que decidiu e fonte. Para IA, informe o tipo e a delegação. Preserve vigência, revisão e substituição quando definidas. Para histórico solicitado, leia só o recibo indicado.
 
@@ -54,23 +54,23 @@ Consulte o guia da fila para comandos. Os vínculos ficam em `.agents/work/journ
 
 Consulte o mínimo vigente por área e escopo. Para PDF, gravação, transcrição, contrato ou outro original, siga `guia drive` mesmo sem menção ao provedor. Verifique a identidade, as pastas e a revisão antes de citar o conteúdo. Decisões em `.agents/decisions/<área>/` mantêm o histórico das escolhas e não substituem regras vigentes.
 
-Na 6.2, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As decisões oficiais vigentes ficam em Context. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
+Na 6.2, consulte `guia consulta` para filtrar por atividade, tema e entidade. Confira `records.required` integralmente. As escolhas ficam em Decisões. Só os efeitos aprovados e vigentes orientam a execução em Contexto. Uma ficha em Memories é evidência histórica. Consulte `guia policies` para aprovar efeitos e `guia drive` para localizar originais externos autorizados.
 
 Uma definição geral ou um pedido autocontido fica no chat. Para fatos da empresa ou do projeto, mesmo em pergunta simples, consulte primeiro a fonte vigente em `.agents/context/`. Respeite o escopo e os vetos. Use o assunto da pergunta, inclusive quando pertencer a outra diretoria.
 
-Na raiz, use `python -B .agents/tools/zaip.py` seguido do comando. Para ler ou gravar, localize a área com `task_queue mapa --area vendas`. Para listar os destinos use `task_queue mapa`. O mapa indica caminhos possíveis e não comprova a existência de arquivos.
+Na raiz, use `python -B .agents/tools/zaip.py` seguido do comando. Para ler ou gravar, localize a área com `task_queue mapa --area vendas`. Para listar os destinos use `task_queue mapa`. O mapa indica caminhos possíveis e não comprova a existência de arquivos. Confira o mapa da área em `knowledge/README.md`. Consulte também as regras de `rules/` da área e de `rules/<subárea>/`, incluindo as gerais aplicáveis.
 
 | Assunto | Fonte em `.agents/context/` |
 | --- | --- |
 | Estratégia empresarial e posicionamento | `business/` |
-| Marketing, campanhas e aquisição | `growth/marketing/` |
-| Vendas, comercial, SDR e negociação | `growth/sales/` |
-| Marca, branding e tom de voz | `product/branding/` |
-| Identidade visual e design system | `product/design/` e `product/branding/` |
-| Ativação e retenção de produto | `product/retention/` |
-| CS e sucesso do cliente | `operations/customer-success/` |
-| Atendimento, suporte e chamados | `operations/support/` |
-| Implantação de clientes | `operations/implementation/` |
+| Marketing, campanhas e aquisição | `growth/knowledge/marketing/` |
+| Vendas, comercial, SDR e negociação | `growth/knowledge/sales/` |
+| Marca, branding e tom de voz | `product/knowledge/branding/` |
+| Identidade visual e design system | `product/knowledge/design/` e `product/knowledge/branding/` |
+| Ativação e retenção de produto | `product/knowledge/retention/` |
+| CS e sucesso do cliente | `operations/knowledge/customer-success/` |
+| Atendimento, suporte e chamados | `operations/knowledge/support/` |
+| Implantação de clientes | `operations/knowledge/implementation/` |
 
 Pesquise o termo relevante com `contexto --area CS --find renovação`. A busca lê Markdown da área e suas subáreas, além das políticas e fatos estruturados aplicáveis, sem gravar. Para uma campanha, confira também marca e produto quando pertinentes. Para limitar a busca à pasta indicada use `context_index --area growth --find campanha`. Confira `coverage`, abra os trechos relevantes e verifique fonte, aprovação e vigência. Se necessário, tente sinônimos, outros formatos autorizados ou `--audit` no mesmo recorte. Busca parcial não prova ausência. Se a fonte faltar ou houver conflito, explique a lacuna e peça apenas o dado necessário.
 
@@ -94,7 +94,7 @@ Para informações da empresa, consulte primeiro o contexto vigente. Histórico 
 
 O histórico do Brain fica nos commits do Git e nas versões autorizadas no GitHub. Não crie pastas `history` ou `archive`. Preserve acervos existentes. Para remoção autorizada, use `remover-conteudo-brain` e `reparar-referencias-brain`. Confira a recuperação e os vínculos antes de excluir. Preserve recibos e dados privados.
 
-A cada decisão aprovada que afete produto, módulo ou serviço, inclusive em tarefas, use `manter-catalogo-produtos`. Com autorização de registro, reflita a fonte vigente em `.agents/context/product/product-catalog.md` sem duplicar fichas. Propostas ficam no chat.
+A cada decisão aprovada que afete produto, módulo ou serviço, inclusive em tarefas, use `manter-catalogo-produtos`. Com autorização de registro, reflita a fonte vigente em `.agents/context/product/knowledge/product-catalog.md` sem duplicar fichas. Propostas ficam no chat.
 
 Antes de `--iniciar`, trate a investigação, síntese e prévia do ZAIP Brain como leitura. Use `investigar-empresa` na descoberta inicial da empresa. Em um prompt de ação do Brain, siga o guia indicado na primeira linha. Sem aprovação explícita dos itens, mantenha as propostas no chat, sem abrir registros, fila ou cache. Repasse esse limite à equipe.
 

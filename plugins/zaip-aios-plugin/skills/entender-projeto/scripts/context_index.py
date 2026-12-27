@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from task_queue import atomic, local, paths, AREAS, query_area
+from task_queue import atomic, local, paths, AREAS, CONTEXT_ROOTS, ROUTES, query_area, resolve_reference
 from evidence import file
 
 SOURCE = {".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".rs", ".java", ".cs", ".rb", ".php", ".vue", ".astro"}
@@ -28,7 +28,7 @@ def fingerprint(s):
 
 def markdown_sources(directory, boundaries):
     """Não percorra subáreas ou atalhos fora do recorte."""
-    if not directory.exists():
+    if not local(directory, True).exists():
         return
     for path in sorted(directory.iterdir()):
         if path in boundaries:
@@ -39,17 +39,116 @@ def markdown_sources(directory, boundaries):
             yield local(path)
 
 
-def files(root, area, *, include_code=False, include_subareas=False):
-    layout = paths(root)
-    boundaries = {layout[k] for k in AREAS}
+def context_folders(layout):
+    """Cada subárea tem dois recortes e, até a migração, uma localização anterior."""
+    folders = {}
     for name in AREAS:
-        # Documentos são referências históricas. A busca comum não abre
-        # nem o acervo legado de originais nem a coleção em Memórias.
         if name in ("documents", "media"):
             continue
-        if area and name != area and not (include_subareas and layout[area] in layout[name].parents):
+        folders[layout[name]] = name
+        if name not in CONTEXT_ROOTS:
+            base = layout[ROUTES[name].split("/")[0]]
+            for prefix in ("knowledge", "rules", ""):
+                folders[base / prefix / name] = name
+    return folders
+
+
+def context_metadata(relative):
+    """O tipo da pasta não constitui aprovação."""
+    parts = Path(relative).parts
+    if len(parts) < 2 or parts[0] not in CONTEXT_ROOTS:
+        return {}
+    owner, *tail = parts
+    if tail[0] in ("rules", "knowledge"):
+        collection = tail.pop(0)
+    else:
+        mapped = resolve_reference(".agents/context/" + Path(relative).as_posix())
+        collection = "rules" if mapped.startswith(f".agents/context/{owner}/rules/") else "knowledge"
+    data = dict(businessArea=owner, collection=collection)
+    if len(tail) > 1 and (ROUTES.get(tail[0]) == f"{owner}/knowledge/{tail[0]}" or
+                          (owner, tail[0]) in (("operations", "documents"), ("product", "media"))):
+        data["subarea"] = tail[0]
+    return data
+
+
+def reference_paths(root, name):
+    """Um alias exige destino único. Nunca escolher entre duas fichas homônimas."""
+    name = name.replace("\\", "/").split("#", 1)[0]
+    if name.startswith("context/"):
+        name = ".agents/" + name
+    path = Path(name)
+    if (path.parts[:1] != (".agents",) or path.suffix.lower() != ".md"
+            or ".." in path.parts or ":" in name):
+        return {}
+    canonical = Path(resolve_reference(name))
+    if (len(canonical.parts) < 4 or canonical.parts[:2] != (".agents", "context")
+            or canonical.parts[2] not in CONTEXT_ROOTS):
+        return {}
+    owner, *tail = canonical.parts[2:]
+    if tail[0] in ("knowledge", "rules"):
+        tail.pop(0)
+    if not tail:
+        return {}
+    base = Path(".agents/context") / owner
+    old = {base.joinpath(*tail)}
+    if len(tail)>1 and context_metadata(Path(owner, "knowledge", *tail)).get("subarea"):
+        old.add(base.parent.joinpath(*tail))
+        if tail[0] == "contracts":
+            old.add(base.parent.joinpath("documents", *tail))
+    if owner == "operations" and len(tail) == 1:
+        prior = {"project-sources.md":"fontes-do-projeto.md", "team-setup.md":"configuracao-equipes.md"}
+        if tail[0] in prior:
+            old.update((base / prior[tail[0]], base / "knowledge" / prior[tail[0]]))
+    new = {base.joinpath(group, *tail) for group in ("knowledge", "rules")}
+    found = [p for p in old | new if local(root / p).is_file()]
+    if len(found) != 1:
+        return {}
+    real = found[0]
+    # Se somente o legado existe, a rota prevista pelo mapa é o único alias novo.
+    if real in old:
+        mapped = Path(resolve_reference(real.as_posix()))
+        old.add(mapped if mapped in new else base.joinpath("knowledge", *tail))
+    aliases = old | {real}
+    if path not in aliases:
+        return {}
+    return {alias.as_posix():real.as_posix() for alias in aliases}
+
+
+def reference_path(root, name):
+    path = local(root / name)
+    if path.exists():
+        return path
+    return root / reference_paths(root, name).get(name, name)
+
+
+def linked_path(root, name, link):
+    """Um Markdown migrado pode conservar um link relativo à pasta anterior."""
+    from urllib.parse import unquote
+    link = unquote(link).replace("\\", "/")
+    source = root / name
+    direct = link.startswith(".agents/")
+    target = ((root if direct else source.parent) / link).resolve()
+    relative = target.relative_to(root).as_posix()
+    if target.exists() or target.suffix.lower() != ".md":
+        return relative
+    mapped = reference_path(root, relative)
+    if not direct and not mapped.exists() and name.startswith(".agents/context/"):
+        old = re.sub(r"^(\.agents/context/[^/]+)/(?:knowledge|rules)/", r"\1/", name)
+        if old != name:
+            prior = ((root / old).parent / link).resolve().relative_to(root).as_posix()
+            candidate = reference_path(root, prior)
+            if candidate.is_relative_to(root / ".agents/context") and candidate.is_file():
+                mapped = candidate
+    return mapped.relative_to(root).as_posix()
+
+
+def files(root, area, *, include_code=False, include_subareas=False):
+    layout = paths(root)
+    folders = context_folders(layout)
+    for folder, name in folders.items():
+        if area and name != area and not (include_subareas and layout[area] in folder.parents):
             continue
-        for p in markdown_sources(layout[name], boundaries):
+        for p in markdown_sources(folder, folders):
             yield p, name
     if not include_code:
         return
@@ -202,7 +301,7 @@ def parse(path, area, stamp):
                     item.setdefault("invalid", []).append(line)
                     continue
                 item["facts"].append([key, fingerprint(text), line, start, end])
-        item["links"] = [v for v in re.findall(r"\]\(([^)#?]+)\)", content) if ":" not in v][:80]
+        item["links"] = [v for v in re.findall(r"\]\(([^)#?\n]+)(?:[#?][^)\n]*)?\)", content) if ":" not in v][:80]
     elif area == "code" and path.suffix in SCRIPT:
         item["prose"] = pointers(script_lines(content), item)
     elif path.name == "package.json":
@@ -274,6 +373,9 @@ def scan(root, area=None, refresh=False, *, include_code=False, include_subareas
         if query and search({name: item}, query, 1, complete_only=True):
             hits += 1
     omitted = candidates - len(entries)
+    for name, item in entries.items():
+        if name.startswith(".agents/context/"):
+            item.update(context_metadata(name.removeprefix(".agents/context/")))
     if coverage is not None:
         skipped = sum(bool(item.get("skipped") or item.get("truncated")) for item in entries.values())
         skipped += sum("pairs" not in entries[name] for name, _, _ in upgrades)
@@ -318,9 +420,8 @@ def audit(root, entries):
             else:
                 groups.setdefault(key, {}).setdefault(value, []).append(label)
         for link in item.get("links", []):
-            target = (root / name).parent / link
             try:
-                relative = target.resolve().relative_to(root).as_posix()
+                relative = linked_path(root, name, link)
                 if not (root / relative).exists():
                     issues.append(["missing", name, link])
                 elif relative in entries and entries[relative]["stamp"][0] > item["stamp"][0]:
@@ -469,6 +570,8 @@ if __name__ == "__main__":
         summary["warning"] = "Busca parcial. Confira as fontes omitidas e os limites antes de concluir. Para ampliar, use --audit."
     if opt.find:
         summary["matches"] = search(data, opt.find, opt.limit * opt.page)[(opt.page-1)*opt.limit:]
+        summary["documents"] = [{key:data[path][key] for key in ("businessArea","subarea","collection")
+                                 if key in data[path]} for path, _ in summary["matches"]]
     if opt.audit or opt.find:
         issues = audit(root, data)
         if opt.find and not opt.audit:

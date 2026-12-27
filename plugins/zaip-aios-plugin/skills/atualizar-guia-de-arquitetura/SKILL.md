@@ -7,7 +7,7 @@ description: "Atualize guia de arquitetura existente preservando o conteúdo apr
 
 Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
-Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/architecture/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/knowledge/architecture/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
 Para criar, use criação exclusiva se disponível. Se o destino surgir, preserve e compare as versões. Altere só o solicitado. Se já atende, reutilize sem regravar. Se o cliente não acionar a skill parceira, aplique a decisão neste chat.
 
@@ -19,7 +19,7 @@ Identifique finalidade, projeto, empresa e eventual período ou versão. Confira
 
 Use o estado verificado neste chat. Preserve pedido, destino, evidência e limites. Antes de gravar, releia e concilie edições concorrentes. Orientação é só leitura.
 
-Com ausência confirmada, aplique `criar-guia-de-arquitetura` para criar o material com o contexto já coletado. Havendo material existente, siga a atualização abaixo. Procure `.agents/context/technology/architecture/software-architecture.md` ou a fonte principal já adotada pela equipe. Um guia de método distribuído com o plugin não é um entregável da empresa. Um pedido explícito de variante independente define outro objeto e preserva o original.
+Com ausência confirmada, aplique `criar-guia-de-arquitetura` para criar o material com o contexto já coletado. Havendo material existente, siga a atualização abaixo. Procure `.agents/context/technology/knowledge/architecture/software-architecture.md` ou a fonte principal já adotada pela equipe. Um guia de método distribuído com o plugin não é um entregável da empresa. Um pedido explícito de variante independente define outro objeto e preserva o original.
 
 ## Atualizar a versão vigente
 

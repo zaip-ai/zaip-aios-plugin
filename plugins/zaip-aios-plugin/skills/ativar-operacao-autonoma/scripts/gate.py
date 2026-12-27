@@ -67,10 +67,10 @@ def read(root, name):
 
 
 def sources(root):
-    policy = json.loads(read(root, "policies/autonomy-policy.json"))
+    policy = json.loads(read(root, "rules/autonomy-policy.json"))
     goals = json.loads(read(root, "goals/goals.json"))
     return dict(project=str(root), policy=policy, goals=goals,
-                mandate=sha(read(root, "policies/ceo-mandate.md")),
+                mandate=sha(read(root, "rules/ceo-mandate.md")),
                 pins={token(r["id"]):sha(read(root, "routines/"+r["id"]+".md"))
                       for r in policy["routines"] if r["enabled"] is True and r["actions"]})
 

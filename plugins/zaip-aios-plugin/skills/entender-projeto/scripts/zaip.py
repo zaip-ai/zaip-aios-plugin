@@ -111,6 +111,7 @@ SECTIONS = {
     "brain-work": ("R06-curation", "Explorar o Brain local"),
     "painel-work": ("R06-curation", "Ler o Dashboard offline"),
     "historico": ("R06-curation", "Otimizar o histórico manualmente"),
+    "analises": ("R06-curation", "Resultados de uma análise"),
     "curadoria": ("R06-curation", "Curadoria de pendências"),
     "reunioes": ("R06-curation", "Reuniões e transcrições"),
     "drive": ("R06-curation", "Documentos privados por referência"),

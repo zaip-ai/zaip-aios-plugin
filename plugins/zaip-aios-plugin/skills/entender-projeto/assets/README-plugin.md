@@ -46,6 +46,7 @@ No Brain, selecione uma fonte, abra Ações e escolha o objetivo. Para comparar,
 | Onde as fontes divergem? Quais as alternativas? | `comparar-fontes-brain` | Bia | Lia, Dave |
 | Quem pode ser afetado? | `analisar-impactos-brain` | Rafa | Manu, Nanda, Dave |
 | O resultado mudou após a entrega? | `mensurar-impacto-brain` | Gabi | Manu, Dave |
+| Analise esta reunião e registre os aprendizados com evidências. | `realizar-analise` | Gabi | Bia, Lia |
 | O que a matriz ou o calendário revela? | `analisar-insights-brain` | Gabi | Bia |
 | Que aprendizado se aplica a outro caso? | `extrair-aprendizados-brain` | Bia | Clara, Manu |
 | Como corrigir uma informação ou atualizar a documentação? | `corrigir-conteudo-brain` | Lia | Clara |
@@ -57,7 +58,7 @@ No Brain, selecione uma fonte, abra Ações e escolha o objetivo. Para comparar,
 
 O responsável orienta o pedido. Consulte os apoios conforme o assunto. Dave conduz a revisão de decisões estratégicas ou que envolvem várias áreas. Se o impacto se limitar a uma área, consulte a diretoria responsável. A indicação na busca não concede autorização para executar mudanças.
 
-Quando uma decisão aprovada mudar um produto ou serviço, use `manter-catalogo-produtos` para refletir o efeito na ficha de `.agents/context/product/product-catalog.md`. A ficha resume público, problema, entrega, funcionamento, estágio, condições e fontes. Crie o catálogo na primeira gravação autorizada. Uma hipótese fica na prévia. Uma mudança de oferta atualiza a ficha existente e preserva o histórico no Git.
+Quando uma decisão aprovada mudar um produto ou serviço, use `manter-catalogo-produtos` para refletir o efeito na ficha de `.agents/context/product/knowledge/product-catalog.md`. A ficha resume público, problema, entrega, funcionamento, estágio, condições e fontes. Crie o catálogo na primeira gravação autorizada. Uma hipótese fica na prévia. Uma mudança de oferta atualiza a ficha existente e preserva o histórico no Git.
 
 ### Histórico do Brain
 
@@ -86,9 +87,9 @@ A busca local separa o assunto dos limites de execução. Se a primeira opção 
 
 Para ler um guia por partes, use `python -B .agents/tools/zaip.py buscar --ler --trecho 1 "revisar-contrato-comercial"`. Confira o identificador e a numeração no fim do trecho antes de pedir o próximo.
 
-O setup instala uma busca local pelos **532 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
+O setup instala uma busca local pelos **533 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
 
-**Biblioteca de cada agente.** A busca indica um agente para cada uma das 532 skills. São 470 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+**Biblioteca de cada agente.** A busca indica um agente para cada uma das 533 skills. São 471 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
 **Busca por setor.** A busca infere Tech, Growth, Finance, Ops, Produto e assuntos gerais. Use `python -B .agents/tools/zaip.py buscar --setor Tech --pagina 1` para ver oito títulos. Com um pedido, a busca retorna até três sugestões. Acrescente `--ler` para abrir apenas o primeiro guia. É possível repetir `--setor` em pedidos que envolvam várias áreas. Veja o [plano de descoberta por setor](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
@@ -112,7 +113,7 @@ Peça “Refatore as decisões antigas no novo padrão usando as memórias e os 
 - **Brandbook**. Peça “Prepare o texto no Word e proponha as aplicações”. Após aprovação, produza os dois PDFs, o kit de marca e os mockups. A IA gestora pode virar um plugin privado com o avatar e o guia da empresa. O gerador opcional de PDF usa Python 3.11+, ReportLab, Pillow, pypdf e, para códigos QR, qrcode.
 - **Gestão**. Confronte vendas, competência e recebimentos, projete caixa e estime o fôlego da empresa. Audite o preenchimento do CRM e atribua vendas a influenciadores sem duplicação. Para infraestrutura compartilhada, confira versões por repositório e a jornada completa do serviço.
 
-Com **532 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
+Com **533 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
@@ -324,7 +325,7 @@ Para trabalhar a oferta em si, peça **“Avalie esta proposta pelos quatro pila
 
 Para alterar o conhecimento vigente, a pessoa responsável confirma o efeito exato em Context. A autorização de trabalho ou a aprovação de um recibo histórico tem outro alcance. Consulte `guia policies` para conferir escopo, exceções e vigência.
 
-O responsável humano define o mandato em `.agents/policies/ceo-mandate.md`. O mandato começa vazio. Nele, a empresa pode delegar decisões com escopo, limites e vigência. O parecer, a decisão e a evidência ficam na task, e a fila indica quem precisa decidir.
+O responsável humano define o mandato em `.agents/rules/ceo-mandate.md`. O mandato começa vazio. Nele, a empresa pode delegar decisões com escopo, limites e vigência. O parecer, a decisão e a evidência ficam na task, e a fila indica quem precisa decidir.
 
 | Tribo | Direção | Decisões dentro da alçada delegada |
 | --- | --- | --- |
@@ -522,7 +523,7 @@ No desenvolvimento de software, o agente parte do comportamento esperado e consu
 
 ### Arquitetura das aplicações
 
-Em um projeto de software, comece pelo código que já existe e pelas decisões vigentes em `.agents/context/technology/architecture/` ou na fonte indicada pelo mapa. O layout abaixo serve de referência para uma aplicação com interface, API e site público. O setup instala a estrutura de trabalho do ZAIP-AIOS. Criar ou reorganizar o código do produto é uma entrega com escopo próprio.
+Em um projeto de software, comece pelo código que já existe e pelas decisões vigentes em `.agents/context/technology/knowledge/architecture/` ou na fonte indicada pelo mapa. O layout abaixo serve de referência para uma aplicação com interface, API e site público. O setup instala a estrutura de trabalho do ZAIP-AIOS. Criar ou reorganizar o código do produto é uma entrega com escopo próprio.
 
 | Caminho de referência no produto | Responsabilidade |
 | --- | --- |
@@ -573,7 +574,7 @@ Use `python -B .agents/tools/task_queue.py mapa` antes de ler ou escrever. Os ca
 
 Antes de criar conteúdo, procure o original pelo assunto, produto e vigência. A diretoria que mantém a fonte guarda a versão vigente e o playbook. As demais apontam para ela. Entre duas versões do mesmo escopo, prevalece a aprovada e vigente pela área responsável. Se ambas divergirem ou faltar prova da vigência, preserve as duas, suspenda a decisão afetada e solicite confirmação ao responsável. A data de modificação isolada não decide.
 
-Metas aprovadas ficam em `.agents/goals/goals.json`, criado sob demanda. O mandato e os limites de rotinas ficam em `.agents/policies/ceo-mandate.md` e `.agents/policies/autonomy-policy.json`. Resultados e histórico ficam em `.agents/memories/`. Para localizar uma referência antiga, use `python -B .agents/tools/task_queue.py mapa --referencia CAMINHO`.
+Metas aprovadas ficam em `.agents/goals/goals.json`, criado sob demanda. O mandato e os limites de rotinas ficam em `.agents/rules/ceo-mandate.md` e `.agents/rules/autonomy-policy.json`. Resultados e histórico ficam em `.agents/memories/`. Para localizar uma referência antiga, use `python -B .agents/tools/task_queue.py mapa --referencia CAMINHO`.
 
 ## Onde encontrar os arquivos
 
@@ -598,14 +599,13 @@ AGENTS.md
 │   ├── product/
 │   └── technology/
 ├── decisions/<área>/                Escolhas, propostas e histórico por ID
-├── policies/ceo-mandate.md          Alçadas da direção
 ├── memories/
 │   ├── conversations/                Um Markdown por ID de chat, por ano/mês/dia
 │   ├── meetings/                     Sínteses e vínculos
-│   ├── insights/, learnings/, questions/
 │   ├── historical/                   Resumos por ano, a pedido
 │   ├── deliveries/                     Um recibo por entrega
-│   ├── analyses/                     Um recibo por análise
+│   ├── analyses/                     Análises e seus resultados opcionais
+│   │   └── insights/, learnings/, questions/  Cada ficha exige analysis_id verificado
 │   ├── prds/                         Anexos opcionais
 │   └── specs/                        Especificações opcionais
 ├── work/
@@ -616,7 +616,9 @@ AGENTS.md
 │   ├── tasks/                        Um JSON por tarefa em qualquer estado
 │   └── historical/                   Resumos por ano, a pedido
 ├── routines/                        27 exemplos inativos. Nenhum agendamento
-├── rules/zaip-workflow.md               Como trabalhar no projeto
+├── rules/
+│   ├── zaip-workflow.md              Como trabalhar no projeto
+│   └── ceo-mandate.md                Alçadas da direção
 ├── requirements/zaip-queue.md         Garantias verificáveis da fila
 └── tools/                            task_queue.py, conversation.py e authority.py
 .codex/
@@ -734,7 +736,7 @@ Para compartilhar uma indicação, diga **“Registre o Canva como plugin recome
 
 ## Usar os plugins conectados
 
-O índice reúne as 532 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
+O índice reúne as 533 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
 
 | Plugin | Exemplo de pedido |
 | --- | --- |

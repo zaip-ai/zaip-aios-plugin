@@ -39,6 +39,8 @@ def prepare(root,query,expected,manual):
         details.append(dict(ref=ref,title=meta["title"],day=when[:10],result=compact(result,230),
                             source=meta["path"],sha256=meta["digest"],links=row.get("sources",[]),
                             related=row.get("related",[]),learnings=compact(row.get("learnings"),180)))
+        if row.get("analysis_id"):
+            details[-1]["analysis_id"]=row["analysis_id"]
     if len(details)!=len(by_path) or diagnose(root,manual=True,**query)["revision"]!=expected:
         raise ValueError("O recorte mudou durante a leitura")
     # O arquivo sintético e o mapa de rastreabilidade são separados para consulta econômica.

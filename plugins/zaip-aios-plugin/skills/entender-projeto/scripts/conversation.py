@@ -10,6 +10,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from authority import aprovador, conferir_memoria
+from task_queue import no_analysis_fields
 from task_queue import dated_path, markdown_path, AREAS, BACKLOG, atomic, emit, exclusive, identifier, local, nonempty, now, paths, strings
 
 FORMAT = "zaip-conversation-2"
@@ -315,6 +316,7 @@ def write_queue_event(path, old, data, index, backup, items=()):
 
 
 def prepare_queue_event(folder, key, event_id, event, first_request):
+    no_analysis_fields(event)
     timestamp = event.get("data") or now()
     path = markdown_path(folder, key, timestamp)
     old = path.read_bytes() if path.exists() else None
@@ -332,6 +334,7 @@ def prepare_queue_event(folder, key, event_id, event, first_request):
 
 
 def summarize(root, state, record):
+    no_analysis_fields(record)
     area = record["area"]
     if area not in AREAS:
         raise ValueError("Área ausente no mapa.")
@@ -367,10 +370,11 @@ def summarize(root, state, record):
         line = f"Análise — {conclusion} ({source})"
         lines.append(line)
         items.append(milestone(state, "analises", item["id"], timestamp, line, area=area))
-    for item in record.get("insights", []):
-        if item["tipo"] not in ("observado", "inferido", "proposto"):
-            raise ValueError("Classifique o insight.")
-        lines.append(item["tipo"] + " — " + checked(item["texto"], 320, "insight") + " (" + checked(item["fonte"], 220, "fonte") + ")")
+    # Preserve entradas textuais do formato antigo durante uma nova síntese.
+    # Nenhuma delas comprova por si só uma análise nem cria uma ficha.
+    for line in state.get("sintese", "").split("\n\n"):
+        if line.startswith(("observado — ", "inferido — ", "proposto — ")) and line not in lines:
+            lines.append(line)
     for item in record.get("entregaveis", []):
         key = identifier(item["id"])
         if key in ids or item["estado"] not in ("entregue", "aprovado", "aguarda aprovação"):
@@ -425,8 +429,8 @@ def record_conversation(root, key, revision, record=None):
         if record is not None:
             if state.get("contexto_pendente"):
                 raise ValueError("Reconcilie a decisão de contexto pendente antes de consolidar.")
-            if old is not None and not opened and {"tasks", "decisoes", "insights", "entregaveis"} - record.keys():
-                raise ValueError("Envie a síntese consolidada com tasks, decisoes, insights e entregaveis.")
+            if old is not None and not opened and {"tasks", "decisoes", "entregaveis"} - record.keys():
+                raise ValueError("Envie a síntese consolidada com tasks, decisoes e entregaveis.")
             remember_request(state, record.get("primeiro_pedido"))
             items = summarize(root, state, record)
         else:
@@ -507,11 +511,16 @@ def audit(root):
                     report["legadas"].append({"id": path.stem, "bytes": size, "revisao": digest(data)})
             except (ValueError, OSError, KeyError, TypeError, AttributeError):
                 report["invalidas"].append(path.name)
-        for area in (*AREAS, "prds", "specs"):
-            sizes = [(local(p).stat().st_size, p.relative_to(root).as_posix()) for p in layout[area].glob("**/*.md")]
-            if sizes:
-                size, name = max(sizes)
-                report["maior_md_por_area"][area] = {"arquivo": name, "bytes": size}
+        from context_index import context_folders, markdown_sources
+        folders = context_folders(layout)
+        folders.update({layout[k]: k for k in ("prds","specs")})
+        largest = {}
+        for folder, area in folders.items():
+            for path in markdown_sources(folder, folders):
+                size = path.stat().st_size
+                largest[area] = max(largest.get(area, (-1,"")), (size, path.relative_to(root).as_posix()))
+        report["maior_md_por_area"] = {area: {"arquivo": name, "bytes": size}
+                                       for area, (size,name) in largest.items()}
     return report
 
 
@@ -783,7 +792,7 @@ def increment(root, args):
             raise ValueError("Informe --area no primeiro registro.")
         verified = None
         if agent and args.contexto and (not previous or pending):
-            verified = conferir_memoria(local(layout["policies"] / "ceo-mandate.md"), mandate)
+            verified = conferir_memoria(local(layout["rules"] / "ceo-mandate.md"), mandate)
         if not previous:
             if any(k.casefold() == event.casefold() for k in events) or any(
                     k.casefold() == event.casefold() for _, k, _ in all_milestones(state)):

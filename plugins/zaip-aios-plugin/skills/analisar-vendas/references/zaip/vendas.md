@@ -1,6 +1,6 @@
 # Metodologia comercial
 
-Aaron conduz o processo. Consulte o playbook de vendas vigente quando disponível. O padrão é `.agents/context/growth/sales/playbook.md`. Scripts, matriz de objeções e regras de qualificação ficam junto dele.
+Aaron conduz o processo. Consulte o playbook de vendas vigente quando disponível. O padrão é `.agents/context/growth/knowledge/sales/playbook.md`. Scripts, matriz de objeções e regras de qualificação ficam junto dele.
 
 ## Perguntas que mudam a decisão
 
@@ -15,7 +15,7 @@ Aaron conduz o processo. Consulte o playbook de vendas vigente quando disponíve
 1. Comece pelas referências acessíveis fornecidas — texto, site, PDF, PPT, planilha, arquivo ou imagem — e registre fonte, locator e classificação: fato, decisão aprovada, hipótese, dado ou lacuna. Preserve o que já foi aprovado e não recrie nem duplique o playbook central.
 2. Se o trabalho começar do zero ou o contexto for insuficiente, faça no máximo cinco perguntas críticas por turno, por até três turnos. Pergunte somente por lacunas materiais: ICP, oferta, processo, persona, canal, origem, etapa, autoridade ou compliance. Espere as respostas antes de avançar nas partes que delas dependem; silêncio não é resposta nem aprovação. Após três turnos, marque lacunas e use somente hipóteses delegáveis, sem fabricar consciência, urgência, prova, ROI, preço, dados ou autoridade.
 3. Pedido pontual com contexto suficiente deve ser executado diretamente, sem questionário obrigatório nem playbook completo.
-4. Aplique somente as partes necessárias ao escopo solicitado: `ICP, oferta e processo` → `etapas e handoff` → `roteiro por etapa` → `playbook completo`. Identifique o material em construção e consolide em `.agents/context/growth/sales/playbook.md` somente quando houver contexto suficiente para mudar processo, qualificação, handoff ou narrativa sales-facing. Materiais específicos ficam em arquivos complementares sem repetir a fonte central, sem exigir todos os módulos ou formatos.
+4. Aplique somente as partes necessárias ao escopo solicitado: `ICP, oferta e processo` → `etapas e handoff` → `roteiro por etapa` → `playbook completo`. Identifique o material em construção e consolide em `.agents/context/growth/knowledge/sales/playbook.md` somente quando houver contexto suficiente para mudar processo, qualificação, handoff ou narrativa sales-facing. Materiais específicos ficam em arquivos complementares sem repetir a fonte central, sem exigir todos os módulos ou formatos.
 5. Desenhe cada etapa com objetivo, dono, entrada, abertura, perguntas, evidência, campos SPIN/BANT, transição, objeções, prova autorizada, microcompromisso, saída, CRM, handoff/SLA e próximo passo. Inclua caminhos de `not-qualified`, `nurture` e `no-decision`.
 6. Use as três etapas ZAIP: descoberta/pré-qualificação (tipicamente SDR), alinhamento/qualificação com handoff definido para closer, e fechamento/negociação pelo closer. O preço só pode ser apresentado como aprovado; proposta e contrato seguem o handoff autorizado.
 7. Aplique SPIN como banco adaptativo de Situation, Problem, Implication e Need-payoff, nunca como interrogatório ou ordem rígida. Use BANT como campos e gates de evidência (Budget, Authority, Need, Timing), nunca para pressionar ou desqualificar de forma manipulativa.

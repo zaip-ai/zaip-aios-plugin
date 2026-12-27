@@ -7,7 +7,7 @@ description: "Decida os conceitos centrais que o brandbook aplicará."
 
 Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
-Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/product/branding/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/product/knowledge/branding/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
 Aplique o método desta edição em [Brandbook e processo de marca](./references/zaip/branding.md). Consulte as decisões e fontes vigentes da equipe para este projeto.
 
@@ -21,7 +21,7 @@ Se localizar o mesmo material, aplique `atualizar-plataforma-de-marca` no mesmo 
 
 ## Plataforma progressiva
 
-Use as perguntas do guia de Branding para as lacunas materiais. Extraia referências com fonte, localizador e classificação. Desenvolva cultura, propósito, posicionamento, proposta de valor, promessa, diferenciais, atributos, personalidade, arquitetura de marca e pontos de contato. Registre em `.agents/context/product/branding/brand-platform.md` apenas fatos, hipóteses ou decisões identificados. Preserve o Brandbook aprovado durante a descoberta. A plataforma tem a extensão que a evidência sustentar. A plataforma pode permanecer somente em Markdown; produza Word se for apropriado à entrega ou solicitado e sincronize um par existente. Só consolide o par oficial brandbook.md e brandbook.docx quando o pedido for de Brandbook completo e houver base suficiente.
+Use as perguntas do guia de Branding para as lacunas materiais. Extraia referências com fonte, localizador e classificação. Desenvolva cultura, propósito, posicionamento, proposta de valor, promessa, diferenciais, atributos, personalidade, arquitetura de marca e pontos de contato. Registre em `.agents/context/product/knowledge/branding/brand-platform.md` apenas fatos, hipóteses ou decisões identificados. Preserve o Brandbook aprovado durante a descoberta. A plataforma tem a extensão que a evidência sustentar. A plataforma pode permanecer somente em Markdown; produza Word se for apropriado à entrega ou solicitado e sincronize um par existente. Só consolide o par oficial brandbook.md e brandbook.docx quando o pedido for de Brandbook completo e houver base suficiente.
 
 ## Diagnóstico para o sumário
 

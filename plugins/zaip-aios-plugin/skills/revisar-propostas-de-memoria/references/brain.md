@@ -7,7 +7,7 @@ Na raiz com o setup ativo, execute `python -B .agents/tools/zaip.py brain ACAO`.
 Prefira `compacto` para a leitura incremental. Monte a lista explicitamente autorizada no processo local. Não envie a lista, o cache ou a saída integral ao modelo. Exemplo de consulta sem escrita.
 
 ```json
-{"empresa":"Lume","fontes":["docs/ata.md",".agents/context/product/README.md"],"compacto":true,"orcamento":2048}
+{"empresa":"Lume","fontes":["docs/ata.md",".agents/context/product/knowledge/README.md"],"compacto":true,"orcamento":2048}
 ```
 
 O orçamento limita a resposta completa em bytes, com mínimo de 512. Use o valor de `proxima_pagina` como `pagina` no pedido seguinte até receber `null`. Concatene os fragmentos de cada fonte na ordem. Se o recorte ou a revisão mudar, reinicie. Com autorização para gravar metadados privados, use `gravar_base:true` desde a primeira página. A base completa só é confirmada na última. Nunca reaproveite recortes entre empresas. Para revisar duplicações, use [otimizar contexto](../../otimizar-contexto-projeto/SKILL.md) ou [otimizar decisões](../../otimizar-decisoes-projeto/SKILL.md).
@@ -19,7 +19,7 @@ Antes de aprovar um registro, confira `duplicado_de` na prévia. Na gravação, 
 Para `selecionar`, indique explicitamente textos UTF-8 em `docs`, `.agents/context` ou `.agents/memories`. Informe o mesmo recorte junto com a propriedade `base` devolvida na rodada anterior. Reuse a base apenas no chat e para a mesma empresa e pasta. Sem base, comece pelas fontes prioritárias.
 
 ```json
-{"empresa":"Lume","fontes":["docs/ata.md",".agents/context/product/README.md"]}
+{"empresa":"Lume","fontes":["docs/ata.md",".agents/context/product/knowledge/README.md"]}
 ```
 
 Confira `ler`, `ausentes`, `fora_do_recorte` e `bytes_lidos`. A triagem compara metadados e calcula SHA-256 ao reler. Use `"integral":true` quando precisar confirmar tudo ou suspeitar de datas preservadas. Leia PDFs, Word, sites e chats externos com as ferramentas autorizadas. Mantenha URL, página ou ID, data e versão verificável. Não copie textos inteiros para o projeto.
@@ -32,7 +32,7 @@ Em `sintetizar`, forneça afirmações extraídas e verificadas pelo agente. Par
 
 ## Prever e registrar
 
-Use `prever` com o ID real do chat. Um item de `analise` ou `decisao` registra histórico. Um item de `contexto` registra uma decisão aprovada e atualiza um trecho único de um Markdown existente na pasta da área. Confira o mapa do projeto. Para criar fonte nova ou reconciliar documentos pareados, siga as skills de memória e o fluxo da área. Mostre cada destino extra e respeite o escopo aprovado.
+Use `prever` com o ID real do chat. Um item de `analise` ou `decisao` registra histórico. Um item de `contexto` registra uma decisão aprovada e atualiza um trecho único de um Markdown existente da área. Confira o mapa do projeto e o destino da prévia. No exemplo, `README.md` corresponde a `product/knowledge/README.md`. Se houver homônimos, reconcilie a fonte antes de gravar. Para criar fonte nova ou reconciliar documentos pareados, siga as skills de memória e o fluxo da área. Mostre cada destino extra e respeite o escopo aprovado.
 
 ```json
 {

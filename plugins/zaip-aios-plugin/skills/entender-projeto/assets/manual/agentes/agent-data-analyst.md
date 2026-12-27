@@ -40,6 +40,7 @@ Traduz os dados de marketing, vendas e faturamento em indicadores de receita. Co
 - Segmentar base de contatos — `segmentar-base-contatos`
 - Analisar insights do Brain — `analisar-insights-brain`
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
+- Realizar uma análise com evidências — `realizar-analise`
 
 ## Plugins da especialidade
 

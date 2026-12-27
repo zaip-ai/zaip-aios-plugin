@@ -8,7 +8,7 @@
 
 ### Localize o conteúdo da empresa
 
-Em `.agents/`, `decisions/` mantém cada escolha na área dona, `context/` reúne Conhecimento e Regras vigentes, `memories/` guarda o histórico e `work/` organiza entregas. `goals/` guarda metas aprovadas quando criadas. `policies/` define mandato e limites da autonomia. `routines/` contém modelos de rotinas. `plugins/` identifica integrações recomendadas.
+Em `.agents/`, `decisions/` mantém cada escolha na área dona, `context/` reúne Conhecimento e Regras vigentes, `memories/` guarda o histórico e `work/` organiza entregas. `goals/` guarda metas aprovadas quando criadas. O mandato fica em `rules/ceo-mandate.md`. Cada insight, aprendizado ou pergunta pertence a uma análise em `memories/analyses/` e identifica a origem por `analysis_id`. `routines/` contém modelos de rotinas. `plugins/` identifica integrações recomendadas.
 
 ### Reconheça a infraestrutura
 

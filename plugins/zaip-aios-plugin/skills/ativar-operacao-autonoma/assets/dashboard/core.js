@@ -61,7 +61,8 @@ const colors=['#b79aff','#6896f3','#31c6f9','#ffc02d','#fa797d','#38d39c','#8d9d
 const stages=['Definição','Planejamento','Pronto para Executar','Execução','Verificação','Concluído','Bloqueado','Cancelado','Falhado']
 const stage=x=>en()?(['Definition','Planning','Ready','In progress','Verification','Completed','Blocked','Cancelled','Failed'][stages.indexOf(x)]||x):x
 const tone=x=>colors[stages.indexOf(x)]||'#75d7fc'
-const kinds=()=>({decisions:t('Decisões','Decisions'),deliveries:t('Entregas','Deliveries'),analyses:t('Análises','Analyses'),conversations:t('Conversas','Conversations')})
+const kinds=()=>({decisions:t('Decisões','Decisions'),deliveries:t('Entregas','Deliveries'),analyses:t('Análises','Analyses'),
+ insights:'Insights',learnings:t('Aprendizados','Learnings'),questions:t('Perguntas','Questions'),conversations:t('Conversas','Conversations')})
 const type=x=>x.tipo==='task'?x.spec?t('Tarefa','Task'):t('Tarefa avulsa','Standalone task'):x.tipo.toUpperCase()
 const paths={
  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
@@ -157,10 +158,11 @@ function badge(p,label,c='#73d4ff'){const a=el(p,'span','status',label);a.style.
 function stat(p,name,val,sub){const a=box(p,'stat');el(a,'span','tiny',name);el(a,'strong','',val??'—');if(sub)small(a,sub);return a}
 function card(p,title,subtitle){const a=box(p);el(a,'h2','',title);if(subtitle)text(a,subtitle,'muted');return a}
 function empty(p,msg=t('Nenhum registro neste período.','No records in this period.')){text(p,msg,'empty')}
-function link(p,title,description,fn,status){
+function link(p,title,description,fn,status,tag){
  const b=btn(p,'',fn,'item'),a=box(b,'')
  el(a,'b','',title);if(description)small(a,description)
- statusBadge(b,status)
+ if(tag)badge(b,tag)
+ else statusBadge(b,status)
  icon(b,'arrow');return b
 }
 function statusLabel(status){
@@ -176,6 +178,7 @@ function progress(p,n){const b=box(p,'bar');el(b,'i').style.width=Math.max(0,Mat
 function openDialog(){
  const m=el(document.body,'dialog')
  m.trail=[]
+ m.oncancel=e=>{e.preventDefault();dismissPopup(m)}
  m.onclose=()=>{m.trail.length=0;m.remove()}
  function outside(e){
   const r=m.getBoundingClientRect()
@@ -185,29 +188,23 @@ function openDialog(){
  m.onpointerdown=e=>{startedOutside=e.button===0&&outside(e)}
  m.onpointercancel=()=>{startedOutside=false}
  m.onclick=e=>{
-  if(startedOutside&&outside(e))m.close()
+  if(startedOutside&&outside(e))dismissPopup(m)
   startedOutside=false
  }
  return m
 }
-function restorePopup(m,index){
- const page=m.trail[index]
- m.trail.length=index+1
+function dismissPopup(m){
+ if(!m.open)return
+ if(m.trail.length<=1)return m.close()
+ // Every opening owns its place, even when the same record appears twice.
+ m.trail.pop()
+ const page=m.trail.at(-1)
  m.className=page.cls
  m.setAttribute('aria-label',page.label)
  m.replaceChildren(page.h,page.body)
- if(index===0)page.h.querySelector('.modalBack')?.remove()
  m.scrollTop=page.scroll
  const focus=page.focus?.isConnected&&!page.focus.disabled?page.focus:page.close
  focus.focus({preventScroll:true})
-}
-function revisitPopup(key){
- const m=document.querySelector('dialog[open]')
- if(!m)return false
- const index=m.trail.findIndex(page=>page.key===key)
- if(index<0)return false
- if(index<m.trail.length-1)restorePopup(m,index)
- return true
 }
 function popup(title,sub,cls='',key=''){
  const m=document.querySelector('dialog[open]')||openDialog()
@@ -217,24 +214,22 @@ function popup(title,sub,cls='',key=''){
   const current=m.trail.at(-1)
   current.scroll=m.scrollTop
   current.focus=document.activeElement
-  current.label=m.getAttribute('aria-label')
  }
- if(m.trail.length===8)m.trail.shift()
  const previous=m.trail.at(-1)
  m.replaceChildren()
  m.className=cls
  const h=box(m,'modalTop'),left=box(h,'')
  if(previous){
-  const back=btn(left,t('Voltar','Back'),()=>restorePopup(m,m.trail.length-2),'modalBack','arrow')
+  const back=btn(left,t('Voltar','Back'),()=>dismissPopup(m),'modalBack','arrow')
   el(back,'span','backLabel',previous.label)
   back.title=previous.label
  }
  el(left,'h2','',title);if(sub)small(left,sub)
- const close=btn(h,'',()=>m.close(),'','close')
+ const close=btn(h,'',()=>dismissPopup(m),'','close')
  close.ariaLabel=t('Fechar','Close')
- close.title=t('Fechar tudo (Esc)','Close all (Esc)')
+ close.title=previous?t('Fechar e voltar (Esc)','Close and go back (Esc)'):t('Fechar (Esc)','Close (Esc)')
  const body=box(m,'detail')
- m.trail.push({key,cls,h,body,close})
+ m.trail.push({key,cls,h,body,close,label:title})
  m.setAttribute('aria-label',title)
  if(!m.open)m.showModal()
  m.scrollTop=0

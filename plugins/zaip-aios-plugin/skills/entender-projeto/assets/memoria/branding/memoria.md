@@ -2,7 +2,7 @@
 
 Posicionamento, plataforma, identidade, permissões e ativos. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/product/branding/brand-platform.md e o par .agents/context/product/branding/brandbook.md / .agents/context/product/branding/brandbook.docx. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/product/knowledge/branding/brand-platform.md e o par .agents/context/product/knowledge/branding/brandbook.md / .agents/context/product/knowledge/branding/brandbook.docx. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Quem é a marca, para quem, com que prova e quem decide? Que uso externo foi autorizado?
 

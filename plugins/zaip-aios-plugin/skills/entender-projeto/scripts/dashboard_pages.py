@@ -98,6 +98,8 @@ def links(x):
         yield "mem:" + x["task"]
     if x.get("chat"):
         yield "chat:" + x["chat"]
+    if x.get("analysisKey"):
+        yield "analysis:" + x["analysisKey"]
 
 
 def identity(kind, x):
@@ -110,7 +112,7 @@ def identity(kind, x):
 
 def search_terms(rows):
     import re, unicodedata
-    fields = ("id","title","owner","area","spec","prd","_prd","kind","text","task","chat","file","event","action",
+    fields = ("id","title","owner","area","spec","prd","_prd","kind","text","task","chat","analysis_id","file","event","action",
               "reason","source","routine","path","proof","ref","decision","business_key","subject","result","signal","task_id","day","campaign","account")
     parts = (" ".join(str(x[k]) for k in fields if x.get(k)) for x in rows)
     data = unicodedata.normalize("NFD"," ".join(parts).lower())
@@ -188,7 +190,7 @@ def compile_pages(base, groups, *, group_offset=0):
             elif kind == "context":
                 label = (x["path"].partition("/")[0],)
             elif kind == "receipt":
-                label = (x.get("state"),)
+                label = (x.get("state"), x.get("routine"))
             else:
                 label = (x.get("coluna"), bool(x.get("spec")))
             days[(day,*label)] += 1

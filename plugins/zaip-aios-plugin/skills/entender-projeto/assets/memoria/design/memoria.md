@@ -2,7 +2,7 @@
 
 Experiência, identidade digital, componentes, tokens e acessibilidade. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/product/design/DESIGN.md, tokens e catálogo de componentes vigentes. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/product/knowledge/design/DESIGN.md, tokens e catálogo de componentes vigentes. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Qual fundação ou componente muda? Qual fonte o define e quais consumidores são afetados?
 

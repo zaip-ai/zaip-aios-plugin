@@ -55,7 +55,7 @@ async function makePages(dir,buckets,step){
   await split(rows,1024,(hash,batch)=>{
    const words=new Set()
    for(const x of batch){
-    const fields=[x.id,x.title,x.owner,x.area,x.spec,x.prd,x._prd,x.kind,x.text,x.task,x.chat,x.file,x.path]
+    const fields=[x.id,x.title,x.owner,x.area,x.spec,x.prd,x._prd,x.kind,x.text,x.task,x.chat,x.analysis_id,x.file,x.path]
     for(const w of fields.join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[a-z]{3,}/g)||[])words.add(w)
    }
    const indexText=[...words].join(' ')
@@ -72,6 +72,7 @@ async function makePages(dir,buckets,step){
     if(x.spec||x.prd)add('children:'+(x.spec||x.prd))
     if(x.task)add('mem:'+x.task)
     if(x.chat)add('chat:'+x.chat)
+    if(x.analysisKey)add('analysis:'+x.analysisKey)
    })
    pages.push([hash,batch[0]._day,batch.at(-1)._day,batch.length])
   })
@@ -212,6 +213,90 @@ async function rebuildWork610(root,agents){
   provider:cfg.provider||'google',folder:/^[\p{L}\p{N} _.-]{1,120}$/u.test(cfg.meeting_folder||'')?cfg.meeting_folder:'Google Meet',count:cfg.folders?.length||0}}
 }
 
+const derivedKinds=['insights','questions','learnings']
+// The browser can rebuild a preview without Python. Resolve parents only
+// after all files have been read, including receipts from other months.
+function analysisIndex(){
+ const parents=new Map(),children=[]
+ const areas=['business','product','technology','growth','finance','operations']
+ const teams=new Set([...areas,...'documents media legal compliance governance accounting marketing sales channels data crm tracking administration people customer-success support implementation branding design experience retention development architecture data-engineering security infrastructure integrations contracts'.split(' ')])
+ const validID=id=>typeof id==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(id)&&!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(id)
+ const fields=new Set('insight insights learning learnings lesson lessons aprendizado aprendizados aprendizagem aprendizagens licao licoes question questions pergunta perguntas questao questoes duvida duvidas'.split(' '))
+ const embedded=(obj,parent)=>obj&&typeof obj==='object'&&Object.entries(obj).some(([key,v])=>{
+  if(parent==='evidencias'&&typeof v==='string')return false
+  const plain=key.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  return fields.has(plain)&&!(Array.isArray(v)&&!v.length)||embedded(v,key)
+ })
+ let incomplete=false
+ function markdown(item,body){
+  const match=item.file.match(/^\.agents\/memories\/analyses\/(\d{4})\/([1-9]\d?)\/([1-9]\d?)\/\1_\2_\3_([\w-]+)\.([\w-]+)\.md$/)
+  if(!match)return
+  const [,year,month,day,chat,marker]=match,key=chat+'.'+marker
+  const date=new Date(Date.UTC(+year,+month-1,+day))
+  if(date.getUTCMonth()!==+month-1||date.getUTCDate()!==+day)return
+  const content=body.match(/^# Análise\n\nChat: ([\w-]+)\nMarco: ([\w-]+)(?:\nArea: ([\w-]+))?\n\n(?:Análise — \S[^\n]* \(\S[^\n]*\)|\S[^\n]* · \S[^\n]*)\n?$/)
+  const valid=content&&content[1]===chat&&content[2]===marker&&(!content[3]||teams.has(content[3]))&&
+   validID(chat)&&validID(marker)&&chat.toLowerCase()!=='readme'&&!parents.has(key)
+  parents.set(key,valid?item:null)
+ }
+ function structured(path,body,at){
+  const parts=path.split('/'),kind=parts.length===1?'analyses':parts[0]
+  let doc
+  try{
+   doc=JSON.parse(body)
+   // JSON.parse keeps only the last value of a repeated key.
+   const stack=[]
+   for(const [token] of body.matchAll(/"(?:[^"\\]|\\.)*"(?:\s*:)?|[{}]/g)){
+    if(token==='{')stack.push(new Set())
+    else if(token==='}')stack.pop()
+    else if(token.endsWith(':')){
+     const key=JSON.parse(token.slice(0,-1))
+     if(stack.at(-1).has(key))throw Error()
+     stack.at(-1).add(key)
+    }
+   }
+   if(doc.version!==1||doc.kind!==kind||!validID(doc.id)||parts.at(-1)!==doc.id+'.json'||
+    !areas.includes(doc.area)||typeof doc.title!=='string'||!doc.title.trim())throw Error()
+   for(const field of ['topics','entities','related','depends_on','supersedes','sources','areas']){
+    const items=doc[field]===undefined?[]:doc[field]
+    if(!Array.isArray(items)||items.some(v=>typeof v!=='string'||!v.trim()||field==='areas'&&!areas.includes(v)))throw Error()
+   }
+   if(kind==='analyses'?'analysis_id' in doc:typeof doc.analysis_id!=='string'||embedded(doc))throw Error()
+   if(doc.created_at){
+    if(typeof doc.created_at!=='string'||!Number.isFinite(Date.parse(doc.created_at)))throw Error()
+    at=doc.created_at
+   }
+  }catch{incomplete=true;return}
+  const text=[...new Set([doc.title,doc.text,doc.summary,doc.description].filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].join('\n')
+  const item={kind,at,file:'.agents/memories/analyses/'+path,text:text.slice(0,4096),truncated:text.length>4096,status:'Registrado'}
+  if(kind==='analyses'){parents.set(doc.id,item);return item}
+  children.push({item,doc})
+ }
+ function resolve(save){
+  for(const {item,doc} of children){
+   const key=doc.analysis_id,source=parents.get(key)
+   const consistent=refs=>refs===undefined||Array.isArray(refs)&&refs.every(value=>{
+    if(typeof value!=='string')return false
+    const raw=value.trim().replace(/\\/g,'/')
+    if(/^https?:\/\//i.test(raw))return true
+    const parts=raw.toLowerCase().split('/')
+    if(!parts.some(p=>p.replace(/[ .]+$/,'')==='analyses'))return true
+    if(parts.includes('..')||raw.startsWith('/'))return false
+    const ref=raw.split('/').filter(x=>x&&x!=='.').join('/')
+    if(/^\.agents\/(?:memories|records)\/analyses\//i.test(ref))
+     return '.agents/memories/analyses/'+ref.split('/').slice(3).join('/')===source.file
+    return /^analyses\//i.test(ref)&&ref.slice('analyses/'.length)===key
+   })
+   if(!source||!consistent(doc.sources)||!consistent(doc.derived_from)){incomplete=true;continue}
+   source.analysisKey=key
+   item.analysisKey=item.analysis_id=key
+   save(item)
+  }
+  return incomplete
+ }
+ return {markdown,structured,resolve}
+}
+
 async function rebuildProject(root,report){
  const error=message=>{throw new Error(message)}
  const template=document.querySelector('meta[name="zaip-template"]').content
@@ -221,13 +306,15 @@ async function rebuildProject(root,report){
  const agents=await root.getDirectoryHandle('.agents')
  const setup=JSON.parse(await readLocal(agents,'zaip-aios/setup.json'))
  if(typeof setup?.enabled!=='boolean')error('Confira o setup deste projeto.')
- for(const file of ['policies/autonomy-policy.json','policies/operations-checkpoint.json']){
+ for(const file of ['rules/autonomy-policy.json','rules/operations-checkpoint.json',
+                    'policies/autonomy-policy.json','policies/operations-checkpoint.json']){
   if(await readLocal(agents,file)!==null)error('Este projeto tem controles de operação. Use o setup para validar os dados e preservar o histórico.')
  }
  const before=await readLocal(root,'.local/dashboard/revision.css')
  const current=getComputedStyle(document.documentElement).getPropertyValue('--zaip-revision').trim()
  if(current&&before&&!before.includes(current))error('A pasta ou revisão mudou. Reabra o painel deste projeto.')
  const folders=[],work=new Map(),buckets=new Map(),pending=[]
+ const analyses=analysisIndex()
  const {files,view}=await rebuildWork610(root,agents)
  for(const {h,path} of files.values())pending.push([h,'tasks',path])
  const kinds=['prds','specs','conversations','analyses','deliveries','decisions','receipts']
@@ -236,10 +323,16 @@ async function rebuildProject(root,report){
    const n=h.name,path=prefix+n
    if(/^[.~]|^(?:node_modules|__pycache__)$|\.(?:key|pem|p12|pfx|kdbx)$/i.test(n))continue
    if(h.kind==='directory'){
+    if(kind==='analyses'&&!depth&&derivedKinds.includes(n)){
+     for await(const child of h.values())if(child.kind==='file'&&/^[\w-]+\.json$/.test(child.name))
+      pending.push([child,kind,path+'/'+child.name])
+     continue
+    }
     if(kind==='context')folders.push(path)
     else if(kind==='tasks'||depth>=3||!/^\d+$/.test(n))continue
     await walk(h,kind,path+'/',depth+1)
-   }else if(kind==='context'||((depth===0||depth===3)&&n.toLowerCase()!=='readme.md'&&n.endsWith(kind==='tasks'?'.json':'.md'))){
+   }else if(kind==='context'||kind==='analyses'&&!depth&&/^[\w-]+\.json$/.test(n)||
+      ((depth===0||depth===3)&&n.toLowerCase()!=='readme.md'&&n.endsWith(kind==='tasks'?'.json':'.md'))){
     pending.push([h,kind,path])
     if(pending.length%250===0)report('Localizando arquivos · '+pending.length)
    }
@@ -255,14 +348,23 @@ async function rebuildProject(root,report){
   if(kind==='context')x={path,at,size:f.size}
   else{
    const file=kind==='tasks'?path:'memories/'+kind+'/'+path
-   const body=(await (['tasks','prds','specs'].includes(kind)?f:f.slice(0,16384)).text()).replace(/\r\n/g,'\n')
-   x=kind==='tasks'?taskRow(JSON.parse(body),file,at):['prds','specs'].includes(kind)?docRow(kind,file,body,at):memoryRow(kind,file,body.slice(0,4097),at)
+   const body=(await (['tasks','prds','specs','analyses'].includes(kind)?f:f.slice(0,16384)).text()).replace(/\r\n/g,'\n')
+   if(kind==='analyses'&&path.endsWith('.json')){
+    x=analyses.structured(path,body,at)
+    if(!x)return
+   }else{
+    x=kind==='tasks'?taskRow(JSON.parse(body),file,at):['prds','specs'].includes(kind)?docRow(kind,file,body,at):memoryRow(kind,file,body.slice(0,4097),at)
+    if(kind==='analyses')analyses.markdown(x,body)
+   }
    if(x.tipo){
     const id=x.tipo+':'+x.id
     if(work.has(id))error('ID duplicado em '+file)
     work.set(id,x)
    }
   }
+  save(x,kind,path)
+ }
+ function save(x,kind=x.kind,path=x.file){
   const dt=new Date(x.at)
   if(!Number.isFinite(+dt))error('Data inválida em '+path)
   x._day=x.at.length===10?x.at:new Date(+dt-dt.getTimezoneOffset()*60000).toISOString().slice(0,10)
@@ -276,6 +378,7 @@ async function rebuildProject(root,report){
   count+=batch.length
   report('Lendo arquivos · '+count+' / '+(count+pending.length),count,count+pending.length)
  }
+ const incomplete=analyses.resolve(save)
  rollup(work)
  work.clear()
  const local=await root.getDirectoryHandle('.local',{create:true})
@@ -288,11 +391,15 @@ async function rebuildProject(root,report){
  report('Salvando o índice em .local/dashboard/…')
  const documents={}
  for(const path of publicTeam.docs){
-  documents[path]=(await readLocal(agents,path))!==null
+  const found=(await readLocal(agents,path))!==null
+  const legacy=path.replace(/^(context\/[^/]+)\/knowledge\//,'$1/')
+  if(!found&&legacy!==path&&(await readLocal(agents,legacy))!==null)documents[legacy]=true
+  else documents[path]=found
  }
  const projectView={work610:view,folder:root.name,repo:null,context:{folders,files:[]},columns:{},memories:[],documents,
   settings:{version:publicTeam.version,profile:setup.profile,delegate:setup.delegate,stack:null,versions:{},python:'—'},
   warnings:['Prévia reconstruída no navegador. Use o setup para validar aprovações, configurações e dados da operação.'],archive}
+ if(incomplete)projectView.warnings.push('Confira a identidade e a origem dos registros em .agents/memories/analyses.')
  const marker=await readLocal(local,'ensaio-504/ativo.sha256')
  if(marker){
   const simulation=await readLocal(local,'ensaio-504/1000000/model.b64')

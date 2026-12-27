@@ -56,6 +56,8 @@ def candidates(root,domain):
             yield journey_path(layout),dict(group,kind="journeys",title=group["name"],related=sorted(linked),
                     result=group["objective"]),group["updated"],closed and group["state"] in ("done","archived"),False
     elif domain=="memories":
+        from migration_analyses import protected_analyses
+        origins = protected_analyses(root)
         # Recibos Markdown têm referência no chat e nunca são retirados por esta operação.
         for kind in ("deliveries","analyses"):
             folder=local(root/".agents"/"memories"/kind,True)
@@ -78,8 +80,10 @@ def candidates(root,domain):
             state=row.get("status")
             eligible=(kind=="meetings" and not row.get("questions") and not row.get("related")
                       or kind not in ("decisions","meetings","documents") and state in ("closed","done","archived"))
-            yield path,row,row.get("day") or row.get("updated_at") or row.get("created_at"),eligible,kind in (
-                    "analyses","insights","learnings","deliveries") and not row.get("related")
+            deep = kind in ("analyses","insights","learnings","deliveries") and not row.get("related")
+            if kind=="analyses" and (row["id"] in origins or None in origins):
+                deep = False
+            yield path,row,row.get("day") or row.get("updated_at") or row.get("created_at"),eligible,deep
     else:
         raise ValueError("Selecione memories ou work")
 

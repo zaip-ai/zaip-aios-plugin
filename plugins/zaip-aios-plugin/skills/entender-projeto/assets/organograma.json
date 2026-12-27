@@ -592,7 +592,8 @@
         "relatar-indicadores",
         "segmentar-base-contatos",
         "analisar-insights-brain",
-        "mensurar-impacto-brain"
+        "mensurar-impacto-brain",
+        "realizar-analise"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/gabi.webp",
       "previous_profile_sha256": [
@@ -620,7 +621,8 @@
         "relatar-indicadores",
         "segmentar-base-contatos",
         "analisar-insights-brain",
-        "mensurar-impacto-brain"
+        "mensurar-impacto-brain",
+        "realizar-analise"
       ]
     },
     {
@@ -967,7 +969,8 @@
         "processar-reunioes",
         "registrar-documento",
         "registrar-reuniao",
-        "resumir-decisoes-brain"
+        "resumir-decisoes-brain",
+        "realizar-analise"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/clara.webp",
       "previous_profile_sha256": [
@@ -1373,7 +1376,8 @@
         "investigar-no-brain",
         "manter-catalogo-produtos",
         "analisar-insights-brain",
-        "perguntar-ao-brain"
+        "perguntar-ao-brain",
+        "realizar-analise"
       ],
       "portrait": "https://zaip.com.br/organograma/retratos/bia.webp",
       "previous_profile_sha256": [

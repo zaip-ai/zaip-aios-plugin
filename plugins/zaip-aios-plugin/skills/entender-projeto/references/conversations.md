@@ -25,7 +25,7 @@ Omita `--arquivo` em entregas no chat. Confira revisão e recibo. A retomada fic
 
 ## Atualizar uma regra aprovada
 
-Leia a fonte da área. Para uma decisão fora da fila, acrescente `--contexto README.md --anterior "trecho único" --fonte "origem confirmada" --vigencia "data ou condição" --revisao-contexto SHA256`. O caminho é relativo à área. O resumo substitui o trecho com fonte e vigência. Se a revisão mudar, releia antes de tentar novamente. Se `status` indicar interrupção, retome a mesma operação. Para uma decisão de tarefa, use a fila.
+Leia a fonte da área. Para uma decisão fora da fila, acrescente `--contexto knowledge/README.md --anterior "trecho único" --fonte "origem confirmada" --vigencia "data ou condição" --revisao-contexto SHA256`. O caminho é relativo à área indicada por `task_queue mapa`. Para uma subárea, confira se o mapa já inclui `knowledge/` e use o nome do arquivo dentro dela. O resumo substitui o trecho com fonte e vigência. Se a revisão mudar, releia antes de tentar novamente. Se `status` indicar interrupção, retome a mesma operação. Para uma decisão de tarefa, use a fila.
 
 ## Conferir integridade
 

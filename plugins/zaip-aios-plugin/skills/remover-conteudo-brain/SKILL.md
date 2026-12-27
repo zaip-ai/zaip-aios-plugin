@@ -20,3 +20,5 @@ Use para um alvo identificado no projeto aberto. Uma dúvida sobre impacto, uma 
 6. Remova só os caminhos e trechos autorizados. Retire diretórios legados apenas quando vazios. Não crie pastas de histórico na instalação ou durante a limpeza. Não altere histórico compartilhado, branches, tags ou uploads automaticamente.
 7. Execute a validação do guia de reparo após a retirada. Compare com a linha de base, incluindo consultas por ID e um caso inexistente. Em falha, recupere em diretório isolado, compare e reverta só suas mudanças. Se houver alterações concorrentes, preserve-as.
 8. Informe arquivos, referências migradas, testes, lacunas e revisão de recuperação. Registre a mudança autorizada em commit específico. Publique no GitHub e crie tag ou release somente com autorização para esses efeitos. Não declare uma versão publicada sem verificar o destino.
+
+Antes de arquivar, mover ou excluir uma análise, confira os vínculos das fichas em `memories/analyses/{insights,learnings,questions}/`, inclusive as pendentes de conciliação. Preserve a análise enquanto houver dependências. Não deixe uma ficha sem origem.

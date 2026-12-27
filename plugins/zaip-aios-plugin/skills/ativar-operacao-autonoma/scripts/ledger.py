@@ -7,7 +7,7 @@ import sqlite3
 
 from operation import atomic, checked, digest, encode, key, need, number, required, LEDGER
 
-MARK = ".agents/policies/operations-checkpoint.json"
+MARK = ".agents/rules/operations-checkpoint.json"
 DB = ".local/zaip-aios/operations/history.sqlite3"
 RECOVER = "Histórico ausente ou divergente. Suspenda efeitos e restaure o banco e o marco da mesma revisão."
 SCHEMA = """

@@ -86,7 +86,7 @@ def sources(root, domain):
     yield from knowledge.record_paths(root, kinds[domain])
 
 
-def project(path, kind, area):
+def project(path, kind, area, *, root=None):
     row = document(path)
     if kind == "journeys":
         from journeys import validate
@@ -97,14 +97,16 @@ def project(path, kind, area):
         row = dict(row, kind=kind, title=row["escopo"], area=area_id(row["area"]),
                    status=row["estado"], depends_on=row["depende"])
     else:
-        verify(row)
+        verify(row, root=root)
     if row["kind"] != kind or row["id"] != path.stem or (area and area != row["area"]):
         raise ValueError("Identidade divergente")
     if kind in ("policies", "facts"):
         # Não mantenha cópias das versões anteriores na projeção vigente.
         row.pop("history", None)
         return [row]
-    keys = ("id", "title", "kind", "area", "areas", "topics", "entities", "status", *RELATIONS)
+    if kind in knowledge.DERIVED:
+        row["derived_from"] = list(dict.fromkeys(["analyses/" + row["analysis_id"], *row.get("derived_from", [])]))
+    keys = ("id", "title", "kind", "area", "areas", "topics", "entities", "status", "analysis_id", *RELATIONS)
     return [{k:row[k] for k in keys if k in row}]
 
 
@@ -131,9 +133,12 @@ def index(root, domain, refresh=False, *, issues=None):
             try:
                 stamp = source_stamp(path)
                 entry = old.get(key)
-                if not isinstance(entry, dict) or entry.get("stamp") != stamp or not isinstance(entry.get("rows"), list):
+                # A origem do derivado pode ter sumido sem alterar o arquivo filho.
+                if (kind in knowledge.DERIVED or kind == "analyses" or not isinstance(entry, dict)
+                        or entry.get("stamp") != stamp or not isinstance(entry.get("rows"), list)
+                        or any(not isinstance(r, dict) or r.get("kind") != kind for r in entry["rows"])):
                     reads += 1
-                    entry = dict(stamp=stamp, rows=project(path, kind, area))
+                    entry = dict(stamp=stamp, rows=project(path, kind, area, root=root))
                     if stamp != source_stamp(path):
                         raise ValueError("Fonte alterada durante a leitura")
                 if domain != "context":
@@ -157,7 +162,8 @@ def index(root, domain, refresh=False, *, issues=None):
 
 
 def _view(row, expand=False):
-    item = {k:row[k] for k in ("id", "area", "kind", "title", "path", "status", "level", "rule_version") if k in row}
+    item = {k:row[k] for k in ("id", "area", "kind", "title", "path", "status", "level", "rule_version",
+                               "analysis_id") if k in row}
     item["title"] = item["title"][:200]
     if row.get("text"):
         origin = row["sources"][-1] if row.get("changes") else row.get("current") or row["sources"][-1]
@@ -260,6 +266,24 @@ def lookup(rows, vocabulary, domain, area, query, *, activity=None, topic=None, 
     if now.utcoffset() is None:
         raise ValueError("Data sem fuso")
     required, matches, alerts = [], [], list(issues)
+    relations = {relation} if relation else set()
+    if root is not None and relation:
+        from context_index import reference_paths
+        try:
+            aliases = reference_paths(root, relation)
+            relations.update(aliases)
+            relations.update(name.removeprefix(".agents/") for name in aliases)
+        except (OSError, ValueError):
+            alerts.append(dict(code="incomplete", source="context"))
+    if root is not None and relation and domain != "context":
+        parts = relation.replace("\\", "/").split("/")
+        if (parts[:3] == [".agents", "memories", "analyses"] and len(parts) == 5
+                and parts[3] in knowledge.DERIVED and parts[4].endswith(".json")):
+            try:
+                if knowledge.resolved_result(root, *parts[3:]) == "/".join(parts):
+                    relations.update(f".agents/{base}/{parts[3]}/{parts[4]}" for base in ("memories", "records"))
+            except (ValueError, OSError):
+                alerts.append(dict(code="incomplete", source="analysis"))
     wanted = terms(query, vocabulary)
     filters = tags(dict(topics=[topic] if topic else [], entities=[entity] if entity else []), vocabulary)
     scanned = len(rows)
@@ -268,6 +292,12 @@ def lookup(rows, vocabulary, domain, area, query, *, activity=None, topic=None, 
                      if agent and (task or journey) else None)
         rows = _context(rows, vocabulary, area, now, activity, entity, environment, execution, alerts, root)
     for row in rows:
+        if row.get("kind") in knowledge.DERIVED:
+            try:
+                knowledge.validate_origin(root, row)
+            except ValueError:
+                alerts.append(dict(code="incomplete", path=row.get("path")))
+                continue
         if domain == "context" and row.get("level") == "mandatory":
             required.append(_view(row, row["id"] == expand))
             continue
@@ -278,7 +308,9 @@ def lookup(rows, vocabulary, domain, area, query, *, activity=None, topic=None, 
         if domain == "context":
             labels.extend([row["text"], *row.get("scope_entities", []), *row.get("applies_to", [])])
         hits = wanted & terms(" ".join(labels), vocabulary) if wanted else set()
-        selected = (not wanted or bool(hits)) and (not relation or any(relation in row.get(k, []) for k in RELATIONS))
+        selected = (not wanted or bool(hits)) and (not relation or any(
+            isinstance(ref, str) and ref.replace("\\", "/") in relations
+            for k in RELATIONS for ref in row.get(k, [])))
         if filters["topics"] and not set(filters["topics"]) <= set(metadata["topics"]):
             selected = False
         # Em contexto o filtro de entidade representa o escopo de atuação.

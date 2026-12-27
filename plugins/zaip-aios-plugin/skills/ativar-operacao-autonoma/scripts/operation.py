@@ -16,7 +16,7 @@ sys.path.insert(0, str(SKILLS / "definir-metas-empresariais/scripts"))
 from goals import lookup
 
 SAMPLES = SKILLS / "entender-projeto/assets/routines"
-POLICY = ".agents/policies/autonomy-policy.json"
+POLICY = ".agents/rules/autonomy-policy.json"
 LEDGER = ".agents/memories/operations/receipts.json"
 LEVELS = ("Advisory", "Assisted", "Supervised", "Autonomous", "Executive")
 

@@ -5,7 +5,7 @@ description: "Recupere contatos inativos com permissão vigente."
 
 # Criar automação de reativação
 
-Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/customer-success/`.
+Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/knowledge/customer-success/`.
 
 Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
 

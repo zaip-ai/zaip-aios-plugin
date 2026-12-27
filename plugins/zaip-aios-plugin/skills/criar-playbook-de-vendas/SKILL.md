@@ -7,7 +7,7 @@ description: "Crie playbook de vendas a partir de briefing e fontes locais quand
 
 Planos e respostas pontuais só no chat, sem memória ou índice. Respeite o formato pedido. Markdown para reúso ou edição. Word se solicitado ou necessário à equipe, inclusive em brandbooks, manuais e relatórios. [Reconcilie pares alterados](./references/PARES.md).
 
-Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/growth/sales/`. Em consultas, só leia. Salve na área de `task_queue.py mapa`, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
+Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/growth/knowledge/sales/`. Confira as regras aplicáveis em `rules/` de cada área. Em consultas, só leia. Use `task_queue.py mapa` e guarde o conhecimento em `knowledge/` da área, salvo pedido ou convenção. Siga a estrutura de código e configuração. Registre apenas fatos duráveis e relevantes para outras tarefas ou solicitados. Atualize a fonte da área sem duplicar históricos. Preserve fontes, registros e decisões humanas. Só crie ficha, índice ou catálogo se indispensável, na área, com contexto, fonte e vigência mínimos.
 
 Para criar, use criação exclusiva se disponível. Se o destino surgir, preserve e compare as versões. Altere só o solicitado. Se já atende, reutilize sem regravar. Se o cliente não acionar a skill parceira, aplique a decisão neste chat.
 
@@ -19,7 +19,7 @@ Identifique finalidade, projeto, empresa e eventual período ou versão. Confira
 
 Use o estado verificado neste chat. Preserve pedido, destino, evidência e limites. Antes de gravar, releia e concilie edições concorrentes. Orientação é só leitura.
 
-Ao encontrar material existente para o mesmo objeto, aplique `atualizar-playbook-de-vendas` a esse material. Com ausência confirmada, siga a criação abaixo. Procure `.agents/context/growth/sales/playbook.md` ou a fonte principal já adotada pela equipe. Um guia de método distribuído com o plugin não é um entregável da empresa. Um pedido explícito de variante independente define outro objeto e preserva o original.
+Ao encontrar material existente para o mesmo objeto, aplique `atualizar-playbook-de-vendas` a esse material. Com ausência confirmada, siga a criação abaixo. Procure `.agents/context/growth/knowledge/sales/playbook.md` ou a fonte principal já adotada pela equipe. Um guia de método distribuído com o plugin não é um entregável da empresa. Um pedido explícito de variante independente define outro objeto e preserva o original.
 
 ## Criar a primeira versão
 
@@ -27,6 +27,6 @@ Organize os insumos necessários. Considere qualificação, exemplos de pergunta
 
 Entregue o material no idioma e formato pedidos, identifique a fonte e diga o que foi criado, atualizado ou reutilizado.
 
-Percorra as três etapas e as saídas alternativas do guia. Aplique perguntas SPIN adaptativas e BANT com fonte e lacunas. Para cada etapa entregue dono, entrada e saída, evidência, CRM, prazo de passagem e próximo compromisso. Consolide somente decisões sustentadas em `.agents/context/growth/sales/playbook.md`.
+Percorra as três etapas e as saídas alternativas do guia. Aplique perguntas SPIN adaptativas e BANT com fonte e lacunas. Para cada etapa entregue dono, entrada e saída, evidência, CRM, prazo de passagem e próximo compromisso. Consolide somente decisões sustentadas em `.agents/context/growth/knowledge/sales/playbook.md`.
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -69,12 +69,14 @@ async function boot(){
   }
   for(const [i,[kind,month,days,pages]] of model.groups.entries()){
    const group={kind,month,pages,model,aux:model.aux?.[i]}
+   // Older receipt indexes group by day and state only.
+   if(kind==='receipt')group.byRoutine=days[0]?.length===4
    for(const [day,...fields] of days){
     const n=fields.pop()
     const r={at:day,_group:group,_weight:n,_key:JSON.stringify([day,...fields])}
     if(kind==='context')panel.context.files.push({...r,path:fields[0]})
     else if(kind==='event')snapshot.events.push({...r,kind:fields[0],owner:fields[1],routine:fields[2]})
-    else if(kind==='receipt')snapshot.receipts.push({...r,updated:day,state:fields[0]})
+    else if(kind==='receipt')snapshot.receipts.push({...r,updated:day,state:fields[0],routine:fields[1]})
     else if(['task','spec','prd'].includes(kind)){
      const [coluna,spec]=fields
      if(!Object.hasOwn(panel.columns,coluna))panel.columns[coluna]=[]
@@ -94,7 +96,7 @@ const {snapshot,rev}=await boot().catch(()=>{
 const weight=rows=>rows.reduce((n,r)=>n+(r._weight||1),0)
 const archived=rows=>rows.some(r=>r._group)
 function keyOf(g,x){
- const fields=g.kind==='event'?[x.kind,x.owner??null,x.routine??null]:g.kind==='receipt'?[x.state]:
+ const fields=g.kind==='event'?[x.kind,x.owner??null,x.routine??null]:g.kind==='receipt'?(g.byRoutine?[x.state,x.routine??null]:[x.state]):
   g.kind==='context'?[x.path.split('/')[0]]:[x.coluna??null,!!x.spec]
  return JSON.stringify([x._day,...fields])
 }
@@ -178,7 +180,7 @@ async function modelPage(model,key){
  for(const row of rows)rowSources.set(row,model)
  return rows
 }
-async function linked(model,tokens,kind){
+async function linked(model,tokens,kind,valid=()=>true){
  const hits=new Set(),result=[],pages=[]
  for(const part of new Set([...tokens].map(shard))){
   const suffixes=[...tokens].filter(k=>shard(k)===part).map(k=>k.match(/[0-9]+$/)?.[0])
@@ -187,46 +189,60 @@ async function linked(model,tokens,kind){
    if(!bounds||suffixes.some(x=>!x||x.length>15||(+x>=bounds[0]&&+x<=bounds[1])))pages.push(id)
   }
  }
- // Overlap iframe reads without retaining all the pages for a large fan-out.
+ // Filter the index before reading data. Preserve index order, even when
+ // several hits share a page or I/O completes out of order.
+ const base=model.simulation?simulationPath:cachePath
  for(let i=0;i<pages.length;i+=5){
-  const batch=await Promise.all(pages.slice(i,i+5).map(id=>readPage(id,false,model.simulation?simulationPath:cachePath)))
+  if(!valid())return []
+  const batch=await Promise.all(pages.slice(i,i+5).map(id=>readPage(id,false,base)))
+  const slots=new Map()
   for(const links of batch)for(const [token,g,p,idx] of links){
    if(!tokens.has(token)||(kind&&model.groups[g][0]!==kind))continue
    const address=g+':'+p+':'+idx
    if(hits.has(address))continue
    hits.add(address)
-   const row=(await modelPage(model,model.groups[g][3][p][0]))[idx]
-   result.push(row)
+   const key=model.groups[g][3][p][0]
+   if(!slots.has(key))slots.set(key,[])
+   slots.get(key).push([result.length,idx])
+   result.push(null)
+  }
+  const keys=[...slots.keys()]
+  for(let j=0;j<keys.length;j+=5){
+   if(!valid())return []
+   await Promise.all(keys.slice(j,j+5).map(async key=>{
+    const rows=await modelPage(model,key)
+    for(const [slot,idx] of slots.get(key))result[slot]=rows[idx]
+   }))
   }
  }
  return result
 }
 
 const hydrated=new WeakSet()
-async function loadTrace(row,open){
- const {m,body}=popup(t('Carregando vínculos','Loading links'),row.id||row.kind,'compact','loading')
- box(body,'skeleton')
- try{
+async function loadTrace(row,valid){
   const model=rowSources.get(row)
-  const keys=new Set()
+  const keys=new Set(),chats=new Set()
   if(row.tipo==='task'){
    keys.add('mem:'+row.id)
    for(const id of row.depende||[])keys.add('task:'+id)
-  }else if(row.tipo)keys.add('children:'+row.id)
+  }else keys.add('children:'+row.id)
   if(row.spec)keys.add('spec:'+row.spec)
   if(row.prd)keys.add('prd:'+row.prd)
-  if(row.chat)keys.add('chat:'+row.chat)
-  if(row.task)keys.add('task:'+row.task)
-  const first=await linked(model,keys)
+  if(row.chat)chats.add('chat:'+row.chat)
+  const first=await linked(model,keys,null,valid)
   const extra=new Set()
   for(const x of first){
    if(row.tipo==='prd'&&x.tipo==='spec')extra.add('children:'+x.id)
    if(x.prd)extra.add('prd:'+x.prd)
-   if(x.task)extra.add('task:'+x.task)
-   if(x.chat&&x.task===row.id)extra.add('chat:'+x.chat)
+   if(x.chat&&x.task===row.id)chats.add('chat:'+x.chat)
   }
-  const found=[row,...first,...await linked(model,extra)]
-  if(!m.open||!body.isConnected)return
+  // The task needs only the conversation itself. Its full thread is loaded
+  // on demand in conversationLinks, not for every task sharing that chat.
+  const [parents,threads]=await Promise.all([
+   linked(model,extra,null,valid),linked(model,chats,'conversations',valid)
+  ])
+  if(!valid())return
+  const found=[row,...first,...parents,...threads]
   for(const x of found){
    if(x.tipo){
     linkedWork.set(x.tipo+':'+x.id,x)
@@ -239,6 +255,4 @@ async function loadTrace(row,open){
    }
   }
   hydrated.add(row)
-  open(row)
- }catch{if(m.open&&body.isConnected)pageError(body,()=>loadTrace(row,open))}
 }

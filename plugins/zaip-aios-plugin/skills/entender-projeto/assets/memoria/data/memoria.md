@@ -2,7 +2,7 @@
 
 Unidade de análise, definição de indicadores, fontes e qualidade. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/growth/data/analysis.md e dicionário de indicadores vigente. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/growth/knowledge/data/analysis.md e dicionário de indicadores vigente. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Qual a entidade, período e fonte do numerador e denominador? Que limitações afetam a conclusão?
 

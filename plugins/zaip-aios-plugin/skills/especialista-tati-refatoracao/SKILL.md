@@ -31,7 +31,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Validar o funcionamento isolado de um módulo — `validar-isolamento-modulo`
 - Remover conteúdo do Brain — `remover-conteudo-brain`
 - Reparar referências do Brain — `reparar-referencias-brain`
-- Migrar o acervo para Work e Policies — `migrar-estrutura-zaip-aios`
+- Migrar o acervo para Trabalho, Conhecimento e Regras — `migrar-estrutura-zaip-aios`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-refactoring-specialist` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

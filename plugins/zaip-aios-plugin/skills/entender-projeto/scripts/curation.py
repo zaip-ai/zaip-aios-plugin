@@ -8,7 +8,7 @@ from project_config import consultar
 from task_queue import exclusive, BACKLOG
 from work_layout import unique, migration_guard
 
-COMMANDS = ["classificar","relacoes","previa-contexto","promover-contexto","avisos","previa-vinculo","vincular-work","original",
+COMMANDS = ["analisar","importar-derivado","classificar","relacoes","previa-contexto","promover-contexto","avisos","previa-vinculo","vincular-work","original",
             "prever-migracao", "migrar", "reindexar", "validar", "propor", "previa", "decidir", "reconciliar", "planejar", "reagrupar",
             "detalhar", "salvar-detalhes", "aceite", "resultado", "armazenamento", "configurar-drive",
             "localizar", "referenciar", "consultar", "capacidades",
@@ -17,6 +17,9 @@ COMMANDS = ["classificar","relacoes","previa-contexto","promover-contexto","avis
 
 
 def dispatch(root, command, payload):
+    if command == "analisar":
+        from analysis import analyze
+        return analyze(root, **payload)
     from knowledge import save, validate
     from decisions import proposal, links
     import approval, promotion
@@ -79,6 +82,18 @@ def dispatch(root, command, payload):
         raise ValueError("Projeto pausado")
     if command!="migrar":
         migration_guard(root)
+    if command == "importar-derivado":
+        from knowledge import DERIVED
+        row = payload.get("row")
+        if (set(payload) != {"row", "authorized"} or payload["authorized"] is not True
+                or not isinstance(row, dict) or row.get("kind") not in DERIVED):
+            raise ValueError("Confirme a importação de um derivado vinculado a uma análise")
+        with exclusive(root, BACKLOG):
+            if not consultar(root)["ativo"]:
+                raise ValueError("Projeto pausado")
+            path = save(root, row)
+        return dict(id=row["id"], kind=row["kind"], analysis_id=row["analysis_id"],
+                    path=path.relative_to(root).as_posix())
     if command=="promover-contexto":
         return promotion.promote(root,**payload)
     if command=="vincular-work":

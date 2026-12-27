@@ -141,11 +141,24 @@ def inspect(root, *, panel=False):
             require(bool(info.version), "Work parcial. Revise a migração assistida.")
         for key in ("business", "finance", "growth", "operations", "product",
                     "technology", "tasks", *(() if info.version else ("specs", "prds")), "conversations",
-                    *(("decisions",) if info.version else ()), "deliveries", "analyses", "policies"):
+                    *(("decisions",) if info.version else ()), "deliveries", "analyses", "rules"):
             require(layout[key].is_dir(), f"Falta a pasta {layout[key].relative_to(root)}.")
         if info.version and layout["documents"].exists():
             require(layout["documents"].is_dir(), "Caminho inválido para referências documentais.")
-        require(local(layout["policies"] / "ceo-mandate.md").is_file(), "Falta ceo-mandate.md.")
+        require(local(layout["rules"] / "ceo-mandate.md").is_file(), "Falta ceo-mandate.md.")
+        if info.version:
+            from context_layout import migrate as context_preview
+            require(not context_preview(root)["moves"],
+                    "Há subáreas de contexto em caminhos antigos. Confira a prévia do setup e atualize o projeto.")
+            from knowledge import DERIVED, records
+            for kind in DERIVED:
+                require(layout[kind].is_dir(), f"Falta memories/analyses/{kind}.")
+            for _ in records(root, DERIVED):
+                pass  # a leitura valida identidade, tipo e análise de origem
+            from migration_analyses import migrate
+            legacy = migrate(root)
+            require(not (legacy["moves"] or legacy["pending"]),
+                    "Resultados de análises em pastas antigas. Confira a prévia de atualização e concilie as pendências.")
 
     def profiles():
         roster = json.loads((SETUP / "assets/organograma.json").read_bytes())

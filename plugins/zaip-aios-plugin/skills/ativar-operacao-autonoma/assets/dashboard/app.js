@@ -184,16 +184,28 @@ function render(keepDates=false){
  const info=guideLink(pageHeading,t('Como usar','How to use'),'pageGuide')
  info.ariaLabel=t('Como usar '+pt,'How to use '+enLabel)
  $('title').textContent=t(pt,enLabel)
+ $('context').querySelector('.jwBar')?.remove()
  $('tools').replaceChildren();v.replaceChildren()
  draw()
+ if(state.tab===1){
+  const exportButton=$('exportCsv')
+  if(exportButton)exportButton.title=exportButton.ariaLabel=t('Exportar CSV','Export CSV')
+  const journeys=v.querySelector('.jwBar')
+  if(journeys)$('context').append(journeys)
+ }
  const foot=$('foot');foot.replaceChildren()
  if(s.authority)small(foot,t('Executor ','Executor ')+dt(s.as_of,true))
  text(foot,t('Dados locais · Registros da operação. Confira agendamentos no Codex e confirmações nos canais.','Local data · Operation records. Check schedules in Codex and confirmations in each channel.'))
  if(state.tab===1||state.tab===2)small(foot,t('Filtro pela última movimentação da tarefa ou edição do documento.','Filtered by latest task transition or document edit.'))
 }
 function hideMenu(){const p=$('menu');p.hidden=true;p.dataset.kind='';p.replaceChildren()}
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#toolbar,#period'))hideMenu();if(drawer&&!e.target.closest('#rail,nav')){drawer=false;sidebar()}})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideMenu();drawer=false;sidebar()}})
+function modalOpen(){return !!document.querySelector('dialog[open],[data-dashboard-help]')}
+document.addEventListener('pointerdown',e=>{
+ if(modalOpen())return
+ if(!e.target.closest('#menu,#toolbar,#period'))hideMenu()
+ if(drawer&&!e.target.closest('#rail,nav')){drawer=false;sidebar()}
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!modalOpen()){hideMenu();drawer=false;sidebar()}})
 render()
 updateStartup(bootProgress.max,bootText('Painel pronto','Dashboard ready'))
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)loader.remove()
@@ -220,7 +232,7 @@ function poll(){
   sheet?.remove();sheet=link;checking=false
   const next=getComputedStyle(document.documentElement).getPropertyValue('--zaip-revision').trim()
   if(!/^r[a-f0-9]{64}$/.test(next))return link.onerror()
-  if(document.querySelector('dialog[open]')||!$('menu').hidden||document.activeElement.matches('input,textarea,select')){
+  if(modalOpen()||!$('menu').hidden||document.activeElement.matches('input,textarea,select')){
    if(next!==revision)sync.textContent=t('Atualização pendente','Refresh pending')
    return
   }

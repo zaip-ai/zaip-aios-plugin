@@ -27,10 +27,15 @@ def snapshot(root,security=None,limit=80,period=None):
     cfg=load(root,POLICY,{})
     rules=cfg.get("routines",[])
     now=datetime.now(timezone.utc)
-    zone=c.zone(cfg.get("timezone","UTC+00:00"))
+    # O modelo inativo vem sem fuso. A exibição não altera a política do executor.
+    incomplete = cfg.get("enabled") is False and cfg.get("timezone") == ""
+    display_zone = "UTC+00:00" if incomplete else cfg.get("timezone", "UTC+00:00")
+    zone=c.zone(display_zone)
     local=now.astimezone(zone)
     goals=load(root,".agents/goals/goals.json",{"goals":[]})
     alerts=[]
+    if incomplete:
+        alerts.append("Horários em UTC. Configure o fuso antes de ativar a operação.")
     secure=security or {}
     if secure:
         need(secure["project"]==str(root) and secure["policy_sha"]==digest(c.compact(cfg).encode()) and
@@ -53,7 +58,7 @@ def snapshot(root,security=None,limit=80,period=None):
     roster=json.loads((SKILLS/"entender-projeto/assets/organograma.json").read_bytes())
     data["team"]=[{k:p[k] for k in ("name","title","tribe","squad")} for p in roster["agents"]]
     data["squads"]={p["id"]:p["name"] for p in roster["squads"]}
-    data["timezone"]=cfg.get("timezone","UTC+00:00")
+    data["timezone"]=display_zone
     data["skills"]=sum(1 for f in SKILLS.glob("*/SKILL.md"))
     for g in goals["goals"]:
         if g.get("status")!="approved" or not c.instant(g["start"])<=now<c.instant(g["end"]):

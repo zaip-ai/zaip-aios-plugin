@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.2.0-0d0d2973201873ec">
-<a href=".agents/dashboard/index.html?v=6.2.0-0d0d2973201873ec">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.2.0-6815a1a111bff503">
+<a href=".agents/dashboard/index.html?v=6.2.0-6815a1a111bff503">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -179,6 +179,7 @@ def validate_stack(items):
 
 def context_index(root, warnings):
     """Index local names and dates only. File contents stay in their source folders."""
+    from context_index import context_metadata
     base = root / ".agents/context"
     folders, files, pending = [], [], [base]
     incomplete = False
@@ -205,7 +206,10 @@ def context_index(root, warnings):
                 else:
                     info = local(path).stat()
                     at = datetime.fromtimestamp(info.st_mtime, timezone.utc).isoformat()
-                    files.append(dict(path=rel, at=at, size=info.st_size))
+                    meta = context_metadata(rel) if path.suffix.lower() == ".md" else {}
+                    if meta:
+                        meta["area"] = meta["businessArea"]
+                    files.append(dict(path=rel, at=at, size=info.st_size, **meta))
             except (ValueError, OSError, OverflowError):
                 incomplete = True
     if incomplete:
@@ -213,10 +217,22 @@ def context_index(root, warnings):
     return dict(folders=folders, files=files)
 
 
-PROJECT_DOCS=["zaip-aios/guide/README.md","zaip-aios/guide/R08-stack.md","policies/ceo-mandate.md",
-          "plugins/project-plugins.md","goals/goals.json","policies/autonomy-policy.json",
-          "context/technology/architecture/software-architecture.md","context/product/branding/brandbook.md",
-          "context/growth/marketing/strategy.md","context/growth/sales/playbook.md"]
+PROJECT_DOCS=["zaip-aios/guide/README.md","zaip-aios/guide/R08-stack.md","rules/ceo-mandate.md",
+          "plugins/project-plugins.md","goals/goals.json","rules/autonomy-policy.json",
+          "context/technology/knowledge/architecture/software-architecture.md","context/product/knowledge/branding/brandbook.md",
+          "context/growth/knowledge/marketing/strategy.md","context/growth/knowledge/sales/playbook.md"]
+
+
+def project_documents(root):
+    from context_index import reference_path
+    docs = {}
+    for name in PROJECT_DOCS:
+        try:
+            path = reference_path(root, ".agents/" + name)
+            docs[path.relative_to(root / ".agents").as_posix()] = path.is_file()
+        except (ValueError, OSError):
+            docs[name] = False
+    return docs
 
 def work_view(root, info, cards):
     import journeys
@@ -246,6 +262,45 @@ def work_view(root, info, cards):
                 provider=cfg["provider"], folder=cfg["meeting_folder"], count=len(cfg["folders"]))
 
 
+def analysis_memories(root, panel):
+    """Recheck origins on every rebuild, even when a child file is cached."""
+    from knowledge import DERIVED, verify
+    from work_layout import document
+    folder = local(root/".agents/memories/analyses", True)
+    origins = {}
+    for item in panel["memories"]:
+        if item["kind"] == "analyses":
+            match = re.fullmatch(r"\.agents/memories/analyses/(\d{4})/([1-9]\d?)/([1-9]\d?)/"
+                                 r"\1_\2_\3_([\w-]+\.[\w-]+)\.md", item["file"])
+            if match:
+                origins[match[4]] = item
+    warning = "Confira a identidade e a origem dos registros em .agents/memories/analyses."
+    for kind in ("analyses", *DERIVED):
+        base = folder if kind == "analyses" else local(folder/kind, True)
+        for path in base.glob("*.json"):
+            try:
+                row = verify(document(local(path)), root=root)
+                if row["kind"] != kind or row["id"] != path.stem:
+                    raise ValueError("Identidade divergente")
+                at = row.get("created_at") or datetime.fromtimestamp(path.stat().st_mtime,timezone.utc).isoformat()
+                datetime.fromisoformat(at.replace("Z","+00:00"))
+                lines = [row["title"], row.get("text"), row.get("summary"), row.get("description")]
+                text = "\n".join(dict.fromkeys(s.strip() for s in lines if isinstance(s,str) and s.strip()))
+                item = dict(kind=kind, file=path.relative_to(root).as_posix(), at=at,
+                            text=text[:4096], truncated=len(text)>4096, status="Registrado")
+                if kind == "analyses":
+                    origins[row["id"]] = item
+                else:
+                    key = row["analysis_id"]
+                    source = origins[key]
+                    source["analysisKey"] = key
+                    item.update(analysisKey=key, analysis_id=key)
+                panel["memories"].append(item)
+            except (ValueError, KeyError, OSError, AttributeError, TypeError, RecursionError):
+                if warning not in panel["warnings"]:
+                    panel["warnings"].append(warning)
+
+
 def project(root,cache=None):
     from kanban import board
     layout = paths(root, upgrading=True)
@@ -263,8 +318,7 @@ def project(root,cache=None):
             result["simulation"] = model.decode("ascii")
         except (OSError, ValueError):
             result["warnings"].append("Ensaio local indisponível. Confira o índice da simulação.")
-    docs=PROJECT_DOCS
-    result["documents"]={name:(root/".agents"/name).is_file() for name in docs}
+    result["documents"] = project_documents(root)
     try:
         from work_layout import detect, task_paths
         info = detect(root)
@@ -304,6 +358,7 @@ def project(root,cache=None):
                     warning="Confira os arquivos em .agents/memories/" + kind + "."
                     if warning not in result["warnings"]:
                         result["warnings"].append(warning)
+    analysis_memories(root, result)
     result["memories"].sort(key=lambda r:str(r["at"]), reverse=True)
     return result
 

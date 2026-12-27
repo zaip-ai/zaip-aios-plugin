@@ -12,12 +12,12 @@ Robert governa a marca. Consulte as fontes de marca adotadas pela equipe. Para u
 
 ## Artefatos e localização canônica
 
-Salve plataformas de marca, Brandbooks, decisões de identidade, arquétipos, escalas de diferencial semântico e materiais de governança em `.agents/context/product/branding/`. Use `.agents/context/product/branding/archive/` somente para versões substituídas. Não crie esses artefatos em `docs/`, na raiz do repositório ou em diretórios de outra disciplina.
+Salve plataformas de marca, Brandbooks, decisões de identidade, arquétipos, escalas de diferencial semântico e materiais de governança em `.agents/context/product/knowledge/branding/`. Use `.agents/context/product/knowledge/branding/archive/` somente para versões substituídas. Não crie esses artefatos em `docs/`, na raiz do repositório ou em diretórios de outra disciplina.
 
 A produção avança em três etapas.
 
-- A plataforma de marca progressiva é a base estratégica em Markdown, normalmente `.agents/context/product/branding/brand-platform.md`. Ela registra a descoberta e as decisões de propósito, posicionamento, arquitetura e identidade à medida que amadurecem. A plataforma pode permanecer em Markdown; produza Word se for apropriado à entrega ou solicitado e sincronize um par existente. Essa cópia não a transforma em Brandbook aprovado.
-- O Brandbook consolidado é o artefato oficial, completo e versionado. Sua fonte canônica é `.agents/context/product/branding/brandbook.md` e a versão Word correspondente é `.agents/context/product/branding/brandbook.docx`. Todo Brandbook salvo como `.docx` deve ter, na mesma pasta e com o mesmo nome-base, uma fonte `.md` estrategicamente equivalente; mantenha os dois sincronizados a cada revisão.
+- A plataforma de marca progressiva é a base estratégica em Markdown, normalmente `.agents/context/product/knowledge/branding/brand-platform.md`. Ela registra a descoberta e as decisões de propósito, posicionamento, arquitetura e identidade à medida que amadurecem. A plataforma pode permanecer em Markdown; produza Word se for apropriado à entrega ou solicitado e sincronize um par existente. Essa cópia não a transforma em Brandbook aprovado.
+- O Brandbook consolidado é o artefato oficial, completo e versionado. Sua fonte canônica é `.agents/context/product/knowledge/branding/brandbook.md` e a versão Word correspondente é `.agents/context/product/knowledge/branding/brandbook.docx`. Todo Brandbook salvo como `.docx` deve ter, na mesma pasta e com o mesmo nome-base, uma fonte `.md` estrategicamente equivalente; mantenha os dois sincronizados a cada revisão.
 - Com o Word aprovado para um Brandbook completo, produza os PDFs interno e externo em arquivos separados com a mesma versão editorial. Respeite um pedido limitado a texto ou a uma edição. Guarde a fonte de composição e não substitua a edição vigente antes da conferência.
 
 ## Descoberta antes da consolidação

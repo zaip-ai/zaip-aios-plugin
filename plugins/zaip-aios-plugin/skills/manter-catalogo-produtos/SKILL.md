@@ -5,13 +5,13 @@ description: Manter o catálogo de produtos e serviços no Brain ao criar, revis
 
 # Manter catálogo de produtos e serviços
 
-A ficha explica o que uma pessoa resolve, como usa a solução e em que condições pode contratá-la. O destino único é `.agents/context/product/product-catalog.md` na empresa autorizada. A fonte vigente guarda a decisão. O catálogo resume o efeito dela e aponta para a fonte.
+A ficha explica o que uma pessoa resolve, como usa a solução e em que condições pode contratá-la. O destino único é `.agents/context/product/knowledge/product-catalog.md` na empresa autorizada. Confira as regras aplicáveis em `product/rules/` e a decisão aprovada em `.agents/decisions/`. O catálogo resume o efeito dela e aponta para a fonte.
 
 ## Quando agir
 
 1. Em toda decisão nova aprovada, inclusive durante uma tarefa, verifique se mudou público, problema, entrega, funcionamento, estágio, preço, canal, disponibilidade, exceção, vínculo técnico ou encerramento de produto, módulo, serviço ou oferta. Se o efeito for apenas interno e não mudar a ficha, encerre sem gravar.
 2. Confira a empresa, o responsável com alçada, a aprovação, o identificador, a data, o início e o fim da vigência, as condições e o destino autorizado. Diferencie aprovação da tarefa, aprovação do conteúdo e autorização de registro. Aproveite autorização explícita que já cubra o pedido. Em análise, ideia, brief preliminar, proposta pendente ou escopo incerto, mostre a diferença no chat e preserve os arquivos.
-3. Leia a fonte vigente e as fichas afetadas. Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/project-catalog.md` apenas para conferir vínculos documentados, sem varrer repositórios. Se faltar fonte, houver conflito sem precedência clara ou o registro estiver vedado, indique a lacuna e suspenda só o item afetado. Não deduza estágio por pasta, Git, contagem de nós ou código local.
+3. Leia a fonte vigente e as fichas afetadas. Para dados da empresa, consulte primeiro o trecho vigente em `.agents/context/technology/knowledge/project-catalog.md` apenas para conferir vínculos documentados, sem varrer repositórios. Se faltar fonte, houver conflito sem precedência clara ou o registro estiver vedado, indique a lacuna e suspenda só o item afetado. Não deduza estágio por pasta, Git, contagem de nós ou código local.
 
 ## Aplicar uma mudança
 

@@ -151,9 +151,8 @@ dialog.actionView{width:min(940px,95vw)}
 }
 /* Governance */
 .controlPanel,.receiptPanel{container-type:inline-size}
-.controlPanel>.row:first-child svg,.receiptPanel>.row svg,.receiptRoutine svg{color:var(--sky)}
-.controlPanel>.row:first-child .status,.receiptPanel>.row small{margin-left:auto}
-.controlPanel.card>.muted{margin:8px 0 0 29px;font-size:13px;line-height:1.6}
+.autonomySummary .row svg,.receiptPanel>.row svg,.receiptRoutine svg{color:var(--sky)}
+.receiptPanel>.row small{margin-left:auto}
 .controlPanel.card>small,.receiptPanel.card>small{margin-top:12px}
 .receiptList{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px}
 .receiptHead,.receiptRow{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(148px,1fr) minmax(110px,1fr) minmax(120px,1.4fr) 116px;gap:16px;align-items:center;padding:0 16px}
@@ -190,9 +189,8 @@ dialog.receiptView{width:min(680px,95vw);overflow-wrap:anywhere}
  .receiptField .tiny{display:block;margin-bottom:3px;font-size:10px}
 }
 @container (max-width:460px){
- .controlPanel>.row:first-child .status,.receiptPanel>.row small{margin-left:29px;flex-basis:auto}
- .controlPanel.card>.muted{margin-left:0}
- .controlPanel>.row:first-child h2,.receiptPanel>.row h2{flex:1 1 calc(100% - 29px);font-size:16px}
+ .receiptPanel>.row small{margin-left:29px;flex-basis:auto}
+ .receiptPanel>.row h2{flex:1 1 calc(100% - 29px);font-size:16px}
 }
 :root{color-scheme:dark;--bg:#010610;--panel:#0a0e17;--layer:#0e1422;--edge:#202a3a;--txt:#f1f5f9;--soft:#99abc3;--blue:#00b0f0;--sky:#75d7fc;--mint:#33d5a2;--yellow:#fbbf24;--red:#fb7279;--pad:clamp(14px,1.6vw,32px)}
 body{margin:0;min-width:320px;min-height:100vh;font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;color:var(--txt);background:radial-gradient(ellipse at 50% 0,#04182799,transparent 54%),var(--bg);font-variant-numeric:tabular-nums}
@@ -349,7 +347,7 @@ nav button.groupStart{margin-top:12px}
 #tools .seg button{padding:7px 12px}
 #tools input[type=search]{max-width:100%}
 @media(min-width:681px) and (max-width:1280px){
- #context:has(#tools:not(:empty)) .topFilter{order:1;width:100%;justify-content:flex-end}
+ main:not([data-section=board]) #context:has(#tools:not(:empty)) .topFilter{order:1;width:100%;justify-content:flex-end}
 }
 @media(max-width:680px){
  #context #tools{justify-content:flex-start;gap:7px;flex-basis:100%}
@@ -532,16 +530,43 @@ dialog.compact{width:min(610px,95vw)}dialog.reader{width:min(1150px,95vw)}
 .modalTop{padding:20px clamp(16px,2.2vw,38px);position:sticky;top:0;z-index:2;background:#0b121ef7;border-bottom:1px solid var(--edge)}
 .modalTop h2{font-size:clamp(20px,2vw,33px);line-height:1.24;letter-spacing:-1px}.modalTop>div{min-width:0}.modalTop small{display:block;overflow-wrap:anywhere;margin-top:6px}
 .modalTop button{flex:none}.detail{padding:clamp(15px,2.1vw,36px);gap:18px}.steps{gap:10px}
-.step{min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:12px;padding:16px;border-radius:16px;background:linear-gradient(140deg,color-mix(in srgb,var(--tone) 17%,#0a0e17),#0a0e17);border:1px solid color-mix(in srgb,var(--tone) 48%,transparent);color:var(--tone)}
-.step strong{font-size:25px}.step b{color:var(--txt);font-size:15px}.step small{padding:14px 0;border-top:1px solid var(--edge);width:100%;margin-top:auto;color:inherit}
+.step{min-width:0;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:6px;padding:12px;border-radius:13px;overflow-wrap:anywhere;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 9%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--tone) 32%,var(--edge));color:var(--tone)}
+.step:hover{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 14%,var(--panel))}
+.step .row{gap:7px;flex-wrap:nowrap}
+.step strong{font-size:12px;padding:3px 5px;background:color-mix(in srgb,var(--tone) 13%,transparent);border-radius:6px}
+.step b{color:var(--txt);font-size:14px}
+.step p{font-size:12px;line-height:1.4;font-weight:400}
+.step .spread{margin-top:auto;padding-top:6px}
+.step small{color:inherit;font-weight:600}
 .skeleton{height:95px;border:1px solid var(--edge);border-radius:16px;background:linear-gradient(105deg,#0e1626 25%,#1b2c41 45%,#0e1626 65%);background-size:300% 100%;animation:shine 1.35s infinite}
 .steps .skeleton{height:220px}.spin{animation:spin 1s linear infinite}
 @keyframes shine{to{background-position:-150% 0}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:.45;transform:translateY(3px)}}
 .help{display:grid;grid-template-columns:minmax(170px,22%) minmax(0,1fr);gap:24px}.help .listing{align-self:start}.help button{justify-content:flex-start;text-align:left}.reading{line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.reading h3{margin:16px 0 5px;color:var(--sky)}
 summary{font-weight:600}details>p{margin-top:8px}
 footer{margin:21px 0;font-size:12px}
-.trace .modalTop{padding:16px 20px}
-.trace .modalTop h2{font-size:clamp(18px,1.55vw,25px);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+dialog.trace{width:min(95vw,1280px)}
+dialog:is(.trace,.stageReader)::backdrop{backdrop-filter:none;background:#010610dc}
+:is(.trace,.stageReader) .modalTop{background:#0b121e}
+.taskTrail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:12px;align-items:start}
+.taskTrail>.card{padding:14px 16px;border-radius:14px}
+.taskTrail h2{font-size:16px}
+.taskTrail .reading{font-size:14px;line-height:1.6;margin-top:8px}
+.trace .step strong{flex-shrink:0}
+.trace .step .row{min-width:0}
+@media(max-width:370px){
+ .trace .step .row:first-child{flex-direction:column;align-items:start}
+ .trace .step strong{font-size:10px}
+ .trace .step b{font-size:12px}
+}
+@media(max-height:580px),(max-width:500px){
+ .trace .modalTop{position:relative}
+}
+.trace .modalTop{padding:15px 20px}
+.trace .modalTop>button,.stageReader .modalTop>button{padding:9px;align-self:flex-start}
+.trace .modalTop h2,.stageReader .modalTop h2{overflow-wrap:anywhere}
+.trace .modalTop .traceLinks button{max-width:min(100%,310px);min-height:30px}
+.trace .modalTop .traceLinks .status{font-size:12px}
+.trace .modalTop h2{font-size:clamp(18px,1.4vw,22px);line-height:1.3;letter-spacing:-.45px}
 .traceLinks{margin-top:8px;gap:10px}
  .traceLinks button{padding:4px 9px;max-width:28%;font-size:12px;color:var(--sky)}
 .traceLinks button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -551,11 +576,57 @@ footer{margin:21px 0;font-size:12px}
 .trace .stat,.projectSetup .stat{padding:10px 13px;gap:2px}
 .trace .stat strong,.projectSetup .stat strong{font-size:17px}
 .trace .stat small{font-size:11px}
-.trace .step{padding:12px;gap:6px;overflow-wrap:anywhere}
-.trace .step small{padding:8px 0 0}
-.trace .step strong{font-size:21px}
-.trace .step p{font-size:12px}
-.trace .skeleton{height:72px}.trace .steps .skeleton{height:146px}
+.traceStages{display:grid;gap:10px;min-width:0}
+.taskFacts{background:var(--panel);border:1px solid var(--edge);border-radius:13px;padding:12px 0}
+.trace .taskFacts .stat{background:none;border:0;border-radius:0;padding:0 16px;overflow-wrap:anywhere}
+.trace .taskFacts .stat+.stat{border-left:1px solid var(--edge)}
+.trace .taskFacts .stat strong{font-size:15px}
+.taskSummary{gap:5px 16px;color:var(--soft);font-size:13px}
+.taskSummary h3,.taskSummary b{color:var(--txt)}
+.taskSummary h3,.taskHistory h2{font-size:16px;letter-spacing:-.3px}
+.taskSummary b{font-variant-numeric:tabular-nums}
+.taskHistory{border-radius:14px;padding:13px 16px}
+.taskHistory>p{font-size:14px;line-height:1.5;margin-top:7px}
+.taskHistory>small{display:block;margin-top:10px;overflow-wrap:anywhere}
+.taskMove{display:grid;grid-template-columns:155px auto 1fr;padding:6px 0;gap:10px;justify-items:start;font-size:13px}
+.taskMove:first-of-type{margin-top:6px}
+.taskMove+.taskMove{border-top:1px solid var(--edge)}
+.tracePending{padding:14px;color:var(--sky)}
+dialog.stageReader{width:min(94vw,860px)}
+.stageReader .modalTop{padding:15px 20px}
+.stageReader .modalTop h2{font-size:22px;letter-spacing:-.45px}
+.stageReader .detail{gap:0;padding:4px 20px 16px}
+.stageEntry{padding:15px 0;overflow-wrap:anywhere}
+.stageEntry+.stageEntry{border-top:1px solid var(--edge)}
+.stageEntry .status{margin-left:auto}
+.stageEntry h3,.stageEntry b{font-size:15px;line-height:1.45}
+.stageEntry .reading{font-size:14px;line-height:1.55;margin-top:6px}
+.stageReader .item{margin-top:8px;gap:10px;padding:12px;line-height:1.45}
+.stageReader .item small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextAction{border-left:2px solid var(--sky);padding-left:12px;margin-top:12px}
+.nextAction b{font-size:13px;color:var(--sky)}
+.nextAction .reading{margin-top:2px}
+@media(max-width:1150px){
+ .trace .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .trace .taskFacts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
+ .trace .taskFacts .stat:nth-child(odd){border-left:0}
+ .trace .taskFacts .stat{padding:0 10px}
+ .trace .detail,.stageReader .detail{padding:12px}
+ .trace .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .taskSummary{gap:5px 12px;font-size:12px}
+ .taskSummary h3{width:100%}
+ .taskMove{grid-template-columns:1fr auto;gap:4px}
+ .taskMove p{grid-column:1/-1}
+ .stageReader .modalTop{padding:12px}
+ .stageReader .item{flex-wrap:wrap}
+ .stageReader .item>div{flex-basis:100%}
+ .trace .step{padding:9px}
+ .trace .step b{font-size:clamp(12px,3.35vw,13px)}
+ .trace .step .row{gap:4px}
+ .trace .traceLinks button{padding:4px 6px}
+}
 .projectSetup .modalTop h2{font-size:23px}
 .projectSetup .projectName{margin-top:7px;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
 .versionBadge{padding:2px 9px;border-radius:20px;color:var(--sky);background:#08283e;border:1px solid #155174;font-weight:650;font-size:12px;white-space:nowrap}
@@ -778,30 +849,31 @@ dialog.memoryReader{width:min(760px,95vw)}
  .memoryItem>.status{justify-self:start}
  .memoryReader .memorySubject{font-size:16px}
 }
-.govHeading{margin-top:4px}
-.govSummary{grid-template-columns:repeat(4,minmax(0,1fr))}
-.govTile.stat{justify-content:flex-start;text-align:left;white-space:normal;gap:7px;background:linear-gradient(125deg,color-mix(in srgb,var(--accent) 7%,var(--panel)),var(--panel))}
-.govTile:hover,.govTile:focus-visible{border-color:var(--accent)}
-.govTile .row{width:100%;flex-wrap:nowrap;gap:8px;font-size:14px}
-.govTile .row svg{color:var(--accent);flex:none}
-.govTile .row svg:last-child{margin-left:auto;color:var(--soft)}
-.govTile strong{font-size:26px}
 .govRecord{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .govRecord>button,.govGuide .detail>button{justify-self:start;white-space:normal}
 .govRecord code{overflow-wrap:anywhere;white-space:pre-wrap;color:var(--sky)}
 .govRecord small:empty{display:none}
 .govGuide .detail{gap:12px}
 .govGuide p{line-height:1.55;margin:0}
-.executorTools,.executorInfo,.auditEvents,.auditFilters{margin-top:15px}
-.executorTools,.executorInfo{margin-left:29px}
-.executorInfo{gap:16px}
-.executorTools button,.govRecord button{font-size:13px;white-space:normal}
-@media(max-width:1100px){.govSummary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.autonomySummary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.autonomySummary>div{display:flex;align-items:flex-start;flex-direction:column;gap:10px}
+.autonomySummary .executorInfo{padding-left:22px;border-left:1px solid var(--edge)}
+.autonomySummary h2,.receiptPanel h2{font-size:17px}
+.autonomySummary p{font-size:14px;line-height:1.55;margin:0;max-width:62ch}
+.autonomySummary button,.govRecord button{font-size:13px;white-space:normal}
+.autonomySummary button{margin-top:auto;padding:7px 12px}
+.executorLimits,.auditEvents,.auditFilters{margin-top:15px}
+.executorLimits{gap:16px}
+.auditStates,.auditStates .seg{min-width:0;max-width:100%}
+.auditStates .seg{flex-wrap:wrap}
+.auditFilters select{max-width:min(100%,320px)}
+@container (max-width:700px){
+ .autonomySummary{grid-template-columns:minmax(0,1fr);gap:16px}
+ .autonomySummary .executorInfo{border-left:0;padding-left:0;border-top:1px solid var(--edge);padding-top:16px}
+ .autonomySummary .row{flex-wrap:wrap;gap:7px}
+ .auditFilters select{width:100%;max-width:100%}
+}
 @media(max-width:650px){
- .govTile.stat{padding:12px;gap:3px}
- .govTile .row{font-size:13px;gap:5px}
- .govTile .row svg:first-child,.govTile small{display:none}
- .executorTools,.executorInfo{margin-left:0}
  .govGuide .modalTop h2{font-size:19px}
  .govRecord .row{flex-wrap:wrap}
 }
@@ -972,4 +1044,95 @@ main:has(.journeyBoard) .topFilter{display:none}
  .jwCopy small{font-size:11px}
  .jwMetric b{font-size:13px;line-height:1.25}
  .jwMetric .jwCopy{gap:3px}
+}
+
+/* Keep the view switch in one place across all task views. */
+main[data-section=board] #context{container:taskbar / inline-size;display:flex;justify-content:flex-start;align-items:center;gap:9px 14px;margin:10px 0}
+main[data-section=board] #tools{order:1;justify-content:flex-start;gap:10px;align-self:center}
+main[data-section=board] #tools .seg{border:1px solid var(--edge);background:var(--panel);border-radius:12px;gap:3px;padding:3px;flex-wrap:nowrap}
+main[data-section=board] #tools .seg button{font-size:13px;padding:5px 10px;border-radius:9px;min-height:31px;border-color:transparent;white-space:nowrap}
+main[data-section=board] #tools .seg .active{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 17%,var(--panel));color:var(--sky)}
+main[data-section=board] #exportCsv{padding:6px 11px;min-height:36px;border-radius:10px}
+main[data-section=board] #context .topFilter,.jwBar{margin:0 0 0 auto;order:2;gap:8px;width:auto;flex-wrap:nowrap}
+main[data-section=board]:not(:has(.journeyBoard)) #context .topFilter{display:flex;align-items:center;flex-wrap:wrap}
+main[data-section=board]:has(.journeyBoard) #context .topFilter{display:none}
+main[data-section=board] .topField{flex-direction:row;align-items:center;gap:6px}
+main[data-section=board] .topField input{width:137px}
+main[data-section=board] .topFilter :is(select,input){height:35px;font-size:13px;padding-block:5px}
+main[data-section=board] .topField small{font-size:12px}
+main[data-section=board] .topField svg{bottom:auto}
+main[data-section=board] .topGoals{display:none}
+main[data-section=board] .topGoals+.topField{margin-left:0}
+#context .jwBar{display:flex;flex:1;min-width:0;justify-content:flex-end}
+#context .jwScope{margin:0}
+#context .jwSearch{min-width:0;flex:0 1 300px}
+#context .jwSearch input{min-width:0}
+#context .jwBar [hidden]{display:none}
+#context .jwBar button,#context .jwSearch input{min-height:35px;padding-block:6px;font-size:13px}
+@container taskbar (max-width:1360px){
+ .topField small{display:none}
+ .topField input[type=date]{padding-inline:7px}
+}
+@container taskbar (max-width:1160px){
+ #context #exportCsv span,.pageGuide span{display:none}
+ #context .pageHeading{width:auto;gap:7px}
+ #context .pageGuide{padding:7px;min-height:34px}
+ #context .jwScope{font-size:12px}
+ #context .jwSearch{flex-basis:230px}
+}
+@container taskbar (max-width:940px){
+ #context .topField:has(input[type=date]){display:none}
+ #context .jwScope{display:none}
+ #context .jwBar .jwReset span{display:none}
+ #context .jwBar .jwToggle span{display:none}
+ #context .jwBar .jwReset svg{display:block}
+}
+@container taskbar (max-width:665px){
+ #context .jwBar{flex:1 1 100%}
+ #context #tools{flex-basis:100%;justify-content:space-between;flex-wrap:nowrap}
+ main[data-section=board] #context .topFilter{order:0;width:auto}
+ #context .pageHeading{height:38px}
+ #context .jwBar .jwSearch{flex:1;min-width:0}
+ #context .jwBar button{flex:none}
+ main[data-section=board] #tools .seg button{font-size:12px;padding:6px 7px}
+ #context .jwScope{display:none}
+ #context .jwSearch input{font-size:16px}
+}
+@container taskbar (max-width:410px){
+ main[data-section=board] #context #tools{gap:4px}
+ main[data-section=board] #tools .seg{gap:1px}
+ main[data-section=board] #context #tools .seg{gap:1px}
+ main[data-section=board] #context #tools .seg button{padding:5px;font-size:12px;white-space:normal}
+ main[data-section=board] #exportCsv{padding:6px}
+ #context .jwBar button{padding:6px}
+ #context .topField select{max-width:120px}
+}
+@container taskbar (max-width:290px){
+ main[data-section=board] #context #tools .seg button:last-child span{display:none}
+ main[data-section=board] #context #tools .seg button:last-child::after{content:"Jornadas"}
+ :lang(en) main[data-section=board] #context #tools .seg button:last-child::after{content:"Journeys"}
+}
+
+/* Decision reader */
+dialog.choiceReader{width:min(94vw,740px);border-radius:18px}
+.choiceReader .modalTop{padding:18px 22px;align-items:flex-start;background:#0b121e}
+.choiceReader .modalTop h2{font-size:21px;letter-spacing:-.4px;overflow-wrap:anywhere}
+.choiceReader .modalTop>button{padding:9px}
+.choiceContext{margin-top:9px;gap:8px 12px}
+.choiceContext small{margin:0;font-size:13px}
+.choiceContext button{padding:4px 8px;color:var(--sky);font-size:12px;max-width:100%;overflow-wrap:anywhere}
+.choiceContext button svg{width:14px;height:14px}
+.choiceReader .detail{padding:20px 22px;gap:20px}
+.choiceStatement{border-left:3px solid var(--blue);padding-left:14px}
+.choiceStatement h3{font-size:13px;color:var(--sky);margin-bottom:5px}
+.choiceStatement .reading{font-size:16px;line-height:1.55}
+.choiceDetails{margin:0;display:grid;gap:9px;border-top:1px solid var(--edge);padding-top:15px}
+.choiceDetails div{display:grid;grid-template-columns:130px 1fr;gap:10px;font-size:14px}
+.choiceDetails dt{color:var(--soft)}
+.choiceDetails dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:520px){
+ .choiceReader .modalTop,.choiceReader .detail{padding:15px}
+ .choiceReader .modalTop h2{font-size:18px}
+ .choiceDetails div{grid-template-columns:1fr;gap:2px}
+ .choiceDetails dt{font-size:12px}
 }

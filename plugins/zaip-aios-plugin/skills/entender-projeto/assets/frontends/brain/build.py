@@ -33,8 +33,28 @@ def decision_examples():
     when = json.loads(docs["memories/tasks/DEMO-001.json"])["criada_em"]
     common = dict(version=1, area="growth", created_at=when, topics=["inscrições"],
                   entities=["convite"], scope="area", scope_entities=["Oficina Aurora"])
-    evidence = dict(common, id="ATA-1", kind="meetings", title="Conversa da equipe de inscrições")
-    base = dict(common, kind="decisions", sources=["meetings/ATA-1"], journey="J-1",
+    meeting = "MEET-" + hashlib.sha256(b"google:DEMO_OFICINA").hexdigest()[:24]
+    evidence = dict(common, id=meeting, kind="meetings", title="Conversa da equipe de inscrições",
+                    provider="google", sources=["https://docs.google.com/document/d/DEMO_OFICINA/edit"],
+                    revision="R2", previous_revisions=["R1"], mode="balanced", updated_at=when, day=when[:10],
+                    summary="A equipe conferiu a lotação de sábado e registrou três pedidos de lista de espera.")
+    analysis = dict(common, id="A-1", kind="analyses", title="Ocupação da oficina",
+                    sources=["meetings/"+meeting], meeting_id=meeting, meeting_revision="R1",
+                    inquiry="Por que houve pedidos de vaga depois da lotação?",
+                    evidence=["As últimas vagas acabaram antes da abertura.", "O convite ainda circulava às 10h."],
+                    limits="A equipe acompanhou somente a oficina de sábado.",
+                    interpretation="O convite indicava vagas disponíveis quando as inscrições já tinham encerrado.",
+                    conclusions=["O convite ficou desatualizado durante a manhã."], status="completed")
+    docs["memories/analyses/A-1.json"] = json.dumps(analysis, ensure_ascii=False, indent=2)
+    for kind, key, title in (("insights","I-1","O convite circula depois da lotação"),
+                             ("learnings","L-1","O número de vagas muda durante o dia"),
+                             ("questions","Q-1","Quantas pessoas aguardam uma vaga?")):
+        row = dict(common, kind=kind, id=key, title=title, analysis_id="A-1")
+        if kind == "learnings":
+            row.update(result="As vagas acabaram antes da abertura.", scope="Oficina de sábado",
+                       caveats="O mesmo comportamento ainda precisa ser verificado nos outros dias.")
+        docs[f"memories/analyses/{kind}/{key}.json"] = json.dumps(row, ensure_ascii=False, indent=2)
+    base = dict(common, kind="decisions", sources=["meetings/"+meeting], journey="J-1",
                 created_by="Equipe da oficina", impact="moderate", impact_reason="Evitar filas e deslocamentos desnecessários.")
     choice = dict(base, id="D-1", title="Aviso de lotação no convite", status="approved",
                   approved_at=when, approved_by="Coordenação", effective_at=when, validity="active",
@@ -46,7 +66,7 @@ def decision_examples():
     rule = dict(common, id="R-1", kind="policies", title="Aviso antes do envio", current="decisions/D-1",
                 sources=["decisions/D-1"], status="approved", level="default", approved_at=when,
                 approved_by="Coordenação", effective_at=when, validity="active", text="Conferir vagas ao enviar o convite.")
-    for path, row in (("memories/meetings/ATA-1",evidence),("decisions/growth/D-1",choice),
+    for path, row in (("memories/meetings/"+meeting,evidence),("decisions/growth/D-1",choice),
                       ("decisions/growth/D-2",pending),("context/growth/rules/R-1",rule)):
         docs[path + ".json"] = json.dumps(row, ensure_ascii=False, indent=2)
     return docs

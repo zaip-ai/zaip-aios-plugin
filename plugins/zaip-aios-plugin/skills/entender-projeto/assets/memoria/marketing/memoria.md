@@ -2,7 +2,7 @@
 
 Público, oferta, canais, mensagem e conversão. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/growth/marketing/strategy.md e materiais específicos na mesma pasta. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/growth/knowledge/marketing/strategy.md e materiais específicos na mesma pasta. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Qual objetivo, público, oferta e prova guiam a mensagem? Por qual canal, com quais recursos e métrica?
 

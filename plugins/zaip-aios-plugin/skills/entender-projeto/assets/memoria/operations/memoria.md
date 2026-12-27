@@ -2,7 +2,7 @@
 
 Procedimentos, responsáveis, passagem de trabalho e exceções. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/operations/playbook.md e procedimentos específicos. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/operations/knowledge/playbook.md e procedimentos específicos. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Quem usa a entrega, com quais insumos, em que formato e como reconhece a conclusão?
 

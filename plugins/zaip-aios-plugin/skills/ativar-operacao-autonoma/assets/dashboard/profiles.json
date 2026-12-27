@@ -602,7 +602,8 @@
         "relatar-indicadores",
         "segmentar-base-contatos",
         "analisar-insights-brain",
-        "mensurar-impacto-brain"
+        "mensurar-impacto-brain",
+        "realizar-analise"
       ],
       "plugins": [
         "data",
@@ -634,7 +635,8 @@
         "relatar-indicadores",
         "segmentar-base-contatos",
         "analisar-insights-brain",
-        "mensurar-impacto-brain"
+        "mensurar-impacto-brain",
+        "realizar-analise"
       ]
     },
     "Ana": {
@@ -962,7 +964,8 @@
         "processar-reunioes",
         "registrar-documento",
         "registrar-reuniao",
-        "resumir-decisoes-brain"
+        "resumir-decisoes-brain",
+        "realizar-analise"
       ],
       "plugins": [
         "tactiq",
@@ -1349,7 +1352,8 @@
         "investigar-no-brain",
         "manter-catalogo-produtos",
         "analisar-insights-brain",
-        "perguntar-ao-brain"
+        "perguntar-ao-brain",
+        "realizar-analise"
       ],
       "plugins": [
         "tactiq",
@@ -4682,7 +4686,7 @@
       "Optimize historical records"
     ],
     "migrar-estrutura-zaip-aios": [
-      "Migrar o acervo para Work e Policies",
+      "Migrar o acervo para Trabalho, Conhecimento e Regras",
       "Migrate ZAIP-AIOS data"
     ],
     "perguntar-ao-brain": [
@@ -4700,6 +4704,10 @@
     "resumir-decisoes-brain": [
       "Resumir decisões recentes do Brain",
       "Summarize recent Brain decisions"
+    ],
+    "realizar-analise": [
+      "Realizar uma análise com evidências",
+      "Analyze evidence and record findings"
     ]
   },
   "plugins": {

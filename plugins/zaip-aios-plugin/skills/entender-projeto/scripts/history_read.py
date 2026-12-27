@@ -38,7 +38,16 @@ def verify_archive(root,query,expected):
         file=local(root/relative)
         if not file.exists():
             from archive_history import locations
-            file=locations(root,query,expected,entry)[1]
+            from knowledge import DERIVED
+            from migration_analyses import backup
+            origin,file=locations(root,query,expected,entry)
+            kind,key=entry["ref"].split("/",1)
+            if kind in DERIVED and relative!=origin.relative_to(root).as_posix():
+                prior=backup(root,kind,key,entry["sha256"])
+                if prior.exists():
+                    file=prior
+                elif origin.exists():
+                    file=origin
             report["archived"]+=1
         if entry["ref"].startswith("journeys/"):
             from history_manual import candidates

@@ -20,8 +20,9 @@ OLD_RULES = b"/dashboard/\n/zaip-aios/\n/zaip-aios-backups/\n"
 PRIVATE_RULES = b"*\n"
 
 
-# Interfaces oficiais anteriores da série 5.9, inclusive variantes da mesma edição.
+# Interfaces oficiais anteriores, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "2fabcc750735dc82f9578f6f5ea289814121467b7c4a8678da76e54d2bc1f050",  # 6.2.0 r2
     "a11af179f2da45caccc0e43cd8e6fc91bb136d735629c14102d361bd57ea63b6",  # 6.0.1
     "89fe35a850a6043f4cd291e70428b4ea47d676494c4cef180f4ce30cfd0b39c4",  # 5.9.6 e RC3
     "73f13ac71c315bf836f1d629a17d0c5cbc14038ae674c3bc5d813a668d458a62",  # 5.9.5
@@ -182,6 +183,9 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "576104e7306f4e193d9621df18c0e428763bac824dbfee5fe2cfc437194c1cb4",  # 6.2.0 r2 cadastro original
+    "6c914f96cf53a713f36b14ea63776f4556a5b402871e924991df6d1b064e9f21",  # 6.2.0 r2 Codex CLI
+    "913bfaf1ee59c12edc66f66c8c289ecf2e4ac85a2f184225be25d024c2d22a4b",  # 6.2.0 r2 portal
     "bd7199f1c676e33451c57100fa76e305b754ec25b1e223a8a1a0244b8ff1985d",  # 6.2.0 cadastro original
     "28c0f42dc20deb388152526c2c50f9f969eee560906ac4adae67b833af48dde2",  # 6.2.0 Codex CLI
     "d10468cecedddc192476e24b4d47ba09252acdc70e476a96c32950d9adb55e5e",  # 6.2.0 portal
@@ -378,7 +382,7 @@ def search_targets(agents):
     names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py", "semantica.py",
              "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl",
              "resumo_decisoes.py",
-             "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py", "promotion.py", "rule_review.py")
+             "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "analysis.py", "meeting_analysis.py", "migration_analyses.py", "context_layout.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py", "promotion.py", "rule_review.py")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()
             for name in names}
@@ -588,7 +592,12 @@ def prepare(args, proposal, setup):
                 if route not in ROUTES or type(desired) is not bool:
                     raise ValueError("Confira orchestration e allow-fast-mode-via-chat na proposta.")
             plan_speed(root, desired)
-            return dict(somente_leitura=True, projeto=str(root), destinos=list(ITEMS), **{KEY: desired}, orchestration=route,
+            from task_queue import control_moves
+            from migration_analyses import migrate as migrate_analyses
+            from context_layout import migrate as migrate_layout
+            controls = {source.relative_to(root).as_posix(): dest.relative_to(root).as_posix()
+                        for source, dest in control_moves(root / ".agents").items()}
+            return dict(somente_leitura=True, projeto=str(root), controles=controls, contexto=migrate_layout(root), analises=migrate_analyses(root), destinos=list(ITEMS), **{KEY: desired}, orchestration=route,
                         criar_se_ausente=".local/.gitignore", espelho=mirror,
                         operacao="Atualizar componentes do ZAIP-AIOS sem arquivar pastas.")
         if not local(root / ".agents/zaip-aios/version.md").exists():

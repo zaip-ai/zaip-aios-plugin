@@ -13,3 +13,5 @@ Confirme que o pedido é manual e que o objeto é o histórico. Aceite otimizar,
 2. Na consolidação comum, escreva o resumo aprovado com `curadoria consolidar`. Preserve os originais. Confira as referências e a diferença entre leitura operacional e armazenamento no Git.
 3. Para arquivamento profundo, explique quais originais sairão do caminho ativo. Exija autorização específica para a lista, verificação do conteúdo recuperável e ausência de dependências. Use `curadoria arquivar` e confira a integridade. Em divergência, interrompa a operação e recupere sem sobrescrever edições.
 4. Informe exclusões, totais antes e depois e localização do resumo. Nenhuma rotina, gatilho de reunião, tamanho de arquivo ou passagem de tempo autoriza diagnóstico ou arquivamento.
+
+Antes de arquivar, mover ou excluir uma análise, confira os vínculos das fichas em `memories/analyses/{insights,learnings,questions}/`, inclusive as pendentes de conciliação. Preserve a análise enquanto houver dependências. Não deixe uma ficha sem origem.

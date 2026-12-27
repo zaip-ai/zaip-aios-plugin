@@ -2,7 +2,7 @@
 
 Stack adotada, versões, superfícies, ferramentas e comandos. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/technology/development/stack.md e manifestos reais do projeto. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/technology/knowledge/development/stack.md e manifestos reais do projeto. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Qual stack foi adotada? Quais versões e comandos estão declarados, instalados ou verificados?
 

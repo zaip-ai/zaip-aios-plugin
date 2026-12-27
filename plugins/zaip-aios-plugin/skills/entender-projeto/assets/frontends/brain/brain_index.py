@@ -4,8 +4,11 @@ import os
 import posixpath
 import re
 import stat
+import unicodedata
+from datetime import date, datetime
+from hashlib import sha256
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit, parse_qs
 
 SOURCE = Path(__file__).resolve().parents[1]
 ROOTS = ("decisions", "context", "memories", "goals", "policies", "work")
@@ -20,6 +23,7 @@ AREAS = {
     "business": "business general geral",
 }
 AREA = {name: key for key, names in AREAS.items() for name in names.split()}
+CHAT_AREAS = set(AREA) - {"general", "geral", "policies", "goals", "prds", "specs"}
 # Mesmo critério de propriedade de scripts/brain.py. Não redefinir uma DEC
 # ao encontrá-la citada no título de uma matriz operacional.
 ENTRY = re.compile(r"^(#{2,3}|-) (DEC-\d{3,}(?:/\d{3,})*) [·—] (.*)")
@@ -59,10 +63,12 @@ def supported(path):
     if path.suffix == ".json":
         return bool(re.fullmatch(
             r"(?:(?:memories|work)/tasks|memories/(?:decisions|meetings|documents|insights|learnings|questions|analyses|deliveries|historical|conversations)"
+            r"|memories/analyses/(?:insights|learnings|questions)"
             r"|decisions/(?:business|technology|product|growth|finance|operations)"
             r"|context/(?:business|technology|product|growth|finance|operations)/(?:policies|facts|rules|knowledge))/[\w-]+\.json",
             path.as_posix()))
-    return (path.suffix == ".md" or path == Path("context/product/design/tokens.css")
+    return (path.suffix == ".md" or path in (Path("context/product/design/tokens.css"),
+                                             Path("context/product/knowledge/design/tokens.css"))
             or (path.is_relative_to("context/media") and path.suffix == ".png"))
 
 
@@ -123,8 +129,25 @@ def normalize_text(path, body):
             if isinstance(value, list):
                 return [mask(v) for v in value]
             return PRIVATE.sub("[protegido]", value) if isinstance(value, str) else value
-        return json.dumps(mask(json.loads(body)), indent=2, ensure_ascii=False)
+        if "analyses" in path.parts or "meetings" in path.parts:
+            try:
+                row = json.loads(body, object_pairs_hook=unique_fields)
+                if not isinstance(row, dict):
+                    raise ValueError("Objeto de análise inválido")
+            except ValueError:
+                # Do not embed unparsed JSON that may still contain private fields.
+                row = {"unverified": True}
+        else:
+            row = json.loads(body)
+        return json.dumps(mask(row), indent=2, ensure_ascii=False)
     return PRIVATE.sub("[protegido]", body)
+
+
+def unique_fields(pairs):
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Chave JSON repetida")
+    return fields
 
 
 def queue_receipt(name, body):
@@ -172,6 +195,17 @@ def metadata(path, body, task_areas):
         area = parts[1] if len(parts) > 2 else "business"
         if area == "documents":
             area = "contracts" if parts[2] == "contracts" else "business"
+        if area in AREAS and path.endswith(".md"):
+            # A coleção identifica o documento, não comprova aprovação nem vigência.
+            explicit = len(parts) > 3 and parts[2] in ("rules", "knowledge")
+            collection = parts[2] if explicit else (
+                "rules" if path in ("context/technology/development/plugin-policy.md",
+                                    "context/finance/governance/policies.md") else "knowledge")
+            extra = dict(domain="context", collection=collection, businessArea=area)
+            tail = parts[3:-1] if explicit else parts[2:-1]
+            if tail and AREA.get(tail[0]) == area and tail[0] != area:
+                extra["subarea"] = tail[0]
+            return dict(path=path, title=title[:180], area=area, type=kind, **extra)
     elif area in ("memories","work"):
         # O caminho de uma proposta, uma ata ou um recibo não comprova aprovação.
         kind = "memory"
@@ -217,6 +251,190 @@ def decision_approvals(row):
             yield event
 
 
+DERIVED = ("insights", "learnings", "questions")
+EMBEDDED = set(("insight insights learning learnings lesson lessons aprendizado aprendizados aprendizagem "
+                "aprendizagens licao licoes question questions pergunta perguntas questao questoes duvida duvidas").split())
+
+
+def embedded_derivative(value, parent=""):
+    if isinstance(value, list):
+        return any(embedded_derivative(v) for v in value)
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if parent == "evidencias" and isinstance(child, str):
+                continue
+            plain = unicodedata.normalize("NFKD", key.strip().casefold())
+            field = "".join(c for c in plain if not unicodedata.combining(c))
+            if (field in EMBEDDED and child != []) or embedded_derivative(child, key):
+                return True
+    return False
+
+
+def consistent_origin(row, source):
+    if not source or embedded_derivative(row):
+        return False
+    for field in ("sources", "derived_from"):
+        refs = row.get(field, [])
+        if not isinstance(refs, list) or not all(isinstance(ref, str) for ref in refs):
+            return False
+        for ref in refs:
+            raw = ref.strip().replace("\\", "/")
+            if re.match(r"(?i)^https?://", raw):
+                continue
+            parts = raw.casefold().split("/")
+            if not any(part.rstrip(" .") == "analyses" for part in parts):
+                continue
+            if ".." in parts:
+                return False
+            ref = posixpath.normpath(raw)
+            if re.match(r"(?i)^\.agents/(?:memories|records)/analyses/", ref):
+                if "memories/analyses/" + ref.split("/",3)[3] != source:
+                    return False
+            elif not re.match(r"(?i)^analyses/", ref) or ref.split("/",1)[1] != row["analysis_id"]:
+                return False
+    return True
+
+
+def analysis_record(name, body):
+    """Mirror knowledge.verify in standalone snapshots, including past revisions."""
+    path = Path(name)
+    try:
+        row = json.loads(body, object_pairs_hook=unique_fields)
+        if (not isinstance(row, dict) or type(row.get("version")) is not int or row["version"] != 1
+                or row.get("id") != path.stem or row.get("kind") != path.parent.name
+                or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}", path.stem) or Path(path.stem).is_reserved()
+                or row.get("area") not in AREAS or not isinstance(row.get("title"), str) or not row["title"].strip()):
+            return None
+        for field in ("topics", "entities", "related", "depends_on", "supersedes", "sources", "areas"):
+            values = row.get(field, [])
+            if not isinstance(values, list) or any(not isinstance(v, str) or not v.strip() for v in values):
+                return None
+        if set(row.get("areas", [])) - set(AREAS):
+            return None
+        return row
+    except (TypeError, ValueError):
+        return None
+
+
+def brief(value, limit=2000):
+    return isinstance(value, str) and bool(value.strip()) and len(value) <= limit and "\0" not in value
+
+
+def meeting_source(doc):
+    """Check the archived minutes locally. Never follow the source URL."""
+    if not doc:
+        return False
+    try:
+        provider = doc["provider"]
+        hosts = {"google": ("docs.google.com", "drive.google.com"), "onedrive": ("onedrive.live.com", "1drv.ms"),
+                 "icloud": ("icloud.com", "www.icloud.com")}
+        if (doc.get("mode") not in ("economic", "balanced", "complete") or not brief(doc["summary"], 5200)
+                or len(doc["sources"]) != 1 or not isinstance(doc["previous_revisions"], list)):
+            return False
+        date.fromisoformat(doc["day"])
+        datetime.fromisoformat(doc["updated_at"])
+        revisions = [doc["revision"], *doc["previous_revisions"]]
+        if (not all(brief(v,160) and v.strip()==v and "://" not in v for v in revisions)
+                or len(set(revisions)) != len(revisions)):
+            return False
+        key = doc["sources"][0]
+        url = urlsplit(key)
+        host = url.hostname or ""
+        if (url.scheme != "https" or not url.path.strip("/") or url.netloc != host or url.fragment
+                or (host not in hosts[provider] and not (provider=="onedrive" and host.endswith(".sharepoint.com")))):
+            return False
+        if provider == "google":
+            match = re.search(r"/(?:d|folders)/([A-Za-z0-9_-]+)(?:/|$)",url.path)
+            key = match[1] if match else parse_qs(url.query).get("id",[key])[0]
+        return doc["id"] == "MEET-" + sha256((provider+":"+key).encode()).hexdigest()[:24]
+    except (ValueError,KeyError,TypeError):
+        return False
+
+
+def analysis_details(row, meetings):
+    """Return projected metadata, or None for an unverified structured analysis."""
+    if not any(k in row for k in ("inquiry", "meeting_id", "meeting_revision")):
+        return {}
+    for field in ("inquiry", "interpretation", "limits"):
+        if not brief(row.get(field)):
+            return None
+    for field in ("sources", "evidence", "conclusions"):
+        values = row.get(field)
+        if not isinstance(values,list) or (not values and field != "conclusions") or not all(map(brief,values)):
+            return None
+    status = "completed" if row["conclusions"] else "inconclusive"
+    if row.get("status",status) != status:
+        return None
+    info = dict(analysisStatus=status)
+    key = row.get("meeting_id")
+    for ref in row["sources"]:
+        raw = ref.strip().replace("\\","/")
+        if re.match(r"(?i)^https?://",raw):
+            continue
+        if any(p.rstrip(" .").casefold()=="meetings" for p in raw.split("/")):
+            m = re.fullmatch(r"meetings/([\w-]+)",posixpath.normpath(raw),re.I)
+            if not m or m[1]!=key or ".." in raw.split("/"):
+                return None
+    if "meeting_id" in row or "meeting_revision" in row:
+        if not brief(key,80) or "meetings/"+key not in row["sources"] or key not in meetings:
+            return None
+        doc = meetings[key]
+        rev = row.get("meeting_revision")
+        if rev not in [doc["revision"], *doc["previous_revisions"]]:
+            return None
+        info.update(meetingOrigin="memories/meetings/"+key+".json", meetingRevision=rev,
+                    meetingCurrent=doc["revision"])
+    return info
+
+
+def verified_learning(row, parent):
+    if not parent.get("analysisStatus") or row["kind"] != "learnings":
+        return True
+    if parent["analysisStatus"] == "inconclusive" or not all(brief(row.get(k)) for k in ("result","scope","caveats")):
+        return False
+    plain = unicodedata.normalize("NFKD",row["result"].casefold())
+    result = " ".join(re.findall(r"[a-z0-9]+","".join(c for c in plain if not unicodedata.combining(c))))
+    return bool(result and result not in {"na","n a","pendente","a confirmar","inconclusivo","hipotese"}
+                and not re.search(r"\b(sem resultado|nao demonstrad[oa]|resultado esperado|nao confirmad[oa])\b",result))
+
+
+def analysis_sources(entries):
+    """Index canonical IDs only. A second receipt is ambiguous even if malformed."""
+    sources, details, meetings = {}, {}, {}
+    for name, body in entries:
+        if re.fullmatch(r"memories/meetings/[\w-]+\.json",name):
+            doc = analysis_record(name,body)
+            if meeting_source(doc):
+                meetings[doc["id"]] = doc
+    for name, body in entries:
+        if not name.startswith("memories/analyses/"):
+            continue
+        path = Path(name)
+        if path.suffix == ".json" and len(path.parts) == 3:
+            row = analysis_record(name, body)
+            if row and "analysis_id" not in row:
+                info = analysis_details(row,meetings)
+                if info is not None:
+                    sources[path.stem] = name
+                    details[name] = info
+            continue
+        m = re.fullmatch(r"memories/analyses/([0-9]{4})/([1-9][0-9]?)/([1-9][0-9]?)/\1_\2_\3_"
+                         r"([A-Za-z0-9][A-Za-z0-9_-]{0,79})\.([A-Za-z0-9][A-Za-z0-9_-]{0,79})\.md", name)
+        if not m:
+            continue
+        try:
+            date(int(m[1]), int(m[2]), int(m[3]))
+        except ValueError:
+            continue
+        key = m[4] + "." + m[5]
+        header = f"# Análise\n\nChat: {m[4]}\nMarco: {m[5]}"
+        report = r"(?:Análise — \S[^\n]* \(\S[^\n]*\)|\S[^\n]* · \S[^\n]*)"
+        pattern = re.escape(header) + r"(?:\nArea: (" + "|".join(sorted(CHAT_AREAS)) + r"))?\n\n" + report + r"\n?"
+        valid = m[4].casefold() != "readme" and not any(Path(v).is_reserved() for v in (m[4], m[5])) and re.fullmatch(pattern, body)
+        sources[key] = name if valid and key not in sources else None
+    return sources, details
+
+
 def index(root):
     def local_documents():
         for name, path in documents(root):
@@ -227,6 +445,30 @@ def index(root):
     return index_bodies(local_documents())
 
 
+def context_aliases(paths, inventory):
+    """Reconheça apenas rotas inequívocas para arquivos presentes no índice."""
+    candidates = {}
+    for path in paths:
+        parts = path.split("/")
+        if (len(parts) < 4 or parts[0] != "context" or parts[1] not in AREAS
+                or parts[2] not in ("knowledge", "rules") or not path.endswith((".md", ".css"))):
+            continue
+        owner, tail = parts[1], parts[3:]
+        old = {"/".join(["context", owner, *tail])}
+        if owner == "operations" and len(tail) == 1:
+            prior = {"project-sources.md":"fontes-do-projeto.md", "team-setup.md":"configuracao-equipes.md"}
+            if tail[0] in prior:
+                old.update("context/operations/" + base + prior[tail[0]] for base in ("", "knowledge/"))
+        if len(tail) > 1 and AREA.get(tail[0]) == owner:
+            old.add("/".join(["context", *tail]))
+            if tail[0] == "contracts":
+                old.add("/".join(["context", "documents", *tail]))
+        for name in old | {p.removeprefix("context/") for p in old}:
+            if name.casefold() not in inventory:
+                candidates.setdefault(name, set()).add(path)
+    return {name:next(iter(values)) for name, values in sorted(candidates.items()) if len(values) == 1}
+
+
 def index_bodies(entries):
     """Aplique as mesmas regras de nós e referências à cópia e às revisões Git."""
     files, nodes = [], []
@@ -235,12 +477,36 @@ def index_bodies(entries):
     task_files, records = {}, {}
     decision_ids = set()
     # Ler tarefas antes dos demais registros para classificar entregas sem área.
-    for name, body in sorted(entries, key=lambda pair: not pair[0].endswith(".json")):
+    ordered = sorted(entries, key=lambda pair: not pair[0].endswith(".json"))
+    analyses, details = analysis_sources(ordered)
+    for name, body in ordered:
         path = Path(name)
+        source = None
+        if name.startswith("memories/analyses/") and len(path.parts) == 3 and path.suffix == ".json" and path.stem not in analyses:
+            files.append(dict(path=name, title=path.stem, area="operations", type="memory", unverified=True))
+            continue
+        if name.startswith("memories/") and (path.parts[1] in DERIVED or
+                path.parts[1] == "analyses" and path.parts[2] in DERIVED):
+            row = analysis_record(name, body) if len(path.parts) == 4 and path.suffix == ".json" else None
+            if row and path.parts[1] == "analyses" and isinstance(row.get("analysis_id"), str):
+                source = analyses.get(row["analysis_id"])
+            if not consistent_origin(row, source) or not verified_learning(row, details.get(source,{})):
+                # Keep the original file available for review without a node or inferred links.
+                files.append(dict(path=name, title=path.stem, area="operations", type="memory", unverified=True))
+                continue
         try:
             item = metadata(name, body, tasks)
         except (OSError, UnicodeError, ValueError, AttributeError):
             continue
+        item.update(details.get(name,{}))
+        if item.get("meetingOrigin"):
+            meeting = item["meetingOrigin"]
+            relations.add((name, meeting, "meeting_revision"))
+            edges.add(tuple(sorted((name, meeting))))
+        if source:
+            item["analysisOrigin"] = source
+            relations.add((name, source, "analysis_id"))
+            edges.add(tuple(sorted((name, source))))
         bodies[name] = body
         files.append(item)
         nodes.append(dict(item, id=name, line=1))
@@ -269,7 +535,8 @@ def index_bodies(entries):
         lines = body.splitlines()
         for number, line in enumerate(lines, 1):
             entry = ENTRY.match(line)
-            if not entry or (entry[1] != "-" and path.parent.name != "business"):
+            if not entry or (entry[1] != "-" and path.parent.as_posix() not in (
+                    "context/business", "context/business/knowledge", "context/business/rules")):
                 continue
             key = entry[2]
             if key in decisions:
@@ -298,6 +565,25 @@ def index_bodies(entries):
             for number_id in key[4:].split("/"):
                 decisions[number_id] = key
 
+    # Preserve references in unchanged facts and Markdown after moving a derivative.
+    # Never redirect a real old file, or point to a child without a verified origin.
+    inventory = {name.casefold() for name, _ in ordered}
+    aliases = context_aliases(bodies, inventory)
+    for item in files:
+        if not item.get("analysisOrigin"):
+            continue
+        path = item["path"]
+        old = path.replace("memories/analyses/", "memories/", 1)
+        if old.casefold() not in inventory:
+            aliases[old] = path
+            aliases[old.replace("memories/", "records/", 1)] = path
+
+    def corrected(key):
+        normalized = posixpath.normpath(key.strip().replace("\\", "/").split("#", 1)[0]).removeprefix(".agents/")
+        if normalized in bodies:
+            return normalized
+        return aliases.get(normalized, key)
+
     # Arestas reais de referência e de pertencimento, sem vizinhos artificiais.
     for name, body in bodies.items():
         targets = set()
@@ -309,7 +595,7 @@ def index_bodies(entries):
                 for key in values if isinstance(values, list) else [values]:
                     if not isinstance(key, str):
                         continue
-                    key = key.removeprefix(".agents/")
+                    key = corrected(key.removeprefix(".agents/"))
                     if key not in bodies and re.fullmatch(r"memories/decisions/[\w-]+\.json", key):
                         key = "decisions/" + Path(key).stem
                     if "/" not in key:
@@ -319,26 +605,37 @@ def index_bodies(entries):
                             key = "tasks/" + key
                     ids = records.get(key, ())
                     other = key if key in bodies else ids[0] if len(ids) == 1 else None
+                    if other == details.get(name,{}).get("meetingOrigin"):
+                        continue  # The revision-specific edge already carries this source.
                     if other and other != name:
                         targets.add(other)
                         relations.add((name, other, field))
-            if name.startswith(("decisions/", "memories/", "context/")) and path.parent.name != "tasks":
+            if name.startswith(("decisions/", "memories/", "context/")) and Path(name).parent.name != "tasks":
                 # Text, co-occurrence in a meeting or a shared source never establish a causal edge.
                 edges.update(tuple(sorted((name, target))) for target in targets)
                 continue
         for href in re.findall(r"\]\(([^)#\n]+)", body):
-            targets.add(posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(href))))
-        targets.update(re.findall(r"\.agents/([\w./-]+\.(?:md|json))", body))
+            href = unquote(href).replace("\\", "/")
+            target = (href.removeprefix(".agents/") if href.startswith(".agents/") else
+                      posixpath.normpath(posixpath.join(posixpath.dirname(name), href)))
+            if target not in bodies and target not in aliases and name.startswith("context/"):
+                # Links relativos de versões anteriores eram relativos ao diretório sem a coleção.
+                original = re.sub(r"^(context/[^/]+)/(?:knowledge|rules)/", r"\1/", name)
+                candidate = posixpath.normpath(posixpath.join(posixpath.dirname(original), href))
+                if candidate in aliases or candidate in bodies:
+                    target = candidate
+            targets.add(target)
+        targets.update(re.findall(r"\.agents/([\w./-]+\.(?:md|json|css))", body))
         for task in re.findall(r"\b[A-Z][A-Z0-9-]*-\d+\b", body):
             if task in tasks:
                 targets.add(task_files[task])
         for chat in re.findall(r"^(?:Chat: )([a-f0-9-]+)", body, re.M):
             if chat in chats:
                 targets.add(chats[chat])
-        edges.update(tuple(sorted((name, target))) for target in targets
+        edges.update(tuple(sorted((name, target))) for target in map(corrected, targets)
                      if target in bodies and target != name)
         for key in re.findall(r"\bDEC-(\d{3,})", body):
             if key in decisions:
                 edges.add((name, decisions[key]))
-    return dict(files=sorted(files, key=lambda f: f["path"]), nodes=nodes, links=sorted(edges),
+    return dict(files=sorted(files, key=lambda f: f["path"]), nodes=nodes, links=sorted(edges), aliases=aliases,
                 relations=sorted(relations))

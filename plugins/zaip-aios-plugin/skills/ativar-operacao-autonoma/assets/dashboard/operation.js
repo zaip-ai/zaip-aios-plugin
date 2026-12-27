@@ -13,9 +13,7 @@ function eventReceipt(x){
  return d.receipts.find(r=>r.routine===x.routine&&(x.receipt?r.ref===x.receipt:r.event===x.business_key))
 }
 function actionView(x,type,status,receipt){
- const key=JSON.stringify(['action',simulatedEvent(x),x.routine,x.event,x.at])
- if(revisitPopup(key))return
- const {m,body}=popup(x.action||type,[type,x.event,dt(x.at,true)].filter(Boolean).join(' · '),'actionView',key)
+ const {m,body}=popup(x.action||type,[type,x.event,dt(x.at,true)].filter(Boolean).join(' · '),'actionView')
  const simulated=simulatedEvent(x)
  const agent=d.team.find(a=>a.name===x.owner)
  const head=box(body,'actionHead row')
@@ -76,9 +74,7 @@ function actionView(x,type,status,receipt){
   },'','tasks')
  }
  if(x.routine)btn(footer,t('Histórico da rotina','Routine history'),()=>{
-  const key=JSON.stringify(['routine',simulated,x.routine])
-  if(revisitPopup(key))return
-  const view=popup(x.routine,t('Eventos no período selecionado','Events in the selected period'),'reader',key)
+  const view=popup(x.routine,t('Eventos no período selecionado','Events in the selected period'),'reader')
   const rows=events().filter(e=>e.routine===x.routine&&Boolean(e._group?.model.simulation||simulatedEvent(e))===Boolean(simulated))
   feed(view.body,rows)
  },'','clock')
@@ -105,14 +101,27 @@ function choiceItem(list,x,renderRow){
  const area=({technology:t('Tecnologia','Technology'),finance:t('Finanças','Finance'),growth:'Growth',product:t('Produto','Product'),business:'Business',operations:t('Operações','Operations')})[x.area]||x.area
  const meta=[x.id,area,dt(x.at,true)].filter(Boolean).join(' · ')
  const open=()=>{
-  const {body}=popup(x.title,meta,'reader')
-  badge(body,label,tone(color))
-  if(x.text)text(body,x.text,'choiceSummary')
-  const stats=box(body,'stats')
-  if(x.owner)stat(stats,t('Responsável','Owner'),x.owner)
-  if(x.created_at)stat(stats,t('Registro','Recorded'),dt(x.created_at,true))
-  if(x.approved_at)stat(stats,t('Aprovação','Approval'),dt(x.approved_at,true),x.approved_by)
-  copy(body,t('Copiar ID','Copy ID'),x.id)
+  const {body,h}=popup(x.title,null,'reader choiceReader','choice:'+x.id)
+  const context=box(h.firstElementChild,'row choiceContext')
+  badge(context,label,tone(color))
+  if(area)small(context,area)
+  copy(context,x.id,x.id)
+  const action=context.lastElementChild
+  action.title=action.ariaLabel=t('Copiar ID','Copy ID')+' · '+x.id
+  const statement=box(body,'choiceStatement')
+  const heading=x.status==='pending'?t('Proposta','Proposal'):x.status==='rejected'?t('Proposta rejeitada','Rejected proposal'):t('Decisão registrada','Recorded decision')
+  el(statement,'h3','',heading)
+  text(statement,x.text||t('Sem descrição registrada.','No description recorded.'),'reading')
+  const facts=el(body,'dl','choiceDetails')
+  function fact(label,value){
+   const item=el(facts)
+   el(item,'dt','',label)
+   el(item,'dd','',value)
+  }
+  if(x.owner)fact(t('Responsável','Owner'),x.owner)
+  if(x.created_at)fact(t('Registro','Recorded'),dt(x.created_at,true))
+  if(x.approved_at||x.approved_by)fact(t('Aprovação','Approval'),[x.approved_by,x.approved_at&&dt(x.approved_at,true)].filter(Boolean).join(' · '))
+  if(x.at&&x.at!==x.created_at&&x.at!==x.approved_at)fact(t('Atualização','Updated'),dt(x.at,true))
  }
  if(renderRow)return renderRow(list,x,open,label)
  const row=btn(list,'',open,'item choiceItem')
@@ -204,7 +213,11 @@ function logPage(index){
  const memory=index===3
  const setExport=memory?memoryCsv():null
  const top=box(p,'row spread')
- if(memory)seg(top,{'':t('Tudo','All'),...kinds()},state.mem,k=>{state.mem=k;render()})
+ const labels=memory&&{'':t('Tudo','All'),...kinds()}
+ if(memory){
+  seg(top,labels,state.mem,k=>{state.mem=k;render()})
+  small(p,t('Insights, aprendizados e perguntas salvos exigem uma análise de origem.','Saved insights, learnings and questions require a source analysis.'))
+ }
  const count=small(top,'')
  const hint=index===7?t('Buscar por decisão, ID, área ou responsável','Search by decision, ID, area or owner'):t('Buscar por assunto, ID, agente ou rotina','Find by subject, ID, agent or routine')
  const {search,warning}=listFilters(p,top,hint,draw)
@@ -218,7 +231,18 @@ function logPage(index){
    if(count)count.textContent=''
    return
   }
-  if(refresh||!items)items=getItems()
+  if(refresh||!items){
+   items=getItems()
+   if(memory){
+    const totals=new Map()
+    for(const row of items)totals.set(row.kind,(totals.get(row.kind)||0)+(row._weight||1))
+    const buttons=top.querySelectorAll('.seg button')
+    Object.entries(labels).forEach(([key,label],i)=>{
+     buttons[i].setAttribute('aria-label',label)
+     buttons[i].textContent=label+' · '+fmt(key?totals.get(key)||0:weight(items))
+    })
+   }
+  }
   const subset=memory&&state.mem?items.filter(x=>x.kind===state.mem):items
   count.textContent=''
   setExport?.([])
@@ -720,7 +744,7 @@ function executorGuide(){
   }
  }
  step(t('1. Confira a configuração','1. Check configuration'),
-  t('O titular precisa configurar o executor fora do projeto e aprovar a política e os limites. Se você só usa o painel local, pode continuar revisando a fila sem ativar rotinas.','The owner must set up the executor outside the project and approve the policy and limits. Local queue review works without enabling routines.'))
+  t('O titular precisa configurar o executor fora do projeto e aprovar a política e os limites. Se você só usa o painel local, pode consultar a auditoria sem ativar rotinas.','The owner must set up the executor outside the project and approve the policy and limits. Local audits work without enabling routines.'))
  const guide=box(body,'govRecord')
  small(guide,t('Localize o guia em .agents ou na pasta do plugin instalado.','Locate the guide under .agents or in the installed plugin directory.'))
  copy(guide,t('Copiar caminho relativo do guia','Copy relative guide path'),'skills/ativar-operacao-autonoma/references/governance.md')
@@ -748,25 +772,33 @@ function updateExecutorState(){
  label.textContent=!s.authority?t('Somente consulta','Read only'):fresh?t('Leitura atual','Current status'):t('Leitura vencida','Expired status')
  label.style.setProperty('--tone',fresh?'#6bdcb8':s.authority?'#ffc02d':'#a5b8cf')
  panel.querySelector('.executorHint').textContent=!s.authority?
-  (d.enabled?t('A operação está habilitada, mas falta a leitura do executor para consultar limites e gerar pedidos.','Operations enabled. A status snapshot is required to view limits and create requests.'):
-   t('A operação autônoma está desativada. Você pode revisar o projeto e consultar o histórico local.','Autonomous operations are disabled. You can review the project and browse local history.')):
+  t('Sem leitura do executor. Os pedidos de pausa e retomada ficam indisponíveis.','No executor status. Pause and resume requests are unavailable.'):
   fresh?t('O painel gera pedidos. Somente o titular pode confirmá-los no executor protegido.','The dashboard creates requests. Only the owner can confirm them in the protected executor.'):
    t('Dados da última leitura. Atualize o estado do executor para gerar novos pedidos.','Showing the last status. Refresh the executor status to create new requests.')
  document.querySelectorAll('[data-executor-order]').forEach(b=>b.disabled=!fresh)
 }
 function governance(){
- governanceSummary()
  const a=box(v,'card controlPanel')
- const head=box(a,'row')
+ const summary=box(a,'autonomySummary')
+ const policy=box(summary,'policyInfo')
+ const head=box(policy,'row')
  icon(head,'guard',19)
- el(head,'h2','',t('Executor protegido','Protected executor'))
- badge(head,'').classList.add('executorState')
- text(a,'','muted executorHint')
- const tools=box(a,'row executorTools')
- btn(tools,t('Como atualizar a leitura','How to refresh status'),executorGuide,'','help')
- btn(tools,t('Recarregar painel','Reload dashboard'),()=>{saveState();location.reload()},'','refresh')
+ el(head,'h2','',t('Autonomia','Automation'))
+ const enabled=d.projectEnabled&&d.policyEnabled
+ badge(head,enabled?t('Política habilitada','Policy enabled'):t('Desativada','Off'),enabled?'#6bdcb8':'#a5b8cf')
+ text(policy,!d.projectEnabled?t('O projeto está desativado. O histórico local continua disponível.','The project is disabled. Local history remains available.'):
+  !enabled?t('O acompanhamento é manual. Para automatizar, autorize a política e confirme o agendamento de cada rotina.','Tracking is manual. To automate, authorize the policy and check each routine’s schedule.'):
+  t('Confira os agendamentos em Rotinas e os resultados nos recibos abaixo.','Check schedules in Routines and results in the receipts below.'),'muted')
+ btn(policy,t('Ver rotinas','View routines'),()=>go(5),'','clock')
+ const executor=box(summary,'executorInfo')
+ const heading=box(executor,'row')
+ icon(heading,'actions',19)
+ el(heading,'h2','',t('Executor protegido','Protected executor'))
+ badge(heading,'').classList.add('executorState')
+ text(executor,'','muted executorHint')
+ btn(executor,t('Como atualizar a leitura','How to refresh status'),executorGuide,'','help')
  if(s.authority){
-  const info=box(a,'row executorInfo')
+  const info=box(a,'row sep executorLimits')
   small(info,t('Leitura','Status')+' · '+dt(s.as_of,true))
   if(s.budget?.monthly){
    const month=s.budget.monthly
@@ -807,7 +839,7 @@ function governance(){
  const receipts=matchRows(d.receipts)
  const c=box(v,'card receiptPanel'),title=box(c,'row')
  icon(title,'list',19)
- el(title,'h2','',t('Auditoria e recibos','Audit and receipts'))
+ el(title,'h2','',t('Auditoria das rotinas','Routine audit'))
  const total=weight(receipts)
  const unit=total===1?t(' recibo no período',' receipt in period'):t(' recibos no período',' receipts in period')
  small(title,compact(total)+unit).title=fmt(total)+unit
@@ -819,24 +851,34 @@ function governance(){
   btn(bar,t('Ver eventos','View events')+' · '+fmt(weight(log)),()=>drill(t('Eventos da operação','Operation events'),log,'runs'),'','list')
  }
  if(!total){
-  const actions=pageEmpty(c,{filtered:d.receipts.length,period:d.receipts.length})
-  if(!d.receipts.length)btn(actions,t('Ver entregas','View deliveries'),()=>{go(3);state.mem='deliveries';render()},'','brain')
+  pageEmpty(c,{filtered:!!d.receipts.length,period:!!d.receipts.length})
   return
  }
- const groups={'':t('Todos','All')}
- for(const state of new Set(receipts.map(x=>x.state))){
-  if(!state)continue
-  groups[state]=receiptState(state)[0]+' · '+fmt(weight(receipts.filter(x=>x.state===state)))
- }
  const filters=box(c,'row auditFilters'),out=box(c,'')
- seg(filters,groups,'',value=>{
-  ;[...filters.querySelectorAll('button')].forEach((button,i)=>{
-   const active=Object.keys(groups)[i]===value
-   button.classList.toggle('active',active)
-   button.setAttribute('aria-pressed',active)
-  })
-  out.replaceChildren()
-  receiptList(out,value?receipts.filter(x=>x.state===value):receipts)
- })
- receiptList(out,receipts)
+ const routines=[...new Set(receipts.map(x=>x.routine).filter(Boolean))].sort((a,b)=>a.localeCompare(b,locale()))
+ if(routines.length>1){
+  const entries=Object.fromEntries([['',t('Todas as rotinas','All routines')],...routines.map(id=>[id,id])])
+  pick(filters,entries,'',showRoutine,t('Filtrar recibos por rotina','Filter receipts by routine'))
+ }
+ const states=box(filters,'auditStates')
+ function showRoutine(id){
+  const rows=id?receipts.filter(x=>x.routine===id):receipts
+  const groups={'':t('Todos','All')+' · '+fmt(weight(rows))}
+  for(const status of new Set(rows.map(x=>x.state).filter(Boolean))){
+   groups[status]=receiptState(status)[0]+' · '+fmt(weight(rows.filter(x=>x.state===status)))
+  }
+  states.replaceChildren()
+  function show(value){
+   ;[...states.querySelectorAll('button')].forEach((button,i)=>{
+    const active=Object.keys(groups)[i]===value
+    button.classList.toggle('active',active)
+    button.setAttribute('aria-pressed',active)
+   })
+   out.replaceChildren()
+   receiptList(out,value?rows.filter(x=>x.state===value):rows)
+  }
+  seg(states,groups,'',show)
+  show('')
+ }
+ showRoutine('')
 }

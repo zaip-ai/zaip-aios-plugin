@@ -8,7 +8,7 @@ import journeys
 import kanban
 import task_queue as queue
 from work_layout import checked, detect, snapshot, document, MIGRATION_PENDING
-from knowledge import AREAS, CONTEXT, MEMORY, folders, records
+from knowledge import AREAS, CONTEXT, MEMORY, DERIVED, folders, records
 from registro_instalacao import read_record, MARKER
 
 VIEWS = [".agents/"+view+"/index.html" for view in ("dashboard","brain","mundi")]
@@ -112,6 +112,8 @@ def collections(root, state, files):
         if kind == "decisions":
             totals["decision_history"] += len(row.get("history", []))
             refs.update((key, reference) for reference in decision_refs(row))
+        if kind in DERIVED:
+            refs.add((key, "analyses/" + row["analysis_id"]))
         for item in [*row.get("related", []), *row.get("sources", []), *row.get("work_refs", []), row.get("current")]:
             if not isinstance(item, str):
                 continue
@@ -206,5 +208,10 @@ def diagnose(root):
                          else "preserve") for p in VIEWS},
                 custom=[k for k,v in files.items() if k in baseline and baseline[k]!=v["sha256"]],
                 blockers=blockers,undo="Verifique a cópia local e reverta pela revisão. Preserve mudanças posteriores.")
+    from migration_analyses import migrate
+    derived = migrate(root)
+    if derived["moves"] or derived["pending"]:
+        report["analysis_setup"] = dict(moves=derived["moves"], pending=derived["pending"],
+            operation="Atualize pelo setup. Os resultados de análises ficam fora da transação de Work.")
     report["revision"]=digest(encode(report))
     return report

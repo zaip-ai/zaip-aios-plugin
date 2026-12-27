@@ -8,9 +8,9 @@ import sys
 
 sys.dont_write_bytecode = True
 from authority import aprovador
-from conversation import chat_id, checked, digest, increment, decision_details, decision_line
+from conversation import approval_folder, chat_id, checked, digest, increment, decision_details, decision_line
 from project_config import consultar
-from task_queue import AREAS, BACKLOG, atomic, context_change, emit, exclusive, identifier, local, paths
+from task_queue import AREAS, BACKLOG, atomic, context_change, context_target, emit, exclusive, identifier, local, paths
 
 
 def unique(pairs):
@@ -30,6 +30,9 @@ def source(root, name):
             or not (path.parts[0] == "docs" or path.parts[:2] in (
                 (".agents", "context"), (".agents", "memories")))):
         raise ValueError("Use um texto explícito de docs, .agents/context ou .agents/memories.")
+    if path.parts[:2] == (".agents", "context"):
+        from context_index import reference_path
+        return reference_path(root, name)
     return local(root / path)
 
 
@@ -263,7 +266,7 @@ def prepare(root, layout, data, item):
         filename = item["arquivo"]
         if Path(filename).name != filename or any(c in filename for c in "/\\:") or filename.startswith("."):
             raise ValueError("Use um Markdown direto da área.")
-        target = local(layout[item["area"]] / filename)
+        target = context_target(layout, item["area"], filename)
         raw = target.read_bytes()
         revision = digest(raw)
         change = {"arquivo": filename, "anterior": item["anterior"], "revisao": revision,
@@ -287,12 +290,20 @@ def _identity(plan):
     return _hash(values)[:32]
 
 
+def _decision_receipts(layout, pattern):
+    memory = layout["conversations"].parent
+    for folder in (approval_folder(memory, False), memory / "receipts", memory / "decisions"):
+        for path in local(folder, True).glob("*/*/*/" + pattern):
+            if path.stem.count(".") == 1:
+                yield local(path)
+
+
 def _event(layout, plan):
     old = "B-" + plan["assinatura"][:32]
     if plan["tipo"] != "decisao":
         return old
     # Preserve o ID de uma aprovação anterior à introdução da chave de equivalência.
-    if any(layout["decisions"].glob(f"*/*/*/*.{old}.md")):
+    if any(_decision_receipts(layout, f"*.{old}.md")):
         return old
     return "B-" + _identity(plan) + "-" + plan["assinatura"][:32]
 
@@ -307,7 +318,7 @@ def _duplicates(root, layout, plans):
             plan["duplicado_de"] = seen[identity]
         elif plan["tipo"] == "decisao":
             event = _event(layout, plan)
-            for path in layout["decisions"].glob(f"*/*/*/*.B-{identity}-*.md"):
+            for path in _decision_receipts(layout, f"*.B-{identity}-*.md"):
                 if path.stem.endswith("." + event):
                     continue  # increment confirma o recibo de uma repetição idempotente.
                 lines = local(path).read_text("utf8").splitlines()

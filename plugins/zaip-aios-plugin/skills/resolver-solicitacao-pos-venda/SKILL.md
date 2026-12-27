@@ -5,7 +5,7 @@ description: "Organize solução de acesso, cobrança, uso ou cancelamento."
 
 # Resolver solicitação pós-venda
 
-Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/customer-success/`.
+Para regras de sucesso do cliente, consulte primeiro `.agents/context/operations/knowledge/customer-success/`.
 
 Autentique o titular e localize pedido e direito de uso. Separe falha financeira de entrega e uso. Em cobrança use diagnosticar-cobranca-e-acesso. Encaminhe correção para a skill autorizada, teste o resultado e confirme com o cliente. Preserve o chamado se depender do provedor.
 

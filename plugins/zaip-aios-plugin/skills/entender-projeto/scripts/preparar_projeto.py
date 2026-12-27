@@ -13,7 +13,7 @@ import sys
 sys.dont_write_bytecode = True
 from dashboard import ENTRY, SHORTCUT, BASE as PANEL, STACK, settings, validate_stack
 from configurar_squads import ASSETS, LEGACY, SQUADS, SQUADS_RENOMEADOS, TRIBOS, carregar_modelos, normalizar_squads, perfil_local
-from task_queue import CONTEXT_ROOTS, legacy_routes, resolve_reference, AREAS, BACKLOG, LOCK, OPTIONAL_AREAS, atomic, exclusive, local, paths, read_cards
+from task_queue import CONTEXT_ROOTS, control_moves, legacy_routes, resolve_reference, AREAS, BACKLOG, LOCK, OPTIONAL_AREAS, atomic, exclusive, local, paths, read_cards
 from project_config import ARQUIVO, ROUTES, MODOS, carregar, codificar, inicial
 from calibrar_esforco import FIXOS, cabecalho_preferencias, preferencias_ativas
 from registro_instalacao import MARKER, package_version, read_record, render_record
@@ -75,13 +75,7 @@ def migrate_context(root, baseline, created):
                     raise ValueError(f"Fontes conflitantes: {src} e {nested}.")
         for entry in src.rglob("*"):
             local(entry, entry.is_dir())
-    policy = agents / "policies/ceo-mandate.md"
-    candidates = [local(base / name) for base in (
-        agents / "governance", agents / "context/governance", agents / "finance/governance",
-        agents / "context/finance/governance", agents / "context/policies", agents / "policies")
-        for name in ("ceo-mandate.md", "mandato-ceo.md") if (base / name).exists()]
-    if len(candidates) > 1:
-        raise ValueError("Mandatos conflitantes: " + ", ".join(map(str, candidates)))
+    controls = control_moves(agents)
     # O plano contém apenas caminhos e hashes. Permite retomar uma mudança interrompida
     # sem repetir a edição de um link relativo a partir da nova localização.
     journal = local(agents / "zaip-aios/context-migration.json")
@@ -89,11 +83,13 @@ def migrate_context(root, baseline, created):
         pending = json.loads(journal.read_bytes())
     else:
         pending = {}
-        if moves or (candidates and candidates[0] != policy):
+        if moves or controls:
             roots = {agents / "context", *(src for src in moves.values()
                      if src.parent == agents and src.name != "records")}
             for base in roots:
                 for doc in base.rglob("*.md"):
+                    if doc in controls:
+                        continue  # o mandato deve manter exatamente os bytes aprovados
                     raw = local(doc).read_bytes()
                     if b"](" in raw or b".agents/" in raw:
                         pending[doc.relative_to(root).as_posix()] = sha256(raw).hexdigest()
@@ -108,20 +104,24 @@ def migrate_context(root, baseline, created):
             raise ValueError(f"Destino já ocupado: {dst}")
         local(src, True).rename(dst)
         created.append(dst.relative_to(root).as_posix())
-    for base in (agents / "context/finance/governance", agents / "policies"):
-        for name in ("ceo-mandate.md", "mandato-ceo.md"):
-            old = local(base / name)
-            if old != policy and old.exists():
-                policy.parent.mkdir(parents=True, exist_ok=True)
-                if local(policy).exists():
-                    raise ValueError(f"Mandato já existente: {policy}")
-                old.rename(policy)
-                created.append(policy.relative_to(root).as_posix())
+    # A migração das áreas pode ter deslocado a origem de um mandato antigo.
+    for old, target in control_moves(agents).items():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if local(target).exists():
+            raise ValueError(f"Controle já existente: {target}")
+        local(old).rename(target)
+        created.append(target.relative_to(root).as_posix())
+    for directory in ("policies", "context/policies"):
+        folder = local(agents / directory, True)
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
     for key in list(baseline):
         if key.startswith(".agents/") and resolve_reference(key) != key:
             baseline.pop(key)
     for original, revision in list(pending.items()):
-        dest = resolve_reference(original)
+        # Aqui só as árvores planas foram convertidas. A segunda etapa cuidará
+        # dos arquivos individuais e dos links de subáreas, inclusive README.
+        dest = resolve_reference(original, legacy_only=True)
         if not dest.startswith(".agents/context/"):
             continue
         path = local(root / dest)
@@ -150,7 +150,9 @@ def migrate_context(root, baseline, created):
     if journal.exists():
         completed = local(journal.with_name("context-migration-complete.json"))
         if completed.exists():
-            raise ValueError("Registro de migração já existente.")
+            completed = local(completed.with_name("context-migration-complete-" + sha256(journal.read_bytes()).hexdigest() + ".json"))
+            if completed.exists():
+                raise ValueError("Registro de migração já existente.")
         local(journal).rename(completed)
 
 
@@ -159,9 +161,10 @@ def rebase_context(text, original, dest):
         value = match[1]
         if ".." in Path(value).parts:
             return value
-        name = resolve_reference(value)
-        if "Mandato e decisões de governança" in text and name == ".agents/context/finance/governance":
-            name = ".agents/policies"
+        name = resolve_reference(value, legacy_only=True)
+        if "Mandato e decisões de governança" in text and name in (
+                ".agents/context/finance/governance", ".agents/context/finance/knowledge/governance"):
+            name = ".agents/rules"
         return name + ("/" if value.endswith("/") else "")
 
     def link(match):
@@ -171,7 +174,7 @@ def rebase_context(text, original, dest):
         target = posixpath.normpath(posixpath.join(posixpath.dirname(original), name))
         if not target.startswith(".agents/"):
             return name
-        mapped = resolve_reference(target)
+        mapped = resolve_reference(target, legacy_only=True)
         if target == mapped and original == dest:
             return name
         return posixpath.relpath(mapped, posixpath.dirname(dest)) + ("/" if name.endswith("/") else "")
@@ -210,7 +213,8 @@ def migrate_paths(root, layout, baseline, created):
                                       "fila.md": "R04-queue.md", "rotinas.md": "R07-routines.md",
                                       "esforco-dos-agentes.md": "R02-agent-effort.md"}),
         (agents / "plugins", {"plugins_usados.md": "project-plugins.md"}),
-        (layout["operations"], {"fontes-do-projeto.md": "project-sources.md", "configuracao-equipes.md": "team-setup.md"}),
+        (layout["operations"] / "knowledge", {"fontes-do-projeto.md": "project-sources.md",
+                                              "configuracao-equipes.md": "team-setup.md"}),
     ]:
         for old, new in names.items():
             pairs.append((directory / old, directory / new, False))
@@ -402,24 +406,24 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         folder = layout[kind]
         if not folder.exists() or not any(folder.iterdir()):
             templates[folder / ".gitkeep"] = b""
-    mandate = local(layout["policies"] / "ceo-mandate.md")
+    mandate = local(layout["rules"] / "ceo-mandate.md")
     if not mandate.exists() and not (mandate.parent / "mandato-ceo.md").exists():
         templates[mandate] = (FLUXO / "ceo-mandate.md").read_bytes()
     # Somente modelos editáveis. Nenhum acesso ao agendador durante o setup.
     for sample in sorted((ASSETS / "routines").glob("*.md")):
         templates[local(agents / "routines" / sample.name)] = sample.read_bytes()
-    sources = layout["operations"] / "project-sources.md"
+    sources = layout["operations"] / "knowledge/project-sources.md"
     templates[sources] = (
         "# Fontes de trabalho do projeto\n\n"
         "Caminhos relativos à raiz deste projeto, identificados pelo mapa local do ZAIP-AIOS.\n\n"
         f"- Empresa e modelo de negócios: `{layout['business'].relative_to(root).as_posix()}/`.\n"
-        f"- Mandato e decisões de governança: `{layout['policies'].relative_to(root).as_posix()}/`.\n"
+        f"- Mandato e decisões de governança: `{layout['rules'].relative_to(root).as_posix()}/`.\n"
         f"- Memória de trabalho: `{memory_root.relative_to(root).as_posix()}/`.\n"
         "- Definições de rotina: `.agents/routines/`.\n\n"
         "Para localizar as demais áreas, execute `python -B .agents/tools/zaip.py task_queue mapa` na raiz.\n"
     ).encode()
     for area in CONTEXT_ROOTS:
-        folder = layout[area]
+        folder = layout[area] / "knowledge"
         templates[folder / "README.md"] = (ASSETS / "context" / area / "README.md").read_bytes()
     for kind, example in (("prds", "problema e resultado esperado"), ("specs", "escopo, requisitos, dependências e critérios de aceite"), ("tasks", "records JSON gerados pela fila")):
         folder = layout[kind]
@@ -515,7 +519,13 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         if new_project and detect(root).sources:
             raise ValueError("As fontes mudaram durante o preparo.")
         migrate_context(root, baseline, created)
+        from context_layout import migrate as migrate_layout
+        context_layout = migrate_layout(root, apply=True, locked=True)
+        created.extend(context_layout["moved"])
         migrate_paths(root, layout, baseline, created)
+        from migration_analyses import migrate as migrate_analyses
+        analyses = migrate_analyses(root, apply=True, locked=True)
+        created.extend(analyses["moves"][key] for key in analyses["moved"] if key in analyses["moves"])
         # A listagem conserva a grafia real inclusive em volumes Windows e macOS.
         guide_dir = local(decision_guide.parent, True)
         if guide_dir.exists():
@@ -545,10 +555,12 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         changed = {}
         expected = {}
         editable = tuple(p.relative_to(root).as_posix() + "/" for p in
-                         (agents / "context", memory_root, *layout.values()))
+                         (agents / "context", memory_root, *layout.values()) if p != layout["rules"])
         registry_key = registry.relative_to(root).as_posix()
         hashes = {key: value for key, value in baseline.items()
-                  if key != registry_key and not key.startswith(editable)}
+                  if key != registry_key and not key.startswith(editable)
+                  and key not in {".agents/rules/ceo-mandate.md", ".agents/rules/autonomy-policy.json",
+                                  ".agents/rules/operations-checkpoint.json"}}
         conflicts = conflicts_551
         for path, data in targets.items():
             original = path.read_bytes() if local(path).exists() else None
@@ -605,6 +617,12 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
                     continue
                 except FileExistsError:
                     local(path)
+            if path.parent == agents / "routines":
+                old = data.replace(b".agents/rules/autonomy-policy.json", b".agents/policies/autonomy-policy.json")
+                if old != data and local(path).read_bytes() == old:
+                    atomic(path, data)
+                    created.append(relative)
+                    continue
             preserved.append(relative)
         if new_project and not (pending or conflicts):
             marker_work = agents / "work/layout.json"
@@ -697,7 +715,7 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
             atomic(marker, record, create=raw_marker is None)
             created.append(MARKER)
     return {"brain": ".agents/brain/index.html" if "ZAIP-AIOS Brain.html" in preserved else "ZAIP-AIOS Brain.html",
-            "painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "allow-fast-mode-via-chat": fast, "orchestration": orchestration, "arquivos": created, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
+            "painel": PANEL+"index.html" if ENTRY in preserved else ENTRY, "configuracao": ARQUIVO, "ativo": desejada["ativo"], "delegar": desejada["delegar"], "perfil_esforco": modo, "allow-fast-mode-via-chat": fast, "orchestration": orchestration, "arquivos": created, "contexto": context_layout, "analises": analyses, "squads": squads, "perfis": profile_report, "perfis_pendentes": pending, "pendencias": conflicts,
             "preservados": preserved, "migracao_assistida": "migrar-estrutura-zaip-aios" if migration_needed else None, "versao_anterior": previous, "versao_projeto": version, "versao_plugin": target_version}
 
 

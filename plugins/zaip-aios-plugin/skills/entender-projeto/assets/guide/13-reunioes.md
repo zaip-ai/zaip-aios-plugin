@@ -2,16 +2,16 @@
 
 ## Como transformar uma reunião em próximos passos?
 
-### Confira a síntese
+### Confira a síntese e separe as falas
 
-Peça uma prévia com data, fonte, participantes e temas. Escolha uma síntese curta para localizar compromissos ou uma detalhada para comparar argumentos, alternativas e riscos.
+Confira data, fonte, participantes e temas. “Talvez devêssemos limitar descontos” é uma sugestão. “Vou preparar uma tabela até sexta” indica uma entrega. Confira responsável e prazo. Peça “só ata” para dispensar análise, propostas e tarefas. Com “sem registro”, a resposta fica no chat.
 
-### Separe as falas
+### Quando vale investigar?
 
-“Talvez devêssemos limitar descontos” é sugestão. “Vamos preparar uma tabela até sexta” indica uma entrega. Confira quem assumiu a tarefa e a data exata. Se não ficou claro quem decidiu, mantenha a questão em aberto.
+Peça “Analise por que o repasse atrasou” mesmo se o impacto for pequeno. Em um fluxo autorizado, um gargalo ou uma falha recorrente já pode justificar a análise. O agente explica a importância baixa, moderada ou alta pelo risco, alcance e reversibilidade. Mesmo um risco alto pode ficar sem conclusão. Peça “sem análise” para seguir apenas com as outras etapas solicitadas.
 
 ### Revise os vínculos
 
-Antes de salvar, compare a versão da reunião com os registros existentes. Vincule a proposta e os rascunhos à evidência correta. Confira tarefas semelhantes para evitar duplicatas e preserve as revisões anteriores.
+Confira propostas e rascunhos antes de salvar. Use o ID da reunião para analisar uma ata existente. Cada análise identifica questão, revisão, evidências, limites, interpretação e conclusões. Só registre hipóteses ou perguntas relevantes. Um aprendizado exige resultado observado, escopo e ressalvas. No Brain, abra as conexões para consultar a origem.
 
 > A síntese por si só não altera regras nem libera a execução. Peça “Separe as decisões confirmadas, as propostas e os rascunhos por responsável”.

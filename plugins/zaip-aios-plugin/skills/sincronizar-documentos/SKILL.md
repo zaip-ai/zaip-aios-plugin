@@ -7,7 +7,7 @@ description: Concilie um documento Markdown e seu Word editável no mesmo projet
 
 Consulte as fontes existentes da área para localizar o documento vigente. Quando houver um par existente ou um pedido de sincronização, identifique o companheiro de mesmo nome-base e confira seu público e finalidade. Um Markdown isolado não exige Word. Aplique o [procedimento de conciliação](./references/PARES.md).
 
-Mantenha os pares existentes na mesma pasta. Ao preparar um par novo de área sem destino adotado, guarde os dois arquivos juntos na área indicada por `task_queue.py mapa`.
+Mantenha os pares existentes na mesma pasta. Ao preparar um par novo de área sem destino adotado, guarde os dois arquivos juntos em `knowledge/` ou `rules/` conforme a finalidade, na área de `task_queue.py mapa`.
 
 Execute a atualização no próprio chat usando os recursos locais de documentos e arquivos. Descubra primeiro qual lado mudou; quando não houver base comum e as versões divergirem, procure evidência antes de escolher. Em caso de conflito material, mostre os dois trechos e preserve os originais. Confirme no resultado o par de arquivos e a edição aplicada. Em modo de consulta, relate o estado sem gravar.
 

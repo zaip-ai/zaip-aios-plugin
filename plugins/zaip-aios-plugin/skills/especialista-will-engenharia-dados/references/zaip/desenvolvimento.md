@@ -1,6 +1,6 @@
 # Stack de desenvolvimento ZAIP
 
-Consulte o perfil escolhido em `.agents/context/technology/development/stack.md` e a configuração existente da equipe. Abra o manifesto e o lockfile para distinguir referência, tecnologia adotada, versão instalada e serviço comprovadamente implantado.
+Consulte o perfil escolhido em `.agents/context/technology/knowledge/development/stack.md` e a configuração existente da equipe. Abra o manifesto e o lockfile para distinguir referência, tecnologia adotada, versão instalada e serviço comprovadamente implantado.
 
 ## Perfil para projetos novos
 

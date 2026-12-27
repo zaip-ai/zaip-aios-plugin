@@ -1,6 +1,6 @@
 # ZAIP-AIOS para Codex
 
-O ZAIP-AIOS reúne **532 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
+O ZAIP-AIOS reúne **533 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
 [Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 6.2.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.2.0)
 
@@ -110,14 +110,14 @@ Ao atualizar, o instalador preserva restrições explícitas. Se `allow-fast-mod
 
 ## Central de ajuda
 
-Abra o ícone de livro no Dashboard para os primeiros passos. No Brain, use **Central de ajuda** para consultar decisões vigentes, documentos no Drive, reuniões e jornadas. No Mundi, use a central para preparar a planilha e conferir o mapa. Cada painel inclui o percurso offline e oito referências técnicas. Consulte o [índice completo](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/README.md).
+No Dashboard, abra a Central de ajuda pelo ícone de interrogação ou use **Como usar** para consultar a página atual. No Brain, use **Central de ajuda** para consultar decisões vigentes, documentos no Drive, reuniões e jornadas. No Mundi, use a central para preparar a planilha e conferir o mapa. Cada painel inclui o percurso offline e oito referências técnicas. Consulte o [índice completo](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/README.md).
 
 Para localizar uma transcrição do Google Meet, confira o documento de texto na pasta privada `Google Meet` ou indique a URL da pasta autorizada. O agente pode preparar uma síntese, propostas e tarefas em rascunho. A aprovação dos efeitos e a autorização para executar tarefas são decisões separadas.
 
 ## Como organizar o projeto
 
-- **Context** reúne informações atuais e políticas por área. A consulta começa pelo assunto do pedido.
-- **Memories** guarda propostas, resumos de reuniões e referências aos documentos privados. O Google Drive é a opção padrão. O acesso depende da conta e do conector autorizado.
+- **Context** organiza o conhecimento em `knowledge/` e as regras em `rules/` por área e subárea. A consulta começa pelo assunto do pedido.
+- **Memories** guarda conversas, atas, entregas e análises. Insights, aprendizados e perguntas apontam para a análise que os originou. Configure o armazenamento privado para consultar documentos com a conta autorizada.
 - **Work** organiza tarefas avulsas ou agrupadas em jornadas e subjornadas. As tarefas de reunião começam em rascunho. A pessoa responsável decide o que vai para o backlog e autoriza a execução separadamente.
 - A pasta **Rotinas** oferece [27 modelos opcionais](plugins/zaip-aios-plugin/skills/entender-projeto/assets/routines/README.md). A instalação só copia os arquivos. Cada agendamento exige um pedido específico.
 
@@ -125,12 +125,14 @@ Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plug
 
 ## Qual ZIP baixar
 
-Na revisão 2 da versão 6.2, revise a prévia da migração de decisões, conhecimento e regras. Guarde uma cópia dos dados antes de aplicar. A instalação não migra seu acervo automaticamente. Depois de atualizar o plugin, peça a prévia de atualização do projeto e confira os arquivos personalizados antes de aplicar.
+A revisão 3 da versão 6.2 inclui a skill `realizar-analise`. Para usá-la, peça “Analise esta reunião e registre os aprendizados que tenham evidências de resultado”. No Dashboard, o X de uma janela de detalhe retorna à tela anterior.
+
+Antes de atualizar o projeto, guarde uma cópia privada dos dados. Confira na prévia os caminhos de conhecimento, regras e análises. Revise os arquivos personalizados e as pendências de conciliação antes de aplicar.
 
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.2.0-codex-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.2.0/zaip-aios-6.2.0-codex-r2.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.2.0-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.2.0/zaip-aios-plugin-mcp-6.2.0-r2.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.2.0-codex-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.2.0/zaip-aios-6.2.0-codex-r3.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.2.0-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.2.0/zaip-aios-plugin-mcp-6.2.0-r3.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
@@ -138,8 +140,8 @@ A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
-| Codex | `eb4e1689fa97f69ae7b5677fe73a26af26fc231313b83cb699bc3e00da4ae989` |
-| Cadastro original | `c0f7d125a14446375b99b33fcdb86e2d4a3a851e02b99f5e2cdf777036dc6365` |
+| Codex | `705c79998943b73fd71a17feff04f1b210dd4f32a7293fdda4a662e2df448c6c` |
+| Cadastro original | `20fd4718b9692fcce88ca2f982516f8960295b0975498d6efc397669aee03733` |
 
 Use Python 3.11+ e OpenSSH. Confira a [chave pública](tools/release-v594.allowed_signers) por um canal de confiança. A impressão digital Ed25519 é `SHA256:ZNO+K+YvNvFbgQ3Tf9FErvUESe/sQNLQFLnuKf0+MoM`.
 
@@ -147,8 +149,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.2.0-codex-r2.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.2.0-codex-r3.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.2.0-r2.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.2.0-r3.zip"
 ```

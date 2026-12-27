@@ -24,12 +24,15 @@ from authority import DIRETORIA, nome_decisor, DOMINIOS, SITUACOES, assinatura, 
 CONTEXT_ROOTS = ("business", "finance", "growth", "operations", "product", "technology")
 ROUTES = {part.split("/")[-1]: part for part in (
     "business documents finance growth operations product technology media "
-    "finance/legal finance/compliance finance/governance finance/accounting "
-    "growth/marketing growth/sales growth/channels growth/data growth/crm growth/tracking "
-    "operations/administration operations/people operations/customer-success operations/support operations/implementation "
-    "product/branding product/design product/experience product/retention "
-    "technology/development technology/architecture technology/data-engineering technology/security "
-    "technology/infrastructure technology/integrations finance/knowledge/contracts").split()}
+    "finance/knowledge/legal finance/knowledge/compliance finance/knowledge/governance finance/knowledge/accounting "
+    "growth/knowledge/marketing growth/knowledge/sales growth/knowledge/channels growth/knowledge/data "
+    "growth/knowledge/crm growth/knowledge/tracking "
+    "operations/knowledge/administration operations/knowledge/people operations/knowledge/customer-success "
+    "operations/knowledge/support operations/knowledge/implementation "
+    "product/knowledge/branding product/knowledge/design product/knowledge/experience product/knowledge/retention "
+    "technology/knowledge/development technology/knowledge/architecture technology/knowledge/data-engineering "
+    "technology/knowledge/security technology/knowledge/infrastructure technology/knowledge/integrations "
+    "finance/knowledge/contracts").split()}
 AREAS = list(ROUTES)
 # Somente consultas. Gravações, vínculos e alçadas continuam usando IDs canônicos.
 AREA_ALIASES = {
@@ -64,7 +67,7 @@ def query_area(value):
 
 
 OPTIONAL_AREAS = ("finance", "legal", "people", "compliance", "customer-success", "administration")
-LEGACY_AREAS = "business branding design marketing sales growth product architecture operations development data governance channels media".split() + list(OPTIONAL_AREAS)
+LEGACY_AREAS = "business branding design marketing sales growth product architecture operations development data governance channels".split() + list(OPTIONAL_AREAS)
 LOCK = ".local/zaip-aios/queue.lock"
 BACKLOG = ".local/zaip-aios/backlog.lock"
 REFINED = "Backlog"
@@ -90,35 +93,106 @@ def local(path, directory=False):
 
 
 def legacy_routes():
-    aliases = {"records": "memories", "context/goals": "goals", "context/policies": "policies"}
+    aliases = {"records": "memories", "context/goals": "goals"}
     for area in LEGACY_AREAS:
         target = "context/" + ROUTES[area]
         for source in (area, "context/" + area):
             if source != target:
                 aliases[source] = target
     for base in ("development", "context/development", "context/technology/development"):
-        aliases[base + "/architecture"] = "context/technology/architecture"
+        aliases[base + "/architecture"] = "context/" + ROUTES["architecture"]
     return aliases
 
 
-def resolve_reference(name):
+def _context_reference(path):
+    """Endereços de leitura. A migração das subáreas confere cada arquivo separadamente."""
+    parts = path.parts
+    if len(parts) < 3 or parts[0] != "context":
+        return path
+    owner, name = parts[1:3]
+    if name == "README.md" and len(parts) == 3 and owner in ("documents", "media"):
+        area = "operations" if owner == "documents" else "product"
+        return Path("context", area, "knowledge", owner, name)
+    if owner == "operations" and parts[2:-1] in ((), ("knowledge",)):
+        aliases = {"fontes-do-projeto.md": "project-sources.md", "configuracao-equipes.md": "team-setup.md"}
+        filename = aliases.get(path.name, path.name)
+        if filename in aliases.values():
+            return Path("context", owner, "knowledge", filename)
+    if owner in CONTEXT_ROOTS and len(parts) == 3 and path.suffix.lower() == ".md":
+        return path.parent / "knowledge" / name
+    if ROUTES.get(name) == f"{owner}/knowledge/{name}":
+        path = Path("context", ROUTES[name], *parts[3:])
+    if path.as_posix() in ("context/technology/knowledge/development/plugin-policy.md",
+                           "context/finance/knowledge/governance/policies.md"):
+        return Path("context", owner, "rules", *path.parts[3:])
+    return path
+
+
+def resolve_reference(name, *, root=None, legacy_only=False):
     path = Path(name.replace("\\", "/"))
     if path.anchor or ".." in path.parts or path.parts[:1] != (".agents",):
         raise ValueError("Use uma referência relativa a .agents.")
-    path = Path(*path.parts[1:])
+    original = path = Path(*path.parts[1:])
     for src, dst in sorted(legacy_routes().items(), key=lambda item: -len(item[0])):
         if path.is_relative_to(src):
             path = Path(dst) / path.relative_to(src)
             break
-    for filename in ("ceo-mandate.md", "mandato-ceo.md"):
-        if path == Path("context/finance/governance") / filename:
-            path = Path("policies/ceo-mandate.md")
+    if path.as_posix() in ("policies", "context/policies"):
+        path = Path("rules")
+    elif path.parent.as_posix() in CONTROL_DIRS and path.name in CONTROL_NAMES:
+        path = Path("rules") / CONTROL_NAMES[path.name]
+    elif not legacy_only and path.parts[:1] == ("context",):
+        path = _context_reference(path)
+        if root is not None and original != path and path.suffix.lower() in (".md", ".json"):
+            # O acervo pode continuar na origem ou ter classificação explícita
+            # diferente do destino padrão. Não escolha entre fontes concorrentes.
+            candidates = {original, path}
+            if len(path.parts) >= 4 and path.parts[2] in ("knowledge", "rules"):
+                candidates.update(Path(*path.parts[:2], kind, *path.parts[3:]) for kind in ("knowledge", "rules"))
+            found = [p for p in candidates if local(Path(root) / ".agents" / p).exists()]
+            if len(found) > 1:
+                raise ValueError("Referência de contexto ambígua. Confira os arquivos da área.")
+            if found:
+                path = found[0]
+    elif root is not None and len(path.parts) == 3 and path.parts[0] == "memories":
+        from knowledge import DERIVED, resolved_result
+        if path.parts[1] in DERIVED and path.suffix == ".json":
+            return resolved_result(root, path.parts[1], path.name)
     return (Path(".agents") / path).as_posix()
+
+
+# Tipos de registro "policies" continuam válidos. Só os controles de projeto
+# mudam de endereço. Nunca incorpore uma pasta inteira às regras do agente.
+CONTROL_NAMES = {"ceo-mandate.md": "ceo-mandate.md", "mandato-ceo.md": "ceo-mandate.md",
+                 "autonomy-policy.json": "autonomy-policy.json",
+                 "operations-checkpoint.json": "operations-checkpoint.json"}
+CONTROL_DIRS = ("rules", "policies", "context/policies", "governance", "context/governance",
+                "finance/governance", "context/finance/governance", "context/finance/knowledge/governance")
+
+
+def control_moves(agents):
+    """Mesmo plano para a prévia e a aplicação. Duplicatas exigem reconciliação humana."""
+    sources = {}
+    for directory in CONTROL_DIRS:
+        folder = local(agents / directory, True)
+        if not folder.exists():
+            continue
+        for name, canonical in CONTROL_NAMES.items():
+            source = local(folder / name)
+            if not source.exists():
+                continue
+            target = local(agents / "rules" / canonical)
+            if target in sources:
+                raise ValueError(f"Mandatos ou controles conflitantes: {sources[target]} e {source}.")
+            sources[target] = source
+    return {src: dst for dst, src in sources.items() if src != dst}
 
 
 def paths(root, *, upgrading=False):
     agents = root / ".agents"
     if not upgrading:
+        if control_moves(agents):
+            raise ValueError("Controles legados. Atualize o projeto antes de usar o mandato em rules.")
         if local(agents / "zaip-aios/context-migration.json").exists():
             raise ValueError("Conversão de contexto interrompida. Retome a atualização.")
         for old, current in legacy_routes().items():
@@ -130,10 +204,12 @@ def paths(root, *, upgrading=False):
     folders = {kind: local(memory / kind, True) for kind in
                ("tasks", "specs", "prds", "conversations", "decisions", "deliveries", "analyses")}
     folders["decisions"] = local(agents / "decisions", True)
+    for kind in ("insights", "learnings", "questions"):
+        folders[kind] = local(folders["analyses"] / kind, True)
     if local(agents / "work", True).exists():
         from work_layout import detect, directory
         folders["tasks"] = directory(detect(root), "tasks")
-    return {**areas, **folders, "goals": local(agents / "goals", True), "policies": local(agents / "policies", True)}
+    return {**areas, **folders, "goals": local(agents / "goals", True), "rules": local(agents / "rules", True)}
 
 
 def identifier(value):
@@ -222,6 +298,40 @@ def exclusive(root, filename=LOCK):
 
 def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
+
+
+ANALYSIS_FIELDS = frozenset((
+    "insight", "insights", "learning", "learnings", "lesson", "lessons", "aprendizado",
+    "aprendizados", "aprendizagem", "aprendizagens", "licao", "licoes", "question",
+    "questions", "pergunta", "perguntas", "questao", "questoes", "duvida", "duvidas",
+))
+
+
+def analysis_field(name):
+    if not isinstance(name, str):
+        return False
+    plain = unicodedata.normalize("NFKD", name.strip().casefold())
+    return "".join(c for c in plain if not unicodedata.combining(c)) in ANALYSIS_FIELDS
+
+
+def no_analysis_fields(payload, previous=None):
+    """Bloqueie novos derivados avulsos. Texto livre e histórico intacto permanecem válidos."""
+    def embedded(value, path=()):
+        if isinstance(value, list):
+            for i, child in enumerate(value):
+                yield from embedded(child, (*path, i))
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                # Chaves de evidências são os critérios literais, definidos pela pessoa.
+                if path and path[-1] == "evidencias" and isinstance(child, str):
+                    continue
+                if analysis_field(key) and child != []:
+                    yield (*path, key), child
+                else:
+                    yield from embedded(child, (*path, key))
+    if dict(embedded(payload)) != dict(embedded(previous)):
+        raise ValueError("Insights, aprendizados e perguntas exigem análise de origem. "
+                         "Preserve o histórico e registre o derivado em memories/analyses com analysis_id.")
 
 
 def strings(values):
@@ -371,7 +481,7 @@ def approval(layout, card, reapprove=False):
     fingerprint = scope_hash(card)
     decision = card.get("decisao")
     if decision and decision["por"] != "humano":
-        check = conferir(local(layout["policies"] / "ceo-mandate.md"), decision, card, revision)
+        check = conferir(local(layout["rules"] / "ceo-mandate.md"), decision, card, revision)
         if decision.get("regra_sha256") != check:
             raise ValueError("Regra de alçada alterada. Reconfirme a decisão.")
     if not reapprove and (revision != card.get("spec_aprovada") or fingerprint != card.get("escopo_aprovado")):
@@ -392,6 +502,14 @@ def save(layout, card, create=False, previous=None):
     if previous is not None and old != previous:
         raise ValueError(f"Record editado fora da sessão: {path}. Interrompa e reconcilie pelo ID.")
     prior = json.loads(old) if old else None
+    # O diário duplica o card até o recibo. Compare cada cópia com a versão
+    # correspondente para preservar o histórico na gravação e na retomada.
+    baseline = prior
+    if prior and "pendencia_memoria" in card and "pendencia_memoria" not in prior:
+        baseline = {**prior, "pendencia_memoria": {"card": prior}}
+    elif prior and "pendencia_memoria" not in card and "pendencia_memoria" in prior:
+        baseline = prior["pendencia_memoria"]["card"]
+    no_analysis_fields(card, baseline)
     def stage(value):
         if value and value["estado"] == ACTIVE and value["tentativas"][-1].get("fase") == "Verificação":
             return "Verificação"
@@ -409,23 +527,43 @@ def save(layout, card, create=False, previous=None):
     return data
 
 
+def context_target(layout, area, filename):
+    """Localize o Markdown já existente sem escolher entre homônimos ou ampliar a área."""
+    if area not in AREAS:
+        raise ValueError("A mudança exige uma área do mapa.")
+    relative = Path(filename.replace("\\", "/"))
+    if (relative.anchor or ".." in relative.parts or ":" in str(relative) or relative.suffix.lower() != ".md"
+            or any(p.is_reserved() for p in relative.parents) or relative.is_reserved()):
+        raise ValueError("Informe um Markdown relativo à área da task.")
+    base = layout[area]
+    if area in CONTEXT_ROOTS:
+        parts = tuple(p.rstrip(" .").casefold() for p in relative.parts)
+        child = parts[1] if len(parts) > 1 and parts[0] in ("knowledge", "rules") else parts[0]
+        if ROUTES.get(child) == f"{area}/knowledge/{child}":
+            raise ValueError("O documento pertence a outra área do mapa.")
+        folders = (base,) if parts[0] in ("knowledge", "rules") else (base / "knowledge", base / "rules", base)
+    elif "/knowledge/" in ROUTES[area]:
+        folders = (base, base.parents[1] / "rules" / area)
+    else:
+        folders = (base,)
+    matches = [path for folder in folders if (path := local(folder / relative)).exists()]
+    if len(matches) != 1:
+        raise ValueError("Markdown de contexto ausente ou ambíguo na área da task.")
+    path = matches[0]
+    if not any(folder in path.parents and path.resolve(strict=True).is_relative_to(folder.resolve(strict=True))
+               for folder in folders):
+        raise ValueError("O documento de contexto deve pertencer à área da task.")
+    if path == layout["rules"] / "ceo-mandate.md":
+        raise ValueError("Atualize o mandato pelo procedimento de governança.")
+    return path
+
+
 def context_change(layout, card, change, applied_hash=None, reviewed_revision=None):
     if not isinstance(change, dict) or set(change) != {"arquivo", "revisao", "anterior", "vigente"}:
         raise ValueError("A mudança exige arquivo, revisao SHA-256, anterior e vigente.")
     if not all(nonempty(v) for v in change.values()) or change["anterior"] == change["vigente"]:
         raise ValueError("Informe o trecho anterior distinto do texto vigente.")
-    relative = Path(change["arquivo"])
-    if (relative.anchor or ".." in relative.parts or ":" in str(relative) or relative.suffix.lower() != ".md"
-            or any(p.is_reserved() for p in relative.parents) or relative.is_reserved()):
-        raise ValueError("Informe um Markdown relativo à área da task.")
-    path = local(layout[card["area"]] / relative)
-    if not path.resolve(strict=True).is_relative_to(layout[card["area"]].resolve(strict=True)):
-        raise ValueError("O documento de contexto deve pertencer à área da task.")
-    if path == layout["policies"] / "ceo-mandate.md":
-        raise ValueError("Atualize o mandato pelo procedimento de governança.")
-    if any(folder != layout[card["area"]] and folder in path.parents and layout[card["area"]] in folder.parents
-           for folder in (layout[a] for a in AREAS)):
-        raise ValueError("O documento pertence a outra área do mapa.")
+    path = context_target(layout, card["area"], change["arquivo"])
     original = path.read_bytes()
     digest = sha256(original).hexdigest()
     if applied_hash and digest == applied_hash:
@@ -596,6 +734,7 @@ def execute(root, layout, args, card, previous, revision):
     for line in sys.stdin:
         try:
             report = json.loads(line)
+            no_analysis_fields(report)
             state = report["estado"]
             if state == "Marco":
                 from project_config import consultar
@@ -626,7 +765,7 @@ def execute(root, layout, args, card, previous, revision):
             if not all(nonempty(report.get(k)) for k in ("resultado", "proximo")):
                 raise ValueError("Informe resultado observado e próximo passo.")
             notes = {name: proofs.short_notes(report[name], name)
-                     for name in ("aprendizados", "pendencias", "bloqueios") if name in report}
+                     for name in ("pendencias", "bloqueios") if name in report}
             if state == DONE and notes.get("bloqueios"):
                 raise ValueError("Com bloqueios abertos use Bloqueado. Registre limites residuais em lacunas.")
             if state == DONE:
@@ -796,7 +935,7 @@ def run(args):
         return {"arquivo": file.relative_to(root).as_posix()}
     if args.acao == "mapa":
         if args.referencia:
-            return {"arquivo": resolve_reference(args.referencia)}
+            return {"arquivo": resolve_reference(args.referencia, root=root)}
         if args.area is not None:
             if args.area not in layout:
                 raise ValueError("Área desconhecida. Consulte mapa para listar os destinos.")
@@ -1023,7 +1162,7 @@ def prepare(layout, args):
                 if not args.situacao or not nonempty(args.regra):
                     raise ValueError("Informe situação e regra aprovada pela empresa.")
                 decision.update(regra=args.regra, situacao=args.situacao)
-                decision["regra_sha256"] = conferir(local(layout["policies"] / "ceo-mandate.md"),
+                decision["regra_sha256"] = conferir(local(layout["rules"] / "ceo-mandate.md"),
                                                     decision, card, spec_revision(layout, card))
             elif args.regra or args.situacao:
                 raise ValueError("Na autorização humana informe apenas a referência em --fundamento.")

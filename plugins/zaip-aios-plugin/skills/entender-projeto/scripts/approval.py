@@ -11,7 +11,7 @@ from task_queue import BACKLOG, atomic, exclusive, local
 
 def read(root, kind, key, area=None):
     path = target(root, kind, key, area)
-    row = verify(document(path))
+    row = verify(document(path), root=root)
     if row["kind"] != kind or row["id"] != key or (area and row["area"] != area):
         raise ValueError("Identidade incompatível")
     return row

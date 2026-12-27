@@ -3,7 +3,7 @@ const linkedMemory=new Map(P.memories.filter(x=>!x._group).map(x=>[x.file,x]))
 const workPool=()=>[...linkedWork.values()]
 const taskPool=()=>[...taskById.values()]
 const memoryPool=()=>[...linkedMemory.values()]
-const lookup=(kind,id)=>id&&workPool().find(x=>x.tipo===kind&&x.id===id)
+const lookup=(kind,id)=>id&&linkedWork.get(kind+':'+id)
 const knownSpec=r=>lookup('spec',r.spec)
 const knownPrd=r=>lookup('prd',r.prd||knownSpec(r)?.prd)
 const related=r=>r.tipo==='prd'?taskPool().filter(x=>knownSpec(x)?.prd===r.id):taskPool().filter(x=>x.spec===r.id)
@@ -54,40 +54,83 @@ function documentView(row){
 function detail(r){
  if(!r)return
  const key=r.tipo+':'+r.id
- if(revisitPopup(key))return
- if(rowSources.has(r)&&!hydrated.has(r))return loadTrace(r,detail)
- if(r.tipo!=='task')return documentDetail(r,key)
- const {m,body,h}=popup(t('Carregando rastreabilidade','Loading trace'),r.id,'trace',key)
- body.ariaBusy='true'
- for(const n of [4,4,6]){
-  const a=box(body,n===6?'steps':'stats')
-  for(let j=0;j<n;j++)box(a,'skeleton')
+ const pending=rowSources.has(r)&&!hydrated.has(r)
+ if(r.tipo!=='task'){
+  if(!pending)return documentDetail(r,key)
+  const {m,body}=popup(docName(r),r.id,'compact','loading')
+  return resolveTrace(r,m,body,()=>documentDetail(r,key))
  }
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  if(!m.open||!body.isConnected)return
-  const title=h.querySelector('h2')
-  title.textContent=docName(r);title.title=docName(r)
-  h.querySelector('small').remove()
-  const links=box(title.parentNode,'row traceLinks')
-  el(links,'span','tiny',t('Rastreabilidade','Traceability'))
-  copy(links,r.id,r.id)
-  btn(links,t('Mapa de vínculos','Relationship map'),()=>traceMap(r),'','trace')
-  for(const [label,obj] of [['PRD',knownPrd(r)],['SPEC',knownSpec(r)]]){
-   if(obj)btn(links,label+' · '+obj.id,()=>detail(obj),'','arrow').title=docName(obj)
-   else small(links,label+' · '+((label==='PRD'?knownSpec(r)?.prd:r.spec)||t('Sem vínculo','Not linked')))
+ const {m,body,h}=popup(docName(r),null,'trace',key)
+ const title=h.querySelector('h2')
+ title.title=docName(r)
+ const links=box(title.parentNode,'row traceLinks')
+ badge(links,stage(r.coluna),tone(r.coluna))
+ copy(links,r.id,r.id)
+ const first=box(body,'stats taskFacts')
+ stat(first,t('Responsável','Owner'),r.owner||'—',r.area)
+ stat(first,t('Criada em','Created'),dt(r.created,true))
+ stat(first,t('Prazo','Deadline'),r.due?dt(r.due):t('Sem prazo','No deadline'))
+ stat(first,t('Tipo','Type'),type(r),r.priority)
+ const stagesHost=box(body,'traceStages')
+ const trail=box(body,'taskTrail')
+ const latest=r.attempts?.at(-1)
+ if(latest&&(latest.resultado||latest.atividade||latest.proximo)){
+  const result=card(trail,latest.resultado?t('Último resultado','Latest result'):t('Última tentativa','Latest attempt'))
+  text(result,latest.resultado||latest.atividade,'reading')
+  if(latest.proximo){
+   const next=box(result,'nextAction')
+   el(next,'b','',t('Próximo passo','Next step'))
+   text(next,latest.proximo,'reading')
   }
-  m.setAttribute('aria-label',docName(r))
-  body.replaceChildren();body.ariaBusy='false'
-  trace(body,r)
- }))
+ }
+ const history=card(trail,t('Histórico da tarefa','Task history'),r.body!==docName(r)?r.body:null)
+ history.classList.add('taskHistory')
+ if(r.aviso)text(history,r.aviso,'warn')
+ for(const move of r.moves){
+  const entry=box(history,'row taskMove')
+  badge(entry,stage(move.estado),tone(move.estado))
+  small(entry,dt(move.em,true))
+  if(move.motivo)text(entry,move.motivo,'muted')
+ }
+ small(history,r.arquivo)
+ function ready(){
+  stagesHost.replaceChildren()
+  trace(stagesHost,r)
+  btn(links,t('Mapa de vínculos','Relationship map'),()=>traceMap(r),'','trace')
+  for(const [label,obj,id] of [['PRD',knownPrd(r),r.prd||knownSpec(r)?.prd],['SPEC',knownSpec(r),r.spec]]){
+   if(obj)btn(links,label+' · '+obj.id,()=>detail(obj),'','arrow').title=docName(obj)
+   else if(id)small(links,label+' · '+id)
+  }
+ }
+ if(!pending)return ready()
+ return resolveTrace(r,m,stagesHost,ready)
+}
+async function resolveTrace(row,m,host,ready){
+ const current=()=>m.open&&(host.isConnected||m.trail.some(page=>page.body.contains(host)))
+ host.replaceChildren()
+ host.ariaBusy='true'
+ const status=box(host,'row tracePending')
+ status.setAttribute('role','status')
+ icon(status,'refresh',15).classList.add('spin')
+ small(status,t('Buscando vínculos…','Finding links…'))
+ try{
+  await loadTrace(row,current)
+  if(current())ready()
+ }catch{
+  if(current())pageError(host,()=>resolveTrace(row,m,host,ready))
+ }finally{host.ariaBusy='false'}
 }
 function documentDetail(r,key){
- const {body}=popup(docName(r),type(r)+' · '+stage(r.coluna)+' · '+r.id,'',key)
+ const {m,body}=popup(docName(r),type(r)+' · '+stage(r.coluna)+' · '+r.id,'',key)
  const rows=related(r),count=rows.filter(x=>x.coluna==='Concluído').length
  const buttons=box(body,'row spread')
  btn(buttons,t('Ler documento','Read document'),()=>documentView(r),'','book')
  copy(buttons,t('Copiar ID','Copy ID'),r.id)
- if(knownPrd(r))link(body,t('Voltar ao PRD','Back to PRD'),docName(knownPrd(r)),()=>detail(knownPrd(r)),workStatus(knownPrd(r)))
+ const parent=knownPrd(r)
+ if(parent){
+  const back=m.trail.at(-2)?.key==='prd:'+parent.id
+  link(body,back?t('Voltar ao PRD','Back to PRD'):t('Abrir PRD','Open PRD'),docName(parent),()=>back?dismissPopup(m):detail(parent),workStatus(parent))
+ }
  const a=box(body,'stats');stat(a,t('Tarefas','Tasks'),rows.length);stat(a,t('Concluídas','Completed'),count);stat(a,t('Progresso','Progress'),percent(count,rows.length))
  if(rows.length)progress(body,count*100/rows.length)
  if(r.aviso)text(body,r.aviso,'warn')
@@ -120,40 +163,67 @@ function trace(p,r){
   [t('Definição','Definition'),t('Requisitos e PRD','Requirements and PRD'),docs(prd)],
   [t('Planejamento','Planning'),t('SPEC e dependências','Spec and dependencies'),[...docs(spec),...r.depende.map(id=>{const item=lookup('task',id);return [id,item?.title||t('Referência ausente','Missing link'),item?()=>detail(item):null,workStatus(item)]})]],
   [t('Execução','Execution'),t('Tentativas e conversas','Attempts and conversations'),[
-   ...attempts.map(x=>[x.executor+' · '+dt(x.inicio,true),[x.estado||x.fase,x.atividade,x.resultado,x.proximo].filter(Boolean).join(' · ')]),
-   ...chats.map(x=>[x.text,x.file,()=>memoryView(x),memoryStatus(x)])]],
+   ...attempts.map(x=>[x.executor,dt(x.inicio,true),null,x.estado||x.fase,x]),
+   ...chats.map(x=>[x.text,x.file,()=>memoryView(x),null,null,'chat'])]],
   [t('Decisões','Decisions'),t('Motivos e responsáveis','Reasons and owners'),decisions],
   [t('Verificação','Verification'),t('Critérios e verificações','Criteria and checks'),r.criteria.map(k=>[k,attempts.at(-1)?.proof[k]||t('Aguardando comprovação','Awaiting evidence')])],
   [t('Evidências','Evidence'),t('Entregas, análises e arquivos','Deliveries, analyses and files'),[
     ...proof,...files.map(f=>[f,t('Referência registrada','Recorded reference')]),
     ...mem.filter(x=>['deliveries','analyses'].includes(x.kind)).map(x=>[x.text,x.file,()=>memoryView(x),memoryStatus(x)])]]
  ]
- const first=box(p,'stats')
- stat(first,t('Criada em','Created'),dt(r.created,true));stat(first,t('Estado','Status'),stage(r.coluna),r.priority||type(r))
- stat(first,t('Responsável','Owner'),r.owner||'—',r.area);stat(first,t('Prazo','Deadline'),dt(r.due))
- const summary=box(p,'stats'),done=steps.filter((x,i)=>i===4?proof.length||r.moves.some(m=>m.estado==='Verificação'):x[2].length).length
- stat(summary,t('Etapas com registro','Recorded stages'),done+' / 6')
- stat(summary,t('Tentativas','Attempts'),attempts.length)
- stat(summary,t('Critérios com prova','Criteria with proof'),r.criteria.filter(k=>attempts.at(-1)?.proof[k]).length+' / '+r.criteria.length)
- stat(summary,t('Memórias vinculadas','Linked records'),mem.length)
+ const summary=box(p,'row taskSummary')
+ const done=steps.filter((x,i)=>i===4?proof.length||r.moves.some(m=>m.estado==='Verificação'):x[2].length).length
+ el(summary,'h3','',t('Etapas','Stages'))
+ for(const [label,value] of [
+  [t('com registro','recorded'),done+'/6'],
+  [attempts.length===1?t('tentativa','attempt'):t('tentativas','attempts'),attempts.length],
+  [t('critérios com prova','criteria with evidence'),r.criteria.filter(k=>attempts.at(-1)?.proof[k]).length+'/'+r.criteria.length],
+  [mem.length===1?t('memória','memory'):t('memórias','memories'),mem.length]
+ ]){
+  const item=el(summary,'span')
+  el(item,'b','',value)
+  item.append(' '+label)
+ }
  const bands=box(p,'steps')
  steps.forEach(([title,desc,records],i)=>{
-  const b=btn(bands,'',()=>{
-   const {body}=popup(title,desc+' · '+r.id,'reader')
-   if(!records.length)empty(body,t('Nenhum vínculo registrado para esta etapa.','No recorded link for this stage.'))
-   for(const [name,info,open,status] of records){
-    if(open)link(body,name,info,open,status)
-    else{const a=box(body);el(a,'h3','',name);text(a,info,'reading muted')}
-   }
-  },'step')
+  const b=btn(bands,'',()=>stageDetail(r,title,desc,records),'step')
   b.style.setProperty('--tone',['#b8a0ff','#85adff','#ffe083','#ffae68','#ff8389','#64e6bd'][i])
-  el(b,'strong','',String(i+1).padStart(2,'0'));el(b,'b','',title);text(b,desc,'muted')
-  small(b,records.length+' · '+t('Ver etapa','View stage')+' →')
+  const top=box(b,'row')
+  el(top,'strong','',String(i+1).padStart(2,'0'))
+  el(top,'b','',title)
+  text(b,desc,'muted')
+  const foot=box(b,'row spread')
+  small(foot,records.length===1?t('1 registro','1 record'):records.length+' '+t('registros','records'))
+  icon(foot,'arrow',16)
  })
- const history=card(p,t('Histórico da tarefa','Task history'),r.body)
- if(r.aviso)text(history,r.aviso,'warn')
- for(const m of r.moves){const a=box(history,'row sep');badge(a,stage(m.estado),tone(m.estado));small(a,dt(m.em,true))}
- small(history,r.arquivo)
+}
+function stageDetail(r,title,desc,records){
+ const {body}=popup(title,desc+' · '+r.id,'reader stageReader')
+ if(!records.length)return empty(body,t('Nenhum vínculo registrado para esta etapa.','No recorded link for this stage.'))
+ for(const [name,info,open,status,attempt,kind] of records){
+  if(open){
+   const item=link(body,name,info,open,status,kind==='chat'?t('Conversa','Conversation'):null)
+   if(info)item.querySelector('small').title=info
+   continue
+  }
+  const a=box(body,'stageEntry')
+  if(!attempt){
+   el(a,'h3','',name)
+   if(info)text(a,info,'reading muted')
+   continue
+  }
+  const meta=box(a,'row')
+  el(meta,'b','',name||t('Tentativa','Attempt'))
+  small(meta,info)
+  if(status)badge(meta,stage(status),tone(status))
+  if(attempt.atividade)text(a,attempt.atividade,'reading muted')
+  if(attempt.resultado)text(a,attempt.resultado,'reading')
+  if(attempt.proximo){
+   const next=box(a,'nextAction')
+   el(next,'b','',t('Próximo passo','Next step'))
+   text(next,attempt.proximo,'reading')
+  }
+ }
 }
 // Only queue receipts have this suffix. A free-form decision keeps its own wording.
 function memoryInfo(x){
@@ -231,7 +301,6 @@ function conversationLinks(body,x){
 }
 function memoryView(x){
  const key='memory:'+x.file
- if(revisitPopup(key))return
  const info=memoryInfo(x),kind=kinds()[x.kind]||x.kind
  const heading=info.label?t('Decisão sobre a tarefa','Task decision'):kind
  const {body}=popup(heading,[x.task,dt(x.at,true)].filter(Boolean).join(' · '),'reader memoryReader',key)
@@ -248,6 +317,17 @@ function memoryView(x){
   text(main,info.content||x.text,'reading')
  }
  if(x.truncated)text(main,t('Prévia limitada. Consulte o arquivo de origem para ler o restante.','Limited preview. See the source file for the rest.'),'warn')
+ if(x.analysisKey){
+  const origin=x.kind==='analyses'
+  const label=origin?t('Memórias derivadas','Derived memories'):t('Análise de origem','Source analysis')
+  memorySection(body,label+' · '+x.analysisKey,async panel=>{
+   const model=rowSources.get(x)
+   const pool=model?await linked(model,new Set(['analysis:'+x.analysisKey])):memoryPool()
+   const rows=pool.filter(r=>r.analysisKey===x.analysisKey&&(origin?r.analysis_id===x.analysisKey:r.kind==='analyses'))
+   if(!rows.length||(!origin&&rows.length!==1))return small(panel,t('Vínculo indisponível.','Link unavailable.'))
+   feed(panel,rows)
+  })
+ }
  if(x.task)memorySection(body,t('Tarefa vinculada','Linked task')+' · '+x.task,async panel=>{
   const [r]=await memoryRelated(x,'task:'+x.task,'task')
   if(!r)return small(panel,t('Tarefa indisponível neste painel.','Task unavailable in this dashboard.'))
@@ -372,7 +452,9 @@ function workBoard610(panel,model){
  search.type='search'
  search.placeholder=search.ariaLabel=t('Buscar jornada, tarefa ou ID','Search journeys, tasks or IDs')
  const toggle=btn(toolbar,t('Filtros','Filters'),()=>showFilters(fields.hidden),'jwToggle','filter')
+ toggle.title=toggle.ariaLabel=t('Filtros','Filters')
  const clear=btn(toolbar,t('Limpar','Clear'),reset,'jwReset','refresh')
+ clear.title=clear.ariaLabel=t('Limpar filtros','Clear filters')
  const fields=box(panel,'jwFilters'),filters=[]
  fields.id='journeyFilters'
  toggle.setAttribute('aria-controls',fields.id)
@@ -589,6 +671,7 @@ function workSettings610(body,m){
 function board(traceOnly=false){
  const toolbar=$('tools')
  if(!traceOnly)seg(toolbar,{board:'Kanban',list:t('Lista','List'),work:t('Jornadas e curadoria','Journeys and review')},state.work610?'work':state.list?'list':'board',x=>{state.work610=x==='work';state.list=x==='list';render()})
+ if(!traceOnly)toolbar.querySelector('.seg button:last-child').ariaLabel=t('Jornadas e curadoria','Journeys and review')
  if(!traceOnly&&state.work610)return workBoard610(box(v,'card stack board'),P.work610)
  const panel=box(v,'card stack board')
  const inputs=box(panel,'boardInputs')

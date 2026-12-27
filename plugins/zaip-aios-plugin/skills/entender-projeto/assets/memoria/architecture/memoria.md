@@ -2,7 +2,7 @@
 
 Fluxos, módulos, contratos, armazenamento e decisões técnicas. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/technology/architecture/software-architecture.md ou principal vigente do projeto. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/technology/knowledge/architecture/software-architecture.md ou principal vigente do projeto. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Quem detém o dado? Que limite o fluxo atravessa? Qual topologia foi escolhida e qual existe de fato?
 

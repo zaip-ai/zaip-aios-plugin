@@ -145,7 +145,8 @@ def scan(root, args):
                or (not decisions and v.get("owner") == "decisions")}
     docs = []
     unknown = 0
-    folders = {layout[name]: name for name in AREAS if name not in ("documents","media")}
+    from context_index import context_folders
+    folders = context_folders(layout)
     if decisions:
         folders[layout["decisions"]] = "decisions"
         folders[root / ".agents/memories/decisions"] = "decisions"

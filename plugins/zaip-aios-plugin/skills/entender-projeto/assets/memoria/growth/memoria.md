@@ -2,7 +2,7 @@
 
 Decisões sobre gargalo, priorização, experimento e impacto. Use esta ficha para localizar o contexto empresarial e a decisão vigente.
 
-**Fonte principal** · .agents/context/growth/strategy.md e fichas de experimentos. Registre o caminho realmente adotado pela equipe ao descobri-lo.
+**Fonte principal** · .agents/context/growth/knowledge/strategy.md e fichas de experimentos. Registre o caminho realmente adotado pela equipe ao descobri-lo.
 
 **Pergunta de retomada** · Qual coorte e gargalo sustentam a prioridade? Que experimento ou evidência mudaria a decisão?
 

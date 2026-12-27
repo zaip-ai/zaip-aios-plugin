@@ -1,14 +1,17 @@
 """Materialize o resumo por último. A retomada reutiliza as propostas e os rascunhos já gravados."""
+from contextlib import nullcontext
 from datetime import date
 from hashlib import sha256
 
 import journeys
+import meeting_analysis as review
 import task_queue as queue
 from decisions import proposal
 from evidence import inferred_signals, plan
 from knowledge import records, save, target
 from meeting_sources import config, inspect_source
 from minutes import minutes, classify
+from project_config import consultar
 from retrieval import normalize, area_id
 from storage import short
 from work_layout import detect, document, writable
@@ -19,6 +22,8 @@ def token(prefix,*parts):
 
 
 def item(data, meeting):
+    if isinstance(data,dict):
+        data={k:v for k,v in data.items() if v!=[] or not queue.analysis_field(k)}
     if not isinstance(data,dict) or data.keys()-{"text","criteria","owner","deadline","journey","subjourney","existing","scope_entities","applies_to","environments"}:
         raise ValueError("Ação inválida")
     label=short(data["text"])
@@ -75,83 +80,110 @@ def grouping(data,entry,area):
     return journeys.make_link(main,parent if parent!=main else None,[],"suggested","Sugestão de reunião")
 
 
-def process(root,url,revision,summary,*,provider=None,mode=None,decisions=None,tasks=None,
-            trigger="manual",authorized=False):
+def process(root,url,revision,summary=None,*,provider=None,mode=None,decisions=None,tasks=None,
+            trigger="manual",authorized=False,signals=None,analysis=None,vetoes=None):
+    limits=review.restrictions(vetoes)
+    reading=bool(limits & {"read_only","no_record"})
+    if reading or "minutes_only" in limits:
+        decisions=tasks=None
+    queue.no_analysis_fields([summary,decisions,tasks])
     options=config(root)
-    if authorized is not True or (trigger!="manual" and trigger!=options["trigger"]):
+    if (not reading and authorized is not True) or (trigger!="manual" and trigger!=options["trigger"]):
         raise ValueError("Processamento não autorizado")
-    with queue.exclusive(root,queue.BACKLOG):
+    with nullcontext() if reading else queue.exclusive(root,queue.BACKLOG):
+        if not reading and not consultar(root)["ativo"]:
+            raise ValueError("Projeto pausado")
         source=inspect_source(root,url,revision,provider)
         key=source["id"]
         if source["state"]=="processed":
-            return dict(id=key,state="processed")
-        if not writable(detect(root)).version:
-            raise ValueError("Migre para Work antes da importação")
-        row=minutes(source,mode or options["mode"],**summary)
-        area=row["area"]
-        old=document(target(root,"meetings",key)) if source["state"]=="changed" else {}
-        row["previous_revisions"]=[*old.get("previous_revisions",[]),*([old["revision"]] if old else [])]
-        row["related"]=old.get("related",[]).copy()
-        layout=queue.paths(root)
-        cards=queue.read_cards(layout)
-        before=journeys.revision(root)
-        data=journeys.load(root)
-        history=len(data["history"])
-        existing={d["id"]:d for _,d in records(root,["decisions"])}
-        pending, drafts=[],[]
-        for entry in decisions or []:
-            label,extra=item(entry,row)
-            wanted=extra.pop("existing",None)
-            did=token("DEC",key,area,label)
-            if wanted and wanted not in existing:
-                raise ValueError("Proposta vinculada ausente")
-            limits={k:entry.get(k,row.get(k,[])) for k in ("scope_entities","environments","applies_to")}
-            for k,values in limits.items():
-                if row.get(k) and (not values or not set(values)<=set(row[k])):
-                    raise ValueError("Escopo maior que o da reunião")
-            if any(limits.values()):
-                from effects import revision as digest
-                did=token("DEC",did,digest(limits))
-            match=wanted or next((k for k,d in existing.items() if d["area"]==area and d["status"]=="pending"
-                                 and all(d.get(key,[])==values for key,values in limits.items())
-                                 and normalize(d.get("text",d["original"]))==normalize(label)),did)
-            if match not in existing:
-                decision=proposal(did,label,label,area,"Reunião",topics=row["topics"],entities=row["entities"],
-                                  sources=["meetings/"+key],classification=classify(label)["classification"],
-                                  evidence=row["evidence"],**limits,**extra)
-                existing[did]=decision
-                pending.append(decision)
-            row["related"].append("decisions/"+match)
-        for entry in tasks or []:
-            label,extra=item(entry,row)
-            if {"scope_entities","applies_to","environments"}.intersection(entry):
-                raise ValueError("Descreva os limites da tarefa em seus critérios de aceite")
-            wanted=extra.pop("existing",None)
-            if wanted and wanted not in cards:
-                raise ValueError("Tarefa vinculada ausente")
-            card=draft(row,label,extra,entry.get("criteria",["Confirmar resultado e teste no refinamento"]))
-            match=wanted or next((k for k,c in cards.items() if c["area"]==area
-                                and c["estado"] not in (queue.DONE,"Cancelado","Falhado")
-                                and normalize(c["escopo"])==normalize(label)),card["id"])
-            if match not in cards:
-                cards[match]=card
-                drafts.append(card)
-            if match==card["id"] and match not in data["links"] and cards[match]["estado"]==queue.DRAFT:
-                link=grouping(data,entry,area)
-                if link:
-                    data["links"][match]=link
-                    journeys.remember(data,"meeting-link",match,None,link)
-            row["related"].append("tasks/"+match)
-        row["related"]=list(dict.fromkeys(row["related"]))
-        journeys.validate(data)
-        queue.graph(cards)
-        for decision in pending:
-            save(root,decision)
-        for card in drafts:
-            queue.save(layout,card,create=True)
-        if len(data["history"])>history:
-            journeys.store(root,data,before)
-        save(root,row,create=not old)
-        from dashboard import refresh_project
-        refresh_project(root)
-        return dict(id=key,state=source["state"],pending=len(pending),drafts=len(drafts),related=row["related"])
+            row=review.validate_source(root,key,source["revision"])
+        elif isinstance(summary,dict):
+            row=minutes(source,mode or options["mode"],**summary)
+        else:
+            raise ValueError("Informe a síntese da nova revisão")
+        assessment=review.triage(root,row,signals,analysis=analysis,vetoes=limits)
+        if reading:
+            return dict(id=key,state="read_only",recorded=False,triage=assessment)
+        payload=review.prepare(source,assessment,analysis)
+        result=(dict(id=key,state="processed") if source["state"]=="processed"
+                else _record(root,source,row,decisions,tasks))
+    # A análise usa sua própria trava e reconfere a revisão após a gravação da ata.
+    return review.follow_up(root,result,assessment,payload,analysis)
+
+
+def _record(root,source,row,decisions,tasks):
+    key=source["id"]
+    if not writable(detect(root)).version:
+        raise ValueError("Migre para Work antes da importação")
+    area=row["area"]
+    old=document(target(root,"meetings",key)) if source["state"]=="changed" else {}
+    if old:
+        old=review.validate_source(root,key,old["revision"],current=True)
+    # A ata anterior pode conter destaques legados sem análise comprovada.
+    # Não os descarte nem invente uma origem ao atualizar a transcrição.
+    queue.no_analysis_fields(old)
+    row["previous_revisions"]=[*old.get("previous_revisions",[]),*([old["revision"]] if old else [])]
+    row["related"]=old.get("related",[]).copy()
+    layout=queue.paths(root)
+    cards=queue.read_cards(layout)
+    before=journeys.revision(root)
+    data=journeys.load(root)
+    history=len(data["history"])
+    existing={d["id"]:d for _,d in records(root,["decisions"])}
+    pending, drafts=[],[]
+    for entry in decisions or []:
+        label,extra=item(entry,row)
+        wanted=extra.pop("existing",None)
+        did=token("DEC",key,area,label)
+        if wanted and wanted not in existing:
+            raise ValueError("Proposta vinculada ausente")
+        limits={k:entry.get(k,row.get(k,[])) for k in ("scope_entities","environments","applies_to")}
+        for k,values in limits.items():
+            if row.get(k) and (not values or not set(values)<=set(row[k])):
+                raise ValueError("Escopo maior que o da reunião")
+        if any(limits.values()):
+            from effects import revision as digest
+            did=token("DEC",did,digest(limits))
+        match=wanted or next((k for k,d in existing.items() if d["area"]==area and d["status"]=="pending"
+                             and all(d.get(key,[])==values for key,values in limits.items())
+                             and normalize(d.get("text",d["original"]))==normalize(label)),did)
+        if match not in existing:
+            decision=proposal(did,label,label,area,"Reunião",topics=row["topics"],entities=row["entities"],
+                              sources=["meetings/"+key],classification=classify(label)["classification"],
+                              evidence=row["evidence"],**limits,**extra)
+            existing[did]=decision
+            pending.append(decision)
+        row["related"].append("decisions/"+match)
+    for entry in tasks or []:
+        label,extra=item(entry,row)
+        if {"scope_entities","applies_to","environments"}.intersection(entry):
+            raise ValueError("Descreva os limites da tarefa em seus critérios de aceite")
+        wanted=extra.pop("existing",None)
+        if wanted and wanted not in cards:
+            raise ValueError("Tarefa vinculada ausente")
+        card=draft(row,label,extra,entry.get("criteria",["Confirmar resultado e teste no refinamento"]))
+        match=wanted or next((k for k,c in cards.items() if c["area"]==area
+                            and c["estado"] not in (queue.DONE,"Cancelado","Falhado")
+                            and normalize(c["escopo"])==normalize(label)),card["id"])
+        if match not in cards:
+            cards[match]=card
+            drafts.append(card)
+        if match==card["id"] and match not in data["links"] and cards[match]["estado"]==queue.DRAFT:
+            link=grouping(data,entry,area)
+            if link:
+                data["links"][match]=link
+                journeys.remember(data,"meeting-link",match,None,link)
+        row["related"].append("tasks/"+match)
+    row["related"]=list(dict.fromkeys(row["related"]))
+    journeys.validate(data)
+    queue.graph(cards)
+    for decision in pending:
+        save(root,decision)
+    for card in drafts:
+        queue.save(layout,card,create=True)
+    if len(data["history"])>history:
+        journeys.store(root,data,before)
+    save(root,row,create=not old)
+    from dashboard import refresh_project
+    refresh_project(root)
+    return dict(id=key,state=source["state"],pending=len(pending),drafts=len(drafts),related=row["related"])
