@@ -48,6 +48,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Processar transcrições de reuniões — `processar-reunioes`
 - Registrar referência documental — `registrar-documento`
 - Registrar uma reunião — `registrar-reuniao`
+- Resumir decisões recentes do Brain — `resumir-decisoes-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-writer` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

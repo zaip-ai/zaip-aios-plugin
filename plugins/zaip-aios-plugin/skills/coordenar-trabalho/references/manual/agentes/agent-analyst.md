@@ -36,6 +36,7 @@ Investiga problemas recorrentes dos clientes e os transforma em requisitos claro
 - Investigar um nó do Brain — `investigar-no-brain`
 - Manter catálogo de produtos e serviços — `manter-catalogo-produtos`
 - Analisar insights do Brain — `analisar-insights-brain`
+- Perguntar ao Brain — `perguntar-ao-brain`
 
 ## Plugins da especialidade
 

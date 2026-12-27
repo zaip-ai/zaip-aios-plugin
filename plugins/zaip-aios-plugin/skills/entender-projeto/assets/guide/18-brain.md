@@ -1,19 +1,19 @@
 # 18 · Brain local
 
-## Como investigar uma decisão no Brain?
+## Como começar a explorar o projeto?
 
-### Abra a base certa
+### Abra a cópia certa
 
-Abra `ZAIP-AIOS Brain.html` ou `.agents/brain/index.html`. Confira o modo e a data da base. Se aparecer uma demonstração, peça uma prévia da atualização local. Gere a página com dados do projeto apenas com permissão. O HTML resultante pode conter informações privadas.
+Abra `ZAIP-AIOS Brain.html` e confira o projeto e a data da última atualização. Se estiver vendo a demonstração, peça ao Codex para gerar a cópia local com os dados autorizados. Guarde esse HTML em local privado.
 
-![Cérebro com dados de demonstração. Use os tipos de nó na lateral para distinguir contexto, memórias e decisões.](images/brain.png)
+![Brain v6.2 com dados de demonstração. Exemplo de recorte por decisões com filtros de impacto, situação, áreas e tipos de nó.](images/brain.png)
 
-### Percorra as relações
+### Explore todos os nós
 
-Em Cérebro, use os tipos de nó e filtros para reduzir a visualização. Selecione um item e confira a origem. Em Conhecimento, procure Políticas vigentes para validar o que vale agora. Abra o nó vermelho de Decisão para ver propostas, recusas, aprovação, mudanças e fontes. Filtre área, tema, objeto, jornada, impacto e período. A contagem histórica considera aprovações, inclusive quando houve revogação. Uma escolha com dois efeitos continua uma só. Uma reunião compartilhada não estabelece relação entre as escolhas.
+O `Cérebro` abre com Contexto, Memórias, Decisões e Trabalho nas seis áreas. Em `Filtros`, desmarque o que quiser ocultar. Use `Redefinir` ao lado de `Tipos de nó` para reativar todos os tipos e áreas. Clique em um nó para abrir a ficha e siga as fontes em `Conexões`.
 
-### Confira outras leituras
+### Volte ao ponto de partida
 
-Em Jornadas, diferencie relações confirmadas de sugestões. Consulte Calendário para localizar eventos e Arquivos para voltar ao documento. No celular, toque em Menu. Use Central de ajuda no fim da barra lateral para reabrir esta central. Confira a nova leitura após atualizar a base.
+Ao mudar de página com um nó selecionado, use `Voltar ao Cérebro` para retomá-lo. Para voltar uma ligação por vez, use a seta da ficha. No celular, abra `Menu` para trocar de página.
 
-> O Brain local representa o projeto aberto. O cruzamento entre repositórios e a prioridade do cérebro central pertencem ao Brain Cloud.
+> Recarregar abre a cópia já gerada. Se os arquivos do projeto mudaram, peça ao Codex para atualizar o Brain local e confira o novo horário.

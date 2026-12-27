@@ -13,6 +13,8 @@ A consulta fica em leitura. Use Python 3.11+ na pasta desta skill e a raiz do pr
 
 Quando já houver uma cópia do pacote em `.agents/`, use uma distribuição verificada da mesma edição em outra pasta. Confira `espelho` na prévia de atualização. O instalador compara o manifesto, MCP, ícone, catálogo e inventário com os conjuntos oficiais reconhecidos. Verifica os arquivos das skills por SHA-256 e completa os ausentes. Uma instalação comum continua sem cópia extra. Arquivos alheios ao inventário ficam fora da sincronização.
 
+No espelho local, a atualização reúne `plugin.json`, `mcp.json` e os arquivos oficiais de `assets/` em `.agents/zaip-aios/`. O inventário continua relativo a `.agents/`. As skills permanecem em `.agents/skills/` e o registro de plugins em `.agents/plugins/`. Se houver metadados nas duas posições, confira as cópias antes de continuar. Os pacotes distribuídos mantêm os manifestos e `assets/` na raiz.
+
 Se a cópia estiver incompleta, houver uma edição diferente ou um arquivo personalizado, preserve o original e revise o conflito antes de atualizar. Não edite o inventário para contornar a conferência. O check-up local também verifica a cópia. Em caso de interrupção, compare os metadados e os arquivos indicados com a distribuição verificada antes de repetir a prévia.
 
 ### Escopo e recuperação

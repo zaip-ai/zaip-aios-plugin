@@ -46,6 +46,7 @@ Transforma decisões e conhecimento disperso em documentos que a equipe consegue
 - Processar transcrições de reuniões — `processar-reunioes`
 - Registrar referência documental — `registrar-documento`
 - Registrar uma reunião — `registrar-reuniao`
+- Resumir decisões recentes do Brain — `resumir-decisoes-brain`
 
 ## Plugins da especialidade
 

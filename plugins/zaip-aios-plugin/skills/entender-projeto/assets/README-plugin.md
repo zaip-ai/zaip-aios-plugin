@@ -86,9 +86,9 @@ A busca local separa o assunto dos limites de execução. Se a primeira opção 
 
 Para ler um guia por partes, use `python -B .agents/tools/zaip.py buscar --ler --trecho 1 "revisar-contrato-comercial"`. Confira o identificador e a numeração no fim do trecho antes de pedir o próximo.
 
-O setup instala uma busca local pelos **528 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
+O setup instala uma busca local pelos **532 guias**. Mesmo se o Codex omitir parte da lista inicial, as instruções do projeto pedem a busca antes de executar uma tarefa. O lançador procura Python 3.11 ou superior. A verificação de confiança lê a decisão registrada para a pasta e preserva as permissões.
 
-**Biblioteca de cada agente.** A busca indica um agente para cada uma das 528 skills. São 466 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
+**Biblioteca de cada agente.** A busca indica um agente para cada uma das 532 skills. São 470 métodos com um titular e apoios quando necessário, 42 fichas vinculadas ao próprio agente e 20 guias de squad com um integrante responsável. Para conferir quem orienta um squad, use `python -B .agents/tools/zaip.py buscar squad-tecnologia-engenharia`. Use `python -B .agents/tools/zaip.py buscar --agente Nanda` para ver a primeira página ou `python -B .agents/tools/zaip.py buscar --agente Nanda --ler "Confira o contrato entre módulos sem editar"` para consultar a tarefa. A busca reconhece também “Nanda, confira o contrato entre módulos sem editar”. Uma consulta apenas por “Nanda” abre a ficha. Veja [como as bibliotecas são geradas e testadas](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
 **Busca por setor.** A busca infere Tech, Growth, Finance, Ops, Produto e assuntos gerais. Use `python -B .agents/tools/zaip.py buscar --setor Tech --pagina 1` para ver oito títulos. Com um pedido, a busca retorna até três sugestões. Acrescente `--ler` para abrir apenas o primeiro guia. É possível repetir `--setor` em pedidos que envolvam várias áreas. Veja o [plano de descoberta por setor](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/descoberta-setores-552.md).
 
@@ -112,7 +112,7 @@ Peça “Refatore as decisões antigas no novo padrão usando as memórias e os 
 - **Brandbook**. Peça “Prepare o texto no Word e proponha as aplicações”. Após aprovação, produza os dois PDFs, o kit de marca e os mockups. A IA gestora pode virar um plugin privado com o avatar e o guia da empresa. O gerador opcional de PDF usa Python 3.11+, ReportLab, Pillow, pypdf e, para códigos QR, qrcode.
 - **Gestão**. Confronte vendas, competência e recebimentos, projete caixa e estime o fôlego da empresa. Audite o preenchimento do CRM e atribua vendas a influenciadores sem duplicação. Para infraestrutura compartilhada, confira versões por repositório e a jornada completa do serviço.
 
-Com **528 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
+Com **532 habilidades (skills)**, a equipe pode criar campanhas de marketing, acompanhar vendas, melhorar produtos, atender clientes, automatizar processos, analisar margens, gerenciar a infraestrutura de TI e desenvolver sistemas e integrações.
 
 Você define as metas e os limites. Com as ferramentas conectadas e as **rotinas opcionais do Codex**, os agentes podem trabalhar de forma **autônoma e persistente por dias ou semanas**. Podem conferir as vendas toda manhã, ajustar campanhas autorizadas e avaliar os resultados na sexta-feira. A memória do projeto registra decisões e próximos passos para a equipe continuar de onde parou, mesmo em outro chat.
 
@@ -586,6 +586,7 @@ AGENTS.md
 ├── zaip-aios/
 │   ├── README.md
 │   ├── setup.json                    Perfil e preferências deste projeto
+│   ├── assets/, plugin.json, mcp.json
 │   ├── version.md
 │   └── guide/README.md              Índice dos guias por assunto
 ├── plugins/project-plugins.md        Recomendações e usos confirmados
@@ -599,11 +600,8 @@ AGENTS.md
 ├── decisions/<área>/                Escolhas, propostas e histórico por ID
 ├── policies/ceo-mandate.md          Alçadas da direção
 ├── memories/
-│   ├── installation.md                 Registro inicial do setup
 │   ├── conversations/                Um Markdown por ID de chat, por ano/mês/dia
-│   ├── receipts/                     Comprovantes históricos de aprovação
 │   ├── meetings/                     Sínteses e vínculos
-│   ├── documents/                    Referências externas autorizadas
 │   ├── insights/, learnings/, questions/
 │   ├── historical/                   Resumos por ano, a pedido
 │   ├── deliveries/                     Um recibo por entrega
@@ -611,6 +609,7 @@ AGENTS.md
 │   ├── prds/                         Anexos opcionais
 │   └── specs/                        Especificações opcionais
 ├── work/
+│   ├── approvals/                   Autorizações de tarefas
 │   ├── layout.json                   Marcador do formato Work
 │   ├── journeys/                     Índice de vínculos, detalhes e medições
 │   ├── subjourneys/                  Detalhes das frentes
@@ -695,7 +694,7 @@ O botão abaixo do logo da Zaip recolhe ou expande o menu lateral. Com o menu re
 - **Configurar projeto** mostra arquivos e versões declaradas. Revise perfil, delegação, ativação e tecnologias. Clique em **Salvar proposta de configuração** e, após conferir o arquivo, peça ao Codex “Aplique o zaip-setup.json neste projeto”. O download não altera o projeto, as metas ou o orçamento.
 
 - **Busca global** (Ctrl+K) consulta o período atual. Digite `#T-2281` para buscar um ID exato, respeitando maiúsculas e minúsculas. Consultas por trecho podem ler muitas páginas. Reduza o período para acelerar.
-- **Desempenho** agrupa tarefas, tentativas, evidências, entregas e ações por agente, squad ou área. O tempo médio inclui somente tentativas com início e fim. O traço indica ausência de dados. Os cartões de tarefas, entregas e conversas comparam intervalos consecutivos de mesma duração quando há duas datas.
+- **Visão Geral** concentra os seis indicadores de receita, prazo, rotinas, conversas, tarefas e entregas. Nas outras páginas, use a ajuda contextual para configurar os primeiros registros.
 - **Pendências** reúne bloqueios, falhas, verificações e recibos pendentes. Abra as seções para consultar atrasos, conclusões sem prova ou entregas sem tarefa. O **Mapa de vínculos** mostra a sequência de movimentações, tentativas e memórias da tarefa.
 - **Configurar projeto** permite verificar páginas locais e localizar resumos repetidos ou arquivos antigos. A revisão é consultiva e preserva os originais.
 
@@ -735,7 +734,7 @@ Para compartilhar uma indicação, diga **“Registre o Canva como plugin recome
 
 ## Usar os plugins conectados
 
-O índice reúne as 528 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
+O índice reúne as 532 skills distribuídas, incluindo 20 para aplicativos conectados, criação de plugins ZAIP e suporte. Habilite no mesmo chat o aplicativo que tem acesso à fonte. Confira conta, período, ambiente e permissões. Quando faltar acesso, um documento ou uma exportação pode permitir continuar a análise.
 
 | Plugin | Exemplo de pedido |
 | --- | --- |

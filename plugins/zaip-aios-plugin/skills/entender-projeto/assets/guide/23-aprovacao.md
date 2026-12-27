@@ -1,17 +1,17 @@
 # 23 · Aprovação e vigência
 
-## Como passar da conversa à política vigente?
+## Quando uma escolha passa a orientar a equipe?
 
-### Separe as sugestões
+### Identifique o efeito desejado
 
-Imagine que na reunião a equipe propôs exigir autorização para descontos e preparar uma tabela até sexta. Vincule a proposta e o rascunho da tarefa à memória da reunião. Confira se já existem itens sobre esse tema e preserve a origem de cada um.
+Aprovar um reembolso excepcional resolve aquele caso. Para orientar reembolsos futuros, a equipe precisa aprovar uma regra. Uma fonte confiável também pode fundamentar um fato duradouro sem exigir uma decisão empresarial.
 
-### Revise a decisão
+### Compare antes de aprovar
 
-Peça a prévia com ID, revisão, regra atual, mudança, exceções, período de vigência e responsável. Aprove ou rejeite cada item de forma inequívoca. Registre status, autor da resposta, data, hora e motivo na mesma ficha. Uma aprovação sem efeito em Context permanece histórica.
+Peça ao Codex uma prévia com o texto atual, a mudança proposta, a fonte, o escopo e as datas. Confira sobreposições e conflitos. A pessoa com alçada deve confirmar cada efeito. Uma decisão pode ter nenhum, um ou vários efeitos.
 
-### Confirme o que está valendo
+### Verifique a vigência
 
-Quando a pessoa aprovar também o efeito, confira em `context/growth/rules/` a regra e seu período de validade. Se a regra começar amanhã, hoje ainda se aplica a orientação vigente. Para alterar ou revogar, confira a substituição e mantenha a trilha da mudança.
+Em `Conhecimento`, procure a regra ou o fato na área responsável. Confira o início e o fim da validade. Uma regra que começa amanhã ainda não vale hoje. Uma data de revisão indica quando conferir a fonte.
 
-> A autorização para mudar uma política não libera a tarefa de preparar a tabela. Refine o rascunho, valide o aceite e autorize a execução separadamente.
+> Se o piloto foi aprovado só para a equipe A, mantenha a equipe B fora desse escopo. Concluir a tarefa do piloto pede revisão e não confirma a adoção geral.

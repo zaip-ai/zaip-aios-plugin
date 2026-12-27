@@ -3,7 +3,7 @@ from hashlib import sha256
 import re
 from urllib.parse import urlsplit, parse_qs
 
-from knowledge import document, save, target
+from knowledge import document, private_reference, save, target
 from retrieval import area_id
 from storage import HOSTS, settings, safe_url, short
 from task_queue import BACKLOG, exclusive, now
@@ -45,23 +45,24 @@ def reference(root, url, title, area, *, provider=None, revision=None, topics=No
     provider = provider or settings(root)["provider"]
     url=safe_url(provider,url)
     key=identity(provider,url)
-    path=target(root,"documents",key)
     if type(available) is not bool or (topics is not None and (not isinstance(topics,list) or len(topics)>12)):
         raise ValueError("Metadados inválidos")
     row=dict(version=1,kind="documents",id=key,title=short(title),area=area_id(area),provider=provider,
              url=url,revision=short(revision) if revision else None,topics=[short(v) for v in topics or []],
              status="available" if available else "unavailable")
     with exclusive(root,BACKLOG):
+        path=target(root,"documents",key)
         old=document(path) if path.exists() else None
         if old:
-            if identity(old["provider"],old["url"])!=key:
+            if old.get("id")!=key or old.get("kind")!="documents" or identity(old["provider"],old["url"])!=key:
                 raise ValueError("Referência divergente")
             if old["revision"]==row["revision"] and old["status"]==row["status"]:
                 return dict(id=key,result="duplicate")
             row.update(history=[*old.get("history",[]),dict(at=old["updated_at"],revision=old["revision"],
                                                             status=old["status"])])
         row["updated_at"]=now()
-        save(root,row,create=not old)
+        # The first revision of a legacy reference must leave its shared file untouched.
+        save(root,row,create=not old or path!=private_reference(root,key))
     return dict(id=key,result="changed" if old else "new",status=row["status"])
 
 

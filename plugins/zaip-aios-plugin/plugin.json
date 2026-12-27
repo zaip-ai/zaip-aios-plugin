@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zaip-aios-plugin",
   "version": "6.2.0",
-  "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 528 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
+  "description": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 532 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
   "author": {
     "name": "Zaip Tecnologia Estratégica LTDA",
     "email": "contato@zaip.com.br",
@@ -21,7 +21,7 @@
       "interface": {
         "displayName": "ZAIP-AIOS v6.2",
         "shortDescription": "Review project blockers",
-        "longDescription": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 528 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
+        "longDescription": "Turn AI into your business team. ZAIP-AIOS brings together 42 specialized AI agents, 20 squads, 5 tribes and 532 skills in Portuguese to help you plan, create and manage your business. From marketing and sales to finance, technology and operations, connect your strategy, projects and knowledge in one intelligent workspace.",
         "developerName": "Zaip Tecnologia Estratégica LTDA",
         "category": "Productivity",
         "websiteURL": "https://zaip.com.br",
@@ -43,7 +43,7 @@
         "translations": {
           "pt-BR": {
             "subtitle": "Revise bloqueios do projeto",
-            "description": "Revise bloqueios e evidências com 528 skills em português, 42 agentes em 20 squads e 5 tribos. O projeto inclui Dashboard, Brain e Mundi para uso offline. Audite dependências, crie módulos e adapte código legado. Prepare e valide projetos externos com IA. Revise e integre as entregas em uma branch interna. A preparação local requer Python 3.11+ e permissão de escrita. Agendamentos dependem do cliente. O suporte opcional envia à Zaip apenas o relato confirmado. Edição Codex CLI com fluxos comerciais que exigem autorizações e integrações próprias."
+            "description": "Revise bloqueios e evidências com 532 skills em português, 42 agentes em 20 squads e 5 tribos. O projeto inclui Dashboard, Brain e Mundi para uso offline. Audite dependências, crie módulos e adapte código legado. Prepare e valide projetos externos com IA. Revise e integre as entregas em uma branch interna. A preparação local requer Python 3.11+ e permissão de escrita. Agendamentos dependem do cliente. O suporte opcional envia à Zaip apenas o relato confirmado. Edição Codex CLI com fluxos comerciais que exigem autorizações e integrações próprias."
           }
         }
       },

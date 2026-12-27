@@ -160,7 +160,11 @@ function memoryInfo(x){
  const prefix=x.task&&x.task+' · '
  const content=prefix&&x.text.startsWith(prefix)?x.text.slice(prefix.length):x.text
  const receipt=x.kind==='decisions'&&x.task&&content.match(/\s+Decisão: (aprovar|adiar|recusar)\. Responsável: (.+?)\. Fonte: ([\s\S]+)$/)
- if(!receipt)return {content,title:content.split('\n',1)[0]||kinds()[x.kind]}
+ if(!receipt){
+  // Keep the full verification header in the reader, not in the list title.
+  const summary=x.kind==='deliveries'?content.replace(/^[^\n]*?SHA-256\s+[a-f\d]{64}\s+/i,'').split(/\s+Referências?:\s/)[0].trim():''
+  return {content,title:(summary||content).split('\n',1)[0]||kinds()[x.kind]}
+ }
  const [,result,owner,source]=receipt
  const label={aprovar:t('Aprovada','Approved'),adiar:t('Adiada','Deferred'),recusar:t('Recusada','Declined')}[result]
  const color={aprovar:tone('Concluído'),adiar:tone('Execução'),recusar:tone('Falhado')}[result]
@@ -173,7 +177,7 @@ function memoryItem(p,x){
  const info=memoryInfo(x)
  const row=btn(p,'',()=>memoryView(x),'item memoryItem'),main=box(row,'')
  el(main,'b','',info.title).title=info.title
- small(main,[kinds()[x.kind],dt(x.at,true),x.task].filter(Boolean).join(' · '))
+ small(main,[info.label?t('Autorização de tarefa','Task authorization'):kinds()[x.kind],dt(x.at,true),x.task].filter(Boolean).join(' · '))
  if(info.label)badge(row,info.label,info.color)
  else statusBadge(row,memoryRecordStatus(x))
  icon(row,'arrow')
@@ -334,62 +338,245 @@ function arrangeLanes(target){
 }
 function workBoard610(panel,model){
  if(!model){text(panel,t('Atualize o painel e confira a integridade da fila.','Refresh and check queue integrity.'));return}
- const nodes=new Map(model.nodes.map(x=>[x.id,x])),statuses=new Map(model.rows.map(x=>[x.id,x.estado]))
+ panel.className='journeyBoard'
+ const nodes=new Map(model.nodes.map(x=>[x.id,x]))
+ const names=id=>nodes.get(id)?.name||id
+ const status=new Map(model.rows.map(x=>[x.id,x.estado]))
+ const choices=new Map((model.choices||[]).map(x=>[x.id,x]))
+ const policy=x=>['policy','policies','rule','rules'].includes(x.suggested?.kind||x.suggested)
+ const proposed=x=>x.estado==='pending'
+ const done=x=>x.estado==='Concluído'
+ const blocked=x=>['Bloqueado','Falhado'].includes(x.estado)
+ const executing=x=>!['Cancelado','Rascunho','Backlog'].includes(x.estado)
+ const waiting=x=>(x.depende||[]).filter(id=>status.get(id)!=='Concluído')
+ const due=x=>x.deadline||x.prazo||x.due
+ const urgent=x=>!done(x)&&x.estado!=='Cancelado'&&(x.urgent||Date.parse(due(x))<=Date.now()+172800000)
+ const rank=x=>blocked(x)?0:done(x)?5:x.estado==='Cancelado'?6:urgent(x)?1:waiting(x).length?2:executing(x)?3:4
  const rows=[...model.rows,...model.pending.map(x=>({...x,estado:'pending'}))]
- const fields=box(panel,'boardInputs'),out=box(panel,'stack'),filters=[]
- const name=id=>nodes.get(id)?.name||id
- const policy=x=>['policy','policies'].includes(x.suggested?.kind||x.suggested)
- const urgent=x=>x.urgent||Date.parse(x.deadline||x.prazo||x.due)<=Date.now()+86400000*2
- function filter(label,values,display=x=>x){
-  const entries=[...new Set(rows.flatMap(values).filter(Boolean))].sort()
-  const input=pick(fields,{'':label,...Object.fromEntries(entries.map(x=>[x,display(x)]))},'',draw,label)
-  filters.push(x=>!input.value||values(x).includes(input.value))
+ const areas={technology:t('Tecnologia','Technology'),development:t('Desenvolvimento','Development'),operations:t('Operações','Operations'),product:t('Produto','Product'),finance:t('Finanças','Finance'),infrastructure:t('Infraestrutura','Infrastructure'),design:'Design',growth:'Growth',business:'Business',marketing:'Marketing',compliance:'Compliance'}
+ const area=x=>areas[x.area]||x.area
+ const label=k=>({pending:t('Proposta','Proposal'),Rascunho:t('Rascunho','Draft'),Pronto:t('Pronto','Ready'),'Em execução':t('Em execução','In progress'),'Em verificação':t('Em verificação','In review')})[k]||stage(k)
+ const owner=x=>x.owner||x.executor
+ const title=x=>!proposed(x)&&x.title?.length===120?x.title.replace(/\s+\S*$/,'')+'…':x.title||x.id
+ const journey=x=>x.link==='confirmed'?x.journey||'':''
+ const progressOf=list=>{
+  const active=list.filter(executing),count=active.filter(done).length
+  return {count,total:active.length,pct:active.length?Math.floor(100*count/active.length):null}
  }
- filter(t('Área','Area'),x=>[x.area])
+ const toolbar=box(panel,'jwBar')
+ const scope=box(toolbar,'jwScope')
+ icon(scope,'date',16);el(scope,'span','',t('Todo o histórico','All dates'))
+ const searchBox=box(toolbar,'jwSearch')
+ icon(searchBox,'search',17)
+ const search=el(searchBox,'input')
+ search.type='search'
+ search.placeholder=search.ariaLabel=t('Buscar jornada, tarefa ou ID','Search journeys, tasks or IDs')
+ const toggle=btn(toolbar,t('Filtros','Filters'),()=>showFilters(fields.hidden),'jwToggle','filter')
+ const clear=btn(toolbar,t('Limpar','Clear'),reset,'jwReset','refresh')
+ const fields=box(panel,'jwFilters'),filters=[]
+ fields.id='journeyFilters'
+ toggle.setAttribute('aria-controls',fields.id)
+ function showFilters(open){
+  fields.hidden=!open
+  toggle.setAttribute('aria-expanded',String(open))
+ }
+ showFilters(false)
+ fields.onkeydown=e=>{if(e.key==='Escape'){showFilters(false);toggle.focus()}}
+ function filter(caption,values,display=x=>x){
+  const entries=[...new Set(rows.flatMap(values).filter(Boolean))].sort((a,b)=>display(a).localeCompare(display(b),locale()))
+  const field=el(fields,'label','',caption)
+  const input=pick(field,{'':t('Todos','All'),...Object.fromEntries(entries.map(x=>[x,display(x)]))},'',refine,caption)
+  filters.push({input,values})
+ }
+ filter(t('Área','Area'),x=>[x.area],k=>areas[k]||k)
  filter(t('Tema','Topic'),x=>x.topics||[])
- filter(t('Jornada','Journey'),x=>[x.journey,x.subjourney],name)
- filter(t('Responsável','Owner'),x=>[x.owner||x.executor])
- filter(t('Estado','Status'),x=>[x.estado])
- function draw(){
-  out.replaceChildren()
-  const selected=rows.filter(x=>filters.every(fn=>fn(x)))
-  const proposals=selected.filter(x=>x.estado==='pending')
-  const tasks=selected.filter(x=>x.estado!=='pending')
-  const active=tasks.filter(x=>!['Cancelado','Rascunho','Backlog'].includes(x.estado))
-  const finished=active.filter(x=>x.estado==='Concluído').length
-  const labels=box(out,'row')
-  for(const [label,value] of [[t('Tarefas','Tasks'),tasks.length],[t('Concluídas no escopo de execução','Completed in execution scope'),finished+'/'+active.length+' · '+percent(finished,active.length)],[t('Decisões pendentes','Pending decisions'),proposals.length],[t('Alterações em policies','Policy changes'),proposals.filter(policy).length]]){
-   text(labels,label+' · '+value)
+ filter(t('Jornada','Journey'),x=>[x.journey,x.subjourney],k=>nodes.get(k)?.parent?names(nodes.get(k).parent)+' › '+names(k):names(k))
+ filter(t('Responsável','Owner'),x=>[owner(x)])
+ filter(t('Estado','Status'),x=>[x.estado],label)
+ const totals=box(panel,'jwTotals'),results=box(panel,'jwResults')
+ results.setAttribute('aria-label',t('Resultados da seleção','Selection results'))
+ let mode='tasks',current=null
+ function refine(){
+  current=null
+  mode='tasks'
+  draw(true)
+ }
+ function reset(){
+  for(const {input} of filters)input.value=''
+  search.value=''
+  refine()
+  search.focus()
+ }
+ search.oninput=refine
+ function draw(auto=false){
+  const q=norm(search.value.trim().replace(/^#/,''))
+  const applied=filters.filter(f=>f.input.value)
+  clear.hidden=!q&&!applied.length&&mode==='tasks'
+  toggle.querySelector('span').textContent=t('Filtros','Filters')+(applied.length?' · '+applied.length:'')
+  const selected=rows.filter(x=>applied.every(f=>f.values(x).includes(f.input.value))&&
+   (!q||[x.id,title(x),x.journey,x.subjourney,names(x.journey),names(x.subjourney),owner(x),area(x),...(x.topics||[])].some(v=>match(v,q))))
+  const tasks=selected.filter(x=>!proposed(x)),pending=selected.filter(proposed),issues=tasks.filter(blocked)
+  const progress=progressOf(tasks)
+  if(auto&&!tasks.length&&pending.length)mode='review'
+  const metrics=[
+   ['tasks','tasks',t('Tarefas','Tasks'),tasks,t('Todas as situações','All statuses')],
+   ['done','delivery',t('Concluídas','Completed'),tasks.filter(done),progress.pct==null?t('Sem tarefas em execução','No execution scope'):progress.pct+'% '+t('do escopo','of scope')],
+   ['blocked','pending',t('Bloqueios e falhas','Blocks and failures'),issues,t('Exigem atenção','Need attention')],
+   ['review','decision',t('Decisões pendentes','Pending decisions'),pending,t('Sobre regras','Rule proposals')+' · '+pending.filter(policy).length]
+  ]
+  totals.replaceChildren()
+  for(const [key,glyph,caption,list,sub] of metrics){
+   const tile=btn(totals,'',()=>{
+    mode=key;current=null;draw()
+    totals.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+   },'jwMetric')
+   tile.dataset.mode=key
+   tile.disabled=!list.length
+   tile.setAttribute('aria-pressed',String(mode===key))
+   icon(tile,glyph,19)
+   const copy=box(tile,'jwCopy')
+   el(copy,'b','',caption)
+   small(copy,sub)
+   const value=el(tile,'strong','',fmt(list.length))
+   if(key==='done'){
+    if(progress.total)el(value,'span','',' / '+fmt(progress.total))
+    tile.title=t('O escopo exclui rascunhos, backlog e cancelamentos.','Scope excludes drafts, backlog and cancelled tasks.')
+   }
+  }
+  results.replaceChildren()
+  const list=metrics.find(([key])=>key===mode)[3]
+  if(!list.length){
+   results.className='jwResults'
+   pageEmpty(results,{filtered:rows.length,reset})
+   return
+  }
+  const review=mode==='review'
+  results.className='jwResults'+(review?' jwReview':'')
+  if(review){
+   renderList(t('Decisões para revisar','Decisions to review'),pending,true)
+   return
   }
   const groups=new Map()
-  for(const x of selected){
-   const path=x.estado==='pending'?t('Propostas','Proposals'):x.link==='confirmed'?[x.journey,x.subjourney].filter(Boolean).join('/'):''
-   if(!groups.has(path))groups.set(path,[])
-   groups.get(path).push(x)
+  for(const x of list){
+   const key=journey(x)||''
+   if(!groups.has(key))groups.set(key,[])
+   groups.get(key).push(x)
   }
-  for(const [path,list] of groups){
-   const section=box(out,'card stack')
-   el(section,'h3','',(path?path.split('/').map(name).join(' › '):t('Avulsas e vínculos em revisão','Standalone and under review'))+' · '+list.length)
-   let offset=0
+  const groupName=k=>k?names(k):t('Sem jornada confirmada','No confirmed journey')
+  const entries=Array.from(groups,([key,items])=>{
+   items.sort((a,b)=>rank(a)-rank(b))
+   return {key,items,priority:rank(items[0]),name:groupName(key)}
+  }).sort((a,b)=>Number(!a.key)-Number(!b.key)||a.priority-b.priority||a.name.localeCompare(b.name,locale(),{numeric:true}))
+  if(!groups.has(current))current=entries[0].key
+  const rail=box(results,'jwRail')
+  const heading=box(rail,'jwHeading')
+  el(heading,'h3','',t('Jornadas','Journeys'))
+  el(heading,'span','jwNumber',fmt(groups.size-Number(groups.has(''))))
+  const links=box(rail,'jwLinks')
+  const picker=el(rail,'select','jwPicker')
+  picker.ariaLabel=t('Escolher jornada','Choose journey')
+  picker.onchange=()=>select(picker.value)
+  function select(key){
+   current=key;picker.value=key
+   for(const b of links.children)b.setAttribute('aria-pressed',String(b.dataset.key===key))
+   results.querySelector('.jwDetail')?.remove()
+   renderList(groupName(key),groups.get(key),false)
+  }
+  for(const {key,items,name} of entries){
+   picker.add(new Option(name+' · '+fmt(items.length),key))
+   const item=btn(links,'',()=>select(key),'jwJourney')
+   item.dataset.key=key
+   item.title=name
+   const line=box(item,'jwLine')
+   el(line,'b','',name)
+   el(line,'span','jwNumber',fmt(items.length))
+   const {count,total}=progressOf(items)
+   const meta=box(item,'jwLine')
+   if(total){
+    const bar=el(meta,'progress')
+    bar.max=total;bar.value=count;bar.ariaLabel=name
+    small(meta,count+'/'+total)
+   }else small(meta,t('Fora do escopo de execução','Outside execution scope'))
+   if(items.some(blocked))icon(meta,'pending',14)
+  }
+  select(current)
+ }
+ function renderList(name,items,review){
+  const detail=box(results,'jwDetail')
+  const head=box(detail,'jwHeading')
+  icon(head,review?'decision':'trace',18)
+  el(head,'h3','',name)
+  el(head,'span','jwNumber',fmt(items.length))
+  const list=box(detail,'jwList')
+  list.setAttribute('aria-label',name)
+  list.tabIndex=0
+  const sections=new Map()
+  for(const x of items){
+   const key=journey(x)&&x.subjourney||''
+   if(!sections.has(key))sections.set(key,[])
+   sections.get(key).push(x)
+  }
+  for(const [key,group] of sections){
+   if(key||sections.size>1)el(list,'h4','jwSub',(key?names(key):t('Tarefas da jornada','Journey tasks'))+' · '+group.length)
+   const host=box(list,'jwRows')
+   let cursor=0
    function more(){
-    for(const x of list.slice(offset,offset+30)){
-     const row=box(section,'stack')
-     row.style.overflowWrap='anywhere'
-     el(row,'strong','',x.id+' · '+x.title)
-     const waiting=(x.depende||[]).filter(id=>statuses.get(id)!=='Concluído')
-     text(row,[x.estado==='pending'?(policy(x)?'Policy':t('Proposta','Proposal')):x.estado,x.area,x.owner||x.executor,
-      x.link==='suggested'?t('Sugestão ','Suggested ')+name(x.journey):'',...(x.topics||[]),x.deadline||x.prazo||x.due,
-      urgent(x)&&!['Concluído','Cancelado'].includes(x.estado)?t('Urgente','Urgent'):'',
-      waiting.length?t('Aguarda ','Waiting for ')+waiting.join(', '):''].filter(Boolean).join(' · '),'muted')
+    for(const x of group.slice(cursor,cursor+24))renderItem(host,x)
+    cursor+=24
+    if(cursor<group.length){
+     const next=btn(host,t('Mostrar mais','Show more'),()=>{next.remove();more();host.children[cursor-24]?.focus()},'jwMore','down')
     }
-    offset+=30
-    if(offset<list.length){const b=btn(section,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
    }
    more()
   }
-  if(!selected.length)empty(out)
  }
- draw()
+ function renderItem(host,x){
+  const row=btn(host,'',()=>openWork(x,row),'jwItem')
+  row.setAttribute('aria-haspopup','dialog')
+  row.dataset.id=x.id
+  const copy=box(row,'jwCopy')
+  const heading=el(copy,'b','',title(x))
+  heading.title=title(x)
+  const meta=box(copy,'jwMeta')
+  el(meta,'span','jwId',x.id)
+  for(const term of [area(x),owner(x),due(x)&&dt(due(x)),x.link==='suggested'&&t('Sugestão · ','Suggested · ')+names(x.journey)])if(term)el(meta,'span','',term)
+  const deps=waiting(x)
+  if(deps.length)el(meta,'span','jwWarn',t('Aguarda ','Waiting for ')+deps.join(', '))
+  if(urgent(x))el(meta,'span','jwWarn',t('Urgente','Urgent'))
+  const tag=el(row,'span','jwStatus',proposed(x)&&policy(x)?t('Regra em revisão','Rule proposal'):label(x.estado))
+  tag.dataset.tone=blocked(x)?'risk':done(x)?'done':proposed(x)?'proposal':rank(x)===4||x.estado==='Cancelado'?'muted':'active'
+  icon(row,'arrow',16)
+ }
+ async function openWork(x,row){
+  if(proposed(x)){
+   const choice=choices.get(x.id)
+   const {body}=popup(title(x),[x.id,area(x),owner(x)].filter(Boolean).join(' · '),'reader')
+   badge(body,t('Aguardando decisão','Awaiting decision'))
+   if(choice?.text)text(body,choice.text,'choiceSummary')
+   if(x.topics?.length)small(body,x.topics.join(' · '))
+   copy(body,t('Copiar ID','Copy ID'),x.id)
+   return
+  }
+  if(row.ariaBusy==='true')return
+  const bar=el(row,'progress','jwLoading')
+  bar.dataset.id=x.id
+  bar.ariaLabel=t('Abrindo tarefa','Opening task')
+  row.ariaBusy='true'
+  try{
+   const task=taskById.get(x.id)||(await searchRows(tasks,'#'+x.id,bar))[0]
+   if(!row.isConnected||document.querySelector('dialog[open]'))return
+   if(!task)throw Error('Task unavailable')
+   detail(task)
+  }catch{
+   if(!row.isConnected)return
+   const {m,body}=popup(t('Não foi possível abrir a tarefa','Unable to open task'),x.id,'compact')
+   text(body,t('Confira os arquivos locais e atualize o painel.','Check the local files and refresh the dashboard.'))
+   btn(body,t('Tentar novamente','Retry'),()=>{m.close();openWork(x,row)},'','refresh')
+  }finally{
+   bar.remove();row.ariaBusy='false'
+  }
+ }
+ draw(true)
 }
 function workSettings610(body,m){
  const section=box(body,'card stack')
@@ -424,6 +611,10 @@ function board(traceOnly=false){
  }
  function paint(subset){
   setExport(subset)
+  if(!subset.length){
+   const hasData=traceOnly?tasks.length:all.length
+   return pageEmpty(target,{filtered:hasData,period:hasData&&!search.value.trim()&&!f.value&&(traceOnly||!state.type),reset:clearListFilters})
+  }
   if(state.list||traceOnly){
    target.className='listing'
    if(archived(subset))return paged(target,subset,50,(host,page)=>{for(const x of page)taskLink(host,x)})
@@ -433,11 +624,10 @@ function board(traceOnly=false){
     offset+=24
     if(offset<subset.length){const b=btn(target,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
    }
-   more();if(!subset.length)empty(target)
+   more()
    return
   }
   target.className='lanes'
-  if(!subset.length){empty(target);return}
   for(const k of stages){
    if(f.value&&k!==f.value)continue
    const set=subset.filter(x=>x.coluna===k),lane=box(target,'lane')

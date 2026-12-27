@@ -182,6 +182,9 @@ def retirar_controle_551(root, baseline, created, preserved):
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
 MIRROR_BASES = {
+    "bd7199f1c676e33451c57100fa76e305b754ec25b1e223a8a1a0244b8ff1985d",  # 6.2.0 cadastro original
+    "28c0f42dc20deb388152526c2c50f9f969eee560906ac4adae67b833af48dde2",  # 6.2.0 Codex CLI
+    "d10468cecedddc192476e24b4d47ba09252acdc70e476a96c32950d9adb55e5e",  # 6.2.0 portal
     "4b6d000e6dfbf7801b0cf9e0b7e2849a6e12a4cd99d345db5afc43a9bfe89fef",  # ZAIP-AIOS v6.1 - cadastro original R3
     "a338179db26a7888f0db5d59531ba5aaa33c18960aeae897b8215a37b1def551",  # ZAIP-AIOS v6.1 - Codex CLI R3
     "9f55343ba0c2151a1b6409ddb6138ee8daaac70b27f9cebb3eab5b6e365e7ff7",  # ZAIP-AIOS v6.1 R3
@@ -225,6 +228,26 @@ MIRROR_BASES = {
 }
 
 
+def mirror_directory(agents):
+    """Localize apenas uma cópia do conjunto. Nunca misture duas origens."""
+    nested = agents / "zaip-aios"
+    markers = ("plugin.json", "assets/inventory.json", "assets/skills.json")
+    if any(local(nested / name).exists() for name in markers):
+        if any(local(agents / name).exists() for name in MIRROR_META):
+            raise ValueError("Metadados duplicados em .agents e .agents/zaip-aios. Preserve e confira as duas cópias.")
+        return nested
+    if any(local(agents / name).exists() for name in markers):
+        return agents
+    return None
+
+
+def mirror_manifest(data, *, nested):
+    """Rebase só o caminho do onboarding, preservando a representação do pacote."""
+    before, after = (b"./skills/", b"../skills/") if nested else (b"../skills/", b"./skills/")
+    return re.sub(rb'("onboardingSkill"\s*:\s*")' + re.escape(before),
+                  lambda m: m[1] + after, data, count=1)
+
+
 def mirror_index(directory):
     from project_config import sem_duplicatas
 
@@ -232,7 +255,10 @@ def mirror_index(directory):
         return local(directory / name).read_bytes()
 
     meta = {name: load(name) for name in MIRROR_META}
-    identity = sha256(b"".join(sha256(data).digest() for data in meta.values())).hexdigest()
+    portable = meta.copy()
+    if directory.name == "zaip-aios" and directory.parent.name == ".agents":
+        portable["plugin.json"] = mirror_manifest(meta["plugin.json"], nested=False)
+    identity = sha256(b"".join(sha256(data).digest() for data in portable.values())).hexdigest()
     manifest = json.loads(meta["plugin.json"], object_pairs_hook=sem_duplicatas)
     index = json.loads(meta["assets/inventory.json"], object_pairs_hook=sem_duplicatas)
     if not isinstance(manifest, dict) or not isinstance(index, dict) or not index:
@@ -251,20 +277,23 @@ def mirror_index(directory):
 def mirror_plan(root):
     """Compare apenas os destinos oficiais. Nunca interprete scripts do projeto."""
     agents = root / ".agents"
-    markers = ("plugin.json", "assets/inventory.json", "assets/skills.json")
-    if not any(local(agents / name).exists() for name in markers):
+    previous_dir = mirror_directory(agents)
+    if previous_dir is None:
         return {"estado": "ausente"}, []
     source = Path(__file__).resolve().parents[3]
-    new, identity, index, meta = mirror_index(source)
+    source_dir = mirror_directory(source) if source.name == ".agents" else source
+    if source_dir is None:
+        raise ValueError("Faltam os metadados da origem do espelho.")
+    new, identity, index, meta = mirror_index(source_dir)
     try:
-        old, previous, baseline, originals = mirror_index(agents)
+        old, previous, baseline, originals = mirror_index(previous_dir)
     except (OSError, ValueError, RecursionError) as exc:
         raise ValueError(f"Espelho incompleto em .agents. Confira os metadados do pacote. {exc}") from exc
     if previous not in MIRROR_BASES and previous != identity:
         raise ValueError("Metadados de .agents personalizados ou desconhecidos. Confira plugin.json, mcp.json e assets.")
     before, after = old.get("name"), new.get("name")
     if before != after and not (before in ("zaip-aios-v5-9","zaip-aios-v6-0","zaip-aios-v6-1") and after == "zaip-aios-v6-2"):
-        raise ValueError("Edições diferentes em .agents/plugin.json e no instalador. Use o mesmo canal.")
+        raise ValueError("Edições diferentes no espelho e no instalador. Use o mesmo canal.")
     # Os cinco guias renomeados na revisão 2 ficam intactos, inclusive se
     # personalizados. Só os destinos numerados passam a ser gerenciados.
     guide = "skills/entender-projeto/assets/guide/"
@@ -289,10 +318,20 @@ def mirror_plan(root):
         changes.append((target, current, fresh))
     # Grave os metadados por último. O inventário antigo continua a reconhecer
     # as versões anteriores durante a cópia dos arquivos geridos.
-    changes.extend((agents / name, originals[name], data)
-                   for name, data in meta.items() if originals[name] != data)
+    destination = agents / "zaip-aios"
+    meta["plugin.json"] = mirror_manifest(meta["plugin.json"], nested=True)
+    moving = previous_dir != destination
+    for name, data in meta.items():
+        path = local(destination / name)
+        if moving and path.exists():
+            raise ValueError(f"Destino ocupado no espelho: {path.relative_to(root)}.")
+        if moving or originals[name] != data:
+            changes.append((path, None if moving else originals[name], data))
+    if moving:
+        changes.extend((agents / name, originals[name], None) for name in MIRROR_META)
     return dict(estado="atualizar" if changes else "conferido", anterior=old["version"],
-                alvo=new["version"], arquivos=len(index) + len(meta), alteracoes=len(changes)), changes
+                alvo=new["version"], arquivos=len(index) + len(meta), alteracoes=len(changes),
+                mover_metadados=moving, destino=".agents/zaip-aios"), changes
 
 
 def apply_mirror(root, changes, created):
@@ -300,29 +339,45 @@ def apply_mirror(root, changes, created):
     saved = []
     try:
         for path, old, fresh in changes:
-            path.parent.mkdir(parents=True, exist_ok=True)
+            local(path.parent, True).mkdir(parents=True, exist_ok=True)
             if (local(path).read_bytes() if path.exists() else None) != old:
                 raise ValueError(f"O espelho mudou durante a atualização. Confira {path.relative_to(root)}.")
-            atomic(path, fresh, create=old is None)
+            if fresh is None:
+                name = path.relative_to(root / ".agents").as_posix()
+                target = root / ".agents/zaip-aios" / name
+                if name not in MIRROR_META or not any(p == target and local(p).read_bytes() == data
+                                                       for p, _, data in saved):
+                    raise ValueError("Confira a cópia dos metadados antes da retirada da origem.")
+                path.unlink()
+            else:
+                atomic(path, fresh, create=old is None)
             saved.append((path, old, fresh))
         for path, _, fresh in saved:
-            if local(path).read_bytes() != fresh:
+            if (local(path).read_bytes() if path.exists() else None) != fresh:
                 raise ValueError(f"Falha ao atualizar o espelho em {path.relative_to(root)}.")
     except BaseException:
         for path, old, fresh in reversed(saved):
-            if local(path).read_bytes() == fresh:
+            if fresh is None:
+                if not local(path).exists():
+                    atomic(path, old, create=True)
+            elif local(path).exists() and path.read_bytes() == fresh:
                 if old is None:
                     path.unlink()
                 else:
                     atomic(path, old)
         raise
-    created.extend(path.relative_to(root).as_posix() for path, _, _ in saved)
+    if any(fresh is None for _, _, fresh in saved):
+        legacy = local(root / ".agents/assets", True)
+        if legacy.is_dir() and not any(legacy.iterdir()):
+            legacy.rmdir()
+    created.extend(path.relative_to(root).as_posix() for path, _, fresh in saved if fresh is not None)
 
 
 def search_targets(agents):
     directory = Path(__file__).parent
     names = ("zaip.py", "buscar.py", "busca_motor.py", "busca.json", "limites.py", "confianca.py", "semantica.py",
              "organograma.json", "calibrar_esforco.py", "otimizar.py", "trilha.py", "journeys.py", "guias.jsonl",
+             "resumo_decisoes.py",
              "work_layout.py", "knowledge.py", "retrieval.py", "search_records.py", "decisions.py", "policies.py", "effects.py", "approval.py", "curation.py", "work_guard.py", "brief.py", "planning.py", "acceptance.py", "documents.py", "storage.py", "meeting_sources.py", "minutes.py", "meetings.py", "pending_items.py", "priorities.py", "curators.py", "resolve_batch.py", "history_manual.py", "consolidation.py", "archive_history.py", "history_read.py", "migration_plan.py", "migration_convert.py", "migration.py", "migration_views.py", "promotion.py", "rule_review.py")
     return {agents / "tools" / name:
             (directory / ("calibrar_local.py" if name == "calibrar_esforco.py" else name)).read_bytes()

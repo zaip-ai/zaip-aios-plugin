@@ -869,7 +869,8 @@
         "investigar-no-brain",
         "planejar-rollback-brain",
         "refatorar-decisoes-antigas",
-        "revisar-pendencias"
+        "revisar-pendencias",
+        "analisar-progresso-brain"
       ],
       "plugins": [
         "calendar",
@@ -907,7 +908,8 @@
         "executar-ciclo-gestao-diario",
         "organizar-dia-de-trabalho",
         "resumir-tarefas",
-        "revisar-pendencias"
+        "revisar-pendencias",
+        "analisar-progresso-brain"
       ]
     },
     "Lia": {
@@ -959,7 +961,8 @@
         "otimizar-historico",
         "processar-reunioes",
         "registrar-documento",
-        "registrar-reuniao"
+        "registrar-reuniao",
+        "resumir-decisoes-brain"
       ],
       "plugins": [
         "tactiq",
@@ -998,7 +1001,8 @@
         "otimizar-historico",
         "processar-reunioes",
         "registrar-documento",
-        "registrar-reuniao"
+        "registrar-reuniao",
+        "resumir-decisoes-brain"
       ]
     },
     "Maia": {
@@ -1344,7 +1348,8 @@
         "extrair-aprendizados-brain",
         "investigar-no-brain",
         "manter-catalogo-produtos",
-        "analisar-insights-brain"
+        "analisar-insights-brain",
+        "perguntar-ao-brain"
       ],
       "plugins": [
         "tactiq",
@@ -1372,7 +1377,8 @@
         "comparar-fontes-brain",
         "extrair-aprendizados-brain",
         "investigar-no-brain",
-        "manter-catalogo-produtos"
+        "manter-catalogo-produtos",
+        "perguntar-ao-brain"
       ]
     },
     "Robert": {
@@ -2497,7 +2503,8 @@
         "investigar-no-brain",
         "mensurar-impacto-brain",
         "revisar-decisao-brain",
-        "refatorar-decisoes-antigas"
+        "refatorar-decisoes-antigas",
+        "analisar-decisoes-brain"
       ],
       "plugins": [
         "tactiq",
@@ -2529,7 +2536,8 @@
         "montar-alpa-canvas",
         "montar-business-model-canvas",
         "replanejar-meta-em-risco",
-        "revisar-decisao-brain"
+        "revisar-decisao-brain",
+        "analisar-decisoes-brain"
       ]
     },
     "Ivo": {
@@ -4676,6 +4684,22 @@
     "migrar-estrutura-zaip-aios": [
       "Migrar o acervo para Work e Policies",
       "Migrate ZAIP-AIOS data"
+    ],
+    "perguntar-ao-brain": [
+      "Perguntar ao Brain",
+      "Ask the Brain"
+    ],
+    "analisar-progresso-brain": [
+      "Analisar progresso do trabalho no Brain",
+      "Analyze work progress in the Brain"
+    ],
+    "analisar-decisoes-brain": [
+      "Analisar decisões do Brain",
+      "Analyze Brain decisions"
+    ],
+    "resumir-decisoes-brain": [
+      "Resumir decisões recentes do Brain",
+      "Summarize recent Brain decisions"
     ]
   },
   "plugins": {

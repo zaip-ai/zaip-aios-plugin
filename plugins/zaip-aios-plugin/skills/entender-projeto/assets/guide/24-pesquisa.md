@@ -1,17 +1,17 @@
-# 24 · Pesquisa e fontes
+# 24 · Perguntar ao Brain
 
-## Como conferir uma resposta do Brain?
+## Como investigar uma pergunta com fontes?
 
-### Busque uma pergunta específica
+### Delimite a pergunta
 
-Em Cérebro, filtre os tipos de nó. Em Conhecimento, procure por assunto, área ou entidade. Em Arquivos, confira o caminho original. Compare o projeto e o horário da leitura antes de concluir que uma política desapareceu.
+Na lupa, use `Perguntar ao Brain` ou pressione `Ctrl + K`, digite uma pergunta terminada em “?” e pressione Enter. Inclua o assunto, a equipe e o período. Experimente “Quais decisões de preço mudaram neste mês e quais tarefas dependem delas?”
 
-### Leia em duas etapas
+### Selecione a evidência
 
-Comece pelas políticas e fatos vigentes no escopo da pergunta. Para entender por que uma regra foi adotada, consulte a ficha da proposta e a reunião associada. Abra o documento privado com o agente autorizado só se faltar uma evidência.
+Use `Ver trecho` para conferir cada resultado. Inclua os trechos relevantes nas notas e separe o que está documentado do que ainda é hipótese. Use `Manter seleção` para continuar a investigação nesta sessão.
 
-### Resolva divergências
+### Leve a pergunta ao Codex
 
-Se o resumo contradiz o texto vigente, preserve o histórico e mostre a diferença. Se duas políticas vigentes aplicáveis entram em conflito, peça uma decisão ao responsável. O Brain local consulta esta cópia do projeto. A comparação entre repositórios é do Brain Cloud.
+Escolha `Preparar prompt`, confira o objetivo e as fontes e copie o pedido para o Codex. Peça um resumo das últimas decisões, uma análise do progresso ou uma comparação entre evidências. Solicite IDs e datas para poder conferir a resposta.
 
-> Experimente “Qual política se aplica à campanha, quem aprovou e quais tarefas dependem dela? Separe fatos atuais, propostas e pendências”.
+> Se a pesquisa for parcial, peça que o agente identifique as lacunas. Para saber o que vale hoje, confira a regra vigente no escopo da pergunta.

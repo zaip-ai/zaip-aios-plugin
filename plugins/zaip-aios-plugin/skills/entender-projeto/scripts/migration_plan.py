@@ -91,6 +91,20 @@ def collections(root, state, files):
         kind = row["kind"]
         ref = kind + "/" + row["id"]
         known.add(ref)
+        # As fontes de uma síntese mensal continuam endereçáveis, mas não
+        # voltam à contagem de memórias ativas. Exija ID e conteúdo conferidos.
+        if kind == "historical" and isinstance(row.get("source_index"), dict):
+            month = (row.get("period") or {}).get("month", "")
+            if re.fullmatch(r"[0-9]{4}-(?:0[1-9]|1[0-2])", month):
+                for key, checksum in row["source_index"].items():
+                    queue.identifier(key)
+                    name = f".agents/memories/historical/{month.replace('-', '/')}/fontes/{key}.json"
+                    if not checksum or files.get(name, {}).get("sha256") != checksum:
+                        raise ValueError("Fonte histórica ausente ou divergente: " + key)
+                    source = document(checked(root / name))
+                    if source.get("id") != key or source.get("kind") != kind:
+                        raise ValueError("Identidade histórica divergente: " + key)
+                    known.add("historical/" + key)
         key = row["area"] + "/" + ref if kind in CONTEXT else ref
         known.add(key)
         identities[key] = digest(encode(row))

@@ -19,7 +19,7 @@ Metas aprovadas ficam em `.agents/goals/goals.json`, criado sob demanda. O manda
 
 | Assunto | Pasta da área | Exemplos de fonte existente |
 | --- | --- | --- |
-| Mídia compartilhada | `.agents/memories/documents/` | referências a imagens, áudios e vídeos com fonte e permissão de uso |
+| Mídia compartilhada | Armazenamento privado configurado por finalidade | Originais no provedor e fichas autorizadas na área privada do projeto, consultáveis pelo ID |
 | Empresa e negócio | `.agents/context/business/` | perfil da empresa, modelo de negócios e decisões aprovadas sobre o negócio |
 | Marca | `.agents/context/product/branding/` | plataforma de marca e Brandbook |
 | Design | `.agents/context/product/design/` | guia de design, tokens e componentes |

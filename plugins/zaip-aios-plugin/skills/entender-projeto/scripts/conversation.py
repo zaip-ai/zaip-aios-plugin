@@ -91,6 +91,11 @@ def milestone(state, kind, key, timestamp, text, task=None, *, area):
     return kind, key, entry
 
 
+def approval_folder(memory, task):
+    """A fila pertence a Work. Marcos sem tarefa continuam com a história do chat."""
+    return memory.parent / "work/approvals" if task else memory / "historical/milestones"
+
+
 def milestone_file(chat, kind, key, entry):
     folder, owner = conversation_identity(chat)
     ids = [owner]
@@ -98,9 +103,14 @@ def milestone_file(chat, kind, key, entry):
         ids.append(identifier(entry["task"]))
     ids.append(identifier(key))
     path = dated_path(folder.parent / FOLDERS[kind], entry["dia"], ".".join(ids))
-    if kind == "decisoes" and not path.exists():
-        # Recibos de marcos do chat e aprovações da fila são evidências.
-        path = dated_path(folder.parent / "receipts", entry["dia"], ".".join(ids))
+    if kind == "decisoes":
+        memory = folder.parent
+        current = dated_path(approval_folder(memory, "task" in entry), entry["dia"], ".".join(ids))
+        legacy = dated_path(memory / "receipts", entry["dia"], ".".join(ids))
+        existing = [candidate for candidate in (current, legacy, path) if candidate.exists()]
+        if len(existing) > 1:
+            raise ValueError("Mais de uma cópia do marco. Confira a migração das autorizações.")
+        path = existing[0] if existing else current
     area = f"\nArea: {entry['area']}" if "area" in entry else ""
     body = f"# {KINDS[kind]}\n\nChat: {owner}\nMarco: {key}{area}\n\n{entry['texto']}\n"
     return path, body.encode()
@@ -436,7 +446,7 @@ def count_files(root, day):
     for kind in ("conversations", *FOLDERS.values(), "prds", "specs", "tasks"):
         folder = layout[kind]
         if kind == "decisions":
-            folder = root / ".agents/memories/receipts"
+            folder = approval_folder(root / ".agents/memories", False)
         ext = "json" if kind == "tasks" else "md"
         flat = sum(p.is_file() and p.name.casefold() != "readme.md" for p in folder.glob(f"*.{ext}"))
         pattern = f"[0-9]*/*/*/*.{ext}"
@@ -445,9 +455,17 @@ def count_files(root, day):
             pattern = "/".join(parts) + "/" + "_".join(parts) + f"_*.{ext}"
         dated = sum(p.is_file() for p in folder.glob(pattern))
         if kind == "decisions":
-            legacy = root / ".agents/memories/decisions"
-            dated += sum(p.is_file() for p in legacy.glob(pattern))
-            totals["receipts"] = {"quantidade":dated, "sem_data_no_nome":flat}
+            work = approval_folder(root / ".agents/memories", True)
+            approvals = sum(p.is_file() for p in work.glob(pattern))
+            for legacy in ("receipts", "decisions"):
+                for path in (root / ".agents/memories" / legacy).glob(pattern):
+                    if path.is_file():
+                        if path.stem.count(".") == 2:
+                            approvals += 1
+                        else:
+                            dated += 1
+            totals["approvals"] = {"quantidade":approvals, "sem_data_no_nome":0}
+            totals["milestones"] = {"quantidade":dated, "sem_data_no_nome":flat}
             from knowledge import records
             count = sum(day is None or row.get("created_at", "")[:10] == day.isoformat()
                         for _,row in records(root, ["decisions"]))
@@ -589,7 +607,7 @@ def decision_sources(root, ref):
     """Confere apenas o marco indicado e o índice ativo do chat associado."""
     item = decision_receipt(root, ref, full=True)
     key = item["marco"]
-    receipt = local(root / ref)
+    receipt = decision_path(root, ref)
     chat = receipt.stem.split("_", 3)[-1].rsplit(".", 1)[0]
     path = markdown_path(paths(root)["conversations"], chat_id(chat), now())
     if not path.exists():
@@ -611,22 +629,36 @@ def decision_sources(root, ref):
                 aviso="Resumo local do chat. Confira a fala original antes de atribuir aprovação.")
 
 
-def decision_receipt(root, ref, full=False):
-    """Lê um recibo explícito. Não infere vigência nem procura substituições em outros chats."""
+def decision_path(root, ref):
+    """Resolva o caminho exato de um marco, inclusive referências anteriores à migração."""
     relative = Path(ref)
-    prefix = Path(".agents/memories/receipts") if relative.is_relative_to(".agents/memories/receipts") else Path(".agents/memories/decisions")
-    if (relative.anchor or ".." in relative.parts or ":" in ref or not relative.is_relative_to(prefix)
-            or len(relative.parts) != 7 or relative.suffix != ".md"):
+    prefix = approval_folder(Path(".agents/memories"), False)
+    old = (Path(".agents/memories/decisions"), Path(".agents/memories/receipts"))
+    if (relative.anchor or ".." in relative.parts or ":" in str(ref)
+            or Path(*relative.parts[:-4]) not in (*old, prefix) or relative.suffix != ".md"):
         raise ValueError("Informe o caminho relativo de um recibo de decisão.")
-    year, month, day = relative.parts[3:6]
+    year, month, day = relative.parts[-4:-1]
     stamp = date(int(year), int(month), int(day)).isoformat()
     name = relative.stem.removeprefix("_".join([year, month, day]) + "_")
     if name.count(".") != 1:
         raise ValueError("Use uma decisão empresarial, sem o ID adicional de uma tarefa.")
     chat, key = name.split(".")
-    path = dated_path(root / prefix, stamp, chat_id(chat) + "." + identifier(key))
-    if path != root / relative or path.stat().st_size > 2048:
+    ident = chat_id(chat) + "." + identifier(key)
+    path = dated_path(root / Path(*relative.parts[:-4]), stamp, ident)
+    if path != root / relative:
         raise ValueError("Recibo de decisão inválido.")
+    if not path.exists() and any(relative.is_relative_to(p) for p in old):
+        path = dated_path(root / prefix, stamp, ident)
+    if path.stat().st_size > 2048:
+        raise ValueError("Recibo de decisão inválido.")
+    return path
+
+
+def decision_receipt(root, ref, full=False):
+    """Lê um recibo explícito. Não infere vigência nem procura substituições em outros chats."""
+    path = decision_path(root, ref)
+    chat, key = path.stem.split("_", 3)[-1].split(".")
+    stamp = date(*map(int, path.parts[-4:-1])).isoformat()
     body = path.read_text("utf8")
     header_text, _, line = body.rstrip("\n").rpartition("\n\n")
     header_lines = header_text.splitlines()

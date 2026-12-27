@@ -13,8 +13,13 @@ DETAILS = "\n\nRegistro do setup do projeto.\n\n```json\n"
 
 
 def package_version():
-    directory = Path(__file__).resolve().parents[3]
+    script = Path(__file__).resolve()
+    directory = script.parents[3]
+    if script.parent.name == "tools" and script.parents[1].name == ".agents":
+        directory = script.parents[1]
     path = directory / "plugin.json"
+    if directory.name == ".agents" and (directory / "zaip-aios/plugin.json").exists():
+        path = directory / "zaip-aios/plugin.json"
     if not path.exists() and directory.name == "catalog":
         path = directory.parent / "plugin/plugin.json"
     manifest = json.loads(path.read_bytes())

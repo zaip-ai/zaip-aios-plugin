@@ -53,6 +53,9 @@ def allowed(name):
 
 def supported(path):
     """Caminho relativo à raiz .agents, incluindo a seção."""
+    # A autorização já é exibida na tarefa. O comprovante técnico não é outro nó.
+    if path.is_relative_to("work/approvals"):
+        return False
     if path.suffix == ".json":
         return bool(re.fullmatch(
             r"(?:(?:memories|work)/tasks|memories/(?:decisions|meetings|documents|insights|learnings|questions|analyses|deliveries|historical|conversations)"

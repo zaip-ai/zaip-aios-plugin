@@ -1,17 +1,17 @@
-# 13 · Drive e reuniões
+# 13 · Da reunião à tarefa
 
 ## Como transformar uma reunião em próximos passos?
 
-### Defina a pasta privada
-
-Para obter a transcrição de uma gravação do Google Meet, confira o documento de texto e a data da reunião. A etapa 22 detalha essa busca. Google Drive é o padrão. Para transcrições, procure `Google Meet` na raiz ou indique a URL da pasta autorizada. Se houver nomes repetidos, confirme qual usar. OneDrive ou SharePoint e iCloud Drive dependem de conectores com busca e leitura disponíveis.
-
 ### Confira a síntese
 
-Peça uma prévia da reunião com data, origem, temas, compromissos e dúvidas. Escolha `economic` para o essencial, `balanced` para argumentos e evidências ou `complete` para alternativas e riscos. Mantenha transcrições, PDFs, fotos e vídeos na fonte privada. Guarde a URL estável, sem credenciais, com a síntese.
+Peça uma prévia com data, fonte, participantes e temas. Escolha uma síntese curta para localizar compromissos ou uma detalhada para comparar argumentos, alternativas e riscos.
 
-### Revise as sugestões
+### Separe as falas
 
-Quando a gravação na memória for autorizada, confira a reunião e seus vínculos. “Seguir o caminho X” vira proposta pendente. “Preparar A e B” pode gerar dois rascunhos em Work. Verifique duplicatas antes de registrar novamente uma reunião alterada.
+“Talvez devêssemos limitar descontos” é sugestão. “Vamos preparar uma tabela até sexta” indica uma entrega. Confira quem assumiu a tarefa e a data exata. Se não ficou claro quem decidiu, mantenha a questão em aberto.
 
-> Peça “Mostre as pendências por responsável e destaque decisões com prazo nesta semana”. A reunião sozinha não libera a fila nem altera políticas.
+### Revise os vínculos
+
+Antes de salvar, compare a versão da reunião com os registros existentes. Vincule a proposta e os rascunhos à evidência correta. Confira tarefas semelhantes para evitar duplicatas e preserve as revisões anteriores.
+
+> A síntese por si só não altera regras nem libera a execução. Peça “Separe as decisões confirmadas, as propostas e os rascunhos por responsável”.

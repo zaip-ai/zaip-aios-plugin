@@ -14,27 +14,34 @@ Siga as etapas abaixo ou abra a **Central de ajuda** pela engrenagem do Dashboar
 8. [Mapa das pastas](08-pastas.md) · Onde encontro cada parte do projeto?
 9. [Regras e skills](09-metodos.md) · Como o agente escolhe o que fazer?
 10. [Codex e dados locais](10-ambiente.md) · O que é compartilhado e o que fica na máquina?
-11. [Contexto e políticas](11-contexto.md) · Como descobrir qual regra vale hoje?
-12. [Memórias e decisões](12-memorias.md) · Como preservar o histórico de uma escolha?
-13. [Drive e reuniões](13-reunioes.md) · Como transformar uma reunião em próximos passos?
-14. [Jornadas e tarefas](14-work.md) · Como organizar uma entrega em Work?
-15. [Aceite e fila](15-fila.md) · Quando uma tarefa pode ser executada?
-16. [Rotinas e histórico](16-rotinas.md) · Como acompanhar pendências sem automatizar tudo?
+11. [Contexto e regras](11-contexto.md) · Qual regra vale para o meu caso?
+12. [Memórias e decisões](12-memorias.md) · Como distinguir o que aconteceu do que foi decidido?
+13. [Da reunião à tarefa](13-reunioes.md) · Como transformar uma reunião em próximos passos?
+14. [Jornadas e tarefas](14-work.md) · Como acompanhar uma entrega do início ao fim?
+15. [Prioridade e aceite](15-fila.md) · Como saber o que executar primeiro?
+16. [Rotinas e histórico](16-rotinas.md) · Como acompanhar pendências e preservar o histórico?
 17. [Dashboard](17-dashboard.md) · Como acompanhar o projeto no Dashboard?
-18. [Brain local](18-brain.md) · Como investigar uma decisão no Brain?
+18. [Brain local](18-brain.md) · Como começar a explorar o projeto?
 19. [Mundi](19-mundi.md) · Como ler o mapa de clientes no Mundi?
 20. [Ajuda e revisão](20-ajuda.md) · Como tirar dúvidas e pedir suporte?
-21. [Documentos no Drive](21-drive.md) · Como consultar o original de um documento?
-22. [Transcrições do Meet](22-meet.md) · Como encontrar a transcrição de uma gravação do Google Meet?
-23. [Aprovação e vigência](23-aprovacao.md) · Como passar da conversa à política vigente?
-24. [Pesquisa e fontes](24-pesquisa.md) · Como conferir uma resposta do Brain?
+21. [Documentos e acesso](21-drive.md) · Como consultar o original de um documento?
+22. [Transcrições do Meet](22-meet.md) · Como encontrar a transcrição certa?
+23. [Aprovação e vigência](23-aprovacao.md) · Quando uma escolha passa a orientar a equipe?
+24. [Perguntar ao Brain](24-pesquisa.md) · Como investigar uma pergunta com fontes?
 25. [Importar contatos](25-planilha.md) · Como preparar uma planilha para o mapa?
 26. [Leitura do mapa](26-mapa.md) · Como interpretar uma concentração de clientes?
+27. [Revisões e exceções](27-revisoes.md) · Como mudar uma regra sem interromper o trabalho?
+28. [Histórico das decisões](28-decisoes.md) · O que mudou desde a aprovação?
+29. [Filtros e reprodução](29-filtros.md) · Como explorar o cérebro ao longo do tempo?
+30. [Calendário](30-calendario.md) · O que aconteceu em uma data específica?
+31. [Portfólio](31-portfolio.md) · Como conferir o estágio de um produto ou projeto?
+32. [Aprendizados e insights](32-aprendizados.md) · Como avaliar o resultado de uma decisão?
+33. [Ações e arquivos](33-acoes.md) · Como conferir o que aconteceu depois de um pedido?
 
 ## Percursos por painel
 
 - **Dashboard** · Abra Configurações → Central de ajuda. As etapas 01 a 20 apresentam o ZAIP-AIOS e a operação do projeto.
-- **Brain** · Abra Central de ajuda no menu lateral. Siga 18, 11, 12, 21, 22, 13, 23, 14, 15, 24 e 16 para investigar uma fonte, revisar uma decisão e acompanhar a entrega. Em telas pequenas, abra Menu primeiro.
+- **Brain** · Abra Central de ajuda → Abrir guia. No celular, abra Menu primeiro. O percurso tem 18 etapas. A ordem dos arquivos é 18, 11, 12, 21, 22, 13, 23, 27, 28, 29, 14, 15, 30, 31, 32, 24, 33 e 16. Escolha o assunto pelo título ou avance pelo rodapé.
 - **Mundi** · Abra Central de ajuda no menu de importação ou em Configurações. Siga 19, 25 e 26 para preparar uma base, importar e interpretar os resultados.
 - **Referências R01 a R08** · Na central de qualquer painel, escolha Referências técnicas. O menu de assuntos reúne o conteúdo integral dos guias de operação. A numeração do rodapé indica a posição dentro do percurso escolhido.
 
@@ -44,7 +51,7 @@ Os guias de consulta usam prefixos R01 a R08. Os comandos continuam localizando 
 
 **Primeiro acesso?** Abra a pasta no Codex e peça “Faça um check-up da instalação do ZAIP-AIOS”. Para personalizar as respostas, diga “Continue a configuração da empresa”.
 
-**Painel local** — dê dois cliques em `ZAIP-AIOS Dashboard.html` na raiz ou abra `.agents/dashboard/index.html`. A página procura mudanças a cada 10 segundos. Em Tarefas, use **Jornadas e curadoria** para ver agrupamentos e pendências. Clique no cartão do Kanban para conferir evidências e, quando existirem, vínculos com PRD e Spec. Consulte entregas, análises, decisões e conversas em Memórias. A engrenagem abre ajuda, câmbio e configuração. Após edições manuais, rode `python -B .agents/tools/dashboard.py` na raiz. Saldos e pausas dependem do executor protegido. Versione o atalho e `.agents/dashboard/index.html`. O cache descartável fica em `.local/dashboard/` na raiz. Depois de clonar, abra o HTML no Chrome ou Edge e clique em **Selecionar pasta e reconstruir**. Selecione a raiz do repositório e permita a gravação. Para refazer a prévia, use a engrenagem e **Reconstruir dados locais**. O navegador não valida aprovações nem recupera o histórico da operação. Nesses casos, use o setup. Preserve `.local/zaip-aios/` e nunca publique `.local/`.
+**Painel local** — dê dois cliques em `ZAIP-AIOS Dashboard.html` na raiz ou abra `.agents/dashboard/index.html`. A página procura mudanças a cada 10 segundos. Em Tarefas, use **Jornadas e curadoria** para ver agrupamentos e pendências. Clique no cartão do Kanban para conferir evidências e, quando existirem, vínculos com PRD e Spec. Consulte entregas, análises e conversas em Memórias e as escolhas em Decisões. A engrenagem abre ajuda, câmbio e configuração. Após edições manuais, rode `python -B .agents/tools/dashboard.py` na raiz. Saldos e pausas dependem do executor protegido. Versione o atalho e `.agents/dashboard/index.html`. O cache descartável fica em `.local/dashboard/` na raiz. Depois de clonar, abra o HTML no Chrome ou Edge e clique em **Selecionar pasta e reconstruir**. Selecione a raiz do repositório e permita a gravação. Para refazer a prévia, use a engrenagem e **Reconstruir dados locais**. O navegador não valida aprovações nem recupera o histórico da operação. Nesses casos, use o setup. Preserve `.local/zaip-aios/` e nunca publique `.local/`.
 
 ## Atendimento por assunto
 

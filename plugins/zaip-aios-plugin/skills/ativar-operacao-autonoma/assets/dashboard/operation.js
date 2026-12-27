@@ -89,6 +89,39 @@ function actionView(x,type,status,receipt){
  const {_receipt,_day,...record}=x
  el(info,'pre','',JSON.stringify(receipt?{...record,linked_receipt:receipt}:record,null,2))
 }
+function projectChoices(){
+ return (P.work610?.choices||[]).map(x=>({...x,kind:'choice',at:x.updated_at||x.approved_at||x.created_at}))
+}
+function projectDecisionRows(){
+ return matchRows(projectChoices()).concat(decisionRows()).sort(sortDate)
+}
+function choiceItem(list,x,renderRow){
+ const states={
+  approved:[t('Aprovada','Approved'),'Concluído'],pending:[t('Proposta','Proposed'),'Planejamento'],
+  rejected:[t('Rejeitada','Rejected'),'Falhado'],superseded:[t('Substituída','Superseded'),'Cancelado'],
+  revoked:[t('Revogada','Revoked'),'Cancelado'],inactive:[t('Inativa','Inactive'),'Cancelado']
+ }
+ const [label,color]=states[x.status==='approved'&&['superseded','revoked','inactive'].includes(x.validity)?x.validity:x.status]||[t('Registrada','Recorded'),'Planejamento']
+ const area=({technology:t('Tecnologia','Technology'),finance:t('Finanças','Finance'),growth:'Growth',product:t('Produto','Product'),business:'Business',operations:t('Operações','Operations')})[x.area]||x.area
+ const meta=[x.id,area,dt(x.at,true)].filter(Boolean).join(' · ')
+ const open=()=>{
+  const {body}=popup(x.title,meta,'reader')
+  badge(body,label,tone(color))
+  if(x.text)text(body,x.text,'choiceSummary')
+  const stats=box(body,'stats')
+  if(x.owner)stat(stats,t('Responsável','Owner'),x.owner)
+  if(x.created_at)stat(stats,t('Registro','Recorded'),dt(x.created_at,true))
+  if(x.approved_at)stat(stats,t('Aprovação','Approval'),dt(x.approved_at,true),x.approved_by)
+  copy(body,t('Copiar ID','Copy ID'),x.id)
+ }
+ if(renderRow)return renderRow(list,x,open,label)
+ const row=btn(list,'',open,'item choiceItem')
+ const main=box(row,'')
+ el(main,'b','',x.title)
+ small(main,meta)
+ badge(row,label,tone(color))
+ icon(row,'arrow')
+}
 function feed(p,rows,renderRow,runs=false){
  if(archived(rows))return paged(p,rows,30,(host,page)=>feed(host,page,renderRow,runs))
  function add(x,title,description,open,status){
@@ -100,6 +133,7 @@ function feed(p,rows,renderRow,runs=false){
  const list=box(p,'listing');let pos=0
  function more(){
   for(const x of rows.slice(pos,pos+25)){
+   if(x.kind==='choice'){choiceItem(list,x,renderRow);continue}
    if(x.file)renderRow?renderRow(list,x,()=>memoryView(x),memoryStatus(x)):memoryItem(list,x)
    else{
     const receipt=eventReceipt(x)
@@ -137,7 +171,7 @@ function listFilters(panel,top,hint,draw){
   if(!message){
    Object.assign(state,{period:period.value,start:start.value,end:end.value})
    range=dates(state.period)
-   header();metrics()
+   header()
   }
   draw(true)
  })
@@ -165,16 +199,17 @@ function memoryCsv(){
   x=>[x.at,names[x.kind]||x.kind,x.text,memoryInfo(x).label||statusLabel(memoryRecordStatus(x)),x.task,x.chat,x.file,rowSources.get(x)?.simulation?t('Simulação','Simulation'):t('Projeto','Project')])
 }
 function logPage(index){
- const p=box(v,'card stack')
+ if(index===6&&![d.events,demo.events].some(rows=>rows.some(x=>actionKinds.has(x.kind))))return pageEmpty(v)
+ const p=box(v,'card stack logPanel')
  const memory=index===3
  const setExport=memory?memoryCsv():null
  const top=box(p,'row spread')
  if(memory)seg(top,{'':t('Tudo','All'),...kinds()},state.mem,k=>{state.mem=k;render()})
  const count=small(top,'')
- const hint=t('Buscar por assunto, ID, agente ou rotina','Find by subject, ID, agent or routine')
+ const hint=index===7?t('Buscar por decisão, ID, área ou responsável','Search by decision, ID, area or owner'):t('Buscar por assunto, ID, agente ou rotina','Find by subject, ID, agent or routine')
  const {search,warning}=listFilters(p,top,hint,draw)
  const list=box(p,'')
- const getItems=memory?records:index===6?actions:decisionRows
+ const getItems=memory?records:index===6?actions:projectDecisionRows
  let items
  function draw(refresh=false){
   list.replaceChildren()
@@ -191,7 +226,10 @@ function logPage(index){
    const n=weight(found)
    count.textContent=fmt(n)+(n===1?t(' registro no período',' record in period'):t(' registros no período',' records in period'))
    setExport?.(found)
-   feed(list,found)
+   if(found.length)return feed(list,found)
+   const hasData=memory?P.memories.length:index===6||
+    P.work610?.choices?.length||P.memories.some(x=>x.kind==='decisions')||d.events.some(x=>!x.example&&['round','decision'].includes(x.kind))
+   pageEmpty(list,{filtered:hasData,period:!items.length&&hasData&&!search.value.trim()&&!(memory&&state.mem),reset:clearListFilters})
   })
  }
  draw()
@@ -287,7 +325,9 @@ function contextPage(){
    if(archived(node.files)||node.files.length>50)paged(parent,node.files,50,paint)
    else paint(parent,node.files)
   }
-  if(!parent.children.length)empty(parent,t('Nenhum arquivo encontrado.','No files found.'))
+  if(parent===result&&!node.count){
+   pageEmpty(parent,{filtered:files.length,period:files.length&&!query&&!selected,reset:clearListFilters})
+  }else if(!parent.children.length)empty(parent,t('Nenhum arquivo encontrado.','No files found.'))
  }
  async function resolvePaths(parent,rows,q,area){
   const progress=document.createElement('progress')
@@ -443,7 +483,7 @@ function team(){
    btn(f,r.length+' '+t('rotinas','routines'),()=>{const {body}=popup(x.name,x.title,'reader');routineList(body,r)})
    btn(f,weight(list)+' '+t('eventos','events'),()=>{const {body}=popup(x.name,x.title,'reader');feed(body,list)})
   }
-  if(!grid.children.length)empty(grid)
+  if(!grid.children.length)pageEmpty(grid,{filtered:d.team.length,reset:()=>{state.area='';state.q='';render()}})
  }
  draw()
 }
@@ -454,7 +494,10 @@ function activityButtons(bar,title,log){
  }
 }
 function routineList(p,rs){
- if(!rs.length)empty(p,t('Nenhuma rotina configurada. Os modelos em .agents/routines ficam inativos até você optar por usá-los.','No routines configured. Examples in .agents/routines stay inactive until you opt in.'))
+ if(!rs.length){
+  if(p===v)return pageEmpty(p,{filtered:demo.routines.length,period:demo.routines.length})
+  return empty(p,t('Nenhuma rotina vinculada.','No linked routines.'))
+ }
  for(const r of rs){
   const a=card(p,r.id,[r.owner,r.schedule,r.account].filter(Boolean).join(' · '))
   if(r.example){
@@ -476,7 +519,7 @@ function routineList(p,rs){
  }
 }
 function goals(){
- if(!visibleGoals().length)empty(v,t('Peça ao Codex para registrar uma meta com indicador, valor, prazo, responsável e fonte.','Ask Codex to record a goal with a metric, value, deadline, owner and source.'))
+ if(!visibleGoals().length)return pageEmpty(v,{filtered:demo.goals.length,period:demo.goals.length})
  for(const g of visibleGoals()){
   const a=card(v,g.id,g.owner+' · '+g.source)
   if(g.example){
@@ -517,7 +560,7 @@ function finance(campaigns){
  const available=visibleReports()
  const selected=campaigns&&state.goal&&available.some(([,r])=>r.goal===state.goal)
  const scope=selected?available.filter(([,r])=>r.goal===state.goal):available
- if(!scope.length)empty(v,t('Sem fechamentos registrados para este recorte.','No closings recorded for this selection.'))
+ if(!scope.length)return pageEmpty(v,{filtered:demo.goals.length,period:demo.goals.length})
  if(selected)btn($('tools'),t('Todas as metas','All goals'),()=>{state.goal='';state.campaign='';render()})
  for(const [id,r] of scope){
   const a=card(v,r.campaign,r.account+' · '+r.goal)
@@ -535,6 +578,12 @@ function finance(campaigns){
   }
   const f=box(a,'row sep')
   const incomplete=r.days.filter(x=>!x.complete&&within(x.day)).length
+  if(!days.length){
+   const note=box(a,'reportNote')
+   icon(note,'date',17)
+   text(note,t('Sem fechamentos confirmados no período.','No confirmed closings in this period.'))
+   if(r.days.some(x=>x.complete))btn(note,t('Ver todos os períodos','Show all dates'),clearDates)
+  }
   btn(f,days.length+' '+t('fechamentos confirmados','confirmed closings'),()=>{
    const {body}=popup(r.campaign,r.goal,'reader')
    for(const x of days.slice().reverse())stat(body,dt(x.day),money(x.recognized/r.factor),[x.source,x.proof].join(' · '))
@@ -770,17 +819,8 @@ function governance(){
   btn(bar,t('Ver eventos','View events')+' · '+fmt(weight(log)),()=>drill(t('Eventos da operação','Operation events'),log,'runs'),'','list')
  }
  if(!total){
-  const emptyState=box(c,'govEmpty')
-  if(d.receipts.length){
-   text(emptyState,t('Nenhum recibo no período selecionado.','No receipts in the selected period.'),'empty')
-   btn(emptyState,t('Ver todos os períodos','Show all dates'),()=>{
-    Object.assign(state,{period:'all',start:'',end:''});render()
-   })
-  }else{
-   text(emptyState,t('Ainda não há recibos de operação.','No operation receipts yet.'),'empty')
-   small(emptyState,t('Os comprovantes das rotinas aparecem aqui. As entregas das tarefas ficam em Memórias.','Routine receipts appear here. Task deliveries are in Records.'))
-   btn(emptyState,t('Ver entregas','View deliveries'),()=>{go(3);state.mem='deliveries';render()},'','brain')
-  }
+  const actions=pageEmpty(c,{filtered:d.receipts.length,period:d.receipts.length})
+  if(!d.receipts.length)btn(actions,t('Ver entregas','View deliveries'),()=>{go(3);state.mem='deliveries';render()},'','brain')
   return
  }
  const groups={'':t('Todos','All')}

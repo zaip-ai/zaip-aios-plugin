@@ -1,17 +1,17 @@
-# 21 · Documentos no Drive
+# 21 · Documentos e acesso
 
 ## Como consultar o original de um documento?
 
-### Defina o acesso
+### Confira a conta e o provedor
 
-Use o Google Drive como padrão. Conecte o plugin na conta que tem permissão para a pasta privada. Selecione o projeto e peça para conferir o provedor e a pasta de reuniões. OneDrive e iCloud Drive dependem da disponibilidade dos respectivos conectores.
+No Codex, peça “Mostre a configuração de armazenamento deste projeto”. O Google Drive é o padrão. Preserve o provedor escolhido pela equipe e confira se a conta conectada consegue buscar e abrir arquivos.
 
-### Registre uma referência
+### Indique as pastas por finalidade
 
-Guarde PDFs, fotos, vídeos, contratos e gravações na fonte privada. Em `memories/documents/`, registre o título, a URL permanente de acesso, o tema e a origem autorizada. Evite links temporários, tokens e conteúdo bruto. As pessoas com acesso ao repositório podem ver os metadados.
+Use a skill `configurar-armazenamento` e forneça os links permanentes das pastas de documentos, contratos e reuniões que o projeto usa. Confira a prévia antes de confirmar. As preferências ficam em `.local/zaip-aios/storage.json`.
 
-### Abra só o trecho necessário
+### Consulte a versão certa
 
-Peça “Confira no contrato o prazo de cancelamento e indique a página”. Compare a data do original e o escopo com o fato ou a política vigente. Se a fonte mudou, solicite revisão. Um documento novo não substitui uma decisão automaticamente.
+Peça “Abra o contrato vigente e cite a página que define o prazo de cancelamento”. Se houver homônimos, confirme a versão. O comando `referenciar` guarda uma ficha privada consultável pelo ID. O original permanece no provedor.
 
-> Se a conta não conseguir abrir o link, confira a permissão com o proprietário ou peça um resumo autorizado. Não torne a pasta pública.
+> Encontrar o link não comprova a leitura. Se o arquivo não abrir, confira a conta e peça acesso ao responsável. O projeto mantém a leitura das fichas antigas.

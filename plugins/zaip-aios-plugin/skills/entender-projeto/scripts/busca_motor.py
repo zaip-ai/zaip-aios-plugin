@@ -19,8 +19,8 @@ TEXT_PAGE = 3600  # Unicode code points; never split a UTF-8 sequence.
 BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
-SKILL_COUNT = 528
-INVENTORY_SHA256 = "0376d0d9eebaff644f30fde6bc113b9932a7765c6d04ce1da52f50c121e5508c"
+SKILL_COUNT = 532
+INVENTORY_SHA256 = "4cc3effd8c105d2ab023f88b10f6d53b664f18e27146aaf098ade41a80197072"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -2797,6 +2797,10 @@ BRAIN_ROUTES = frozenset({
     "planejar-rollback-brain",
     "revisar-decisao-brain",
 })
+BRAIN_CONSULTATIONS = frozenset({
+    "perguntar-ao-brain", "analisar-progresso-brain",
+    "analisar-decisoes-brain", "resumir-decisoes-brain",
+})
 BRAIN_PREFIX = re.compile(r"^\s*zaip\s+brain\s*\|\s*skill\b", re.I)
 BRAIN_HEADER = re.compile(r"zaip brain \| skill: ([a-z0-9-]+)", re.I)
 
@@ -2836,7 +2840,7 @@ def curation_route(text):
 
 def brain_route(text):
     marker = BRAIN_HEADER.fullmatch(text.strip().partition("\n")[0].strip())
-    return marker[1].lower() if marker and marker[1].lower() in BRAIN_ROUTES else None
+    return marker[1].lower() if marker and marker[1].lower() in BRAIN_ROUTES | BRAIN_CONSULTATIONS else None
 
 
 def reformat_decisions(text):
@@ -2858,6 +2862,30 @@ def reformat_decisions(text):
                               r"legad[oa]s?|antig[oa]s?)\b", text))
 
 
+def brain_consultation(text):
+    """Consultas que também fazem sentido sem mencionar o nome do painel."""
+    if re.search(r"\b(?:skills?|plugin|rollback|impactos?|efeitos?|por que|como decidir|"
+                 r"edite|editar|altere|alterar|revogue|revogar|registre|registrar|crie|criar)\b", text):
+        return None
+    if re.fullmatch(r"(?:investig\w*|analis\w*|obter|obtenha) (?:os )?insights?", text):
+        return "analisar-insights-brain"
+    if re.fullmatch(r"(?:obter|obtenha|extraia|extrair|buscar|busque) (?:os )?aprendizados?", text):
+        return "extrair-aprendizados-brain"
+    if re.search(r"\b(?:tarefas?|subjornadas?|jornadas?)\b", text) and re.search(
+            r"\b(?:progresso|andamento|avanco|como (?:estao|esta|andam|anda)|o que avancou|"
+            r"o que (?:esta bloqueando|bloqueia)|quais (?:os )?bloqueios)\b", text):
+        return "analisar-progresso-brain"
+    if re.search(r"\b(?:decisoes|o que (?:foi decidido|decidimos))\b", text):
+        if re.search(r"\b(?:viraram|geraram|vigentes|revogadas|substituidas|ainda valem|continuam valendo)\b", text):
+            return "analisar-decisoes-brain"
+        if re.search(r"\b(?:resuma|resumo|resumir|ultimas|recentes|mais novas|ontem|hoje|"
+                     r"(?:esta|essa|nesta|na|da) semana|(?:este|esse|neste|no|do) mes)\b", text):
+            return "resumir-decisoes-brain"
+    if re.search(r"\b(?:analise|analisar|analisa|avaliar|avalie) (?:d?as? |estas? |essas? |uma )?"
+                 r"(?:decisoes|decisao (?:do brain|tomada|dec \d+)|dec \d+)\b", text):
+        return "analisar-decisoes-brain"
+
+
 def brain_action(text):
     """Reconheça a ação e o objeto sem tratar o registro de uma decisão como uma exclusão."""
     if re.search(r"\bcatalogo (?:de |dos )?(?:produtos?|servicos?|ofertas?)\b", text) and (
@@ -2866,7 +2894,7 @@ def brain_action(text):
     ):
         return "manter-catalogo-produtos"
     if not re.search(r"\b(?:brain|cerebro|dec \d+)\b", text):
-        return None
+        return brain_consultation(text)
     decision = re.search(r"\b(?:decisao|decisoes|dec \d+)\b", text)
     if re.search(r"\b(?:roll ?back|reversao|revert\w*|desfaz\w*|desfaca|voltar ao estado anterior)\b", text) and (
             decision or re.search(r"\b(?:contexto|memoria|planej\w*)\b", text)):
@@ -2892,6 +2920,8 @@ def brain_action(text):
         return "comparar-fontes-brain"
     if re.search(r"\b(?:insights?|matriz|cobertura|repeticoes|tendencias|padroes|lacunas)\b", text):
         return "analisar-insights-brain"
+    if consultation := brain_consultation(text):
+        return consultation
     if re.search(r"\b(?:edit\w*|alter\w*|mud\w*|substitu\w*|revog\w*|revis\w*)\b", text) and decision:
         return "revisar-decisao-brain"
     if re.search(r"\b(?:corrig\w*|corrij\w*|retifi\w*|correcao|errad[oa]s?|incorret[oa]s?|erro de digitacao)\b", text) and not re.search(
@@ -2900,6 +2930,11 @@ def brain_action(text):
     if re.search(r"\b(?:investig\w*|expli\w*|entend\w*|reconstru\w*|verifi\w*)\b", text) and re.search(
             r"\b(?:o no|um no|os nos|este no|esse no|decisao|decisoes|dec \d+|contexto|memoria|jornada|implementacao)\b", text):
         return "investigar-no-brain"
+    if not re.search(r"\bskills?\b", text) and re.search(
+            r"\b(?:(?:pergunt\w*|consult\w*) (?:ao |o |para o |pro )?(?:brain|cerebro)|"
+            r"o que (?:o )?(?:brain|cerebro) (?:sabe|diz|tem|registra)|o que sabemos|"
+            r"(?:investig\w*|busc\w*|procur\w*|pesquis\w*) (?:as )?informacoes)\b", text):
+        return "perguntar-ao-brain"
     return None
 
 

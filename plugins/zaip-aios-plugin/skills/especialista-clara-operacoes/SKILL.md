@@ -48,6 +48,7 @@ Identifique o resultado solicitado e a evidência disponível. Para escolher o m
 - Planejar rollback no Brain — `planejar-rollback-brain`
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
 - Revisar pendências de curadoria — `revisar-pendencias`
+- Analisar progresso do trabalho no Brain — `analisar-progresso-brain`
 
 Para delegar, verifique a disponibilidade de `zaip-agent-general-operations` neste chat e atribua apenas a participação observada. Toda ação externa depende da conexão, da permissão e do mandato do projeto.
 

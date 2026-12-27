@@ -430,7 +430,7 @@ if __name__ == "__main__":
     if opt.page < 1:
         cli.error("Indique uma página a partir de 1.")
     if opt.area in ("documents", "media"):
-        cli.error("Para originais, consulte o armazenamento configurado. Referências ficam em Memórias.")
+        cli.error("Para originais, consulte o armazenamento configurado. Consulte as referências privadas pelo ID.")
     if opt.area and ROUTES[opt.area].split("/")[0] not in ("documents", "media"):
         from search_records import query_records
         try:

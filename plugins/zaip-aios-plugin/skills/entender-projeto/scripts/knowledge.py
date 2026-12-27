@@ -16,7 +16,8 @@ def folders(root):
     agents = detect(root).agents
     return [*(checked(agents / "context" / area / name) for area in AREAS for name in CONTEXT.values()),
             *(checked(agents / "decisions" / area) for area in AREAS),
-            *(checked(agents / "memories" / kind) for kind in MEMORY),
+            # Documents under memories are legacy, read-only sources.
+            *(checked(agents / "memories" / kind) for kind in MEMORY if kind != "documents"),
             *(checked(agents / "work" / kind) for kind in ("tasks", "journeys", "subjourneys", "historical"))]
 
 
@@ -55,9 +56,20 @@ def _read(path, kind, owner):
     return row
 
 
+def private_reference(root, key):
+    """Private by ID only. Never enumerate this directory in the shared index."""
+    return local(Path(root) / ".local/zaip-aios/references/documents" / (identifier(key) + ".json"))
+
+
 def target(root, kind, key, area=None):
     """Consulte um só ID. Escritas novas exigem área e não bifurcam cópias antigas."""
     name = identifier(key) + ".json"
+    if kind == "documents":
+        private = private_reference(root, key)
+        if private.exists():
+            return private
+        legacy = local(Path(root) / ".agents/memories/documents" / name)
+        return legacy if legacy.exists() else private
     dest = None
     matches = []
     for folder, owner in _locations(root, kind, area):
@@ -95,7 +107,8 @@ def verify(row):
 def save(root, row, *, create=True):
     migration_guard(root)
     verify(row)
-    path = target(root, row["kind"], row["id"], row["area"])
+    path = (private_reference(root, row["id"]) if row["kind"] == "documents"
+            else target(root, row["kind"], row["id"], row["area"]))
     local(path.parent, True).mkdir(exist_ok=True, parents=True)
     atomic(path, (json.dumps(row, ensure_ascii=False, indent=2, allow_nan=False) + "\n").encode(), create=create)
     return path

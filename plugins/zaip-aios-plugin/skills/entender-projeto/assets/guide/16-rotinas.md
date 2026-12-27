@@ -1,17 +1,17 @@
 # 16 · Rotinas e histórico
 
-## Como acompanhar pendências sem automatizar tudo?
+## Como acompanhar pendências e preservar o histórico?
 
-### Escolha um modelo
+### Escolha o que revisar
 
-`.agents/routines/README.md` explica os 27 modelos inativos, com frequência sugerida e limites. A edição Codex CLI tem 15 modelos de análise e preparação, 10 de execução por objetivo e 2 de curadoria. As edições do portal têm 13 de análise e preparação, 4 de diagnóstico comercial local, 8 de execução por objetivo e 2 de curadoria. A instalação só disponibiliza arquivos.
+Peça “Liste as decisões pendentes, as tarefas bloqueadas e as regras próximas da revisão”. Defina o período e a área. Abra as fontes antes de concluir que um item está atrasado.
 
-### Defina o que pode acontecer
+### Configure uma rotina quando necessário
 
-Para revisar reuniões ou pendências, indique fonte, responsável, frequência, fuso e formato da resposta. Peça uma cópia adaptada, com nome próprio. O cadastro no agendador exige pedido explícito. Confira depois no aplicativo se a rotina está ativa e em qual projeto.
+Os modelos em `.agents/routines/` começam inativos. Para automatizar uma revisão, indique origem, responsável, frequência, fuso e formato. Autorize o agendamento separadamente e confira no aplicativo se a rotina está ativa no projeto certo.
 
-### Consolide só quando fizer sentido
+### Resuma por período
 
-Peça “Mostre uma prévia para arquivar tarefas encerradas do semestre”. Otimizar, consolidar, resumir ou diminuir o histórico começa pela definição do período. Confira exclusões, IDs e origens antes de autorizar. Consulte `work/historical/` e `memories/historical/` para os resumos.
+Para um histórico longo, peça uma prévia mensal ou anual. Separe itens encerrados de pendências e confira IDs, fontes e vínculos. Autorize o arquivamento apenas depois dessa conferência. Os arquivos históricos ficam fora da contagem ativa de Memórias.
 
-> A otimização do histórico é manual. Preserve pendências e políticas vigentes. Antes de migrar um projeto, confira a prévia, a cópia de segurança e os vínculos em `R06-curation.md`.
+> Use `Arquivos` para recuperar uma fonte histórica disponível na cópia. Preserve as decisões, as regras vigentes e as tarefas abertas ao consolidar o período.

@@ -11,16 +11,18 @@ IMPACT = ("low", "moderate", "high")
 
 
 def assessed(metadata):
-    """Uma classificação sem elementos suficientes não vale como estimativa."""
-    value = metadata.get("impact", "unconfirmed")
-    if value not in (*IMPACT, "unconfirmed"):
+    """Impacto moderado é o padrão quando faltam dados, inclusive em registros legados."""
+    value = metadata.get("impact", "moderate")
+    if value in (None, "", "unconfirmed"):
+        value = "moderate"
+    if value not in IMPACT:
         raise ValueError("Impacto inválido")
     required = ("consequence", "reach", "reversibility", "impact_reason")
     evidence=metadata.get("evidence",[])
     if not isinstance(evidence,list) or not all(map(nonempty,evidence)):
         raise ValueError("Informe uma lista de evidências")
     if not all(nonempty(metadata.get(k)) for k in required) or not evidence:
-        return "unconfirmed"
+        return "moderate"
     return value
 
 

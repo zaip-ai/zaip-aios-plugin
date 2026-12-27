@@ -13,7 +13,7 @@ import sys
 sys.dont_write_bytecode = True
 from dashboard import ENTRY, SHORTCUT, BASE as PANEL, STACK, settings, validate_stack
 from configurar_squads import ASSETS, LEGACY, SQUADS, SQUADS_RENOMEADOS, TRIBOS, carregar_modelos, normalizar_squads, perfil_local
-from task_queue import CONTEXT_ROOTS, legacy_routes, resolve_reference, AREAS, BACKLOG, LOCK, OPTIONAL_AREAS, atomic, exclusive, local, now, paths, read_cards
+from task_queue import CONTEXT_ROOTS, legacy_routes, resolve_reference, AREAS, BACKLOG, LOCK, OPTIONAL_AREAS, atomic, exclusive, local, paths, read_cards
 from project_config import ARQUIVO, ROUTES, MODOS, carregar, codificar, inicial
 from calibrar_esforco import FIXOS, cabecalho_preferencias, preferencias_ativas
 from registro_instalacao import MARKER, package_version, read_record, render_record
@@ -211,7 +211,6 @@ def migrate_paths(root, layout, baseline, created):
                                       "esforco-dos-agentes.md": "R02-agent-effort.md"}),
         (agents / "plugins", {"plugins_usados.md": "project-plugins.md"}),
         (layout["operations"], {"fontes-do-projeto.md": "project-sources.md", "configuracao-equipes.md": "team-setup.md"}),
-        (memory, {"instalacao.md": "installation.md"}),
     ]:
         for old, new in names.items():
             pairs.append((directory / old, directory / new, False))
@@ -235,14 +234,6 @@ def migrate_paths(root, layout, baseline, created):
         source.rename(target)
         created.append(target.relative_to(root).as_posix())
     baseline.update(migrated)
-    note = local(memory / "installation.md")
-    if note in moves:
-        old = note.read_bytes()
-        new = old.replace(b"/operations/fontes-do-projeto.md` para localizar as fontes",
-                          b"/operations/project-sources.md` para localizar as fontes", 1)
-        if old.startswith("# Instalação do ZAIP-AIOS".encode()) and old != new:
-            atomic(note, new)
-
 
 def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=None, mirror=None):
     from velocidade import CONFIG, permission, plan_speed, save_settings
@@ -252,7 +243,6 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         raise ValueError(f"Escolha uma pasta de projeto existente: {root}")
     layout = paths(root, upgrading=True)
     memory_root = root / ".agents/memories"
-    initial_memory = local(memory_root / "installation.md")
     agents = root / ".agents"
     marker = local(root / MARKER)
     raw_marker = marker.read_bytes() if marker.exists() else None
@@ -620,17 +610,6 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
             marker_work = agents / "work/layout.json"
             atomic(marker_work,b'{"format":"zaip-work","version":1}\n',create=True)
             created.append(".agents/work/layout.json")
-        if not (pending or conflicts) and not local(initial_memory).exists():
-            note = (
-                "# Instalação do ZAIP-AIOS\n\n"
-                f"Verificação local registrada em {now()} (UTC).\n\n"
-                f"O setup do pacote {target_version} verificou os arquivos do projeto. "
-                "Os perfis locais ficam em `.codex/agents/`.\n\n"
-                f"Consulte `{sources.relative_to(root).as_posix()}` para localizar as fontes "
-                f"e `{MARKER}` para conferir a versão vigente.\n"
-            ).encode()
-            atomic(initial_memory, note, create=True)
-            created.append(initial_memory.relative_to(root).as_posix())
         if (local(configuracao).read_bytes() if configuracao.exists() else None) != config_original:
             raise ValueError(f"Configuração alterada durante o setup. Confira {ARQUIVO}.")
         if changes is not None:
@@ -706,8 +685,9 @@ def setup(root, overrides, modo=None, changes=None, fast=None, orchestration=Non
         if mirror is not None and not (pending or conflicts):
             from instalacao import apply_mirror
             apply_mirror(root, mirror, created)
-            hashes[".agents/assets/inventory.json"] = sha256(
-                (skills.parent / "assets/inventory.json").read_bytes()).hexdigest()
+            hashes.pop(".agents/assets/inventory.json", None)
+            inventory = ".agents/zaip-aios/assets/inventory.json"
+            hashes[inventory] = sha256(local(root / inventory).read_bytes()).hexdigest()
         version = previous if pending or conflicts else target_version
         record = render_record(version, target_version, hashes, squads, preferences, bool(pending or conflicts), modo)
         if raw_marker != record:

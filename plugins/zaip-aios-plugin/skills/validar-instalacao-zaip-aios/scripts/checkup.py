@@ -106,8 +106,9 @@ def inspect(root, *, panel=False):
     def instructions():
         mirror, changes = mirror_plan(root)
         components["mirror"] = mirror
-        if ".agents/assets/inventory.json" in hashes:
-            verified(".agents/assets/inventory.json")
+        for inventory in (".agents/zaip-aios/assets/inventory.json", ".agents/assets/inventory.json"):
+            if inventory in hashes:
+                verified(inventory)
         if changes:
             raise ValueError(f"Espelho do pacote desatualizado em {changes[0][0].relative_to(root)}. "
                              f"Confira {len(changes)} alterações com --atualizar.")
@@ -140,8 +141,10 @@ def inspect(root, *, panel=False):
             require(bool(info.version), "Work parcial. Revise a migração assistida.")
         for key in ("business", "finance", "growth", "operations", "product",
                     "technology", "tasks", *(() if info.version else ("specs", "prds")), "conversations",
-                    *(("decisions", "documents") if info.version else ()), "deliveries", "analyses", "policies"):
+                    *(("decisions",) if info.version else ()), "deliveries", "analyses", "policies"):
             require(layout[key].is_dir(), f"Falta a pasta {layout[key].relative_to(root)}.")
+        if info.version and layout["documents"].exists():
+            require(layout["documents"].is_dir(), "Caminho inválido para referências documentais.")
         require(local(layout["policies"] / "ceo-mandate.md").is_file(), "Falta ceo-mandate.md.")
 
     def profiles():

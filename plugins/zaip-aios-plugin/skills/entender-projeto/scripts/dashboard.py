@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.2.0-5ec183bad69a8864">
-<a href=".agents/dashboard/index.html?v=6.2.0-5ec183bad69a8864">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.2.0-0d0d2973201873ec">
+<a href=".agents/dashboard/index.html?v=6.2.0-0d0d2973201873ec">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -233,10 +233,15 @@ def work_view(root, info, cards):
                          executor=(card["tentativas"] or [{}])[-1].get("executor"),
                          journey=link.get("journey"), subjourney=link.get("subjourney"),
                          link=link.get("status")))
+    decisions = [doc for _, doc in records(root, ["decisions"])]
     pending = [{k:v for k,v in d.items() if k in ("id","title","area","owner","topics","deadline","suggested")}
-               for _,d in records(root, ["decisions"]) if d["status"] == "pending"]
+               for d in decisions if d["status"] == "pending"]
+    # Only fields used in the local reader. Keep task receipts separate.
+    fields = "id title status validity area owner approved_by created_at approved_at updated_at".split()
+    choices = [dict({k:doc[k] for k in fields if k in doc},
+                    text=doc.get("summary") or doc.get("original") or "") for doc in decisions]
     nodes = [{k:g[k] for k in ("id","parent","name","state")} for g in data["journeys"]]
-    return dict(rows=rows, pending=pending, nodes=nodes, version=info.version,
+    return dict(rows=rows, pending=pending, choices=choices, nodes=nodes, version=info.version,
                 mixed=info.mixed or ("work" in info.sources and not info.version),
                 provider=cfg["provider"], folder=cfg["meeting_folder"], count=len(cfg["folders"]))
 

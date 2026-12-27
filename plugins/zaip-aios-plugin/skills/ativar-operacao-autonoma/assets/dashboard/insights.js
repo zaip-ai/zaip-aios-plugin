@@ -14,6 +14,7 @@ function parentId(x){
 }
 function searchFields(x){
  if(x.tipo)return [x.id,x.title,x.owner,x.area,x.spec,parentId(x)]
+ if(x.kind==='choice')return [x.id,x.title,x.text,x.owner,x.approved_by,x.area]
  if(x.path)return [x.path,x.owner]
  return [x.kind,x.text,x.task,x.chat,x.owner,x.file,x.event,x.action,x.reason,x.source,x.routine,x.proof,x.ref,x.decision,x.business_key,x.subject,x.result,x.signal,x.task_id,x.day,x.campaign,x.account]
 }
@@ -163,78 +164,6 @@ function digestStats(rows,kind){
  }
  return [...counts.values()]
 }
-function groupStats({rows,labels}){
- const totals=new Map()
- for(const [kind,[,who,n,done,blocked,attempts,rework,proof,secs,timed]] of rows){
-  const name=Object.hasOwn(labels,who)?labels[who]:who
-  if(!totals.has(name))totals.set(name,Array(10).fill(0))
-  const c=totals.get(name)
-  if(kind==='task')[n,done,blocked,attempts,rework,proof,secs,timed].forEach((v,i)=>c[i]+=v)
-  else c[kind==='deliveries'?8:9]+=n
- }
- return [...totals].sort((a,b)=>b[1][0]-a[1][0]||b[1][8]-a[1][8])
-}
-async function performancePage(){
- const panel=card(v,t('Atividade por responsável','Activity by owner'),t('No período selecionado. Tempo médio por tentativa com início e fim registrados.','Selected period. Average time per attempt with both timestamps.'))
- const options={agent:t('Agente','Agent'),squad:'Squad',area:t('Área','Area')}
- const mode=state.groupBy||'agent'
- seg(panel,options,mode,x=>{state.groupBy=x;render()})
- const bar=el(panel,'progress')
- const rows=[...visibleTasks(),...records().filter(x=>x.kind==='deliveries'),...actions()]
- const output=[]
- const groups=new Set(),jobs=[]
- function add(kind,entries){
-  for(const x of entries)if(within(x[0]))output.push([kind,x])
- }
- const fallback=[]
- for(const r of rows){
-  const g=r._group
-  if(!g?.aux||g.kind==='event'){fallback.push(r);continue}
-  if(groups.has(g))continue
-  groups.add(g)
-  for(const id of g.aux[1])jobs.push([g,id])
- }
- const worker=thread(groupStats)
- try{
-  bar.max=jobs.length||1
-  for(let i=0;i<jobs.length;i+=4){
-   if(!panel.isConnected)return
-   await Promise.all(jobs.slice(i,i+4).map(async([g,id])=>{
-    add(g.kind,await readPage(id,false,g.model.simulation?simulationPath:cachePath))
-    bar.value++
-   }))
-  }
-  // Events already have an owner and type at the aggregate level.
-  const old=[]
-  for(const x of fallback){
-   if(x._group?.kind==='event')add('event',[[x.at,x.owner||'—',x._weight]])
-   else old.push(x)
-  }
-  for await(const x of scan(old,bar,()=>panel.isConnected)){
-   const kind=x.tipo||x.kind
-   add(kind,digestStats([{...x,_day:x._day||calendar(updated(x))}],kind))
-  }
-  const names=new Map(d.team.map(x=>[norm(x.name),x]))
-  const labels=Object.fromEntries([...new Set(output.map(([,x])=>x[1]))].map(who=>{
-   const person=names.get(norm(who))
-   return [who,mode==='agent'?who:!person?t('Sem equipe','No team'):mode==='squad'?agentSquad(person):agentArea(person.tribe)]
-  }))
-  const totals=await worker.run({rows:output,labels})
-  if(!panel.isConnected)return
-  bar.remove()
-  if(!totals.length)return empty(panel)
-  const wrap=box(panel,'statTable'),table=el(wrap,'table'),head=el(el(table,'thead'),'tr')
-  for(const label of [options[mode],t('Tarefas','Tasks'),t('Concluídas','Done'),t('Bloqueios','Blocked'),t('Tentativas','Attempts'),t('Retrabalho','Rework'),t('Com prova','With proof'),t('Tempo médio','Avg. time'),t('Entregas','Deliveries'),t('Ações','Actions')])el(head,'th','',label)
-  const body=el(table,'tbody')
-  for(const [name,[n,done,blocked,attempts,rework,proof,sec,timed,delivered,acts]] of totals){
-   const line=el(body,'tr'),first=el(line,'td'),person=names.get(norm(name))
-   if(mode==='agent'&&person)btn(first,name,()=>agentProfile(person))
-   else first.textContent=name
-   for(const value of [fmt(n),fmt(done)+' · '+percent(done,n),fmt(blocked),fmt(attempts),fmt(rework),fmt(proof),timed?fmt(Math.round(sec/timed))+' s':'—',fmt(delivered),fmt(acts)])el(line,'td','',value)
-  }
-  small(panel,t('Retrabalho conta tarefas com mais de uma tentativa. O traço indica ausência de medição ou de atribuição.','Rework counts tasks with multiple attempts. A dash means no measurement or assignment.'))
- }catch{if(panel.isConnected)pageError(panel,()=>render())}finally{worker.close()}
-}
 function pendingPage(){
  const panel=box(v,'card stack')
  const ts=visibleTasks(),notDone=ts.filter(x=>!['Concluído','Cancelado'].includes(x.coluna))
@@ -250,6 +179,10 @@ function pendingPage(){
   el(b,'span','tiny',name);el(b,'strong','',fmt(weight(rows)));icon(b,'arrow',16)
  }
  const overdue=visibleGoals().filter(x=>!x.example&&x.status==='approved'&&Date.parse(x.end)<Date.now())
+ if(!overdue.length&&!groups.some(([,rows])=>rows.length)&&!ts.length&&!records().some(x=>x.kind==='deliveries')){
+  const earlier=tasks.length||P.memories.some(x=>x.kind==='deliveries')||d.receipts.some(x=>x.state==='pending')
+  pageEmpty(panel,{filtered:earlier,period:earlier})
+ }
  if(overdue.length)btn(panel,t('Metas com prazo encerrado','Goals past deadline')+' · '+overdue.length,()=>go(8))
  for(const [label,set,test] of [
   [t('Tarefas vencidas','Overdue tasks'),notDone,x=>x.due&&calendar(x.due)<calendar(Date.now())],

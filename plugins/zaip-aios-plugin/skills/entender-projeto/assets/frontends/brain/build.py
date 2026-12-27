@@ -41,7 +41,7 @@ def decision_examples():
                   original="Avisar quando as vagas do encontro acabarem.", work_refs=["tasks/DEMO-001"],
                   history=[dict(action="approve", at=when, by="Coordenação", reason="Reduzir viagens sem vaga.")])
     pending = dict(base, id="D-2", title="Testar a lista de espera", status="pending",
-                   original="Experimentar uma lista de espera no sábado.", complements=["D-1"], impact="unconfirmed",
+                   original="Experimentar uma lista de espera no sábado.", complements=["D-1"], impact="moderate",
                    impact_reason="", validity="inactive", history=[])
     rule = dict(common, id="R-1", kind="policies", title="Aviso antes do envio", current="decisions/D-1",
                 sources=["decisions/D-1"], status="approved", level="default", approved_at=when,

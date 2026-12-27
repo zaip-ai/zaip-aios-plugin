@@ -271,6 +271,7 @@ function timelineRow(list,x,open,status){
  if(id&&title.startsWith(id+' · '))title=title.slice(id.length+3)
  if(title===id)title=''
  const info=x.file&&memoryInfo(x)
+ if(x.kind==='deliveries'&&info)title=info.title
  if(info?.label){
   title=info.title
   by=info.label+t(' por ',' by ')+(info.owner==='humano'?t('uma pessoa','a person'):info.owner)
@@ -288,7 +289,7 @@ function timelineRow(list,x,open,status){
  }else icon(date,'date',17)
  const body=el(row,'span','timelineBody'),meta=el(body,'span','timelineMeta')
  if(id){const code=el(meta,'code','',id);code.title=id}
- const pill=statusBadge(meta,status)
+ const pill=x.kind==='choice'?badge(meta,status):statusBadge(meta,status)
  if(x.task)pill.title=t('Estado da tarefa','Task status')
  const summary=el(body,'span','timelineTitle',title||t('Ver registro','View record'))
  summary.title=summary.textContent
@@ -326,7 +327,7 @@ function recentPanel(parent,ts,mem){
   $('recentMode').focus({preventScroll:true})
  },t('Atividade recente','Recent activity'))
  select.id='recentMode'
- const rows=mode==='tasks'?ts:mode==='decisions'?decisionRows():mode==='actions'?actions():
+ const rows=mode==='tasks'?ts:mode==='decisions'?projectDecisionRows():mode==='actions'?actions():
   mode==='runs'?events().filter(x=>x.kind==='round'&&x.routine):mem.filter(x=>x.kind===mode)
  if(archived(rows)){
   const target=box(panel,'listing')
@@ -433,7 +434,7 @@ function watchPanel(parent,ts,mem){
  }else{
   const labels=kinds()
   for(const [kind,ic] of [['conversations','chat'],['decisions','decision'],['deliveries','delivery']]){
-   const rows=mem.filter(x=>x.kind===kind)
+   const rows=kind==='decisions'?projectDecisionRows():mem.filter(x=>x.kind===kind)
    count(labels[kind],rows,ic,()=>drill(labels[kind],rows,'memory'))
   }
  }
@@ -451,10 +452,16 @@ function watchPanel(parent,ts,mem){
  }else empty(watch,t('Nenhuma atividade no período selecionado.','No activity in the selected period.'))
  const r=box(watch,'row sep')
  btn(r,t('Ver governança','View governance'),()=>go(11),'','guard')
- btn(r,t('Ajuda','Help'),help,'','help')
+ btn(r,t('Ajuda','Help'),()=>help(),'','help')
 }
 function overview(){
- const charts=box(v,'charts'),ts=visibleTasks(),mem=records()
+ const ts=visibleTasks(),mem=records()
+ if(!ts.length&&!mem.length&&!matchRows(projectChoices()).length&&!events().length&&!visibleReports().length&&!visibleGoals().length&&!visibleRoutines().length&&!d.receipts.length){
+  const earlier=tasks.length||P.memories.length||P.work610?.choices?.length||d.events.length||demo.goals.length||demo.events.length
+  pageEmpty(v,{filtered:earlier,period:earlier})
+  if(!earlier)return
+ }
+ const charts=box(v,'charts')
  statusChart(charts,ts)
  const info=chartData()
  donutChart(charts,mem,info)

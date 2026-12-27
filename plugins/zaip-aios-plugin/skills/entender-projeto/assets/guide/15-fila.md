@@ -1,17 +1,17 @@
-# 15 · Aceite e fila
+# 15 · Prioridade e aceite
 
-## Quando uma tarefa pode ser executada?
+## Como saber o que executar primeiro?
 
 ### Refine o rascunho
 
-Confirme objetivo, limites, dependências, responsável, prazo e como verificar o resultado. Com o refinamento humano registrado, o cartão pode ir ao Backlog. Esse estado permite priorizar o que está planejado.
+Confirme o resultado esperado, os limites, o responsável, o prazo, as dependências e os critérios de aceite. Depois do refinamento humano, a tarefa pode ir ao Backlog para planejamento.
 
-### Priorize e autorize
+### Compare impacto e urgência
 
-Revise os itens duplicados, o último dia seguro e a urgência. Sem prazo confirmado, use impacto, alinhamento, dependências e risco. Identifique o cartão pelo ID e autorize a execução separadamente. Só assuma uma tarefa Pronta com dependências satisfeitas.
+Impacto mede a consequência de errar. Considere alcance, prejuízo e facilidade de reversão. Use baixo, moderado ou alto com uma justificativa. Na dúvida sobre o impacto de uma decisão, use moderado. Urgência considera o prazo e o custo de esperar.
 
-### Confira o encerramento
+### Confira a autorização e a entrega
 
-Compare o resultado aos critérios de aceite e abra as evidências. Se algo impedir a conclusão, registre a causa e o próximo passo. Para retomar, indique o ID e confira se o estado e a autorização permanecem válidos.
+Peça a ordem sugerida e o motivo de cada prioridade. Só inicie uma tarefa pronta, autorizada e com dependências satisfeitas. Na conclusão, compare as provas com o aceite. Em caso de bloqueio, registre a causa e o próximo passo.
 
-> Peça “Mostre os rascunhos e bloqueios da minha área, com uma recomendação por item. Aguarde a minha decisão antes de atualizar a fila”.
+> Aprovar a regra de descontos não autoriza publicar a tabela. Confira a tarefa pelo ID e verifique quem pode liberar a execução.

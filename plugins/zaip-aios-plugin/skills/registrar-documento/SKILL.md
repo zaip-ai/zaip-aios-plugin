@@ -1,6 +1,6 @@
 ---
 name: registrar-documento
-description: "Vincule um PDF, vídeo, foto, planilha ou outro original externo à memória pelo link permanente e metadados mínimos."
+description: "Vincule um PDF, vídeo, foto, planilha ou outro original externo ao projeto pelo link permanente e metadados mínimos."
 ---
 
 # Registrar referência documental
@@ -13,4 +13,4 @@ Confira se o link contém credencial, segredo de compartilhamento ou validade te
 
 Use `curadoria referenciar` com os metadados autorizados pela entrada padrão. Confira o ID retornado. Em caso de duplicidade, preserve a ficha. Se a revisão mudou ou a fonte ficou indisponível, informe as referências que podem precisar de nova conferência. Não altere conclusões ou políticas por inferência.
 
-Guarde apenas referências permitidas em Memórias. O original fica no provedor configurado por finalidade. Uma nova revisão exige nova conferência de acesso. Consulte `guia drive`.
+Guarde apenas referências autorizadas. A ficha fica em `.local/zaip-aios/references/documents/`. Para consultar pelo ID, use `curadoria consultar`. Fichas antigas continuam legíveis e novas revisões ficam na área privada. Confirme a leitura no provedor configurado. Consulte `guia drive`.

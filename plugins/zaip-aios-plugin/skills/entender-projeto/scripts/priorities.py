@@ -3,7 +3,7 @@ from datetime import date, timedelta
 from pending_items import items, groups, similarities
 
 WEIGHTS={"urgency":30,"impact":25,"alignment":20,"dependencies":15,"risk":10}
-POINTS={"low":1,"moderate":3,"high":5,"unconfirmed":None}
+POINTS={"low":1,"moderate":3,"high":5}
 
 
 def rank(row,today):
@@ -24,7 +24,7 @@ def rank(row,today):
         urgency=max(urgency or 0,POINTS[cost])
     scores={k:row.get(k) for k in WEIGHTS}
     level = row.get("impact")
-    if isinstance(level,str):
+    if isinstance(level,str) or (level is None and row.get("kind") == "decisions"):
         from decisions import assessed
         level=assessed(row)
         scores["impact"]=POINTS[level]
@@ -38,7 +38,7 @@ def rank(row,today):
     denominator=sum(WEIGHTS[k] for k in present)
     score=round(20*sum(WEIGHTS[k]*v for k,v in present.items())/denominator,2) if present else None
     age=(today-date.fromisoformat(row["created_at"][:10])).days if row.get("created_at") else None
-    label=(level if isinstance(level,str) else "unconfirmed" if level is None
+    label=(level if level is None or isinstance(level,str)
            else "high" if level>=4 else "moderate" if level>=2 else "low")
     return dict(row,score=score,scores=scores,impact_level=label,
                 basis=dict(weights={k:WEIGHTS[k] for k in present},denominator=denominator,

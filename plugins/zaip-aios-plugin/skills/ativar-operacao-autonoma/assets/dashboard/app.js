@@ -1,6 +1,20 @@
-const pages=()=>t(['Visão Geral','Tarefas','Rastreabilidade','Memórias','Agentes','Rotinas','Ações','Decisões','Metas','Campanhas','Financeiro','Governança','Contexto','Desempenho','Pendências'],
- ['Overview','Tasks','Traceability','Records','Agents','Routines','Actions','Decisions','Goals','Campaigns','Finance','Governance','Context','Performance','Pending'])
-const glyphs=['overview','board','trace','brain','people','clock','actions','decision','goal','campaign','money','guard','folder','bars','pending']
+// Stable IDs are part of the saved navigation state. Retired IDs stay unused.
+const dashboardPages=new Map([
+ [0,['Visão Geral','Overview','overview',overview]],
+ [1,['Tarefas','Tasks','board',()=>board()]],
+ [2,['Rastreabilidade','Traceability','trace',()=>board(true)]],
+ [3,['Memórias','Records','brain',()=>logPage(3)]],
+ [12,['Contexto','Context','folder',contextPage]],
+ [14,['Pendências','Pending','pending',pendingPage]],
+ [4,['Agentes','Agents','people',team]],
+ [5,['Rotinas','Routines','clock',()=>routineList(v,visibleRoutines())]],
+ [6,['Ações','Actions','actions',()=>logPage(6)]],
+ [7,['Decisões','Decisions','decision',()=>logPage(7)]],
+ [8,['Metas','Goals','goal',goals]],
+ [9,['Campanhas','Campaigns','campaign',()=>finance(true)]],
+ [10,['Financeiro','Finance','money',()=>finance(false)]],
+ [11,['Governança','Governance','guard',governance]]
+])
 // Local SVG flags render on Windows even when the emoji font has no country flags.
 function flag(parent,lang){
  const us=lang==='en-US'
@@ -60,7 +74,7 @@ function header(keepDates=false){
  find.title=find.ariaLabel=t('Busca global','Global search')+' (Ctrl+K)'
  const refresh=btn(bar,'',()=>{saveState();location.reload()},'','refresh')
  refresh.title=refresh.ariaLabel=t('Atualizar','Refresh')
- btn(bar,t('Filtros','Filters'),()=>menu('filter'),state.period==='all'?'':'active','filter')
+ if(state.tab!==1||!state.work610)btn(bar,t('Filtros','Filters'),()=>menu('filter'),state.period==='all'?'':'active','filter')
  const lang=btn(bar,en()?'EN':'PT-BR',()=>menu('language'))
  flag(lang,locale())
  icon(lang,'down',14)
@@ -74,7 +88,7 @@ function header(keepDates=false){
  goals.replaceChildren()
  if(active.length>1)pick(filterField(goals,t('Meta','Goal')),Object.fromEntries(active.map(g=>[g.id,g.example?money(g.target,g.unit,true)+' · '+g.duration+t(' dias',' days'):g.id])),goal?.id||'',x=>{state.goal=x;state.campaign='';render()},t('Meta','Goal'))
  if(list.length>1)pick(goals,Object.fromEntries(list.map(([k,r])=>[k,r.campaign+' · '+r.account])),list.find(([,r])=>r===report)?.[0],x=>{state.campaign=x;render()},t('Campanha','Campaign'))
- if(keepDates||[6,7,12].includes(state.tab))return // Período junto à busca nessas abas.
+ if(keepDates||[3,6,7,12].includes(state.tab))return // Período junto à busca nessas abas.
  const {start,end,period}=periodFields(buttons,control=>{
   if(control===period&&period.value==='custom'){
    period.value=state.period
@@ -98,7 +112,52 @@ function header(keepDates=false){
  warning.id='rangeWarning';warning.setAttribute('role','status')
  for(const input of [start,end])input.setAttribute('aria-describedby',warning.id)
 }
+function pageHelp(trigger){
+ const topics=dashboardTopics(),index=topics.findIndex(x=>x.id===state.tab)
+ if(window.zaipGuide)return window.zaipGuide(()=>help(true),trigger,{topics,index,english:en(),direct:true})
+ const {label,title,parts}=topics[index]
+ const {body}=popup(title,label,'reader')
+ for(const [heading,copy] of parts)stat(body,heading,copy)
+}
+function guideLink(parent,label,cls){
+ const link=btn(parent,label,e=>pageHelp(e.currentTarget),cls+' topicLink','help')
+ link.setAttribute('aria-haspopup','dialog')
+ return link
+}
+function clearDates(){
+ Object.assign(state,{period:'all',start:'',end:''})
+ render()
+}
+function pageEmpty(parent,{filtered=false,reset,period=false}={}){
+ const topic=dashboardTopics().find(x=>x.id===state.tab)
+ const block=box(parent,'empty pageEmpty')
+ block.dataset.icon=topic.glyph
+ const mark=box(block,'emptyIcon')
+ icon(mark,filtered?'search':topic.glyph,28)
+ const message=box(block,'emptyMessage')
+ message.setAttribute('role','status')
+ const heading=period?t('Nenhum registro neste período','No records in this period'):t('Nenhum resultado para estes filtros','No matches for these filters')
+ el(message,'h2','',filtered?heading:topic.emptyTitle)
+ const suggestion=period?t('Há registros em outras datas. Amplie o período para consultá-los.','Records are available on other dates. Widen the period to see them.'):
+  t('Ajuste a busca ou limpe os filtros para voltar à lista completa.','Change your search or clear filters to see the full list.')
+ el(message,'p','',filtered?suggestion:topic.description)
+ const actions=box(block,'emptyActions')
+ if(filtered)btn(actions,period?t('Ver todos os períodos','Show all dates'):t('Limpar filtros','Clear filters'),reset||clearDates,'primary','refresh')
+ guideLink(actions,topic.title,filtered?'':'primary')
+ return actions
+}
+function clearListFilters(){
+ Object.assign(state,{q:'',mem:'',folder:'',stage:'',type:''})
+ clearDates()
+}
+
+
+const pageHeading=box(null,'pageHeading')
+$('title').before(pageHeading)
+pageHeading.append($('title'))
+$('context').append($('tools'))
 function render(keepDates=false){
+ if(!dashboardPages.has(state.tab))state.tab=0
  range=dates(state.period)
  header(keepDates)
  const notice=$('notice');notice.replaceChildren()
@@ -108,21 +167,25 @@ function render(keepDates=false){
   t('Sem cotação. Valores na moeda original.','Rate missing. Showing original currency.'))
  }
  if(messages.length)notice.textContent=messages.join(' · ')
- metrics()
+ if(state.tab===0)metrics()
+ else $('metrics').replaceChildren()
  const nav=$('sidebar')
  nav.replaceChildren()
- // Keep saved page IDs and governance shortcuts stable.
- const names=pages()
- for(const i of [0,1,2,3,12,14,4,13,5,6,7,8,9,10,11]){
-  const title=names[i]
-  const b=btn(nav,title,()=>go(i),'',glyphs[i]);b.ariaLabel=b.title=title
+ for(const [i,[pt,enLabel,glyph]] of dashboardPages){
+  const title=t(pt,enLabel)
+  const b=btn(nav,title,()=>go(i),'',glyph);b.ariaLabel=b.title=title
   if(state.tab===i)b.setAttribute('aria-current','page')
   if(i===11)b.id='controls'
   if(i===4||i===8)b.classList.add('groupStart')
  }
- $('title').textContent=names[state.tab]
+ const [pt,enLabel,glyph,draw]=dashboardPages.get(state.tab)
+ v.closest('main').dataset.section=glyph
+ pageHeading.querySelector('.pageGuide')?.remove()
+ const info=guideLink(pageHeading,t('Como usar','How to use'),'pageGuide')
+ info.ariaLabel=t('Como usar '+pt,'How to use '+enLabel)
+ $('title').textContent=t(pt,enLabel)
  $('tools').replaceChildren();v.replaceChildren()
- ;[overview,()=>board(),()=>board(true),()=>logPage(3),team,()=>routineList(v,visibleRoutines()),()=>logPage(6),()=>logPage(7),goals,()=>finance(true),()=>finance(false),governance,contextPage,performancePage,pendingPage][state.tab]()
+ draw()
  const foot=$('foot');foot.replaceChildren()
  if(s.authority)small(foot,t('Executor ','Executor ')+dt(s.as_of,true))
  text(foot,t('Dados locais · Registros da operação. Confira agendamentos no Codex e confirmações nos canais.','Local data · Operation records. Check schedules in Codex and confirmations in each channel.'))

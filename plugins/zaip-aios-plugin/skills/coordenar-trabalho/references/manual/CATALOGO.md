@@ -1,6 +1,6 @@
 # Catálogo de tarefas da edição 6.2.0
 
-São 528 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
+São 532 entradas do catálogo distribuído. Diga o resultado que precisa. Para preparar a empresa, o [guia inicial](./COMECE-AQUI.md) ajuda a escolher a primeira equipe. Para reencontrar uma entrega, siga o [índice de materiais por área](./MEMORIA.md). As entradas de criação e atualização verificam se o alvo existe. Os especialistas aplicam o papel escolhido no mesmo chat.
 
 ## Primeiro uso e coordenação · 24
 
@@ -621,7 +621,12 @@ São 528 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Publicar em comunidades — `publicar-em-comunidades`
 - Gerenciar comunidade de clientes — `gerenciar-comunidade-clientes`
 
-## Análise do Brain e catálogo de produtos · 10
+## Análise do Brain e catálogo de produtos · 14
+
+- Perguntar ao Brain — `perguntar-ao-brain`
+- Analisar progresso do trabalho no Brain — `analisar-progresso-brain`
+- Analisar decisões do Brain — `analisar-decisoes-brain`
+- Resumir decisões recentes do Brain — `resumir-decisoes-brain`
 
 - Analisar impactos no Brain — `analisar-impactos-brain`
 - Analisar insights do Brain — `analisar-insights-brain`

@@ -1,17 +1,17 @@
 # 14 · Jornadas e tarefas
 
-## Como organizar uma entrega em Work?
+## Como acompanhar uma entrega do início ao fim?
 
-### Comece pelo menor agrupamento útil
+### Encontre a jornada
 
-Uma correção isolada pode ser uma tarefa avulsa. Se várias entregas buscam o mesmo resultado, crie uma jornada com objetivo e aceite. Use uma subjornada quando uma frente tiver escopo, dependências e testes próprios. Resultados independentes justificam jornadas diferentes.
+Em `Jornadas`, busque o resultado desejado. Abra o `Resumo` e confira progresso, bloqueios e critérios de conclusão. Uma jornada reúne entregas do mesmo objetivo. Uma subjornada separa uma frente com escopo próprio. Tarefas independentes podem ficar avulsas.
 
-### Confira um exemplo
+### Compare as visualizações
 
-Para lançar uma campanha, agrupe página e anúncios em uma jornada. Se a página tiver testes de formulário e acessibilidade, ela pode ser uma subjornada. A tarefa de revisar o orçamento pode ficar diretamente na jornada. Ajustar uma fatura alheia à campanha é avulso.
+Use `Cronologia` para ver a sequência e `Grafo` para explorar relações. Em `Cérebro`, escolha um capítulo, abra `Eventos` para filtrar e reproduza o período. Se um marco sumir, confira os filtros de situação, agente e evento.
 
-### Altere vínculos com rastreabilidade
+### Leia a tarefa
 
-`.agents/work/tasks/` guarda tarefas com estado e relações. `journeys/index.json` reúne jornadas e filhas. `subjourneys/` contém complementos. Confira o vínculo sugerido e confirme a mudança preservando IDs e histórico. Os documentos em `memories/prds/` e `memories/specs/` podem servir de referência.
+Abra o registro para conferir o nome, o responsável, as dependências, o prazo e as evidências de aceite. Em `Cérebro`, o filtro `Trabalho` permite ligar e desligar jornadas, subjornadas e tarefas separadamente.
 
-> Defina o resultado na jornada, os testes específicos na frente e o critério verificável na tarefa avulsa. Por exemplo, conferir o envio de um formulário com dados de teste.
+> Um vínculo sugerido ainda precisa de confirmação. Ao abrir uma jornada pela ficha de uma decisão, use `Voltar ao Cérebro` para retomar o nó de origem.

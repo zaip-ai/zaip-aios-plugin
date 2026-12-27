@@ -39,6 +39,7 @@ Decide prioridades quando as necessidades de duas ou mais tribos entram em confl
 - Mensurar o impacto de uma decisão — `mensurar-impacto-brain`
 - Revisar uma decisão do Brain — `revisar-decisao-brain`
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
+- Analisar decisões do Brain — `analisar-decisoes-brain`
 
 ## Plugins da especialidade
 

@@ -1,17 +1,17 @@
 # 22 · Transcrições do Meet
 
-## Como encontrar a transcrição de uma gravação do Google Meet?
+## Como encontrar a transcrição certa?
 
-### Confira o que foi produzido
+### Identifique a reunião
 
-Na reunião, confirme se a conta permite transcrição e se ela foi iniciada. Depois do processamento, confira no Drive da conta responsável se há um documento de transcrição além do vídeo. Gravação, transcrição e resumo são arquivos diferentes.
+Informe o título, a data, o horário e a conta responsável. No Google Drive, use a pasta de reuniões configurada. Se nenhuma foi indicada, a busca padrão começa em `Google Meet` na raiz.
 
-### Indique a origem correta
+### Confira o documento
 
-Por padrão, o ZAIP-AIOS procura `Google Meet` na raiz do Google Drive. Essa é uma convenção do projeto. Se o Google salvou em outra pasta, procure pelo título e pela data, confirme a pasta em caso de homônimas e configure sua URL autorizada. Respeite o recorte definido. Não procure fora dele sem autorização.
+Procure a transcrição, que é diferente do vídeo e do resumo. Se houver duas reuniões com o mesmo título, compare horário, participantes e versão. Se a busca estiver incompleta, indique quais pastas ou páginas faltam.
 
-### Faça uma prévia
+### Peça uma prévia
 
-Peça “Na pasta autorizada, encontre a transcrição da reunião de terça sobre a campanha. Confira o título, o horário e a URL. Mostre o resumo antes de salvar”. Se só existir vídeo, sinalize a ausência de transcrição. Para transcrever o áudio, confirme uma ferramenta disponível e a autorização específica.
+Diga “Abra a transcrição autorizada e mostre os trechos sobre o prazo da campanha antes de salvar”. Se houver apenas notas, identifique-as como fonte. Para transcrever áudio, confirme a autorização e a ferramenta disponível.
 
-> Sem gravações ou transcrições disponíveis, forneça notas autorizadas e identifique a fonte como notas. Não atribua frases ou decisões a participantes sem evidência.
+> Sem acesso ao texto, evite atribuir falas a participantes. Registre o que falta verificar e mantenha a pasta privada.

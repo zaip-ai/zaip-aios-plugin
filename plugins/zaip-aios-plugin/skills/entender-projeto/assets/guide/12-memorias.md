@@ -1,17 +1,17 @@
 # 12 · Memórias e decisões
 
-## Como preservar o histórico de uma escolha?
+## Como distinguir o que aconteceu do que foi decidido?
 
-### Localize a origem
+### Localize a evidência
 
-Em `.agents/memories/`, `conversations/` guarda sínteses de conversas, `meetings/` reuniões, `documents/` referências e `receipts/` recibos de marcos. Em `.agents/decisions/<área>/` fica uma ficha por escolha, com proposta e histórico. `questions/` reúne dúvidas, `analyses/` análises, `deliveries/` entregas, `insights/` oportunidades e `learnings/` aprendizados.
+Em `Cérebro`, ative `Memórias`. Abra a conversa, reunião ou análise relevante. Compare o trecho com a data e a autoria. Uma sugestão continua pendente até a pessoa responsável confirmar a escolha.
 
-### Registre uma escolha por proposta
+### Abra a decisão
 
-Indique área, temas, origem, autor, data e hora. Mantenha o status explícito no mesmo registro. Ao aprovar ou rejeitar, registre a pessoa responsável, a data, a hora e o fundamento. Preserve o histórico de alterações, inclusive recusas. Evite copiar o arquivo a cada estado.
+Em `Decisões`, busque pelo tema ou responsável. Cada escolha tem um ID e uma área dona. Outras áreas se vinculam à mesma ficha. O histórico conserva propostas, aprovações, rejeições e mudanças.
 
-### Confira o efeito aprovado
+### Confira o que veio depois
 
-Para mudar Context, apresente o texto anterior, o novo, o escopo, as exceções e a vigência. A aprovação pode registrar só a escolha histórica. Para produzir orientação oficial, a pessoa deve aprovar o efeito correspondente e ele precisa estar vigente em Context.
+Uma decisão pode gerar tarefas, atualizar o Contexto ou apenas registrar uma escolha pontual. Abra a ficha da tarefa para consultar a autorização de execução e as verificações. Em Memórias, selecione `Entregas` para localizar o que foi entregue.
 
-> Uma exceção concedida a um cliente fica no histórico. Uma regra de desconto para campanhas futuras pede avaliação da política de Growth.
+> “Vamos testar um desconto?” é uma proposta. “Aprovamos 5% neste pedido” registra uma escolha pontual. Conceder o mesmo desconto em pedidos futuros exige uma regra aplicável.

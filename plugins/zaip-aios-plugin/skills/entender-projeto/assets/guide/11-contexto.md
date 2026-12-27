@@ -1,17 +1,17 @@
-# 11 · Contexto e políticas
+# 11 · Contexto e regras
 
-## Como descobrir qual regra vale hoje?
+## Qual regra vale para o meu caso?
 
-### Escolha a área responsável
+### Distinga informação de conduta
 
-Em `.agents/context/`, consulte `business/` para estratégia, `finance/` para finanças e governança, `growth/` para marketing e vendas, `operations/` para operação, `product/` para produto ou `technology/` para tecnologia. Há seis áreas de conhecimento porque Business separa decisões da empresa das cinco áreas de equipe.
+O Contexto tem dois tipos. Conhecimento reúne fatos, definições e guias das áreas. Regras reúne as condutas, suas fontes e o mandato da diretoria. A indicação “Fonte de regra” identifica o documento de origem. A aprovação e a vigência ficam na ficha da regra.
 
-### Busque por assunto e vigência
+### Encontre o que se aplica
 
-Dentro da área, `knowledge/` registra condições estáveis e `rules/` orienta condutas recorrentes. Filtre pelo tema e pelo escopo. Uma política `mandatory` obriga, `default` admite exceção autorizada e `guideline` orienta a escolha. Confira aprovador, início, fim e exceções. Se duas regras aplicáveis divergirem, mostre ambas ao responsável e suspenda a escolha afetada.
+Em `Conhecimento`, procure pelo assunto e escolha `Regras`. Em `Mais filtros`, selecione `Vigente` em `Situação e vigência`. Confira área, equipe, atividade, ambiente, aprovador, datas e exceções. Uma regra geral pode valer junto com uma específica.
 
-### Mantenha uma referência confiável
+### Leia o nível da regra
 
-Consulte originais pelo armazenamento privado e referências autorizadas em `memories/documents/`. Prefira links privados para originais. Quando mais de uma área usar a mesma regra, referencie a fonte responsável. Isso evita carregar mil decisões antigas para resolver uma pergunta.
+Uma orientação admite adaptação justificada. Um padrão vale salvo exceção autorizada. Uma regra obrigatória exige a alçada competente para qualquer exceção. Se houver conflito, mostre as fontes e suspenda apenas a parte afetada.
 
-> Pergunte “Qual desconto posso oferecer a este cliente? Cite a política vigente, o limite e quem decide a exceção”. Uma proposta na memória não basta.
+> As regras de negócio ficam em `context/<área>/rules/`. A pasta `.agents/policies/` guarda o mandato e os limites de autonomia dos agentes. Para conferir um contrato, consulte o original no armazenamento privado.

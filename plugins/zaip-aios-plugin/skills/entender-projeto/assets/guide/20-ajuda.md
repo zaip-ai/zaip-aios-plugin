@@ -8,7 +8,7 @@ Em `.agents/zaip-aios/guide/README.md` encontre o índice das etapas e as refer�
 
 ### Investigue uma pendência
 
-Use `R06-curation.md` para reuniões, políticas e migração, `R04-queue.md` para execução e provas e `R07-routines.md` para agendamentos. Em instalações com outro conjunto de ferramentas, consulte os assuntos disponíveis antes de rodar comandos.
+Use `R06-curation.md` para reuniões, regras e migração, `R04-queue.md` para execução e provas e `R07-routines.md` para agendamentos. Em instalações com outro conjunto de ferramentas, consulte os assuntos disponíveis antes de rodar comandos.
 
 ### Escolha o canal
 

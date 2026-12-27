@@ -62,6 +62,11 @@
       "fonte": "catalog/skills/analisar-dados/SKILL.md",
       "sha256": "e44a6e69a5d5a647986459aea3aca1966f5d5e1e7abe6f05247ee0bea2ffde61"
     },
+    "analisar-decisoes-brain": {
+      "guia": "skills/analisar-decisoes-brain/SKILL.md",
+      "fonte": "catalog/skills/analisar-decisoes-brain/SKILL.md",
+      "sha256": "7eea788bea38005b35349e181e506de9f3afbb88a0b98d035f979631b18cd3fd"
+    },
     "analisar-demonstracao-produto": {
       "guia": "skills/analisar-demonstracao-produto/SKILL.md",
       "fonte": "catalog/skills/analisar-demonstracao-produto/SKILL.md",
@@ -116,6 +121,11 @@
       "guia": "skills/analisar-pitch-gravado/SKILL.md",
       "fonte": "catalog/skills/analisar-pitch-gravado/SKILL.md",
       "sha256": "f29f41989147f3cf1da72a08815f365acff6ab00db96901c3390acda3597d641"
+    },
+    "analisar-progresso-brain": {
+      "guia": "skills/analisar-progresso-brain/SKILL.md",
+      "fonte": "catalog/skills/analisar-progresso-brain/SKILL.md",
+      "sha256": "53726c507b54775d10705e334fb3c27e394e7f0afb1b5f749a39ae1c7e9cf31a"
     },
     "analisar-retencao-por-coorte": {
       "guia": "skills/analisar-retencao-por-coorte/SKILL.md",
@@ -655,7 +665,7 @@
     "configurar-armazenamento": {
       "guia": "skills/configurar-armazenamento/SKILL.md",
       "fonte": "catalog/skills/configurar-armazenamento/SKILL.md",
-      "sha256": "ec0df11543c3d71ec3846f1d02ec13c130234e82dbe500659110677c265828dd"
+      "sha256": "250ea7c04617ccd80701da3ba2c3670ba0567c119d4c429e85c70acf16e4f5b0"
     },
     "configurar-autonomia-agentes": {
       "guia": "skills/configurar-autonomia-agentes/SKILL.md",
@@ -1265,7 +1275,7 @@
     "especialista-bia-produto": {
       "guia": "skills/especialista-bia-produto/SKILL.md",
       "fonte": "catalog/skills/especialista-bia-produto/SKILL.md",
-      "sha256": "b2777b16ce97c28ace370e3f0c07db8a2ee9dbfbae025d73d70951b6a5f47191"
+      "sha256": "c07feb23a2e5c0ba70f0752bbd7eebb7aa8691db0a6dca0626fb70e03045af51"
     },
     "especialista-caio-implantacao": {
       "guia": "skills/especialista-caio-implantacao/SKILL.md",
@@ -1275,7 +1285,7 @@
     "especialista-clara-operacoes": {
       "guia": "skills/especialista-clara-operacoes/SKILL.md",
       "fonte": "catalog/skills/especialista-clara-operacoes/SKILL.md",
-      "sha256": "00f442a15c0efda90f40647f71c7416ca4c48f2fda2c318470a3d7adc4d1a9dc"
+      "sha256": "94abd7108f15dce45d2a37698bff2be1cf8ab704683bdfeb5fe57b5eec7b9625"
     },
     "especialista-cora-contabil-fiscal": {
       "guia": "skills/especialista-cora-contabil-fiscal/SKILL.md",
@@ -1300,7 +1310,7 @@
     "especialista-dave-direcao-executiva": {
       "guia": "skills/especialista-dave-direcao-executiva/SKILL.md",
       "fonte": "catalog/skills/especialista-dave-direcao-executiva/SKILL.md",
-      "sha256": "ffba5861d97434eff99bc65ba2f0ad7ddaf9c0b2d52237833116478c6aa48c20"
+      "sha256": "6a87bcfd5189ecae60ca97f1dee91081e3d1ce754debcff444650650af46cdbc"
     },
     "especialista-doug-frontend": {
       "guia": "skills/especialista-doug-frontend/SKILL.md",
@@ -1370,7 +1380,7 @@
     "especialista-lia-redacao": {
       "guia": "skills/especialista-lia-redacao/SKILL.md",
       "fonte": "catalog/skills/especialista-lia-redacao/SKILL.md",
-      "sha256": "ca4f08311e6704fae8ce07e7e1d442cda2173a263bb1940b2a0a8487b3210c5c"
+      "sha256": "30c34ded66a70a6201e517434bc5bfc056696109f3f41855c7eaf60c1647c21e"
     },
     "especialista-lucia-marketing": {
       "guia": "skills/especialista-lucia-marketing/SKILL.md",
@@ -1987,6 +1997,11 @@
       "fonte": "catalog/skills/pausar-anuncios-deficitarios/SKILL.md",
       "sha256": "2c0aba3ae779ae8d0df4540edc058be691512005184295e1aa4b209f97228cae"
     },
+    "perguntar-ao-brain": {
+      "guia": "skills/perguntar-ao-brain/SKILL.md",
+      "fonte": "catalog/skills/perguntar-ao-brain/SKILL.md",
+      "sha256": "4594ba4f1f9032c3e1cefa537a1fa24dee18baa4095274c508dea84b399db821"
+    },
     "personalizar-jornada-conversao": {
       "guia": "skills/personalizar-jornada-conversao/SKILL.md",
       "fonte": "catalog/skills/personalizar-jornada-conversao/SKILL.md",
@@ -2280,7 +2295,7 @@
     "registrar-documento": {
       "guia": "skills/registrar-documento/SKILL.md",
       "fonte": "catalog/skills/registrar-documento/SKILL.md",
-      "sha256": "7d4722721bb46565b89718a2f3997390ab839f4c1a13b1f0e19599f3e9b8efb9"
+      "sha256": "31d9df0665fe1ad865073b1e1e4be0f06b99f138c0bc8c2dc7eb85cd80cd1275"
     },
     "registrar-reuniao": {
       "guia": "skills/registrar-reuniao/SKILL.md",
@@ -2337,6 +2352,11 @@
       "fonte": "catalog/skills/resumir-consumo-servidor/SKILL.md",
       "sha256": "1fe773baf275e0fbb4806bb3e06f6a9cd19a9b44d6541772ebcd3cf79f568260"
     },
+    "resumir-decisoes-brain": {
+      "guia": "skills/resumir-decisoes-brain/SKILL.md",
+      "fonte": "catalog/skills/resumir-decisoes-brain/SKILL.md",
+      "sha256": "d4cb76105e793f080951e9770dca0da801bbf703200027f52e570d5e42656063"
+    },
     "resumir-tarefas": {
       "guia": "skills/resumir-tarefas/SKILL.md",
       "fonte": "catalog/skills/resumir-tarefas/SKILL.md",
@@ -2375,7 +2395,7 @@
     "revisar-pendencias": {
       "guia": "skills/revisar-pendencias/SKILL.md",
       "fonte": "catalog/skills/revisar-pendencias/SKILL.md",
-      "sha256": "035cc4ae46d7464cd8664a78dfbb164b9e186d77d527873e424286bbf4a918cb"
+      "sha256": "d831831fdea405bc60629dd0639480f4191b10485b1ed275a920b3de38957c2b"
     },
     "revisar-pr-github": {
       "guia": "skills/revisar-pr-github/SKILL.md",

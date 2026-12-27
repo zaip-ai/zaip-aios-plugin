@@ -46,6 +46,7 @@ Organiza a capacidade da equipe para cumprir o que foi contratado. Atua quando u
 - Planejar rollback no Brain — `planejar-rollback-brain`
 - Refatorar decisões antigas — `refatorar-decisoes-antigas`
 - Revisar pendências de curadoria — `revisar-pendencias`
+- Analisar progresso do trabalho no Brain — `analisar-progresso-brain`
 
 ## Plugins da especialidade
 
