@@ -4,14 +4,14 @@
 
 ### Comece pelo ponto de entrada
 
-`AGENTS.md` orienta o início do trabalho. Em `.agents/zaip-aios/` ficam `setup.json`, a identificação da instalação e `guide/`. Em instalações com uma cópia local do plugin, essa pasta também reúne `assets/`, `plugin.json` e `mcp.json`. A lista de integrações da equipe fica em `.agents/plugins/project-plugins.md`.
+Comece pela área do Dashboard que responde à sua pergunta. Para conferir os arquivos, peça “Mostre onde está salvo este registro e qual a fonte dele”. O arquivo `AGENTS.md` orienta o agente no início do trabalho. A pasta `.agents/zaip-aios/` reúne a configuração e o guia.
 
 ### Localize o conteúdo da empresa
 
 Dentro de `.agents/`, consulte fatos em `context/<área>/knowledge/`, regras em `context/<área>/rules/` e escolhas em `decisions/<área>/`. Em `work/`, abra `tasks/` para as tarefas, `approvals/` para as autorizações e `journeys/` para as jornadas. As entregas ficam em `memories/deliveries/`, ao lado das conversas, reuniões e análises.
 
-### Reconheça a infraestrutura
+### Confira os limites de atuação
 
-O mandato fica em `rules/ceo-mandate.md` e os limites de autonomia em `rules/autonomy-policy.json`. Consulte os modelos em `routines/` e as metas aprovadas em `goals/`. Para criar pastas, peça a árvore proposta. Para reorganizar arquivos existentes, peça a `refatorar-estrutura-pastas` que mapeie dependências e mostre como reverter a mudança.
+Dentro de `.agents/`, o mandato da direção fica em `rules/ceo-mandate.md`. Os limites de autonomia ficam em `rules/autonomy-policy.json`. Consulte Rotinas para acompanhar agendamentos e Metas para conferir os objetivos aprovados.
 
-> Em `memories/analyses/`, as pastas `insights/`, `learnings/` e `questions/` guardam itens ligados a uma análise existente pelo campo `analysis_id`. Para conferir os caminhos, rode `python -B .agents/tools/zaip.py task_queue mapa`.
+> Antes de reorganizar pastas, peça ao agente para mostrar a estrutura proposta, quais registros usam os caminhos atuais e como desfazer a mudança.

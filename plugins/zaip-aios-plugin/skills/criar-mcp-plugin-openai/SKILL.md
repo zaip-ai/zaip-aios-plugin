@@ -5,7 +5,9 @@ description: "Crie a conexão MCP exclusiva de um plugin ZAIP para o diretório 
 
 # Criar o MCP de suporte de um plugin ZAIP para OpenAI
 
-A decisão da ZAIP exige um MCP básico funcional no primeiro ZIP de cada plugin destinado à OpenAI. Identifique o plugin, reserve a rota HTTPS e preserve o vínculo entre ID, chave MCP e endpoint. Reutilize o [contrato e Worker de suporte](../criar-plugin-zaip/references/conexao.md), o [modelo de skill](../criar-plugin-zaip/assets/suporte.md) e os [casos de revisão](../criar-plugin-zaip/assets/casos.modelo.json). Configure o binding real e monte o manifesto conforme o projeto. Para recursos geridos pelo Terraform, declare rota e binding no provider do ambiente e verifique o plano; o mesmo recurso precisa de um único executor.
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
+A decisão da ZAIP exige um MCP básico funcional no primeiro ZIP de cada plugin destinado à OpenAI. Identifique o plugin, reserve a rota HTTPS e preserve o vínculo entre ID, chave MCP e endpoint. Reutilize o [contrato de suporte na Hostinger](../criar-plugin-zaip/references/conexao.md), o [modelo de skill](../criar-plugin-zaip/assets/suporte.md) e os [casos de revisão](../criar-plugin-zaip/assets/casos.modelo.json). Configure o destino privado na VPS e monte o manifesto conforme o projeto. Para recursos geridos pelo Terraform, declare a rota no proxy da VPS e verifique o plano. o mesmo recurso precisa de um único executor.
 
 O subdomínio público de suporte dos plugins ZAIP é sempre `plugin.zaip.com.br`. Em uma nova edição versionada, use `<nome-base>-v<maior>-<menor>` como nome técnico e chave MCP. A URL exata é `https://plugin.zaip.com.br/mcp-<nome-técnico>`. Por exemplo, `zaip-pautas-v1-0` usa `https://plugin.zaip.com.br/mcp-zaip-pautas-v1-0`. Altere apenas o nome e o caminho da URL. Não crie subdomínio por versão, registro DNS ou domínio personalizado, mesmo em caso de conflito no portal. Preserve os vínculos de cadastros anteriores.
 

@@ -18,7 +18,11 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --ignore-scripts && npm run build
-      - run: npx --yes --package wrangler@4.56.0 wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main
+      - run: |
+          for entry in functions _worker.js _worker.js/ dist/_worker.js dist/functions wrangler.toml wrangler.json wrangler.jsonc; do
+            if [ -e "$entry" ]; then echo "Pages aceita apenas o build estático. Revise $entry e use a Hostinger para backend."; exit 1; fi
+          done
+          npx --yes --package wrangler@4.56.0 wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main
         env:
           PAGES_PROJECT: __PROJECT__
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

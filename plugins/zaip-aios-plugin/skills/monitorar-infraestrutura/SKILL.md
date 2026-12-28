@@ -26,7 +26,7 @@ Na [instalação da stack](../instalar-stack-1-vps/SKILL.md), confira a origem d
 
 Em uma VPS, confira no Grafana o estado esperado do beta e a quantidade de contêineres ativos. Quando a janela está fechada e todos pararam, a ausência das séries da fila de beta é esperada. Se o beta era esperado ativo, investigue a falha de coleta. Mantenha a sonda de produção permanente. No par de VPS, monitore beta e produção no nó ativo e verifique separadamente o estado de reserva do outro nó.
 
-Para observar a perda completa da VPS, copie o [Worker de disponibilidade](./assets/sonda-externa/worker.mjs) e o [exemplo Wrangler](./assets/sonda-externa/wrangler.example.jsonc). Associe seu KV, defina o domínio e os caminhos de leitura, cadastre o webhook autorizado como secret ALERT_URL e confira a franquia da conta antes do deploy. O cron usa duas falhas seguidas para abrir incidente e uma recuperação para encerrá-lo. Valide a entrega com destinatário de teste.
+Para observar a perda completa da VPS, use uma sonda em outra VPS Hostinger autorizada. Carregue o inventário monitoring/external/endpoints.json no monitor externo, confira códigos esperados e teste alerta e recuperação em canal autorizado. Sem origem independente, registre a lacuna. Não provisione Worker, KV ou servidor adicional automaticamente.
 
 Para conferir a cobertura de todo o backend e investigar falhas sem sair dos painéis, use a [auditoria de cobertura no Grafana](../auditar-cobertura-grafana/SKILL.md).
 

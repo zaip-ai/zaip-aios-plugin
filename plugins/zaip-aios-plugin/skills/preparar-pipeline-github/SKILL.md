@@ -5,6 +5,8 @@ description: "Revise ou escreva a configuração local de uma entrega por GitHub
 
 # Preparar entrega com GitHub Actions
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Confira regras de infraestrutura antes do deploy na raiz responsável. Separe secrets, permissões, origem e aprovação por ambiente com separar-ambientes-infra. Registre a revisão efetiva e o resultado da validação por destino.
 
 Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).

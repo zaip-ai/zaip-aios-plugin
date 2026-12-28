@@ -17,7 +17,7 @@ run "single_vps" {
     error_message = "Admin reservado e Core privado nÃƒÂ£o recebem registros."
   }
   assert {
-    condition     = !contains(keys(cloudflare_workers_route.docs), "/v1/*")
+    condition     = alltrue([for k in ["api", "webhook", "mcp", "plugin"] : local.plan.hosts[k].origin == "vps"])
     error_message = "As rotas pÃƒÂºblicas da API pertencem ÃƒÂ  origem."
   }
   assert {

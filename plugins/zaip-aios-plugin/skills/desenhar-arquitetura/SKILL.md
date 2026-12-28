@@ -5,6 +5,8 @@ description: "Compare alternativas de módulos, interfaces e dependências para 
 
 # Desenhar a arquitetura de uma mudança
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Quando houver serviços independentes, use desenhar-microsservicos. Para eventos versionados use definir-contrato-eventos. Identidades existentes seguem unificar-usuarios-contas antes de criar cadastros.
 
 Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).

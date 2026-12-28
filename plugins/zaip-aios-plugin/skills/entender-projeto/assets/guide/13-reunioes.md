@@ -12,6 +12,6 @@ Em um fluxo autorizado, um gargalo recorrente ou risco relevante pode justificar
 
 ### Revise os vínculos
 
-Com `realizar-analise`, indique o ID e a revisão da ata. Confira a pergunta, a evidência, os limites, a interpretação e a conclusão, que pode ficar em aberto. Se a gravação parar, retome pelo ID. Com nova evidência, peça `revisar-analise` para preservar a versão anterior. Uma nova pergunta gera uma análise independente.
+Abra a reunião em `Arquivos` e procure `Análises da reunião`. Selecione uma análise, confira a pergunta, as provas, os limites e a conclusão. Em `Memórias derivadas`, abra um item e use `Análise de origem` para voltar. Se o registro parou, peça que o agente retome pelo ID e revisão. Para acrescentar evidências, peça `revisar-analise`. Uma pergunta nova pode exigir outra análise da mesma reunião.
 
 > Separe as propostas dos rascunhos de tarefas e revise cada um antes de aprovar. A ata, por si só, não altera regras nem autoriza execução.

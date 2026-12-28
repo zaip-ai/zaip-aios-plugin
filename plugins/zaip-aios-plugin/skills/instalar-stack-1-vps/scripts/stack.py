@@ -295,15 +295,9 @@ def build_single(config,edge_roles=None,topology='single'):
     if features['monitoring']:
         networks['metrics']={'internal':True}
         monitoring(images,services,files,features)
-        probe=HERE.parent/'monitorar-infraestrutura/assets/sonda-externa'
-        if probe.is_dir():
-            files['monitoring/external/worker.mjs']=(probe/'worker.mjs').read_bytes()
-            worker=json.loads((probe/'wrangler.example.jsonc').read_bytes())
-            endpoints=[{'url':'https://'+app+'/','status':200}]
-            if features['example']:endpoints.append({'url':'https://'+api+'/v1/example','status':401})
-            worker['name']=project+'-availability'
-            worker['vars'].update(DOMAIN=domain,ENDPOINTS=json.dumps(endpoints))
-            files['monitoring/external/wrangler.example.jsonc']=dump(worker)
+        endpoints=[{'url':'https://'+app+'/','status':200}]
+        if features['example']:endpoints.append({'url':'https://'+api+'/v1/example','status':401})
+        files['monitoring/external/endpoints.json']=dump(endpoints)
 
     # Docker suppresses published ports on internal-only bridges. Give each
     # listener its own host bridge, with no masquerade or inter-container traffic.

@@ -17,4 +17,3 @@ await build({entryPoints:['browser.mjs'], bundle:true, format:'esm', target:'es2
     b.onLoad({filter:/.*/,namespace:'public-config'},()=>({contents:buildConfig}));
   }}]});
 await fs.copyFile('index.html',out+'/index.html');
-await fs.writeFile(out+'/_worker.js','export default {fetch(r,e){if(new URL(r.url).origin !== '+JSON.stringify(target.site_url)+') return new Response(null,{status:404});return e.ASSETS.fetch(r)}}\n');

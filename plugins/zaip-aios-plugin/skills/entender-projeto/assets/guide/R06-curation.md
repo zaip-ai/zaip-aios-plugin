@@ -404,7 +404,7 @@ Abra ZAIP-AIOS Brain.html. Na demonstração, alterações são exemplos do nave
 
 Em Conhecimento, escolha Conhecimento ou Regras. Use Mais filtros para conferir objeto, equipe, assunto e vigência. Os guias descrevem a organização do projeto. Em Regras, confira a ficha vigente antes de aplicar uma conduta. Uma fonte ou um mandato vazio não concede autorização. As escolhas ficam em Decisões, inclusive quando rejeitadas ou substituídas. `Contexto Relacionado` indica um vínculo com o contexto sem comprovar que a decisão o gerou. `Sem Contexto` indica que esta cópia não mostra esse vínculo.
 
-No Cérebro, explore tipos de nó, áreas, impacto, situação e período. Em Jornadas, confira os vínculos sugeridos antes de confirmar. Em Calendário, distinga aprovação de decisão e aprovação de tarefa. Em Aprendizados, abra Insights para examinar sinais. Ações registra pedidos locais. Confira o ID e as evidências antes de afirmar que houve execução.
+No Cérebro, explore tipos de nó, áreas, impacto, situação e período. Em Trabalho, abra o Resumo e confira os vínculos das jornadas antes de confirmar. Em Calendário, distinga aprovação de decisão e aprovação de tarefa. Em Aprendizados, abra Insights para examinar sinais. Ações registra pedidos locais. Confira o ID e as evidências antes de afirmar que houve execução.
 
 ## Usar o Mundi sem rede
 

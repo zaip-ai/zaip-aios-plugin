@@ -8,7 +8,7 @@ Use `registrar-conhecimento` para guardar um fato com fonte, área e escopo. Use
 
 ### Encontre o que se aplica
 
-Em `Conhecimento`, busque o assunto, escolha a área e, se necessário, a subárea. Abra `Regras` e, em `Mais filtros`, selecione `Vigente` em `Situação e vigência`. Confira escopo, aprovador, datas e exceções. Consulte também as regras gerais da área que possam valer para a mesma atividade.
+Em `Conhecimento`, busque um termo ou o ID, o código único do registro. Escolha a área e, se preciso, a subárea. Abra `Regras → Mais filtros` e escolha `Vigente` em `Situação e vigência`. Use `Tema` para o assunto, `Objeto` para o produto ou serviço e `Equipe ou escopo` para quem deve seguir a regra. Retire a subárea e as datas para conferir regras gerais mais antigas.
 
 ### Leia o nível da regra
 

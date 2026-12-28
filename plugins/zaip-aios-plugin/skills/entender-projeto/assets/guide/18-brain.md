@@ -4,16 +4,16 @@
 
 ### Abra a cópia certa
 
-Abra `ZAIP-AIOS Brain.html` e confira o projeto e a data da última atualização. Se estiver vendo a demonstração, peça ao Codex para gerar a cópia local com os dados autorizados. Guarde esse HTML em local privado.
+Abra `ZAIP-AIOS Brain.html` e confirme o projeto e a data de atualização. A demonstração contém exemplos. Se esperava dados reais, peça ao ZAIP-AIOS para gerar a cópia local. Guarde-a em local privado.
 
 ![Brain v6.3 com dados de demonstração e filtros de tipos de nó e áreas.](images/brain.png)
 
 ### Explore todos os nós
 
-O `Cérebro` abre com Contexto, Memórias, Decisões e Trabalho nas seis áreas. Em `Filtros`, desmarque o que quiser ocultar. Use `Redefinir` ao lado de `Tipos de nó` para reativar todos os tipos e áreas. Clique em um nó para abrir a ficha e siga as fontes em `Conexões`.
+Cada ponto é um registro, chamado nó. Cada linha mostra uma relação. O `Cérebro` começa com Contexto, Memórias, Decisões e Trabalho nas seis áreas. Clique em um ponto, leia a ficha e abra `Conexões`. Para descobrir por que uma tarefa existe, siga a jornada ou a decisão ligada a ela e confira a fonte.
 
 ### Volte ao ponto de partida
 
-Use `Voltar ao Cérebro` para retomar o nó e a seta da ficha para voltar uma ligação por vez. Os atalhos entre Dashboard e Brain abrem outra aba. Confira o projeto e o ID do registro. Para voltar, selecione a aba anterior. No celular, use `Menu` para trocar de página.
+Use a seta da ficha para voltar uma ligação por vez e `Voltar ao Cérebro` para retomar o nó. Os atalhos entre os painéis abrem outra aba. No celular, use `Menu` para trocar de página. No tema claro, só o topo e a lateral ficam claros no mapa. As caixas sobre o cérebro continuam escuras.
 
-> Abra `Base dos indicadores` nos dois painéis. Compare a revisão, o fuso, a área e as datas de criação. Se aparecer `Atualização independente`, gere as duas cópias com `python -B .agents/tools/zaip.py paineis`.
+> Se os dados parecerem antigos, peça “Atualize o Brain e o Dashboard deste projeto”. Reabra o atalho e confira a data. No computador, use `Buscar no guia` para localizar palavras como “revogação”. No celular, escolha a etapa pela lista.

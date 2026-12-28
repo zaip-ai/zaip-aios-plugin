@@ -1,8 +1,8 @@
 # Publicar a borda de uma VPS
 
-O mapa identifica cada host, origem, acesso e decisão de gestão. Preencha `edge.occupied_hosts` com os nomes já utilizados e o motivo antes de aplicar. O gerador deixa esses hosts com o responsável atual. Para adotar um registro DNS específico, dê seu ID em `edge.accepted_imports` e confira os atributos no plano de importação. Webhooks ocupados continuam com seus callbacks. Projetos Pages, domínios, Workers e políticas já existentes também precisam ser importados pelo ID real antes de qualquer mudança. O status administrativo do Kuma está restrito por inteiro nesta topologia.
+Preserve hosts ocupados em edge.occupied_hosts e importe DNS somente por ID autorizado em edge.accepted_imports. Preserve os callbacks. Antes de atualizar uma instalação, compare o estado e o plano. Se o plano remover Workers, Access, túneis ou proteções existentes, suspenda a aplicação. Migre o tráfego em separado com teste e retorno.
 
-Copie `terraform.tfvars.json.example` como `terraform.tfvars.json`. Preencha `account_id`, `zone_id`, `origin_ip` e `operator_emails`. Configure o IdP ou OTP do Cloudflare Access e forneça o token com escopo ao processo Terraform pela variável de ambiente `CLOUDFLARE_API_TOKEN`. Use um backend de estado controlado. Reserve uma cópia do estado e dos DNS anteriores antes de aplicar.
+Copie terraform.tfvars.json.example para terraform.tfvars.json. Confira account_id, zone_id e origin_ip da Hostinger. Por padrão os hosts de operador, inclusive beta e filas, ficam reservados sem publicação. Use acesso privado autenticado. Somente para preservar proteções existentes aprovadas, edge.legacy_access ou um edge.tunnel_id explícito selecionam a configuração compatível e exigem operadores autorizados.
 
 ```sh
 terraform init
@@ -13,15 +13,17 @@ terraform apply reviewed.tfplan
 terraform plan -detailed-exitcode
 ```
 
-O projeto Pages precisa existir e ter o hostname associado antes do DNS. O grafo cria a associação e o Access antes dos registros. Publique o build correto em cada projeto; copie o respectivo `pages/<papel>/_worker.js` para a raiz da distribuição a cada deploy. Ele recusa o domínio direto pages.dev e seus previews antes de servir arquivos. Em um projeto com Worker Pages próprio, integre a condição de hostname no Worker existente. Teste um usuário permitido e um recusado no beta. Grafana, Kuma e Infisical ainda exigem autenticação e autorização na origem. Restrinja a origem ao proxy Cloudflare, use TLS Full (strict), proteja o acesso ao IP da VPS e só aplique DNS de uma aplicação pronta. O nome admin segue reservado.
+Pages recebe somente arquivos públicos do build estático. Confira domínio, DNS, TLS, previews e as URLs do ambiente. Proteja dados, callbacks e sessões na origem Hostinger. Se o próprio HTML for restrito, use hospedagem autenticada na VPS. Não use um Worker para proteger previews.
 
-No repositório de documentação, use o conteúdo de `docs-site/`, substitua o contrato de exemplo pelo contrato público e execute `npm ci --ignore-scripts && npm run build`. Configure o pipeline GitHub para publicar somente `dist/` no projeto Pages designado por `docs_project`. A origem Pages de documentação serve exclusivamente arquivos públicos. O Worker atende GET e HEAD nos caminhos de documentação. A chamada `/v1/example` permanece no backend da VPS. Confira que `/docs/` abre a interface, carrega CSS, JavaScript e `/openapi.json` na mesma origem e que o contrato corresponde ao handler implantado.
+Em docs-site/, substitua o contrato de exemplo e publique o Swagger estático no Pages. No servidor da Hostinger monte handle de hostinger/docs.mjs apenas em /doc, /docs, /docs/* e /openapi.json. Forneça API_HOST e DOCS_HOST (saída docs_pages_host) por configuração confiável, sem esquema. Preserve /v1/* e valide métodos, redirecionamentos e isolamento de cookies. Não use cache compartilhado em respostas privadas.
 
-Para retorno, restaure o artefato Pages/Worker anterior e reaplique os registros e rotas documentados no plano inverso. Confirme DNS, HTTPS, origem, redirects e os callbacks pré-existentes. Um segundo plano com configuração e inventário idênticos deve resultar em código 0.
+Para retorno, restaure o artefato estático e a revisão do backend anterior. Confira o plano antes de qualquer mudança de DNS.
+
+## Compatibilidade com instalações existentes autorizadas
 
 No modo de túnel, informe o UUID remoto dedicado em `edge.tunnel_id`. O DNS aponta para o hostname do Tunnel e cada host autorizado recebe uma rota para `http://traefik:8081`. A última regra retorna 404. O token do conector é um arquivo privado lido pelo container. Confira que o túnel é exclusivo desta stack: sua configuração é única e este recurso passará a gerenciar todas as regras.
 
-Para publicar apenas Swagger em uma API existente use `edge.docs_only: true` e o ID do registro DNS em `edge.docs_record_id`. O Terraform lê o DNS atual, exige proxy ativo e configura apenas o projeto Pages e as rotas de documentação. Use `edge.enabled_roles` para selecionar os hosts a gerir em uma adoção parcial. Antes de enviar a primeira release do frontend, monte o exemplo Auth em `supabase/browser/`.
+Para publicar apenas Swagger em uma API existente use `edge.docs_only: true` e o ID do registro DNS em `edge.docs_record_id`. O Terraform lê o DNS atual, exige proxy ativo e configura apenas o projeto Pages e a saída docs_pages_host. A montagem das rotas cabe à API na Hostinger. Use `edge.enabled_roles` para selecionar os hosts a gerir em uma adoção parcial. Antes de enviar a primeira release do frontend, monte o exemplo Auth em `supabase/browser/`.
 
 O workflow gerado em `docs-site/.github/workflows/pages.yml` roda no repositório de documentação ao atualizar main. Configure a variável de repositório `CLOUDFLARE_ACCOUNT_ID` e o segredo de ambiente `CLOUDFLARE_PAGES_TOKEN` com permissão de publicação no projeto Pages previsto.
 

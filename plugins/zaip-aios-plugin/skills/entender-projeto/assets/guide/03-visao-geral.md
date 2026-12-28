@@ -4,11 +4,11 @@
 
 ### Comece pelo resultado
 
-Um pedido como “Descubra por que as vendas caíram” pode mobilizar análise, produto e tecnologia. Delimite o período, as fontes permitidas e o resultado esperado, por exemplo uma tabela por canal com hipóteses verificáveis.
+O ZAIP-AIOS organiza pedidos, distribui trabalho entre agentes e guarda o histórico do projeto. Você conversa com o agente no Codex e acompanha os resultados no Dashboard. Para investigar uma queda nas vendas, por exemplo, informe o período, os dados permitidos e peça uma comparação por canal.
 
 ### Escolha o nível de participação
 
-O catálogo da v6.3 reúne 590 skills. São 528 métodos de trabalho, 42 perfis de agentes e 20 squads em 5 áreas. Peça uma entrega específica ou escolha quem deve participar. Por exemplo, “Quero que a Gabi revise a análise de vendas com os resultados de maio”.
+Uma skill é um método de trabalho que orienta o agente. Um squad é uma equipe. A versão 6.3 reúne 590 skills, com 528 métodos, 42 perfis de agentes e 20 squads em cinco áreas. Você pode pedir o resultado em linguagem natural ou indicar alguém. Experimente “Quero que a Gabi revise a análise de vendas de maio”.
 
 ### Separe consulta, plano e execução
 

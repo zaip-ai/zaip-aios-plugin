@@ -74,12 +74,6 @@ function header(keepDates=false){
  find.title=find.ariaLabel=t('Busca global','Global search')+' (Ctrl+K)'
  const refresh=btn(bar,'',()=>{saveState();location.reload()},'','refresh')
  refresh.title=refresh.ariaLabel=t('Recarregar cópia local','Reload local snapshot')
- const indicators630=P.work610?.indicators
- if(indicators630){
-  const info=btn(bar,'',()=>explain630(indicators630,locale()),'','calendar')
-  info.title=info.ariaLabel=t('Base dos indicadores','Indicator details')+' · '+indicators630.revision.slice(0,8)
-  if(!indicators630.paired)info.title+=' · '+t('Confira se o Brain está atualizado','Check Brain freshness')
- }
  if(state.tab!==1||!state.work610)btn(bar,t('Filtros','Filters'),()=>menu('filter'),state.period==='all'?'':'active','filter')
  if(location.hash.startsWith('#project='))btn(bar,'← Brain',()=>window.close())
  const lang=btn(bar,en()?'EN':'PT-BR',()=>menu('language'))
@@ -121,7 +115,7 @@ function header(keepDates=false){
 }
 function pageHelp(trigger){
  const topics=dashboardTopics(),index=topics.findIndex(x=>x.id===state.tab)
- if(window.zaipGuide)return window.zaipGuide(()=>help(true),trigger,{topics,index,english:en(),direct:true})
+ if(window.zaipGuide)return window.zaipGuide(null,trigger,{topics,index,english:en(),direct:true})
  const {label,title,parts}=topics[index]
  const {body}=popup(title,label,'reader')
  for(const [heading,copy] of parts)stat(body,heading,copy)
@@ -202,8 +196,12 @@ function render(keepDates=false){
  }
  const foot=$('foot');foot.replaceChildren()
  if(s.authority)small(foot,t('Executor ','Executor ')+dt(s.as_of,true))
+ if(state.tab===2){
+  text(foot,t('Dados locais · Filtro pela última movimentação da tarefa.','Local data · Filtered by last task update.'))
+  return
+ }
  text(foot,t('Dados locais · Registros da operação. Confira agendamentos no Codex e confirmações nos canais.','Local data · Operation records. Check schedules in Codex and confirmations in each channel.'))
- if(state.tab===1||state.tab===2)small(foot,t('Filtro pela última movimentação da tarefa ou edição do documento.','Filtered by latest task transition or document edit.'))
+ if(state.tab===1)small(foot,t('Filtro pela última movimentação da tarefa ou edição do documento.','Filtered by latest task transition or document edit.'))
 }
 function hideMenu(){const p=$('menu');p.hidden=true;p.dataset.kind='';p.replaceChildren()}
 function modalOpen(){return !!document.querySelector('dialog[open],[data-dashboard-help]')}

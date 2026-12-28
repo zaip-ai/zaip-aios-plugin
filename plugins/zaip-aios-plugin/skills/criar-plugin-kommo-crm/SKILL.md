@@ -5,6 +5,10 @@ description: "Crie ou retome um plugin privado do Kommo CRM para o ChatGPT Work 
 
 # Criar o plugin privado do Kommo CRM
 
+Use o exemplo específico do OpenAI Sites apenas para integração existente ou exceção autorizada. Na Hostinger implemente autenticação própria antes de expor o MCP. Não confie em cabeçalhos de identidade enviados pelo cliente.
+
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Se a ação usar API não oficial do WhatsApp, [avise e pause antes de executar](../ativar-operacao-autonoma/references/whatsapp.md). Desaconselhe o uso, recomende a Cloud API e aguarde insistência explícita do usuário após o aviso a cada pedido. Respeite vetos e confirme o canal em caso de dúvida.
 
 Para execução no computador pelo Codex, use o [MCP Kommo incluído no plugin](../criar-mcp-local/references/maker.md) ou gere a versão independente com o maker. Ele consulta a conta e o lead e permite renomear um lead após confirmação.

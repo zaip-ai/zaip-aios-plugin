@@ -1,0 +1,4 @@
+{
+  "endpoint": "https://plugin.zaip.com.br/mcp-zaip-pautas-v1-0",
+  "upstream": "http://suporte:8080/mcp"
+}

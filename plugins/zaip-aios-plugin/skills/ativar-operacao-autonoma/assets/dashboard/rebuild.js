@@ -205,10 +205,10 @@ async function rebuildWork610(root,agents){
  for(const {id,status,title,owner,area,topics,deadline,suggested} of decisions.values()){
   if(status==='pending')pending.push({id,title,owner,area,topics,deadline,suggested:suggested?.kind||String(suggested||'')})
  }
- const choices=Array.from(decisions.values(),({id,title,status,validity,area,owner,approved_by,created_at,approved_at,updated_at,summary,original})=>
-  ({id,title,status,validity,area,owner,approved_by,created_at,approved_at,updated_at,text:summary||original||''}))
+ const choices=Array.from(decisions.values(),({id,title,status,validity,impact,area,owner,approved_by,created_at,approved_at,updated_at,summary,original})=>
+  ({id,title,status,validity,impact,area,owner,approved_by,created_at,approved_at,updated_at,text:summary||original||''}))
  const cfg=JSON.parse(await readLocal(root,'.local/zaip-aios/storage.json'))||{}
- const nodes=(index?.journeys||[]).map(({id,name,parent,state})=>({id,name,parent,state}))
+ const nodes=(index?.journeys||[]).map(({id,name,parent,state,created,updated})=>({id,name,parent,state,created,updated}))
  return {files,view:{version:marker?.version,mixed:marker?hasOld:hasNew,nodes,pending,choices,rows,
   provider:cfg.provider||'google',folder:/^[\p{L}\p{N} _.-]{1,120}$/u.test(cfg.meeting_folder||'')?cfg.meeting_folder:'Google Meet',count:cfg.folders?.length||0}}
 }

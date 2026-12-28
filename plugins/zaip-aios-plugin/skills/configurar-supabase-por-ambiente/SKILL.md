@@ -5,6 +5,8 @@ description: "Conecte o backend e o frontend de uma VPS a Supabase Auth e banco 
 
 # Configurar Supabase por ambiente
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Escolha duas referências Supabase existentes. Podem ser projetos independentes ou branches que ofereçam Auth e banco próprios. Use o domínio da [configuração de borda](../configurar-dominios-da-stack/SKILL.md), o project ref de cada ambiente e nomes de chaves no cofre. Forneça apenas as referências no arquivo de configuração. Consulte o [exemplo](assets/config.example.json).
 
 Execute `python scripts/render.py infra.config.json` para conferir origens e referências. Acrescente uma pasta vazia ao comando para gerar os arquivos desta etapa. O gerador completo chama a mesma função `render(config)`. Os templates trazem o ajuste pontual de redirects Auth, um cliente PKCE, a migração SQL com RLS e o mapa de chaves da aplicação.

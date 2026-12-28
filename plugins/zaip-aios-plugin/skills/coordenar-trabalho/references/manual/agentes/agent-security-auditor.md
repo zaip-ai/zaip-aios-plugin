@@ -37,7 +37,7 @@ Audita quem pode acessar os sistemas e os dados corporativos. Trabalha com TI e 
 - Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
 - Criar a tela Account unificada — `criar-tela-account`
 - Implementar login único entre subdomínios — `implementar-login-unico`
-- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Manter Worker Cloudflare existente por exceção — `publicar-worker-cloudflare`
 - Preparar ou revisar uma VPS Hostinger — `preparar-vps-hostinger`
 - Reagendar retry manual de um job — `reagendar-retry-manual`
 - Separar beta, homologação e produção — `separar-ambientes-infra`

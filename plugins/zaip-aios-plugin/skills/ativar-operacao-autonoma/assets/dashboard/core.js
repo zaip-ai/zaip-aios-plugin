@@ -267,48 +267,6 @@ const isFresh=()=>!!s.authority&&Date.now()-Date.parse(s.as_of)>=0&&Date.now()-D
 function datesText(x){return dt(x,true)}
 function stamp(){return datesText([d.at,d.projectAt].sort((a,b)=>Date.parse(b)-Date.parse(a))[0])}
 function saveState(){history.replaceState({...state},'')}
-function scope630(report,start='',end='',area=''){
- const matches=x=>(!area||x.area===area)&&(!(start||end)||x.day&&(!start||x.day>=start)&&(!end||x.day<=end))
- const tasks=report.tasks.filter(matches),decisions=report.decisions.filter(matches)
- const scope=tasks.filter(x=>!x.excluded), done=scope.filter(x=>x.state==='Concluído').length
- return {tasks,decisions,done,total:scope.length,rate:scope.length?Math.floor(100*done/scope.length)+'%':'—'}
-}
-function explain630(report,lang='pt-BR'){
- const t=(pt,en,es)=>lang.startsWith('en')?en:lang.startsWith('es')?es:pt
- const modal=document.createElement('dialog')
- modal.className='scope630'
- modal.style.cssText='color:#eef5ff;background:#0c111e;border:1px solid #384863;padding:20px;border-radius:18px;width:min(90vw,640px);max-height:82vh;overflow:auto;margin:auto'
- const add=(tag,text,host=modal)=>{const x=document.createElement(tag);x.textContent=text;host.append(x);return x}
- const back=add('button','×');back.style.cssText='float:right;color:inherit;background:#1d293b;border:0;border-radius:8px;font-size:22px;width:36px;height:36px;cursor:pointer'
- back.ariaLabel=t('Fechar','Close','Cerrar');back.onclick=()=>modal.close()
- const title=t('Base dos indicadores','Indicator details','Base de indicadores')
- modal.ariaLabel=title;add('h2',title)
- add('p',report.revision.slice(0,12)+' · '+report.timezone+' · '+(report.paired?new Date(report.generated).toLocaleString(lang):t('Atualização independente','Independent refresh','Actualización independiente')))
- add('p',t('Por data de criação. Compare a revisão dos dois painéis. Para gerar ambos, execute','By creation date. Compare both revisions. Rebuild with','Por fecha de creación. Compare ambas revisiones. Actualice con'))
- add('code','python -B .agents/tools/zaip.py paineis')
- const filters=add('div','');filters.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin:16px 0'
- const fields=[t('Início','Start','Inicio'),t('Fim','End','Fin'),t('Área','Area','Área')].map((label,i)=>{
-  const host=add('label',label+' ',filters),input=add(i===2?'select':'input','',host)
-  input.style.cssText='color:inherit;background:#152034;border:1px solid #34425d;border-radius:6px;padding:6px;max-width:100%'
-  if(i<2)input.type='date'
-  else for(const k of ['',...new Set([...report.tasks,...report.decisions].map(x=>x.area).filter(Boolean))])input.add(new Option(k||t('Todas','All','Todas'),k))
-  input.onchange=()=>renderScope()
-  return input
- })
- const summary=add('strong',''),list=add('div','')
- function renderScope(){
-  const r=scope630(report,...fields.map(x=>x.value))
-  summary.textContent=r.tasks.length+' '+t('tarefas','tasks','tareas')+' · '+r.done+'/'+r.total+' ('+r.rate+') · '+r.decisions.length+' '+t('decisões','decisions','decisiones')
-  list.replaceChildren()
-  for(const [heading,rows] of [[t('Excluídas do progresso','Excluded from progress','Excluidas del progreso'),r.tasks.filter(x=>x.excluded)],[t('Incluídas','Included','Incluidas'),r.tasks.filter(x=>!x.excluded)],[t('Decisões','Decisions','Decisiones'),r.decisions]]){
-   const group=add('details','',list);group.style.marginTop='12px'
-   add('summary',heading+' · '+rows.length,group).style.cursor='pointer'
-   for(const x of rows)add('p',[x.id,x.day||'—',x.area,x.state].join(' · '),group).style.overflowWrap='anywhere'
-  }
- }
- renderScope()
- document.body.append(modal);modal.onclose=()=>modal.remove();modal.showModal()
-}
 function bridge630(project,kind,id,panel){
  if(!project||!['task','choice','delivery'].includes(kind)||!id||!['dashboard','brain'].includes(panel))return null
  return '../'+panel+'/index.html#'+new URLSearchParams({project,kind,id})

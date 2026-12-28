@@ -4,11 +4,11 @@
 
 ### Localize a referência
 
-Em `.agents/zaip-aios/guide/README.md` encontre o índice das etapas e as referências técnicas. Consulte `R08-stack.md` para requisitos, `R01-workflow.md` para o fluxo geral e `R02-agent-effort.md` para perfis. Use `R03-conversations.md` para recuperar registros e `R05-decisions.md` para conferir alçadas.
+Na página em que surgiu a dúvida, escolha Como usar. Na Central, Abrir guia reúne o uso diário e a configuração do projeto. Em Referências técnicas, procure o campo ou o cálculo que deseja conferir. No computador, use Buscar no guia. No celular, escolha o assunto na lista do topo.
 
 ### Investigue uma pendência
 
-Use `R06-curation.md` para reuniões, regras e migração, `R04-queue.md` para execução e provas e `R07-routines.md` para agendamentos. Em instalações com outro conjunto de ferramentas, consulte os assuntos disponíveis antes de rodar comandos.
+Para um número inesperado, confira projeto, atualização e período. Limpe os filtros e busque pelo ID do registro. Se o problema for uma execução, compare a tarefa com as provas em Rastreabilidade. Para uma rotina, confira o recibo em Governança.
 
 ### Escolha o canal
 

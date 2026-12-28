@@ -4,15 +4,15 @@
 
 ### Leia a configuração atual
 
-Peça “Mostre as configurações deste projeto” ou rode `python -B .agents/tools/project_config.py status` na raiz. Em `.agents/zaip-aios/setup.json`, `version` identifica o formato do arquivo e vale `1`. O exemplo ao fim da etapa mostra os valores iniciais. Compare com a configuração da sua equipe antes de mudar qualquer campo. Mantenha credenciais fora dele.
+Abra a engrenagem e escolha Configurar projeto ou peça “Mostre as configurações deste projeto”. Verifique se o ZAIP-AIOS está ativo nesta pasta e se o agente pode dividir o trabalho com outros agentes. Deixe senhas e chaves fora da configuração.
 
 ### Controle o fluxo e a delegação
 
-Na instalação inicial, `enabled` e `delegate` valem `true`. Com `enabled` em `false`, o chat segue disponível e ficam suspensas novas tomadas, retomadas e delegações. Quem já assumiu trabalho pode fechar o registro. Com o projeto ativo e `delegate` em `false`, o chat principal usa a fila e as skills sem abrir subagentes.
+Na primeira instalação, o projeto e a delegação vêm ativos. Ao desativar apenas a delegação, o chat principal ainda pode usar a fila e os métodos. Ao desativar o projeto, o chat continua disponível, mas novas execuções, retomadas e delegações ficam suspensas. Quem já assumiu um trabalho pode fechar o registro.
 
 ### Escolha a orquestração
 
-Em `orchestration`, `Direct` começa no chat e delega quando necessário e autorizado. Em `Executive`, padrão inicial, Dave coordena no chat e envolve a diretoria em trabalhos complexos. `Hierarchical` encaminha pelo diretor da área. Confira o status depois de pedir a mudança.
+No modo Executive, o padrão inicial, Dave coordena o trabalho e envolve a direção em pedidos complexos. Direct começa no próprio chat. Hierarchical encaminha o pedido pelo diretor da área. Se baixar uma proposta de configuração, revise o arquivo e peça para aplicá-lo. Confira a mudança no projeto.
 
 ```json
 {

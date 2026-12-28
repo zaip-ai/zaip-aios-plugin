@@ -4,14 +4,14 @@
 
 ### Entenda as regras
 
-`.agents/rules/zaip-workflow.md` orienta a leitura inicial, a escolha da rota e a proteção dos dados. `.agents/requirements/zaip-queue.md` especifica o que uma tarefa persistente precisa para entrar na fila, ser assumida e ser encerrada.
+Ao trabalhar no projeto, o agente verifica os limites do pedido e consulta as regras obrigatórias aplicáveis. Ele busca fatos em Conhecimento quando precisa deles para a tarefa. Você pode perguntar quais fontes e regras orientaram o resultado.
 
 ### Escolha um método
 
-Um `SKILL.md` descreve entradas, passos e resultado. As skills podem vir do plugin ou de `.agents/skills/`. “Prepare uma conta demo no meu sistema” usa `preparar-demonstracao-sistema`. “Avalie a gravação da demonstração” usa `analisar-demonstracao-produto`.
+Descreva o que espera. “Prepare uma conta demo no sistema existente” pede uma conta de teste. “Avalie a gravação da demonstração” pede uma análise. Para evitar confusão, especifique se deseja usar a estrutura atual ou criar um ambiente separado.
 
 ### Verifique as ferramentas
 
-`.agents/tools/` reúne programas locais para consultar a fila, validar dados e atualizar visualizações. Use `python -B .agents/tools/zaip.py guia` para listar os assuntos instalados. Acrescente o tema, como `guia fila`, para ler só o trecho relevante.
+Para conferir um método, peça “Mostre qual skill você usaria, quais acessos precisa e o que vai entregar”. Uma ferramenta sugerida pode depender de conexão ou permissão. Comece com uma consulta limitada antes de autorizar mudanças.
 
 > Para a demo, confirme o ambiente, reutilize apenas uma conta de teste confirmada e combine acesso, dados fictícios, isolamento e expiração. Autorize a criação da conta e a limpeza separadamente.

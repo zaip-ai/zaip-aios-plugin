@@ -5,6 +5,8 @@ description: "Instale uma stack em uma VPS nova ou contratada. Gere a infraestru
 
 # Instalar a stack em uma VPS
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Antes de provisionar, confira preparar-vps-hostinger e separar-ambientes-infra. Em máquina compartilhada com serviços existentes use implantar-backend-hostinger para adicionar somente o serviço. Confira regras de infraestrutura do projeto antes de qualquer deploy.
 
 Use esta entrada para “subir VPS”, “instalar Hostinger”, começar um projeto ou adotar uma máquina existente. Confira domínio, responsável, serviços escolhidos, estado existente, cópia recuperável e endereços administrativos antes de propor efeitos no host. A geração deste kit requer apenas Python 3.11+ e funciona offline. A instalação no host, criação de recursos em nuvem ou mudança de DNS exige a autorização correspondente.

@@ -1,11 +1,13 @@
 ---
 name: preparar-cloudflare
-description: "Desenhe ou revise Workers, Pages, rotas, DNS e políticas de acesso usando arquivos e topologia fornecidos pelo projeto."
+description: "Planeje DNS, CDN e frontend estático no Cloudflare Pages. Direcione execução de backend para a Hostinger."
 ---
 
 # Preparar configuração Cloudflare
 
-Para frontend use publicar-cloudflare-pages, para registro pontual configurar-dns-cloudflare e para código publicar-worker-cloudflare. Inspeção de rota usa conferir-rota-worker-cloudflare. Prefira Free. Confira cotas por produto e rejeite mudança de plano ou custo sem autorização específica.
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
+Para frontend estático use publicar-cloudflare-pages, para registro pontual configurar-dns-cloudflare e para backend implantar-backend-hostinger. Inspeção de rota usa conferir-rota-worker-cloudflare. Prefira Free. Confira cotas por produto e rejeite mudança de plano ou custo sem autorização específica.
 
 Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).
 

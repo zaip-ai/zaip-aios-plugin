@@ -49,7 +49,7 @@ Responde pela operação de TI e pelos ambientes em nuvem. Mantém a infraestrut
 - Configurar DNS e subdomínios na Cloudflare — `configurar-dns-cloudflare`
 - Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
 - Publicar frontend no Cloudflare Pages — `publicar-cloudflare-pages`
-- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Manter Worker Cloudflare existente por exceção — `publicar-worker-cloudflare`
 - Analisar filas e tentativas — `analisar-filas`
 - Configurar e conferir a DLQ — `configurar-dlq`
 - Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`

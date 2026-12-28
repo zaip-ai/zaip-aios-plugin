@@ -5015,8 +5015,8 @@
       "Plan a cross-repository journey"
     ],
     "publicar-worker-cloudflare": [
-      "Configurar e publicar um Cloudflare Worker",
-      "Deploy a Cloudflare Worker"
+      "Manter Worker Cloudflare existente por exceção",
+      "Maintain an existing Cloudflare Worker by exception"
     ],
     "configurar-dns-cloudflare": [
       "Configurar DNS e subdomínios na Cloudflare",

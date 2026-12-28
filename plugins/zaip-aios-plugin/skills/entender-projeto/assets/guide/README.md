@@ -40,8 +40,8 @@ Abra a **Central de ajuda** no painel que estiver usando e escolha **Abrir guia*
 
 ## Percursos por painel
 
-- **Dashboard** · As etapas 01 a 20 apresentam o projeto. Para instruções por página, escolha **Guia do Dashboard** na central ou **Como usar** na página desejada. O X ou Esc volta uma tela por vez.
-- **Brain** · Abra Central de ajuda → Abrir guia. No celular, abra Menu primeiro. O percurso tem 18 etapas. A ordem dos arquivos é 18, 11, 12, 21, 22, 13, 23, 27, 28, 29, 14, 15, 30, 31, 32, 24, 33 e 16. Escolha o assunto pelo título ou avance pelo rodapé.
+- **Dashboard** · Em **Abrir guia**, consulte o funcionamento do ZAIP-AIOS e as 14 páginas do painel. **Como usar** abre a etapa da página atual. Em **Referências técnicas**, D01 a D15 explicam as telas, os filtros e os cálculos. R01 a R08 detalham o funcionamento do ZAIP-AIOS. O X ou Esc volta um nível.
+- **Brain** · Abra Central de ajuda → Abrir guia. No celular, abra Menu primeiro. O percurso tem 18 etapas. A ordem dos arquivos é 18, 11, 12, 21, 22, 13, 23, 27, 28, 29, 14, 15, 30, 31, 32, 24, 33 e 16. No computador, pesquise por assunto nos dois guias. No celular, escolha a etapa na lista. Em Referências técnicas, B01 a B15 explicam o mapa, metadados, filtros, vigência, revogação, jornadas, análises e fontes. R01 a R08 detalham a operação do ZAIP-AIOS.
 - **Mundi** · Abra Central de ajuda no menu de importação ou em Configurações. Siga 19, 25 e 26 para preparar uma base, importar e interpretar os resultados.
 - **Referências R01 a R08** · Na central de qualquer painel, escolha Referências técnicas. O menu de assuntos reúne o conteúdo integral dos guias de operação. A numeração do rodapé indica a posição dentro do percurso escolhido.
 
@@ -57,7 +57,7 @@ Os guias de consulta usam prefixos R01 a R08. Os comandos continuam localizando 
 
 **Após clonar** · Abra o painel no Chrome ou Edge. Clique em **Selecionar pasta e reconstruir**, escolha a raiz do repositório e permita a gravação. Para refazer a prévia, abra a engrenagem e **Reconstruir dados locais**. O navegador não valida aprovações nem recupera o histórico da operação. Consulte a instalação e as fontes de origem para conferir esses registros.
 
-**Comparar Dashboard e Brain** · Abra **Base dos indicadores** nos dois painéis. Confira a mesma revisão, fuso, área e intervalo de criação. O período exclui registros sem data. Cada tarefa conta uma vez, ainda que apareça em duas frentes. Jornadas e subjornadas não entram no total. Rascunhos e canceladas aparecem em **Excluídas do progresso**. Com sete tarefas, uma cancelada, um rascunho e três concluídas, o progresso é 3/5. Sem tarefas elegíveis, aparece um traço. Gere as duas cópias juntas com `python -B .agents/tools/zaip.py paineis`.
+**Comparar Dashboard e Brain** · Confira se os dois painéis mostram o mesmo projeto e se os filtros e as datas de atualização coincidem. No Dashboard, o filtro de tarefas considera a última movimentação. O período exclui registros sem data. Cada tarefa conta uma vez, ainda que apareça em duas frentes. Jornadas e subjornadas não entram no total. O cálculo de progresso da base exclui rascunhos e tarefas canceladas. Com sete tarefas, uma cancelada, um rascunho e três concluídas, o progresso é 3/5. Sem tarefas elegíveis, aparece um traço. Gere as duas cópias juntas com `python -B .agents/tools/zaip.py paineis`.
 
 **Abrir o mesmo registro** · Use o atalho entre painéis em uma tarefa, decisão ou entrega. Confira o projeto e o ID na outra aba. Volte à aba original para manter a busca e a posição. Se o navegador bloquear o acesso ou a outra cópia estiver ausente, abra o painel do mesmo projeto e busque o ID.
 

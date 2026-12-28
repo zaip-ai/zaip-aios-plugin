@@ -8,10 +8,10 @@ Aprovar um reembolso excepcional resolve aquele caso. Para orientar reembolsos f
 
 ### Compare antes de aprovar
 
-Peça ao Codex uma prévia com o texto atual, a mudança proposta, a fonte, o escopo e as datas. Confira sobreposições e conflitos. A pessoa com alçada deve confirmar cada efeito. Uma decisão pode ter nenhum, um ou vários efeitos.
+Peça uma prévia com o texto atual, a mudança proposta, a fonte, o escopo e as datas. Confira conflitos. A pessoa com alçada, ou seja, com autoridade para aquele caso, deve confirmar cada efeito. Uma decisão pode atualizar vários documentos ou apenas resolver o caso.
 
 ### Verifique a vigência
 
-Em `Conhecimento`, procure a regra ou o fato na área responsável. Confira o início e o fim da validade. Uma regra que começa amanhã ainda não vale hoje. Uma data de revisão indica quando conferir a fonte.
+Em `Decisões`, abra a ficha. Compare a aprovação com o início da vigência. Se a equipe aprovar hoje um piloto que começa na segunda-feira, ele fica agendado até lá. Em `Conhecimento`, confira também o prazo de cada regra. A data de revisão é um lembrete para conferir a fonte. A expiração marca o fim da validade.
 
 > Se o piloto foi aprovado só para a equipe A, mantenha a equipe B fora desse escopo. Concluir a tarefa do piloto pede revisão e não confirma a adoção geral.

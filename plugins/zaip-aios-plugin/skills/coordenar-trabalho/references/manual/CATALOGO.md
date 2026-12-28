@@ -56,7 +56,7 @@ São 590 entradas do catálogo distribuído. Diga o resultado que precisa. Para 
 - Subir backend na Hostinger — `implantar-backend-hostinger`
 - Preparar ou revisar uma VPS Hostinger — `preparar-vps-hostinger`
 - Escrever e editar Terraform — `escrever-terraform`
-- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Manter Worker Cloudflare existente por exceção — `publicar-worker-cloudflare`
 - Configurar DNS e subdomínios na Cloudflare — `configurar-dns-cloudflare`
 - Publicar frontend no Cloudflare Pages — `publicar-cloudflare-pages`
 - Preparar verificação do Google OAuth — `preparar-verificacao-google-oauth`

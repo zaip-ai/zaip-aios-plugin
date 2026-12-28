@@ -5,6 +5,8 @@ description: "Integre uma aplicação de outro repositório à infraestrutura ex
 
 # Integrar uma aplicação à infraestrutura compartilhada
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Localize o contrato de entrada, o projeto que controla DNS e o que publica o serviço. Reutilize o alvo. Confira os hosts vizinhos antes e depois. Para coordenar cartões de origens distintas use planejar-jornada-multirrepo.
 
 Use para uma aplicação nova na infraestrutura existente ou para transferir uma aplicação entre infraestruturas. Se só a imagem de um serviço já integrado mudou, siga o [pipeline existente](../preparar-pipeline-github/SKILL.md). Se a infraestrutura ainda será criada, comece pelo [planejamento](../planejar-infraestrutura/SKILL.md).

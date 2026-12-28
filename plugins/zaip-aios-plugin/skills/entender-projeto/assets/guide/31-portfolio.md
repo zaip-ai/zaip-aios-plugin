@@ -4,11 +4,11 @@
 
 ### Encontre o item
 
-Abra `Portfólio`. Em `Produtos e ofertas`, procure pelo nome e filtre por família ou tipo. Para localizar uma iniciativa técnica, abra `Projetos` e busque pelo projeto ou pela função.
+Abra `Portfólio`. Em `Produtos`, procure pelo nome e filtre por família ou tipo. Para localizar uma iniciativa técnica, abra `Projetos` e busque pelo projeto ou pela função.
 
 ### Leia o estágio com cuidado
 
-Em `Produtos e ofertas`, consulte `Como interpretar os estágios`. Compare o problema atendido, o funcionamento e a situação registrada. Em `Projetos`, confira o objetivo, o próximo passo e as evidências técnicas. Confira a data da base.
+Abra `Como interpretar os estágios`. Planejado indica intenção, Em validação indica teste, Em uso pede evidência de uso e Publicado pede conferência do canal e da versão. Em `Projetos`, confira objetivo, implementação, operação e próximo passo. Compare com a data da base.
 
 ### Verifique os vínculos
 

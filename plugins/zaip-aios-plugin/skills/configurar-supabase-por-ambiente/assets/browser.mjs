@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import { authClient, listItems } from './client.mjs';
 import { target, publishableKey } from './build-config.mjs';
 
+if (location.origin !== target.site_url) throw new Error('Origem não autorizada para este ambiente.');
 const form = document.querySelector('form');
 const output = document.querySelector('output');
 const client = createClient(target.url, publishableKey, {auth:{flowType:'pkce',detectSessionInUrl:false}});

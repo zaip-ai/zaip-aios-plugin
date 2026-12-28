@@ -125,7 +125,7 @@ Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plug
 
 ## Qual ZIP baixar
 
-A revisão 2 da v6.3.0 atualiza os guias numerados e sincroniza o Brain em modo local com o Dashboard durante a atualização. Antes de atualizar, faça uma cópia privada e confira a prévia.
+A revisão 3 da v6.3.0 recupera os gráficos e as metas do Dashboard, melhora a visualização das conexões no Brain e atualiza os guias. O padrão de infraestrutura usa Hostinger para o backend e Cloudflare para DNS, CDN e frontend estático no Pages. Antes de atualizar, faça uma cópia privada e confira a prévia.
 
 A versão 6.3 verifica as regras obrigatórias aplicáveis antes de usar uma skill e consulta o conhecimento quando precisa de fatos do projeto. Inclui novos métodos para integrações com o Google, infraestrutura e trabalho entre repositórios. Para análises, use `realizar-analise`. Para usá-la, peça “Analise esta reunião e registre os aprendizados que tenham evidências de resultado”. No Dashboard, o X de uma janela de detalhe retorna à tela anterior.
 
@@ -133,8 +133,8 @@ Antes de atualizar o projeto, guarde uma cópia privada dos dados. Confira na pr
 
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.3.0-codex-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-6.3.0-codex-r2.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.3.0-r2.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-plugin-mcp-6.3.0-r2.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.3.0-codex-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-6.3.0-codex-r3.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.3.0-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-plugin-mcp-6.3.0-r3.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
@@ -151,8 +151,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.3.0-codex-r2.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.3.0-codex-r3.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.3.0-r2.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.3.0-r3.zip"
 ```

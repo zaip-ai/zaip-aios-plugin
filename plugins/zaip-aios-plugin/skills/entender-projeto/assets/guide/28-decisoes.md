@@ -4,14 +4,14 @@
 
 ### Escolha uma situação
 
-Em `Decisões`, abra `Filtros` e combine `Área`, `Situação`, `Contexto`, `Responsável` e `Impacto`. Use `Atualizada de` para delimitar a última alteração. Compare `Vigentes`, `Alteradas`, `Inativas` e `Propostas`. Uma escolha alterada pode continuar vigente.
+Em `Decisões`, pesquise o título ou ID. Abra `Filtros` e combine `Área`, `Situação`, `Contexto`, `Responsável` e `Impacto`. O período `Atualizada de` até a data final considera a última mudança. Para descobrir o que vale hoje, comece por `Vigentes` sem restringir as datas.
 
 ### Siga a sequência
 
-Confira datas, responsáveis, motivos e fontes. Veja se outra decisão substitui a anterior, altera só uma parte, complementa a escolha ou deriva dela. Uma reunião em comum, sozinha, não prova essa relação.
+`Propostas` aguardam escolha. `Agendadas` têm início futuro. `Rejeitadas` foram recusadas. `Inativas` incluem decisões revogadas, substituídas e expiradas. Uma decisão em `Alteradas` pode continuar vigente. Leia o antes e o depois e confira quem mudou o quê, quando e por qual motivo. Em `A conferir`, consulte a fonte antes de aplicar.
 
 ### Interprete a seção de contexto
 
-`Viraram contexto` indica um efeito registrado. `Contexto Relacionado` indica um vínculo sem comprovar esse efeito. Em `Conversão a conferir`, verifique a fonte. O filtro `Sem Contexto` reúne escolhas sem esse vínculo na cópia. A ficha mostra `Sem registro de contexto`.
+`Viraram contexto` indica um efeito registrado, que pode já ter terminado. `Contexto Relacionado` indica uma ligação sem provar que a decisão gerou o documento. Em `Conversão a conferir`, revise a origem. `Sem Contexto` reúne escolhas sem vínculo identificado. A ficha mostra `Sem registro de contexto`.
 
-> Uma decisão revogada conserva a aprovação no histórico. Dois efeitos ligados à mesma escolha continuam representando uma única decisão.
+> Revogar encerra a aplicação e preserva o histórico. Para encontrar a substituta, siga o vínculo na ficha. Para ver como os filtros contam cada caso, consulte B05 a B07 em Referências técnicas.

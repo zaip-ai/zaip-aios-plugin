@@ -5,7 +5,7 @@ description: "Use a Cloudflare para conferir em leitura a zona, a rota e o Worke
 
 # Identificar o Worker que atende uma URL
 
-Pare na leitura da rota efetiva. Se a entrega for uma nova versão de código, confirme o alvo e passe a publicar-worker-cloudflare.
+Pare na leitura da rota efetiva. Para backend novo ou migração use implantar-backend-hostinger. Só encaminhe a publicar-worker-cloudflare se houver exceção explícita para manter um Worker existente.
 
 **Exemplo de pedido** — “Qual Worker deveria atender esta URL e qual rota explica a escolha?”
 

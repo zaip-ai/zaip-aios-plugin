@@ -4,11 +4,11 @@
 
 ### Localize a evidência
 
-Em `Cérebro`, abra a conversa, reunião ou análise em `Memórias`. Confira a data, a autoria e as fontes. Para guardar uma síntese, peça `registrar-conversa` e indique a origem. Para investigar um ponto só no chat, peça “Analise os atrasos desta semana sem registro”.
+Em `Cérebro`, deixe `Memórias` marcado. Selecione Conversas para recuperar o que foi dito, Reuniões para conferir a ata, Análises para entender a conclusão ou Entregas para conferir o resultado. Abra a ficha e confira data, autoria e fonte. Para investigar sem salvar, peça “Analise os atrasos desta semana sem registro”.
 
 ### Abra a decisão
 
-Em `Decisões`, busque pelo tema ou responsável. Ao pedir `registrar-decisao`, indique a área e a fonte. Sem comprovação da escolha, mantenha a proposta em revisão. Outras áreas podem se vincular ao mesmo ID.
+Em `Decisões`, procure o ID, tema ou responsável. Leia o que foi decidido, por quem e para quem vale. Compare as fontes e os vínculos indiretos. Se só houve uma sugestão, mantenha a proposta em revisão. Para registrar uma escolha comprovada, peça `registrar-decisao` e indique área e fonte.
 
 ### Confira o que veio depois
 

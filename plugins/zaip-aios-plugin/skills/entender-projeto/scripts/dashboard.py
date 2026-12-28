@@ -16,8 +16,8 @@ BASE = ".agents/dashboard/"
 ENTRY = "ZAIP-AIOS Dashboard.html"
 SHORTCUT = b"""<!doctype html>
 <html lang="pt-BR"><meta charset="utf-8"><title>Dashboard Zaip</title>
-<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.3.0-a5ed850e68151cc1">
-<a href=".agents/dashboard/index.html?v=6.3.0-a5ed850e68151cc1">Abrir painel do ZAIP-AIOS</a></html>
+<meta http-equiv="refresh" content="0;url=.agents/dashboard/index.html?v=6.3.0-b200f3a041836236">
+<a href=".agents/dashboard/index.html?v=6.3.0-b200f3a041836236">Abrir painel do ZAIP-AIOS</a></html>
 """
 TAG = '<script type="application/json" id="data">'
 OLD_TEMPLATE = "7bd728850231d2ceacac64ad55576d591f490af9769fadaf110ea1899c27b884"
@@ -253,10 +253,10 @@ def work_view(root, info, cards):
     pending = [{k:v for k,v in d.items() if k in ("id","title","area","owner","topics","deadline","suggested")}
                for d in decisions if d["status"] == "pending"]
     # Only fields used in the local reader. Keep task receipts separate.
-    fields = "id title status validity area owner approved_by created_at approved_at updated_at".split()
+    fields = "id title status validity impact area owner approved_by created_at approved_at updated_at".split()
     choices = [dict({k:doc[k] for k in fields if k in doc},
                     text=doc.get("summary") or doc.get("original") or "") for doc in decisions]
-    nodes = [{k:g[k] for k in ("id","parent","name","state")} for g in data["journeys"]]
+    nodes = [{k:g[k] for k in ("id","parent","name","state","created","updated")} for g in data["journeys"]]
     from metrics630 import metrics
     return dict(project630=data["project"],indicators=metrics(cards.values(), choices), rows=rows, pending=pending, choices=choices, nodes=nodes, version=info.version,
                 mixed=info.mixed or ("work" in info.sources and not info.version),

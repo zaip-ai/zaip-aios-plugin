@@ -10,7 +10,7 @@ Use dois projetos ou branches Supabase já provisionados, cada um com URL, Auth,
 
 O plano preserva a decisão do projeto sobre custos de uma branch persistente. Os estados de autorização simulados e o SQL de teste podem ser verificados sem acessar provedores. [Redirects do Supabase](https://supabase.com/docs/guides/auth/redirect-urls) · [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
-O exemplo de frontend está em `browser/`. Instale as versões fixadas com `npm ci --ignore-scripts`, exporte somente a chave publicável pelo nome de referência do ambiente e execute `npm run build -- beta` ou `npm run build -- prod`. Publique a respectiva pasta `dist/<ambiente>/` no projeto Pages de beta ou app. Inclua o `_worker.js` gerado para recusar previews diretos.
+O exemplo de frontend está em `browser/`. Instale as versões fixadas com `npm ci --ignore-scripts`, exporte somente a chave publicável pelo nome de referência do ambiente e execute `npm run build -- beta` ou `npm run build -- prod`. Publique a respectiva pasta `dist/<ambiente>/` no projeto Pages de beta ou app. O build é estático e público. A aplicação só inicia na origem autorizada. Desabilite previews, mantenha a lista de callbacks exata e valide acesso no servidor. Se o conteúdo exigir controle de leitura, sirva-o na Hostinger sob autenticação.
 
 No clone descartável, use `psql -X -v ON_ERROR_STOP=1 -v qa_a=UUID_DO_EDITOR -v qa_b=UUID_DO_LEITOR -f check-rls.sql` com a conexão beta fornecida pelo cofre. Use duas identidades de QA já existentes. O ensaio alterna o papel PostgreSQL para authenticated, valida os dois escopos e termina em rollback.
 

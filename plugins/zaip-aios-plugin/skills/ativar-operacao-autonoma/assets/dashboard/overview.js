@@ -26,9 +26,14 @@ function metrics(){
  const names=kinds(),taskLabel=t('Tarefas','Tasks')
  const latest=rows=>rows.length?t('Última em ','Latest on ')+dt(calendar(rows[0].at)):t('Sem registros no período','None in this period')
  const targetValue=brief=>target?money(g.target,g.unit,brief):'—'
- const realized=brief=>g?.example?money(actual,g.unit,brief)+' · '+percent(actual,g.target):target?t('Realizado','Actual')+' · '+money(actual,g.unit,brief)+(report?' · '+report.campaign:''):t('Definir meta de receita','Set revenue goal')
- if(target)metric(t('Receita-alvo','Revenue target'),targetValue(true),realized(true),()=>go(8),'money','money',targetValue(false),realized(false))
- if(g&&(g.last||g.end))metric(t('Prazo','Deadline'),g?dt(g.example?g.last:g.end):'—',g?.example?g.duration+t(' dias',' days')+' · '+g.owner:g?g.owner+' · '+g.id:t('Sem meta vigente','No active goal'),()=>go(8),'date','money')
+ const realized=brief=>{
+  if(!target)return t('Definir meta de receita','Set revenue goal')
+  if(actual==null)return t('Sem fechamento confirmado','No confirmed closing')
+  const progress=money(actual,g.unit,brief)+' · '+percent(actual,g.target)
+  return brief?progress:t('Realizado','Actual')+' · '+progress+(report?.campaign?' · '+report.campaign:'')
+ }
+ metric(t('Receita-alvo','Revenue target'),targetValue(true),realized(true),()=>go(8),'money','money',targetValue(false),realized(false))
+ metric(t('Prazo','Deadline'),g?dt(g.example?g.last:g.end):'—',g?.example?g.duration+t(' dias',' days')+' · '+g.owner:g?g.owner+' · '+g.id:t('Sem meta vigente','No active goal'),()=>go(8),'date','money')
  function countMetric(label,n,description,open,ic){
   metric(label,compact(n),description(compact),open,ic,'',fmt(n),description(fmt))
   if(ic!=='clock')compareMetric(p.lastElementChild,ic==='tasks'?tasks:P.memories.filter(x=>x.kind===(ic==='chat'?'conversations':'deliveries')))
@@ -69,7 +74,8 @@ function drill(title,rows,kind){
      const h=box(row,'row spread')
      el(h,'b','',dt(x.day));badge(h,money(x.amount))
      small(row,[x.campaign,x.account,x.source,x.proof].filter(Boolean).join(' · '))
-    }else taskLink(list,x)
+    }else if(kind==='journeys')chartJourneyItem(list,x)
+    else taskLink(list,x)
    }
    offset+=25
    if(offset<result.length){const b=btn(list,t('Mostrar mais','Show more'),()=>{b.remove();more()})}
@@ -77,6 +83,9 @@ function drill(title,rows,kind){
   more()
  }
  q.oninput=draw;draw();q.focus()
+}
+function chartShare(n,total){
+ return n>0&&n*100<total?'<1%':percent(n,total)
 }
 function legend(p,label,value,share,c,open,exact){
  const r=btn(p,'',open,'key'),dot=el(r,'i','dot');dot.style.setProperty('--tone',c)
@@ -87,6 +96,7 @@ function chartCard(parent,name,options,prop){
  const panel=box(parent,'card plot')
  const h=box(panel,'row spread')
  h.classList.add('plotTitle')
+ if(!Object.hasOwn(options,state[prop]))state[prop]=Object.keys(options)[0]
  const select=pick(h,options,state[prop],x=>{
   state[prop]=x;pref.charts={...pref.charts,[prop]:x};save();render();$(prop+'Mode').focus({preventScroll:true})
  },name)
@@ -130,37 +140,119 @@ function splitRevenue(info,key){
  }
  return [...groups.values()].sort((a,b)=>b.n-a.n)
 }
-function donutChart(charts,mem,info){
- const options={records:t('Memórias do projeto','Project records'),work:t('Por tipo de tarefa','By work type'),by_channel:t('Receita por canal','Revenue by channel'),by_product:t('Receita por produto','Revenue by product')}
- const panel=chartCard(charts,t('Visão da rosca','Donut view'),options,'ring')
- const work=state.ring==='work',revenue=!work&&state.ring!=='records'
- if(revenue&&!describeRevenue(panel,info))return
- if(!revenue)text(panel,work?t('Itens do Kanban','Kanban items'):t('Registros por tipo','Records by type'),'muted')
- const rows=revenue?info.days.map(x=>revenueRow(info,x)):work?matchRows(all):mem
- const total=revenue?info.total:weight(rows),kind=revenue?'revenue':work?'tasks':'memory'
- const display=n=>revenue?money(n/info.factor):fmt(n)
- const brief=n=>revenue?money(n/info.factor,d.currency,true):compact(n)
- const labels=work?{task:'Task',spec:'SPEC',prd:'PRD'}:kinds()
- if(!work)delete labels.decisions
- const groups=revenue?splitRevenue(info,state.ring):Object.entries(labels).map(([key,label])=>{
-  const subset=rows.filter(x=>(work?x.tipo:x.kind)===key)
-  return {key,label,n:weight(subset),rows:subset}
+function journeyChartRows(){
+ return matchRows((P.work610?.nodes||[]).map(x=>({
+  ...x,kind:x.parent?'subjourney':'journey',title:x.name,at:x.updated||x.created
+ })))
+}
+function journeyStates(){
+ return {draft:[t('Rascunho','Draft'),'#a0aec0'],active:[t('Ativa','Active'),'#61b6f8'],
+  paused:[t('Pausada','Paused'),'#ffbf40'],done:[t('Concluída','Completed'),'#3edda6'],
+  archived:[t('Arquivada','Archived'),'#8b91b0']}
+}
+function chartJourneyItem(host,x){
+ const state=journeyStates()[x.state]?.[0]||t('Sem status','No status')
+ const parent=x.parent&&P.work610.nodes.find(n=>n.id===x.parent)
+ const meta=[x.id,parent?.name,dt(x.at)].filter(Boolean).join(' · ')
+ link(host,x.title,meta,()=>{
+  const {body}=popup(x.title,meta,'reader')
+  const members=P.work610.rows.filter(row=>row.link==='confirmed'&&row[x.kind]===x.id)
+  text(body,t('Tarefas com vínculo confirmado · Todo o histórico','Confirmed tasks · All time')+' · '+fmt(members.length),'muted')
+  const list=box(body,'listing')
+  for(const task of members){
+   const row=link(list,task.title,task.id,async()=>{
+    if(row.ariaBusy==='true')return
+    const bar=el(row,'progress')
+    bar.dataset.id=task.id
+    row.ariaBusy='true'
+    try{
+     const item=taskById.get(task.id)||(await searchRows(tasks,'#'+task.id,bar))[0]
+     if(!row.isConnected)return
+     if(!item)throw Error()
+     detail(item)
+    }catch{
+     if(row.isConnected)small(row,t('Tarefa indisponível. Atualize o painel.','Task unavailable. Refresh the dashboard.'))
+    }finally{bar.remove();row.ariaBusy='false'}
+   },task.estado)
+  }
+ },null,state)
+}
+function chartGroups(rows,labels,field,kind){
+ const sets=new Map(Object.keys(labels).map(key=>[key,[]]))
+ for(const row of rows){
+  const key=sets.has(row[field])?row[field]:'unknown'
+  if(!sets.has(key))sets.set(key,[])
+  sets.get(key).push(row)
+ }
+ return Array.from(sets,([key,items])=>{
+  const [label,color]=labels[key]||[t('Não informado','Not specified'),'#9ca3af']
+  return {key,label,color,n:weight(items),rows:items,kind}
  })
+}
+function decisionLabels(mode){
+ if(mode==='impact')return {
+  high:[t('Alto','High'),'#fa7074'],moderate:[t('Moderado','Moderate'),'#ffbf40'],
+  low:[t('Baixo','Low'),'#3edda6'],unconfirmed:[t('Não confirmado','Unconfirmed'),'#9ca3af']
+ }
+ if(mode==='validity')return {
+  active:[t('Vigente','Active'),'#3edda6'],scheduled:[t('Agendada','Scheduled'),'#61b6f8'],
+  inactive:[t('Inativa','Inactive'),'#9ca3af'],revoked:[t('Revogada','Revoked'),'#fa7074'],
+  superseded:[t('Substituída','Superseded'),'#b39aff']
+ }
+ return {
+  approved:[t('Aprovada','Approved'),'#3edda6'],pending:[t('Proposta','Proposed'),'#ffbf40'],
+  rejected:[t('Rejeitada','Rejected'),'#fa7074']
+ }
+}
+function decisionGroups(rows,mode){
+ return chartGroups(rows,decisionLabels(mode),mode==='decisions'?'status':mode,'memory')
+}
+function indicatorGroups(ts,mem,journeys,mode){
+ const labels=kinds()
+ const memory=(key,color)=>({key,label:labels[key],rows:mem.filter(x=>x.kind===key),color,kind:'memory'})
+ const task={key:'task',label:t('Tarefas','Tasks'),rows:ts,color:'#ffbf40',kind:'tasks'}
+ const groups=mode==='work' ? [
+  {label:t('Jornadas','Journeys'),rows:journeys.filter(x=>!x.parent),color:'#9e85ff',kind:'journeys'},
+  {label:t('Subjornadas','Subjourneys'),rows:journeys.filter(x=>x.parent),color:'#61b6f8',kind:'journeys'},task
+ ] : mode==='derived' ? [memory('insights','#69e1ee'),memory('learnings','#b0eb76'),memory('questions','#b592ff')] :
+  [task,memory('deliveries','#3edda6'),memory('conversations','#61b6f8'),memory('analyses','#9ca3af')]
+ return groups.map(g=>({...g,n:weight(g.rows)}))
+}
+function donutChart(charts,mem,ts,journeys,choices,info){
+ const options={records:t('Principais indicadores','Key indicators'),work:t('Estrutura do trabalho','Work breakdown'),
+  decisions:t('Status das decisões','Decision status'),impact:t('Impacto das decisões','Decision impact'),
+  validity:t('Vigência das decisões','Decision validity'),derived:t('Resultados das análises','Analysis results'),
+  by_channel:t('Receita por canal','Revenue by channel'),by_product:t('Receita por produto','Revenue by product')}
+ const panel=chartCard(charts,t('Visão da rosca','Donut view'),options,'ring')
+ const mode=state.ring,revenue=['by_channel','by_product'].includes(mode)
+ const decisions=['decisions','impact','validity'].includes(mode)
+ if(revenue&&!describeRevenue(panel,info))return
+ if(!revenue)text(panel,decisions?t('Decisões do projeto no período','Project decisions in period'):
+  mode==='work'?t('Grupos e tarefas atualizados','Updated groups and tasks'):t('Registros no período','Records in period'),'muted')
+ const groups=revenue?splitRevenue(info,mode):decisions?decisionGroups(choices,mode):indicatorGroups(ts,mem,journeys,mode)
+ const total=revenue?info.total:groups.reduce((n,g)=>n+g.n,0)
+ const display=n=>revenue?money(n/info.factor):fmt(n)
+ const brief=n=>revenue?money(n/info.factor,d.currency,true):n<100000?fmt(n):compact(n)
+ function openTotal(){
+  if(revenue)return drill(options[mode],info.days.map(x=>revenueRow(info,x)),'revenue')
+  if(decisions)return drill(options[mode],choices,'memory')
+  const {body}=popup(options[mode],fmt(total)+' '+t('registros','records'),'reader')
+  const list=box(body,'listing')
+  for(const g of groups)link(list,g.label,'',()=>drill(g.label,g.rows,g.kind),null,fmt(g.n))
+ }
  const ring=box(panel,'donut')
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
  svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('aria-hidden','true');ring.append(svg)
- const center=btn(ring,'',()=>drill(options[state.ring],rows,kind),'ringCenter')
+ const center=btn(ring,'',openTotal,'ringCenter')
  center.title=center.ariaLabel=options[state.ring]+' · '+display(total)
  el(center,'strong',revenue?'amount':'',brief(total))
  small(center,revenue?t('no período','in period'):t('registros','records'))
  const list=box(panel,'legend')
- const byType={task:'#00b0f0',spec:'#ffbf24',prd:'#fa7074',decisions:'#fa7074',deliveries:'#ffbf24',analyses:'#9ca3af',conversations:'#00b0f0',
-  insights:'#69e1ee',learnings:'#b0eb76',questions:'#b592ff'}
  const palette=['#fa7074','#ffbf24','#00b0f0','#2469ae','#c44550','#e99908','#6ad5ff']
  let angle=0
  for(const [i,g] of groups.entries()){
-  const color=revenue?palette[i%palette.length]:byType[g.key],share=percent(g.n,total)
-  const open=()=>drill(g.label+' · '+display(g.n),g.rows,kind)
+  const color=g.color||palette[i%palette.length],share=chartShare(g.n,total)
+  const open=()=>drill(g.label+' · '+display(g.n),g.rows,g.kind||'revenue')
   legend(list,g.label,brief(g.n),share,color,open,display(g.n))
   if(!g.n||!total)continue
   const arc=document.createElementNS(svg.namespaceURI,'circle')
@@ -176,7 +268,7 @@ function donutChart(charts,mem,info){
 }
 function dailySummary(panel,days,kind,info){
  const revenue=kind==='revenue'
- const label={...kinds(),task:t('Tarefas','Tasks'),spec:'SPECs',prd:'PRDs',revenue:t('Receita','Revenue')}[state.daily]
+ const label={...kinds(),task:t('Tarefas','Tasks'),journey:t('Jornadas','Journeys'),subjourney:t('Subjornadas','Subjourneys'),revenue:t('Receita','Revenue')}[state.daily]
  function display(n,brief=false){
   if(n==null)return '—'
   if(revenue)return money(n/info.factor,d.currency,brief)
@@ -231,18 +323,19 @@ function dailySummary(panel,days,kind,info){
   panel.lastElementChild.title=t('Meta do ciclo','Cycle target')+' · '+money(goal.target)
  }
 }
-function dailyChart(charts,mem,ts,info){
+function dailyChart(charts,mem,ts,journeys,choices,info){
  const options={deliveries:t('Entregas por dia','Deliveries by day'),revenue:t('Receita por dia','Daily revenue'),
   insights:t('Insights por dia','Insights by day'),learnings:t('Aprendizados por dia','Learnings by day'),questions:t('Perguntas por dia','Questions by day'),
   task:t('Tarefas por dia','Tasks by day'),conversations:t('Conversas por dia','Conversations by day'),
-  analyses:t('Análises por dia','Analyses by day'),spec:t('SPECs por dia','SPECs by day'),prd:t('PRDs por dia','PRDs by day')}
+  analyses:t('Análises por dia','Analyses by day'),
+  journey:t('Jornadas por dia','Journeys by day'),subjourney:t('Subjornadas por dia','Subjourneys by day'),decisions:t('Decisões por dia','Decisions by day')}
  const panel=chartCard(charts,t('Visão diária','Daily view'),options,'daily')
  const revenue=state.daily==='revenue'
  if(revenue&&!describeRevenue(panel,info))return dailySummary(panel,[],'revenue',info)
- const mode=state.daily,work=['task','spec','prd'].includes(mode)
- const source=revenue?info.days:mode==='task'?ts:work?matchRows(all.filter(x=>x.tipo===mode)):mem.filter(x=>x.kind===mode)
+ const mode=state.daily,grouped=mode==='journey'||mode==='subjourney'
+ const source=revenue?info.days:mode==='task'?ts:mode==='decisions'?choices:grouped?journeys.filter(x=>x.kind===mode):mem.filter(x=>x.kind===mode)
  if(!revenue)text(panel,mode==='task'?t('Última movimentação de cada tarefa','Last change per task'):
-  work?t('Última edição de cada documento','Last edit per document'):
+  grouped||mode==='decisions'?t('Última atualização por registro','Latest update per record'):
   t('Últimas datas com registros','Latest dates with records'),'muted')
  const groups=new Map()
  for(const x of source){
@@ -253,7 +346,7 @@ function dailyChart(charts,mem,ts,info){
   entry.n+=revenue?x.recognized:(x._weight||1);entry.rows.push(revenue?revenueRow(info,x):x)
  }
  const days=[...groups.values()].sort((a,b)=>a.day.localeCompare(b.day))
- const data=days.slice(-7),kind=revenue?'revenue':work?'tasks':'memory'
+ const data=days.slice(-7),kind=revenue?'revenue':grouped?'journeys':mode==='task'?'tasks':'memory'
  if(data.length){
   const hist=box(panel,'hist'),max=Math.max(1,...data.map(x=>x.n))
   for(const {day,n,rows} of data){
@@ -358,24 +451,26 @@ function recentPanel(parent,ts,mem){
   btn(footer,label,()=>drill(options[mode],rows,mode==='runs'||mode==='tasks'?mode:'memory'),'',glyph)
  }
 }
-function statusChart(charts,ts){
- const options={task:t('Status das tarefas','Task status'),prd:t('Status dos PRDs','PRD status'),spec:t('Status das SPECs','SPEC status')}
+function statusChart(charts,ts,journeys,choices){
+ const options={task:t('Status das tarefas','Task status'),journey:t('Status das jornadas','Journey status'),
+  subjourney:t('Status das subjornadas','Subjourney status'),decisions:t('Status das decisões','Decision status'),
+  impact:t('Impacto das decisões','Decision impact'),validity:t('Vigência das decisões','Decision validity')}
  const panel=chartCard(charts,t('Status por tipo','Status by type'),options,'status')
- const items=state.status==='task'?ts:matchRows(all.filter(x=>x.tipo===state.status))
- const subtitle=state.status==='task'?t('Última mudança no período','Last change in period'):
-  t('Última edição de cada documento','Last edit per document')
- text(panel,items.length?subtitle:t('Nenhum registro neste período.','No records in this period.'),'muted')
+ const mode=state.status
+ const groups=mode==='task'?chartGroups(ts,Object.fromEntries(stages.map((name,i)=>[name,[stage(name),colors[i]]])),'coluna','tasks'):
+  mode==='journey'||mode==='subjourney'?chartGroups(journeys.filter(x=>x.kind===mode),journeyStates(),'state','journeys'):
+  decisionGroups(choices,mode)
+ const total=groups.reduce((n,g)=>n+g.n,0)
+ text(panel,total?t('Última mudança no período','Last change in period'):t('Nenhum registro neste período.','No records in this period.'),'muted')
  const bar=box(panel,'bar big')
- stages.forEach((name,i)=>{
-  const rows=items.filter(x=>x.coluna===name),label=stage(name)
-  const open=()=>drill(options[state.status]+' · '+label,rows,'tasks')
-  if(rows.length){
-   const z=btn(bar,'',open);z.style.width=weight(rows)*100/weight(items)+'%';z.style.background=colors[i]
-   z.title=z.ariaLabel=label+' · '+fmt(weight(rows))
+ for(const {label,rows,n,color,kind} of groups){
+  const open=()=>drill(options[mode]+' · '+label,rows,kind)
+  if(n){
+   const z=btn(bar,'',open);z.style.width=n*100/total+'%';z.style.background=color
+   z.title=z.ariaLabel=label+' · '+fmt(n)
   }
-  const count=weight(rows)
-  legend(panel,label,compact(count),percent(count,weight(items)),colors[i],open,fmt(count))
- })
+  legend(panel,label,compact(n),chartShare(n,total),color,open,fmt(n))
+ }
 }
 function watchPanel(parent,ts,mem){
  const period=state.period==='custom'?[...range].map(x=>dt(x)).join(' – '):periodLabels()[state.period]
@@ -461,11 +556,17 @@ function watchPanel(parent,ts,mem){
 }
 function overview(){
  const ts=visibleTasks(),mem=records().filter(x=>x.kind!=='decisions')
- if(!ts.length&&!mem.length&&!matchRows(projectChoices()).length&&!events().length&&!visibleReports().length&&!visibleGoals().length&&!visibleRoutines().length&&!d.receipts.length){
-  const earlier=tasks.length||P.memories.length||P.work610?.choices?.length||d.events.length||demo.goals.length||demo.events.length
+ const journeys=journeyChartRows(),choices=matchRows(projectChoices())
+ if(!ts.length&&!mem.length&&!journeys.length&&!choices.length&&!events().length&&!visibleReports().length&&!visibleGoals().length&&!visibleRoutines().length&&!d.receipts.length){
+  const earlier=tasks.length||P.memories.length||P.work610?.choices?.length||P.work610?.nodes?.length||d.events.length||demo.goals.length||demo.events.length
   pageEmpty(v,{filtered:earlier,period:earlier})
   if(!earlier)return
  }
+ const charts=box(v,'charts')
+ statusChart(charts,ts,journeys,choices)
+ const info=chartData()
+ donutChart(charts,mem,ts,journeys,choices,info)
+ dailyChart(charts,mem,ts,journeys,choices,info)
  const bottom=box(v,'grid overviewPanels')
  const focus=overviewPanel(bottom,t('Prioridades do projeto','Project priorities'),t('Bloqueios primeiro · hora da última atualização','Blockers first · last update time'),'tasks')
  const order=[6,3,4,2,1,0,8]
@@ -492,10 +593,4 @@ function overview(){
  btn(box(focus,'row sep'),t('Abrir tarefas','Open tasks'),()=>go(1),'','board')
  recentPanel(bottom,ts,mem)
  watchPanel(bottom,ts,mem)
- const charts=box(v,'charts')
- statusChart(charts,ts)
- const info=chartData()
- donutChart(charts,mem,info)
- dailyChart(charts,mem,ts,info)
-
 }

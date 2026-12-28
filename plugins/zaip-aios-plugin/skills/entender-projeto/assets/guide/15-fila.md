@@ -12,6 +12,6 @@ Impacto mede a consequência de errar. Considere alcance, prejuízo e facilidade
 
 ### Confira a autorização e a entrega
 
-Peça a ordem sugerida e o motivo de cada prioridade. Só inicie uma tarefa pronta, autorizada e com dependências satisfeitas. Na conclusão, compare as provas com o aceite. Em caso de bloqueio, registre a causa e o próximo passo.
+Acompanhe a passagem de `Pronto` para `Em execução` e `Verificação`. Confira a autorização e as dependências antes do início. Em `Bloqueado`, procure o impedimento. Em `Falhado`, leia o resultado da tentativa. Em `Concluído`, confira a entrega e a prova de cada critério. `Cancelado` preserva o histórico do trabalho interrompido.
 
 > Aprovar a regra de descontos não autoriza publicar a tabela. Confira a tarefa pelo ID e verifique quem pode liberar a execução.

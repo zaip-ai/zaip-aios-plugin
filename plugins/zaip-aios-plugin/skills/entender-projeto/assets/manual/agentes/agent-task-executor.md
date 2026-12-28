@@ -42,7 +42,7 @@ Mantém APIs e serviços comuns aos sistemas da empresa. Define com as equipes c
 - Criar estrutura de pastas — `criar-estrutura-pastas`
 - Consumir segredos do Infisical em execução — `consumir-segredo-infisical`
 - Implementar login único entre subdomínios — `implementar-login-unico`
-- Configurar e publicar um Cloudflare Worker — `publicar-worker-cloudflare`
+- Manter Worker Cloudflare existente por exceção — `publicar-worker-cloudflare`
 - Analisar filas e tentativas — `analisar-filas`
 - Configurar e conferir a DLQ — `configurar-dlq`
 - Configurar filas BullMQ e consumidores — `configurar-filas-bullmq`

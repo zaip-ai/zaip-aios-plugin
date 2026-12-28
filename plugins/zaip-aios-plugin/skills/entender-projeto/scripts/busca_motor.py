@@ -20,7 +20,7 @@ BINARY_PAGE = 3072  # Divisible by three, so full base64 pages concatenate.
 OPTIONS_PAGE = 8
 MATERIALS_PAGE = 20
 SKILL_COUNT = 590
-INVENTORY_SHA256 = "aa6721cc6fb50c35d3d51cd73baaa192784d5e4c13dd96eed5ea649179b98b15"
+INVENTORY_SHA256 = "72bc94f5997514ed2108a3556b1e67e5ea309b24573a269ecd4ad857bca705fc"
 LINK = re.compile(r"\]\(([^\s)]+)\)")
 METHOD_MENTION = re.compile(r"`([a-z][a-z0-9-]+)`")
 SAFE_PATH = re.compile(r"skills/[a-z0-9-]+/(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*/)*(?:[A-Za-z0-9_-][A-Za-z0-9_.-]*|\.gitignore|\.node-version)")
@@ -2862,10 +2862,17 @@ def delivery_route(text):
         return "provisionar-grafana"
     if has("prometheus|promethes|exporters?|cadvisor|promtool") and has(r"configur\w+|provision\w+|instal\w+|coleta|scrape|alertas|targets"):
         return "configurar-prometheus"
+    deploy = has(r"suba|subir|deploy|publi\w+|implan\w+|hosped\w+|migr\w+")
+    frontend = has("frontend|front end|site")
+    backend = has(r"backend|apis?|webhooks?|mcps?|workers?|pages functions?|ssr")
+    if has("cloudflare|hostinger|pages") and frontend and backend and deploy:
+        if has(r"consom\w*|chama|acessa|conectad\w+|consulta") and has("pages") and not has("workers?|ssr|functions?"):
+            return "publicar-cloudflare-pages"
+        return "planejar-infraestrutura"
     if has("hostinger|vps") and not has("checkup|contingencia|failover|backup|restauracao|proteger|seguranca"):
         if has("duas vps|2 vps"):
             return "instalar-stack-2-vps"
-        if has("backend|api|servico") and has(r"suba|subir|deploy|public\w+|implan\w+|atuali\w+|instal\w+"):
+        if has("backend|apis?|servicos?|workers?|mcps?|webhooks?") and has(r"suba|subir|deploy|public\w+|implan\w+|atuali\w+|instal\w+"):
             return "implantar-backend-hostinger"
         if has("stack|infraestrutura|infra") and has(r"suba|subir|monte|montar|instal\w+"):
             return "instalar-stack-1-vps"
@@ -2897,20 +2904,32 @@ def delivery_route(text):
         return "criar-central-produtos"
     if has("login unico|salto logado|sso|single sign on|oidc|ja logado|sessao entre subdominios"):
         return "implementar-login-unico"
-    if has("cloudflare|wrangler"):
+    # O provedor do DNS não determina onde o código roda.
+    if has("cloudflare|wrangler|pages functions?"):
         if has("stack|vps") and has("subdominios|dominios da stack"):
             return "configurar-dominios-da-stack"
         if has("worker|workers") and has("url|rota|caminho|responde|atende") and has(r"qual|confer\w+|confira|verifi\w+|consult\w+|descubr\w+|identifi\w+") and not has(r"publi\w+|implante|atualize"):
             return "conferir-rota-worker-cloudflare"
         if has("dns|cname|registro a|registro aaaa|registro txt") and not has("deploy|publique|publicar"):
             return "configurar-dns-cloudflare"
-        if has("pages") and not has("workers|worker"):
-            return "publicar-cloudflare-pages"
-        if has("worker|workers") and not has("pages"):
+        if has("workers?") and has(r"atualiz\w+|manutencao|manter|mantenha|corrig\w+|existente|legado") and not has(r"migr\w+|hostinger|novo|nova"):
             return "publicar-worker-cloudflare"
+        if backend and (deploy or create or has(r"implement\w+|mont\w+|desenvolv\w+|functions?")):
+            if has("frontend|front end|site") and has("backend|api|webhook|mcp|ssr"):
+                return "planejar-infraestrutura"
+            return "implantar-backend-hostinger" if deploy else "implementar-backend"
+        if has("pages") and not backend:
+            return "publicar-cloudflare-pages"
         if has("subdominio|subdominios"):
             return "configurar-dns-cloudflare"
         return "preparar-cloudflare"
+    if backend and not has("plugin|local|github|npm|documentacao|contrato|google|stripe|meta|oauth"):
+        if deploy and not has("frontend|site"):
+            return "implantar-backend-hostinger"
+        if has("webhooks?") and create:
+            return "integrar-apis-webhooks"
+        if has("workers?") and (create or has(r"implement\w+|desenvolv\w+")):
+            return "implementar-backend"
     if refactor or has(r"mova|mover|reorganiz\w+"):
         if has("pastas?|diretorios?|imports"):
             return "refatorar-estrutura-pastas"
@@ -2996,8 +3015,10 @@ def route_question(slug, text):
         return "A stack vai para uma VPS, duas em contingência ou uma base já instalada?"
     if slug == "gerir-segredos" and "infisical" in text and not re.search(r"\b(invent\w+|list\w+|mape\w+|audit\w+)\b", text):
         return "Quer configurar a instância, cadastrar uma chave ou usá-la em um serviço?"
+    if slug == "publicar-worker-cloudflare":
+        return "O padrão é a VPS Hostinger. Qual Worker existente e ambiente têm exceção aprovada para manutenção?"
     if slug == "preparar-cloudflare" and "cloudflare" in text:
-        return "Quer trabalhar com DNS, frontend no Pages, Worker ou revisar a topologia?"
+        return "Quer configurar DNS, CDN, frontend estático no Pages ou revisar a origem na Hostinger?"
     if slug == "coordenar-chats-projetos" and "brain" not in text:
         return "Quais chats e repositórios estão autorizados e qual projeto deve receber o retorno?"
     if slug == "preparar-demonstracao-sistema" and not re.search(

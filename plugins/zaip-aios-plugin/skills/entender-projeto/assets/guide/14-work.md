@@ -4,14 +4,14 @@
 
 ### Encontre a jornada
 
-Em `Trabalho`, abra `Resumo` e procure pelo objetivo antes de criar uma jornada. Se necessário, use `criar-jornada` para o objetivo e `criar-subjornada` para uma frente com aceite próprio. Use `criar-tarefa` para um rascunho vinculado ou avulso. A execução exige autorização.
+Em `Trabalho → Resumo`, procure o objetivo antes de cadastrar outra jornada. Imagine uma jornada “Lançar a loja”, uma subjornada “Preparar pagamentos” e uma tarefa “Conferir reembolso”. Peça `criar-jornada`, `criar-subjornada` ou `criar-tarefa` conforme a entrega. Uma tarefa também pode ser avulsa.
 
 ### Compare as visualizações
 
-Use `Cronologia` para consultar a sequência e `Grafo` para explorar os vínculos. Em `Cérebro`, selecione um capítulo e reproduza o período. Abra `Filtros` para combinar área, subárea, agente e situação. Fora do resumo, confira também `Tipos de evento`.
+No `Resumo`, clique em `Tarefas concluídas`, `Em andamento`, `Planejadas` ou `Bloqueios`. Busque por nome, ID ou projeto e selecione a tarefa para abrir os detalhes. Para voltar sem selecionar, use o X ou Esc. Em `Filtros`, escolha área, subárea, agente e situação. Use `Cronologia` para a sequência, `Grafo` para os vínculos e `Cérebro` para reproduzir os eventos. Fora do resumo, refine por `Tipos de evento`.
 
 ### Leia a tarefa
 
-Selecione um evento para ver os detalhes e as evidências. Use `Abrir registro` para consultar a fonte. No mapa geral do Cérebro, o cartão `Trabalho` permite filtrar por `Tipo` ou `Situação`.
+Selecione um evento e leia o histórico e as evidências. Use `Abrir registro` para conferir responsável, prazo, critérios de aceite e resultado. Se o vínculo estiver sugerido, confira se a tarefa pertence àquela frente antes de confirmá-lo.
 
-> Abra `Base dos indicadores` para conferir o cálculo. Cada tarefa conta uma vez, mesmo com vários vínculos. Rascunhos e canceladas aparecem no total, mas ficam fora do progresso. Jornadas e subjornadas são agrupamentos.
+> Uma tarefa pode aparecer na jornada e na subjornada. Evite somar os dois totais. O progresso no Resumo considera os itens do grupo filtrado. Uma tarefa planejada pode aparecer ali antes da primeira execução.

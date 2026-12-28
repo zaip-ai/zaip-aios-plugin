@@ -709,7 +709,7 @@ function board(traceOnly=false){
   ['ID',t('Título','Title'),t('Tipo','Type'),t('Estado','Status'),'SPEC','PRD',t('Responsável','Owner'),t('Prazo','Deadline'),t('Arquivo','File')],
   r=>[r.id,r.title,type(r),stage(r.coluna),r.spec,parentId(r),r.owner,r.due,r.arquivo])
  if(!traceOnly)seg(panel,{'':t('Tudo','All'),task:t('Tarefas','Tasks'),single:t('Tarefa avulsa','Standalone'),prd:'PRDs',spec:'SPECs'},state.type,x=>{state.type=x;render()})
- const split=box(panel,traceOnly?'split630':'')
+ const split=traceOnly?box(panel,'split630'):panel
  const target=box(split,'')
  const preview=traceOnly?box(split,'preview630'):null
  presets630(inputs,traceOnly?'trace':'board',()=>({q:search.value,stage:f.value,type:state.type,period:state.period,start:state.start,end:state.end}),x=>{

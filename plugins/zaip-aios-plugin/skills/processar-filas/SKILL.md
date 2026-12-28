@@ -5,6 +5,8 @@ description: "Implemente ou diagnostique trabalhos em segundo plano com idempot�
 
 # Projetar filas e tarefas assíncronas
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Para contratos de entrega e isolamento use configurar-filas-bullmq. Para diagnóstico use analisar-filas. Para espera automática use configurar-retries-filas. Falha definitiva segue configurar-dlq. Desbloqueio e retry individual são operações distintas, via destravar-fila e reagendar-retry-manual.
 
 Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).

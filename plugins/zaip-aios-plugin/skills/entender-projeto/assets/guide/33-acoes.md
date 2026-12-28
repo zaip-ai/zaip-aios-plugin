@@ -8,7 +8,7 @@ No topo de `Cérebro`, use `Selecionar` para reunir nós. Abra a seleção, revi
 
 ### Acompanhe pelo ID
 
-Em `Ações`, procure o ID da ação ou parte do título. Abra os vínculos com tarefas, entregas e aprendizados. Copiar o pedido registra uma intenção local. Para comprovar a execução, confira a tarefa e a evidência de entrega.
+Em `Ações`, busque o ID ou o título. Filtre por área e etapa. Confira a tarefa, a entrega, a verificação e o aprendizado. Copiar o pedido registra uma intenção local. “Sem registro” indica que a cópia ainda não mostra a prova. Abra o resultado da verificação para ver se passou ou falhou.
 
 ### Confira o registro
 

@@ -1,9 +1,13 @@
 ---
 name: implantar-backend-hostinger
-description: "Implante API, consumidor ou agendador em uma stack existente, preservando serviços, volumes e reversão."
+description: "Implante ou migre APIs, workers, MCPs remotos, webhooks e agendadores na VPS Hostinger com reversão."
 ---
 
 # Subir backend na Hostinger
+
+Inventarie cada rota, dependência e ambiente. Separe serviços HTTP atrás do proxy da VPS dos consumidores privados. Preserve URLs, métodos, autorização, assinaturas e respostas dos webhooks, transporte MCP e idempotência. Desative o cache de conteúdo dinâmico. Teste em beta e prepare retorno antes da troca autorizada. Evite dois consumidores ou agendadores processando o mesmo evento.
+
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
 
 1. Identifique serviço, repositório, revisão, ambiente e VPS ativa. Se a base faltar, siga preparar-vps-hostinger e o perfil de instalação escolhido. Para adoção siga integrar-aplicacao-infra-compartilhada. Descubra se o dono é Terraform, pipeline ou Compose. Use somente esse caminho.
 2. Confirme runtime, imagem por digest, usuário, rede interna, porta, limites, healthcheck, dependências, segredos injetados, DNS e TLS. Separe API, worker e agendador. Confira fila, prefixo, janela de beta e exclusividade do escritor. Não ative efeitos externos por instalar o container.

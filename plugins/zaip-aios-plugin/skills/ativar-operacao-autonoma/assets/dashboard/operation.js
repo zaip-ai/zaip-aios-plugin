@@ -120,6 +120,8 @@ function choiceItem(list,x,renderRow){
    el(item,'dd','',value)
   }
   if(x.owner)fact(t('Responsável','Owner'),x.owner)
+  if(x.impact)fact(t('Impacto','Impact'),decisionLabels('impact')[x.impact]?.[0]||t('Não informado','Not specified'))
+  if(x.validity)fact(t('Vigência','Validity'),decisionLabels('validity')[x.validity]?.[0]||t('Não informada','Not specified'))
   if(x.created_at)fact(t('Registro','Recorded'),dt(x.created_at,true))
   if(x.approved_at||x.approved_by)fact(t('Aprovação','Approval'),[x.approved_by,x.approved_at&&dt(x.approved_at,true)].filter(Boolean).join(' · '))
   if(x.at&&x.at!==x.created_at&&x.at!==x.approved_at)fact(t('Atualização','Updated'),dt(x.at,true))
@@ -513,11 +515,20 @@ function team(){
    open.setAttribute('aria-haspopup','dialog')
    text(info,agentTitle(x),'muted')
    small(a,agentSquad(x))
-   const f=box(a,'row sep')
+   const f=box(a,'sep agentMetrics')
    const owned=visibleTasks().filter(q=>norm(q.owner)===norm(x.name)||norm(q.attempts?.at(-1)?.executor)===norm(x.name))
-   btn(f,weight(owned)+' '+t('tarefas','tasks'),()=>drill(x.name,owned,'tasks'))
-   btn(f,r.length+' '+t('rotinas','routines'),()=>{const {body}=popup(x.name,x.title,'reader');routineList(body,r)})
-   btn(f,weight(list)+' '+t('eventos','events'),()=>{const {body}=popup(x.name,x.title,'reader');feed(body,list)})
+   function metric(glyph,count,label,open){
+    const button=btn(f,'',open)
+    button.title=button.ariaLabel=x.name+' · '+label+' · '+fmt(count)
+    button.setAttribute('aria-haspopup','dialog')
+    const value=el(button,'strong')
+    icon(value,glyph,15)
+    el(value,'span','',compact(count))
+    el(button,'span','',label)
+   }
+   metric('tasks',weight(owned),t('Tarefas','Tasks'),()=>drill(x.name,owned,'tasks'))
+   metric('clock',r.length,t('Rotinas','Routines'),()=>{const {body}=popup(x.name,x.title,'reader');routineList(body,r)})
+   metric('actions',weight(list),t('Eventos','Events'),()=>{const {body}=popup(x.name,x.title,'reader');feed(body,list)})
   }
   if(!grid.children.length)pageEmpty(grid,{filtered:d.team.length,reset:()=>{state.area='';state.q='';render()}})
  }

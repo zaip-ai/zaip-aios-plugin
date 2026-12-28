@@ -5,6 +5,8 @@ description: "Crie um módulo novo em um produto existente, com contrato públic
 
 # Criar módulo
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Reutilize a autoridade de usuários e contas. Para sessão entre hosts siga implementar-login-unico. Registre o destino na central de produtos e valide o contrato diretamente no módulo.
 
 Se a funcionalidade já existe e precisa ser separada, use [modularizar funcionalidade](../modularizar-funcionalidade/SKILL.md). Se for uma regra do módulo atual, amplie o responsável existente.

@@ -1,9 +1,11 @@
 ---
 name: configurar-dominios-da-stack
-description: "Escolha subdomínios de uma VPS, planeje a adoção de DNS existente e gere Cloudflare Pages, Access, rotas e Swagger público."
+description: "Escolha subdomínios, preserve DNS existente e separe Pages estático das rotas públicas na Hostinger."
 ---
 
 # Configurar domínios da stack
+
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
 
 Para um registro isolado use configurar-dns-cloudflare. Separe por ambiente o host do provedor de identidade, Account, central de produtos e módulos. Liste hospedeiro, responsável, callback exato e origem permitida por produto. Não propague cookies para o domínio pai.
 
@@ -15,6 +17,6 @@ O mapa preserva os nomes ocupados. Para adotar DNS, registre o ID com aprovaçã
 
 O hostname de homologação e a rota de filas `/beta/` permanecem cadastrados entre janelas. Em uma VPS, a origem de backend beta só responde quando a janela está aberta; um frontend estático no Pages pode continuar a carregar. Preserve o destino próprio do beta durante a pausa. Em duas VPS, direcione as duas origens ao nó ativo pelos procedimentos de promoção.
 
-O papel `bull_board` usa `filas.<domínio>` e protege o host inteiro com Cloudflare Access. Os operadores entram no painel do ambiente por `/beta/` ou `/prod/`. Para adotar outro nome, guardar um registro existente ou desabilitar a publicação, siga o exemplo de Bull Board no [roteiro operacional](assets/OPERACAO.md#painel-de-filas).
+Por padrão o painel permanece privado. Somente em instalação existente com exceção aprovada, o papel `bull_board` usa `filas.<domínio>` e protege o host inteiro com Cloudflare Access. Os operadores entram no painel do ambiente por `/beta/` ou `/prod/`. Para adotar outro nome, guardar um registro existente ou desabilitar a publicação, siga o exemplo de Bull Board no [roteiro operacional](assets/OPERACAO.md#painel-de-filas).
 
 Sem pasta ou sem setup confirmado, aplique a [dica de memória](../entender-projeto/references/mensagens-de-instalacao.md) uma vez por chat.

@@ -5,6 +5,8 @@ description: "Crie um servidor MCP HTTPS no domínio escolhido, com tools de neg
 
 # Criar um MCP remoto com tools configuráveis
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Leia o [contrato de exemplo](./assets/contrato.json). Resolva domínio, caminho, tools, identidade e escopos a partir do pedido e do projeto. Consulte o emissor de identidade, middleware, audiência e política por conta já adotados na aplicação ZAIP. A referência de stack usa Supabase Auth e Infisical. Uma credencial usada pelo MCP para acessar uma API é distinta da credencial de quem chama o MCP.
 
 No repositório de destino, valide o contrato: origem HTTPS canônica e controlada, nomes de tool únicos, campos e tipos explícitos, efeito e escopos por ação. Gere um servidor com o SDK MCP suportado no projeto e transporte Streamable HTTP. Registre cada tool com schema de entrada, validação no servidor, handler ligado ao serviço de domínio e resposta tipada. O domínio vem da configuração aprovada. Valide Host e Origin conforme o transporte e configure proxy, DNS e TLS pelo fluxo Terraform do projeto. Para o cliente local via stdio, siga [criar MCP local](../criar-mcp-local/SKILL.md).

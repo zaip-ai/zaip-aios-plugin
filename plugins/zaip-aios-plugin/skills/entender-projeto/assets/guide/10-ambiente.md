@@ -4,11 +4,11 @@
 
 ### Confira os perfis
 
-`.codex/agents/` contém os arquivos TOML dos papéis do projeto. `.codex/config.toml` reúne opções locais do Codex. Ao trocar o perfil, preserve ajustes próprios da equipe, confira a sincronização e reabra o projeto confiável.
+Ao mudar de computador, peça para conferir os perfis dos agentes e os ajustes locais da equipe. Se trocar o perfil, reabra o projeto e confirme a configuração antes de delegar.
 
 ### Proteja os dados locais
 
-`.local/dashboard/` guarda a leitura que alimenta o painel. `.local/zaip-aios/` mantém controles, registros e cópias de recuperação. Preserve essa pasta ao atualizar. Os recibos de verificação ficam em `.local/qa/`. Em um repositório Git, use `git check-ignore -v -- .local/qa/teste.json` para conferir a regra de exclusão antes de gravar. Não publique `.local/` nem trate os controles como cache descartável.
+A pasta `.local/` guarda a leitura do Dashboard, controles da operação, comprovantes e cópias de recuperação. Preserve-a ao atualizar. Antes de compartilhar o projeto, peça para verificar se esses arquivos privados estão fora do que será publicado.
 
 ### Revise o que vai para o Git
 

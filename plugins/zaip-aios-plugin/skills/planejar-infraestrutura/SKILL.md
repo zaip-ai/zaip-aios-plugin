@@ -5,6 +5,8 @@ description: "Planeje a infraestrutura ou coordene o deploy de backend na VPS Ho
 
 # Planejar infraestrutura e hospedagem
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Antes de propor uma stack, procure o recurso já existente pelo dono, ID e ambiente. Reutilize a topologia que atende. Separe frontend estático, serviço, borda e dados. Compare somente o custo incremental, as cotas e a reversão. Um pedido Free exclui upgrades e novos custos mesmo em outra conta.
 
 Planos e respostas ficam no chat. Grave só por pedido ou reúso necessário. Respeite o formato e [confira pares alterados](./references/PARES.md).

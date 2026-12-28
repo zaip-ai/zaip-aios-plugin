@@ -14,7 +14,7 @@ function parentId(x){
 }
 function searchFields(x){
  if(x.tipo)return [x.id,x.title,x.owner,x.area,x.spec,parentId(x)]
- if(x.kind==='choice')return [x.id,x.title,x.text,x.owner,x.approved_by,x.area]
+ if(['journey','subjourney','choice'].includes(x.kind))return [x.id,x.title,x.text,x.owner,x.approved_by,x.area]
  if(x.path)return [x.path,x.owner]
  return [x.kind,x.text,x.task,x.chat,x.analysis_id,x.owner,x.file,x.event,x.action,x.reason,x.source,x.routine,x.proof,x.ref,x.decision,x.business_key,x.subject,x.result,x.signal,x.task_id,x.day,x.campaign,x.account]
 }

@@ -15,8 +15,8 @@ Copie o [PNG institucional com o Z](../assets/perfil_icone_final.png) para `asse
 ## Arquivos do plugin
 
 - `plugin.json` na raiz segue o esquema Agent Plugins. Configure `extensions["com.openai"].requires_local_executor` como `false` para o fluxo avulso descrito e aponte `onboardingSkill` para uma skill presente.
-- `mcp.json` na raiz declara apenas o servidor Streamable HTTP do produto com o endereço resolvido desde o primeiro ZIP. Siga a [configuração do Worker](conexao.md).
+- `mcp.json` na raiz declara apenas o servidor Streamable HTTP do produto com o endereço resolvido desde o primeiro ZIP. Siga a [configuração da rota na Hostinger](conexao.md).
 - Gere `.codex-plugin/plugin.json` a partir do manifesto portátil copiando `name`, `version`, `description`, `author`, `homepage`, `keywords` e a interface de `extensions["com.openai"].interface` para `interface` no topo. Acrescente `"skills": "./skills/"` e `"mcpServers": "./mcp.json"`. Os dois manifestos precisam apontar para a mesma apresentação, arquivos e versão. Refaça a projeção após alterar a apresentação.
-- Mantenha `skills/`, `assets/`, os dois manifestos e `mcp.json` no ZIP. Guarde o Worker, o catálogo de instalação de teste e as evidências de QA no projeto de desenvolvimento. O upload público não leva tokens, IDs privados de apps, `.app.json`, credenciais de revisor ou declarações `apps` de uma instalação privada.
+- Mantenha `skills/`, `assets/`, os dois manifestos e `mcp.json` no ZIP. Guarde o servidor MCP, o catálogo de instalação de teste e as evidências de QA no projeto de desenvolvimento. O upload público não leva tokens, IDs privados de apps, `.app.json`, credenciais de revisor ou declarações `apps` de uma instalação privada.
 
 Valide o manifesto portátil e o MCP com os esquemas apontados em `$schema`. Confira também os requisitos de revisão, pois um JSON válido pode omitir material exigido pelo portal. [Formato de plugins](https://developers.openai.com/plugins/build/plugins) · [Campos e limites para submissão](https://developers.openai.com/plugins/deploy/submission)

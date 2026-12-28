@@ -4,14 +4,14 @@
 
 ### Monte o recorte
 
-Abra `Filtros` e escolha os `Tipos de nó` e as áreas. Em `Decisões`, alterne entre `Impacto` e `Situação`. Em `Trabalho`, use `Tipo` para escolher `Jornadas`, `Subjornadas` e `Tarefas` ou `Situação` para filtrar o estado das tarefas. Fechar os filtros mantém a seleção.
+Para ver tarefas bloqueadas de uma área, abra `Filtros`, deixe só `Trabalho` em `Tipos de nó` e marque a área. Em `Tipo`, desmarque Jornadas e Subjornadas. Em `Situação`, deixe só as bloqueadas. Em Decisões, `Impacto` e `Situação` também se combinam. Fechar os filtros mantém a seleção. `Redefinir` ao lado de Tipos de nó reativa os tipos e áreas.
 
 ### Escolha como enxergar as relações
 
-Em `Visualização`, escolha Cérebro, Constelação 3D ou Grafo 2D e uma paleta ou cores em HEX. Abra `Legibilidade e vistas`. Em `Conexões`, escolha `Todas` para ver os vínculos disponíveis ou `Selecionadas` para destacar os do nó selecionado. Ajuste brilho, malha e tamanho. Use `Salvar vista` e depois `Recuperar` para repetir o recorte.
+Em `Visualização`, compare Cérebro, Constelação 3D e Grafo 2D. Em `Legibilidade e vistas`, escolha `Todas` para ver as conexões do recorte ou `Selecionadas` para seguir um ponto. `Ocultas` esconde as linhas. Em `Cor da linha`, escolha uma cor ou digite o HEX. Ajuste a espessura. Se a malha atrapalhar, reduza a intensidade.
 
 ### Reproduza um período
 
-Na linha do tempo, defina início e fim. Arraste o marcador de reprodução para um ponto dentro desse intervalo, escolha a velocidade e dê play. Pause para abrir um nó e comparar os eventos com as fontes.
+Na linha do tempo, escolha início e fim, arraste o marcador de reprodução e ajuste a velocidade. Pause para abrir uma ficha. Se uma relação sumir, recue o início até incluir os dois registros. Em `Vista rápida`, escolha um grupo pronto. Depois de ajustar, use `Salvar vista` e `Recuperar` neste navegador. Confira as datas separadamente.
 
-> Se faltar um registro, amplie o período e confira os tipos e áreas marcados. Uma conexão mostra um vínculo disponível na cópia. Consulte a evidência para entender a relação.
+> `Padrão` apaga a vista salva. Se quiser apenas mostrar as conexões de novo, escolha `Automáticas` ou `Todas`. No celular, abra `Visualização` para acessar os ajustes.

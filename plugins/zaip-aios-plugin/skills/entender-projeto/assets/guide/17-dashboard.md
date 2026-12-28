@@ -4,9 +4,9 @@
 
 ### Abra o painel
 
-Na raiz, abra `ZAIP-AIOS Dashboard.html` ou use `.agents/dashboard/index.html`. Confira projeto, atualização e período. Veja os bloqueios em `Prioridades do projeto`. Se a leitura estiver vazia após clonar, selecione a pasta raiz para reconstruir os dados locais no navegador compatível.
+Na raiz, abra `ZAIP-AIOS Dashboard.html` ou use `.agents/dashboard/index.html`. Confira projeto, atualização e período. Confira Receita-alvo e Prazo. Em `Principais indicadores`, compare tarefas, entregas, conversas e análises. Clique nas legendas para abrir os registros. Use as setas dos gráficos para explorar jornadas, subjornadas e decisões por status, impacto ou vigência. Nas barras, confira os dias com mais entregas. Em `Prioridades do projeto`, veja o que está bloqueado. Se a leitura estiver vazia após clonar, selecione a pasta raiz para reconstruir os dados locais no navegador compatível.
 
-![Visão geral do Dashboard de demonstração. Use o menu à esquerda para abrir Tarefas e o topo para conferir o período.](images/dashboard.png)
+![Exemplo com dados fictícios. À esquerda, veja os estados das tarefas. No centro, compare os principais indicadores. À direita, confira as entregas por dia.](images/dashboard.png)
 
 ### Encontre o trabalho
 

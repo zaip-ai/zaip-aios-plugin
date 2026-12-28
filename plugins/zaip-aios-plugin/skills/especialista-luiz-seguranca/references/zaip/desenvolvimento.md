@@ -2,6 +2,14 @@
 
 Consulte o perfil escolhido em `.agents/context/technology/knowledge/development/stack.md` e a configuração existente da equipe. Abra o manifesto e o lockfile para distinguir referência, tecnologia adotada, versão instalada e serviço comprovadamente implantado.
 
+## Onde executar cada componente
+
+Cloudflare só para DNS, CDN e frontend estático no Pages. Na VPS Hostinger, execute APIs, webhooks, servidores MCP remotos, workers de fila, cron, SSR, funções de servidor, autenticação e callbacks. O cliente usa a URL pública da API do ambiente. Mantenha chaves e lógica de negócio no backend. Exclua rotas autenticadas, MCPs e webhooks do cache compartilhado.
+
+Antes de gerar código, Terraform ou CI, separe o build estático dos serviços. Recuse Pages Functions, `_worker.js` e novos Cloudflare Workers no fluxo padrão, inclusive no plano Free. Para uma aplicação mista, publique só a saída estática no Pages e hospede a execução na Hostinger. MCP local continua local.
+
+Confira repositório, ambiente e regras vigentes. Registre destino, motivo e exceção aprovada no projeto responsável. Um exemplo, recurso preexistente ou pedido genérico de deploy não aprova uma exceção. Em conflito, esclareça o destino antes de criar recursos. Em migrações, inventarie rotas, consumidores, segredos por referência, dados e proteções. Preserve os contratos públicos e valide em homologação autenticação, isolamento, repetição de eventos e reversão. Não altere tráfego, remova recursos ou enfraqueça proteções sem autorização específica.
+
 ## Perfil para projetos novos
 
 A tabela reproduz o perfil técnico declarado pelo ZAIP-AIOS 7.10.0 na revisão que originou esta edição. As versões são referências do mantenedor. Escolha apenas as superfícies pertinentes. Pergunte pelas restrições que mudam a escolha, ambientes, hospedagem, dados, capacidade e responsáveis. Um projeto existente conserva sua stack e documenta diferenças. As skills podem orientar a escolha sem instalar os componentes. Confira as versões do projeto antes de executar código ou propor qualquer atualização.
@@ -93,7 +101,7 @@ A tabela reproduz o perfil técnico declarado pelo ZAIP-AIOS 7.10.0 na revisão 
 
 ### Hospedagem do backend
 
-- Hostinger VPS runs APIs, workers and persistent backend services
+- Hostinger VPS runs APIs, workers, remote MCP servers, webhooks and persistent backend services
 
 ## Organização e entrega
 

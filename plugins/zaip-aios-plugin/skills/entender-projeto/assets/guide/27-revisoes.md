@@ -12,6 +12,6 @@ Para uma exceção, confira regra e versão, tarefa ou jornada, agente, equipe, 
 
 ### Confirme a mudança
 
-Se alguém tiver alterado a regra desde a prévia, compare as versões novamente. Com a aprovação competente, confira a vigência e o histórico da substituição. Se a prática divergir da regra, sinalize a diferença e vincule o trabalho de revisão.
+Compare a versão atual com a prévia. Se o texto mudou, peça nova conferência. Uma alteração pode corrigir só um trecho. Uma substituição transfere a orientação para outro registro. Para encerrar a escolha sem substituta, peça primeiro “Mostre o impacto de revogar esta decisão sem alterar nada”. Depois da autorização, confira a revogação no histórico e revise as regras afetadas.
 
 > Liberar uma exceção para uma tarefa de teste não autoriza usá-la em produção. Continue as partes do trabalho que não dependem da exceção.

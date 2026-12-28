@@ -5,6 +5,8 @@ description: "Instale produção com duas VPS em topologia de ativo e contingên
 
 # Instalar a stack em duas VPS
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 Confira as duas identidades e o plano de continuidade em preparar-vps-hostinger. Nó reserva e ambiente de homologação têm papéis distintos. Confirme que só o ativo escreve e consome jobs antes de publicar.
 
 Use para “montar uma VPS de reserva”, recuperar o backend se a máquina ativa falhar ou distribuir uma cópia recuperável dos serviços. Confirme o acesso administrativo a dois hosts, a autoridade externa que pode isolar cada nó e o destino cifrado da cópia. Registre se as máquinas dividem infraestrutura física ou provedor. Use o perfil de uma VPS para quem precisa apenas de dois ambientes no mesmo host.

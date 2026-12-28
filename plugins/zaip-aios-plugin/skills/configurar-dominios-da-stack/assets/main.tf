@@ -115,35 +115,17 @@ resource "cloudflare_dns_record" "vps" {
     }
   }
 }
-resource "cloudflare_workers_script" "docs" {
-  count              = local.docs ? 1 : 0
-  account_id         = var.account_id
-  script_name        = "${local.plan.prefix}-docs"
-  main_module        = "docs.mjs"
-  content_file       = "${path.module}/docs.mjs"
-  content_sha256     = filesha256("${path.module}/docs.mjs")
-  compatibility_date = "2025-05-01"
-  bindings = [
-    { name = "API_HOST", type = "plain_text", text = local.plan.hosts.api.host },
-    { name = "DOCS_HOST", type = "plain_text", text = cloudflare_pages_project.site["docs"].subdomain }
-  ]
-}
 data "cloudflare_dns_record" "docs_origin" {
   for_each      = local.plan.docs_only ? toset([local.plan.docs_record_id]) : toset([])
   zone_id       = var.zone_id
   dns_record_id = each.key
 }
-resource "cloudflare_workers_route" "docs" {
-  for_each   = local.docs ? toset(["/doc", "/docs", "/docs/*", "/openapi.json"]) : toset([])
-  zone_id    = var.zone_id
-  pattern    = "${local.plan.hosts.api.host}${each.value}"
-  script     = cloudflare_workers_script.docs[0].script_name
-  depends_on = [cloudflare_dns_record.vps]
-  lifecycle {
-    precondition {
-      condition     = alltrue([for record in data.cloudflare_dns_record.docs_origin : record.proxied && record.name == local.plan.hosts.api.host])
-      error_message = "A documentação exige um hostname da API existente e com proxy ativo."
-    }
+output "docs_pages_host" {
+  description = "Origem estática para DOCS_HOST no backend da Hostinger."
+  value       = try(cloudflare_pages_project.site["docs"].subdomain, null)
+  precondition {
+    condition     = alltrue([for record in data.cloudflare_dns_record.docs_origin : record.proxied && record.name == local.plan.hosts.api.host])
+    error_message = "A documentação exige um hostname da API existente e com proxy ativo."
   }
 }
 

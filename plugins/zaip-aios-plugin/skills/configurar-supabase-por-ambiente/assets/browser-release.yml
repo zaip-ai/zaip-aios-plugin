@@ -39,4 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           : "${PAGES_PROJECT:?}" "${PAGES_BRANCH:?}" "${CLOUDFLARE_ACCOUNT_ID:?}" "${CLOUDFLARE_API_TOKEN:?}"
+          for entry in functions _worker.js _worker.js/ "dist/$CHANNEL"/_worker.js "dist/$CHANNEL"/functions wrangler.toml wrangler.json wrangler.jsonc; do
+            if [ -e "$entry" ]; then echo "Pages aceita apenas o build estático. Revise $entry e use a Hostinger para backend."; exit 1; fi
+          done
           npx --yes --package wrangler@4.56.0 wrangler pages deploy "dist/$CHANNEL" --project-name "$PAGES_PROJECT" --branch "$PAGES_BRANCH" --commit-hash "$GITHUB_SHA"

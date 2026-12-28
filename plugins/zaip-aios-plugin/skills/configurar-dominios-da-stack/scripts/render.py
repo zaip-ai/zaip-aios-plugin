@@ -45,9 +45,15 @@ def render(config):
     imports = edge.get("accepted_imports", {})
     if not isinstance(occupied, dict) or not isinstance(imports, dict) or set(imports) - occupied.keys():
         raise ValueError("Informe nomes ocupados e IDs dos registros a importar")
+    # Never expose an operator service merely because a zone was supplied.
+    legacy = edge.get("legacy_access", False)
+    if type(legacy) is not bool:
+        raise ValueError("legacy_access exige um booleano")
     selected = edge.get("enabled_roles", list(ROLES))
     if not isinstance(selected,list) or set(selected) - ROLES.keys():
         raise ValueError("Papéis de borda desconhecidos")
+    if not legacy and not tunnel:
+        selected = [role for role in selected if ROLES[role][2] != "operator"]
     features = config.get("features", {})
     if not isinstance(features, dict) or any(type(features.get(k, True)) is not bool for k in ("queues", "bull_board")):
         raise ValueError("As opções queues e bull_board precisam ser booleanas")
@@ -75,12 +81,6 @@ def render(config):
         hosts[role] = {"host":host, "origin":origin, "access":access, "manage":active,
                        "project":prefix+"-"+role if origin=="pages" else None,
                        "decision":"import" if importing else "keep" if host in occupied else "manage" if active else "reserved"}
-        if active and origin == "pages":
-            # Copy beside the corresponding frontend build on every production and preview deployment.
-            files["pages/" + role + "/_worker.js"] = (
-                "export default { async fetch(request, env) {\n"
-                + "  if (new URL(request.url).hostname !== " + json.dumps(host) + ") return new Response(null, {status: 404});\n"
-                + "  return env.ASSETS.fetch(request);\n} };\n")
     mapped = {r["host"] for r in hosts.values()}
     retained = set(occupied) - mapped
     if retained - {"filas." + domain} or set(imports) - mapped:
@@ -104,10 +104,12 @@ def render(config):
     files.update({"map.json":formatted(maps),"docs-site/openapi.json":formatted(docs)})
     for n in ("main.tf","docs.mjs","OPERACAO.md","build-docs.mjs","package.json","package-lock.json"):
         target = ("docs-site/" if n in ("build-docs.mjs","package.json","package-lock.json") else "") + n
+        if n == "docs.mjs":
+            target = "hostinger/docs.mjs"
         files[target] = (ROOT/"assets"/n).read_text(encoding="utf-8")
     for n in ("iniciar.js","index.html"):
         files["docs-site/docs/"+n] = (ROOT.parent/"documentar-api-swagger"/"assets"/n).read_text(encoding="utf-8")
-    vars_example = {"operator_emails":["operador@example.invalid"]}
+    vars_example = {"operator_emails":["operador@example.invalid"]} if legacy or tunnel else {}
     for k in ("account_id","zone_id"):
         if k in edge and not re.fullmatch("[a-f0-9]{32}",edge[k]):
             raise ValueError("Identificador Cloudflare inválido")

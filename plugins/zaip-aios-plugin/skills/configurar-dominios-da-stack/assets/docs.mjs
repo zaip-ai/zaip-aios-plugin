@@ -1,4 +1,4 @@
-// Public documentation only. API traffic uses separate, more specific Worker routes.
+// Mount handle() on the Hostinger API for public documentation paths only.
 const assets = new Set(['/docs/', '/docs/iniciar.js', '/docs/vendor/swagger-ui.css',
   '/docs/vendor/swagger-ui-bundle.js', '/openapi.json']);
 
@@ -19,4 +19,3 @@ export async function handle(request, env, upstream = fetch) {
   headers.set('X-Content-Type-Options', 'nosniff');
   return new Response(request.method === 'HEAD' ? null : result.body, {status: result.status, headers});
 }
-export default { fetch(request, env) { return handle(request, env); } };

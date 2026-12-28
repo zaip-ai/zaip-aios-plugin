@@ -184,7 +184,15 @@ def retirar_controle_551(root, baseline, created, preserved):
 # possa autorizar a substituição de conteúdo personalizado.
 MIRROR_META = ("plugin.json", "mcp.json", "assets/perfil_icone_final.png",
                "assets/skills.json", "assets/inventory.json")
+MIRROR_REPLACEMENTS = {
+    "skills/criar-plugin-zaip/assets/worker.mjs": "skills/criar-plugin-zaip/assets/hostinger.mjs",
+    "skills/criar-plugin-zaip/assets/wrangler.modelo.jsonc": "skills/criar-plugin-zaip/assets/hostinger.modelo.json",
+}
+
 MIRROR_BASES = {
+    "6cb79d2b40de51400b8c8d562101f7c6f7f45132f7a2bf31c77c7bfb7efe5f5b",  # 6.3.0 r2 zaip-aios-plugin-mcp
+    "e0782583d3a0833302cb368ef3402ae4282a9b60ba207ee5c2d2abd41cfeb47f",  # 6.3.0 r2 zaip-aios-plugin
+    "07b79755a4398e536a989005f04b9dc17b636c3eef5e569f753661b49426872f",  # 6.3.0 r2 zaip-aios-v6-3
     "72efe9611565ba85531c7e828e81085ba84fbe599cfdca7fe7fe7c90877bcc41",  # 6.3.0 r1 zaip-aios-plugin-mcp
     "bf230150968592305708b46fe759b2c3ae59d8e3ee5667e54b14e9718843db1c",  # 6.3.0 r1 zaip-aios-plugin
     "0dc7d599dba59b557bc3a753b548fd372b7b792b553286b768970a531f67e37d",  # 6.3.0 r1 zaip-aios-v6-3
@@ -316,6 +324,8 @@ def mirror_plan(root):
         if f"{guide}R{number}-{slug}.md" in index}
     if "skills/gerenciar-regras/SKILL.md" in index:
         renamed.add("skills/gerenciar-politicas/SKILL.md")
+    replaced = {old_name for old_name, new_name in MIRROR_REPLACEMENTS.items() if new_name in index}
+    renamed.update(replaced)
     if baseline.keys() - index.keys() - renamed:
         raise ValueError("O espelho anterior inclui arquivos retirados. Preserve-os e revise o inventário.")
     changes = []
@@ -331,6 +341,13 @@ def mirror_plan(root):
         if sha256(fresh).hexdigest() != digest:
             raise ValueError(f"Arquivo de origem divergente do inventário em {name}.")
         changes.append((target, current, fresh))
+    # Retire apenas modelos oficiais intactos. Cópias personalizadas ficam fora do novo inventário.
+    for name in sorted(replaced & (baseline.keys() - index.keys())):
+        path = local(agents / name)
+        if path.exists():
+            data = path.read_bytes()
+            if sha256(data).hexdigest() == baseline[name]:
+                changes.append((path, data, None))
     # A skill antiga só sai após conferir o destino e a cópia gerenciada.
     retired = "skills/gerenciar-politicas/SKILL.md"
     if retired in baseline and retired not in index and "skills/gerenciar-regras/SKILL.md" in index:
@@ -374,6 +391,12 @@ def apply_mirror(root, changes, created):
                     if target.read_bytes() != (Path(__file__).resolve().parents[3] /
                                                "skills/gerenciar-regras/SKILL.md").read_bytes():
                         raise ValueError("Confira a nova skill de regras antes da migração.")
+                elif name in MIRROR_REPLACEMENTS:
+                    replacement = MIRROR_REPLACEMENTS[name]
+                    installed = local(root / ".agents" / replacement)
+                    source = local(Path(__file__).resolve().parents[3] / replacement)
+                    if installed.read_bytes() != source.read_bytes():
+                        raise ValueError("Confira o novo modelo da Hostinger antes de retirar o antigo.")
                 elif name not in MIRROR_META or not any(p == target and local(p).read_bytes() == data
                                                         for p, _, data in saved):
                     raise ValueError("Confira a cópia dos metadados antes da retirada da origem.")

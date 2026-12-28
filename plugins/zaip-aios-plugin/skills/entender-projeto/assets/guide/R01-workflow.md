@@ -102,6 +102,8 @@ Antes de editar trabalho persistente, assuma a task e mantenha a fila aberta. El
 
 Consolide só fatos confirmados úteis no contexto da área, com fonte e vigência. Decisões empresariais em business. Use nomes em inglês em .agents. Em skills, regras, guias e mensagens, use português simples, ação e condição. Preserve exceções e o idioma pedido.
 
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita.
+
 ## Escolher a rota antes da skill
 
 Use `python -B .agents/tools/zaip.py` na raiz. Se o método já foi confirmado, evite repetir a triagem. Para reuso, siga `guia continuidade`. Para fontes e rotinas, veja `guia custos` em caso de dúvida. Em dúvida, `trilha 'pedido'` só orienta. Preserve vocativo, ambiente e cada `--veto ID`. A rota não autoriza ações.

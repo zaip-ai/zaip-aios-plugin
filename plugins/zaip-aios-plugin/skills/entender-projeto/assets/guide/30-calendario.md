@@ -8,7 +8,7 @@ Em `Calendário`, escolha a área. Na cópia local de um único projeto, refine 
 
 ### Separe os eventos
 
-Alterne entre aprovações de decisões, aprovações de tarefa, execuções, verificações, bloqueios e entregas. Use o mesmo filtro antes de comparar dias diferentes.
+Alterne entre primeiro registro, aprovações de decisões, aprovações de tarefa, revisões, execuções, verificações, bloqueios e entregas. Uma tarefa executada e verificada no mesmo dia pode aparecer uma vez no total. Use o mesmo filtro ao comparar dois dias.
 
 ### Abra as fontes
 

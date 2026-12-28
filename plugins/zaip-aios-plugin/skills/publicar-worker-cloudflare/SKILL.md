@@ -1,9 +1,11 @@
 ---
 name: publicar-worker-cloudflare
-description: "Crie ou atualize um Worker com implantação controlada, rota delimitada e orçamento Free."
+description: "Manutenção excepcional de um Worker Cloudflare já existente. Para backend novo ou migração use implantar-backend-hostinger."
 ---
 
-# Configurar e publicar um Cloudflare Worker
+# Manter Worker Cloudflare existente por exceção
+
+Cloudflare só para DNS, CDN e frontend estático no Pages. Workers, APIs, MCPs remotos e webhooks na VPS Hostinger. Desvios exigem aprovação explícita. Use esta skill somente para um Worker existente com exceção aprovada para esse serviço e ambiente. Sem exceção, preserve o recurso, explique o desvio e proponha migração para implantar-backend-hostinger. Um pedido de diagnóstico segue conferir-rota-worker-cloudflare.
 
 1. Identifique conta, script, ambiente, fonte Git ou Wrangler, versão ativa e bindings por nome. Confira DNS e padrões sobrepostos. Para só descobrir qual script responde, use conferir-rota-worker-cloudflare.
 2. Use Custom Domain quando o Worker for a origem. Para interceptar um caminho de uma origem existente, valide a rota no host com proxy e seu padrão específico. Confira exceções, caminhos irmãos, exposição por workers.dev e risco de encaminhar ao próprio Worker.
