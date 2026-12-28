@@ -22,6 +22,8 @@ PRIVATE_RULES = b"*\n"
 
 # Interfaces oficiais anteriores, inclusive variantes da mesma edição.
 BRAIN_SHELLS = {
+    "261c3733b39eb183949e49e4f2e423ca6342144b19d7ba3b46e3f8abbcd553c1",  # 6.3.0 r3
+    "10a45ab04f2577011526d4509d41c6a9cefd76ea5973a74f669762a4950cca98",  # 6.0.0
     "7a919ed39b5b3ea4dd1ff302709e095aa94ef48130172c53fac467203794cc57",  # 6.3.0 r1
     "3c72577085d3e92eed0bf60e6e81b375423c26884bb569a7f29f09ff27bfde1c",  # 6.2.0 r3
     "2fabcc750735dc82f9578f6f5ea289814121467b7c4a8678da76e54d2bc1f050",  # 6.2.0 r2
@@ -190,6 +192,9 @@ MIRROR_REPLACEMENTS = {
 }
 
 MIRROR_BASES = {
+    "964941f9ce355bb43ee977f8b99e574a65510262b0122321a9a5dacdb11a41b2",  # 6.3.0 r3 zaip-aios-plugin
+    "9877a553099a071197992d837660b499393ff0e8b7e4e2ed63ba9c1deacb0b89",  # 6.3.0 r3 zaip-aios-plugin-mcp
+    "935d306a0eab38ee86b8f0c9a3fd39771e8d697bf407ab6e3e3b59c9f612d7b1",  # 6.3.0 r3 zaip-aios-v6-3
     "6cb79d2b40de51400b8c8d562101f7c6f7f45132f7a2bf31c77c7bfb7efe5f5b",  # 6.3.0 r2 zaip-aios-plugin-mcp
     "e0782583d3a0833302cb368ef3402ae4282a9b60ba207ee5c2d2abd41cfeb47f",  # 6.3.0 r2 zaip-aios-plugin
     "07b79755a4398e536a989005f04b9dc17b636c3eef5e569f753661b49426872f",  # 6.3.0 r2 zaip-aios-v6-3

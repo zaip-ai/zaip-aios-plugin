@@ -1,6 +1,6 @@
 {
   "plugin": "zaip-aios-plugin",
-  "versao": "6.3.0",
+  "versao": "6.3.1",
   "skills": {
     "acompanhar-fluxo-de-caixa": {
       "guia": "skills/acompanhar-fluxo-de-caixa/SKILL.md",

@@ -75,7 +75,7 @@ A otimização de memórias e tarefas é manual. Peça uma prévia antes de cons
 
 ### Instalação e busca
 
-**ZAIP-AIOS 6.3.0 · Revisão 3** · O catálogo deste checkout reúne 590 skills. Confira a [consulta de regras e Knowledge por skill](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/contexto.md). Veja a [revisão de infraestrutura, filas e serviços modulares](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/infra.md). Consulte o [plano de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e o [guia de uso](guide/README.md). Veja as [mudanças da revisão 3](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/revisao-3.md) e os [downloads para Codex](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.3.0). A tabela identifica os arquivos em `dist/6.3.0/r3/`.
+**ZAIP-AIOS 6.3.1** · O catálogo deste checkout reúne 590 skills. Confira a [consulta de regras e Knowledge por skill](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/contexto.md). Veja a [revisão de infraestrutura, filas e serviços modulares](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/infra.md). Consulte o [plano de aceite](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e o [guia de uso](guide/README.md). Veja as [mudanças da 6.3.1](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.1/README.md) e os [downloads para Codex](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.3.1). A tabela identifica os arquivos em `dist/6.3.1/`.
 
 Escolha o pacote local conforme o destino. Confira o [plano de verificação](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/aceite.md) e os endereços dos manifestos. A montagem local não confirma a publicação dos serviços.
 
@@ -864,16 +864,16 @@ A nota considera quem pode decidir, quais ações dependem de aprovação e como
 
 ## Preparar o ZIP de envio
 
-No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v630` monta os três pacotes locais em `dist/6.3.0/`. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
+No Creator, use Python 3.11 ou superior e o [guia de distribuição](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/portal-v6.md). O comando `preparar-v631` monta os três pacotes locais em `dist/6.3.1/`. Se alterar o frontend, recompile-o antes de montar os ZIPs, com `python -B tools/frontends_v590.py`.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r tests/requirements54.txt
 .\.venv\Scripts\python.exe tools/pacote.py inventario
-.\.venv\Scripts\python.exe tools/pacote.py preparar-v630
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.0/ZAIP-AIOS v6.3.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.0/ZAIP-AIOS v6.3 - cadastro original.zip" --offline
-.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.0/ZAIP-AIOS v6.3 - Codex CLI.zip" --codex --offline
+.\.venv\Scripts\python.exe tools/pacote.py preparar-v631
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.1/ZAIP-AIOS v6.3.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.1/ZAIP-AIOS v6.3 - cadastro original.zip" --offline
+.\.venv\Scripts\python.exe tools/pacote.py verificar "dist/6.3.1/ZAIP-AIOS v6.3 - Codex CLI.zip" --codex --offline
 .\.venv\Scripts\python.exe -B -m unittest tests.test_upgrade590 tests.test_cli_orquestracao59 tests.test_atribuicoes590
 ```
 
@@ -883,4 +883,4 @@ Para uma versão publicada, na [Release do GitHub](https://github.com/zaip-ai/za
 
 A verificação offline compara o conteúdo extraído com o inventário. O ensaio opcional `tests/ensaio_negocio.py` usa uma sessão autenticada do Codex para avaliar decisões com dados fictícios. Para reproduzir os testes de instalação e descoberta dos perfis, consulte o guia de operação. [Pacotes disponíveis](https://github.com/zaip-ai/zaip-aios-plugin-mcp/tree/main/dist/) · [Inventário](../../../assets/inventory.json) · [Guia de operação e testes](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/operacao.md)
 
-Para publicar a entrega atual no GitHub, peça **“faça deploy”**. Esse pedido autoriza a publicação no destino definido. Para uma versão fechada do plugin, o agente confere o ZIP com o recibo de distribuição. Confira o [registro da revisão 3 da v6.3.0](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.0/revisao-3.md) e os recibos dos dois canais. [Deploy no GitHub](../../deploy-github/SKILL.md)
+Para publicar a entrega atual no GitHub, peça **“faça deploy”**. Esse pedido autoriza a publicação no destino definido. Para uma versão fechada do plugin, o agente confere o ZIP com o recibo de distribuição. Confira o [registro da v6.3.1](https://github.com/zaip-ai/zaip-aios-plugin-mcp/blob/main/docs/propostas/6.3.1/README.md) e os recibos dos dois canais. [Deploy no GitHub](../../deploy-github/SKILL.md)

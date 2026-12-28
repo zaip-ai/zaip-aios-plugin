@@ -2,7 +2,7 @@
 
 O ZAIP-AIOS reúne **590 skills em português e 42 agentes**, organizados em 20 squads e 5 tribos. Você pode analisar dados, criar materiais e acompanhar entregas. Em uma pasta configurada, a equipe também pode consultar decisões e retomar tarefas de outras conversas.
 
-[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 6.3.0](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.3.0)
+[Instalar](#instalar-no-codex) · [Atualizar](#atualizar-uma-instalação-existente) · [Configurar um projeto](#configurar-um-projeto) · [Orquestração](#modos-de-orquestração) · [Perfis e Fast](#perfis-e-fast) · [Catálogo de skills](plugins/zaip-aios-plugin/skills/entender-projeto/assets/manual/CATALOGO.md) · [Baixar a versão 6.3.1](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.3.1)
 
 ## Instalar no Codex
 
@@ -102,7 +102,7 @@ O campo `orchestration` em `.agents/zaip-aios/setup.json` guarda a escolha só p
 | **Economic** | Reduz o esforço de tarefas comuns e críticas nos agentes que aceitam ajuste. |
 | **Uniform** | Usa o modelo e o esforço da conversa quando o aplicativo permite. |
 
-Para trocar, peça **“Use o perfil Economic neste projeto”** e abra uma conversa nova. As preferências ficam em `.agents/zaip-aios/setup.json`. [Guia dos perfis](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/agent-effort.md)
+Para trocar, peça **“Use o perfil Economic neste projeto”** e abra uma conversa nova. As preferências ficam em `.agents/zaip-aios/setup.json`. [Guia dos perfis](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/R02-agent-effort.md)
 
 Para mudar a velocidade na conversa, peça **“Ative o Fast”** ou **“Desative o Fast e volte para Standard”**. Confira a mudança no seletor do Codex. Ela vale a partir do próximo turno e os especialistas herdam a velocidade da conversa principal. Se o controle pelo chat estiver indisponível, use o seletor. Fast pode consumir mais franquia.
 
@@ -121,11 +121,11 @@ Para localizar uma transcrição do Google Meet, confira o documento de texto na
 - **Work** organiza tarefas avulsas ou agrupadas em jornadas e subjornadas. As tarefas de reunião começam em rascunho. A pessoa responsável decide o que vai para o backlog e autoriza a execução separadamente.
 - A pasta **Rotinas** oferece [27 modelos opcionais](plugins/zaip-aios-plugin/skills/entender-projeto/assets/routines/README.md). A instalação só copia os arquivos. Cada agendamento exige um pedido específico.
 
-Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/curation.md). Para organizar um projeto existente, peça **“Mostre a prévia da migração para Work, sem alterar os dados”**. Confira o inventário e a compatibilidade com os painéis usados pela equipe. A atualização do plugin preserva a escolha de quando migrar.
+Para conhecer as opções, consulte o [guia de curadoria](plugins/zaip-aios-plugin/skills/entender-projeto/assets/guide/R06-curation.md). Para organizar um projeto existente, peça **“Mostre a prévia da migração para Work, sem alterar os dados”**. Confira o inventário e a compatibilidade com os painéis usados pela equipe. A atualização do plugin preserva a escolha de quando migrar.
 
 ## Qual ZIP baixar
 
-A revisão 3 da v6.3.0 recupera os gráficos e as metas do Dashboard, melhora a visualização das conexões no Brain e atualiza os guias. O padrão de infraestrutura usa Hostinger para o backend e Cloudflare para DNS, CDN e frontend estático no Pages. Antes de atualizar, faça uma cópia privada e confira a prévia.
+A v6.3.1 reconhece os três pacotes da revisão 3 da v6.3.0 e atualiza a interface do Brain sem alterar os dados do projeto. Confira a prévia e mantenha a mesma edição.
 
 A versão 6.3 verifica as regras obrigatórias aplicáveis antes de usar uma skill e consulta o conhecimento quando precisa de fatos do projeto. Inclui novos métodos para integrações com o Google, infraestrutura e trabalho entre repositórios. Para análises, use `realizar-analise`. Para usá-la, peça “Analise esta reunião e registre os aprendizados que tenham evidências de resultado”. No Dashboard, o X de uma janela de detalhe retorna à tela anterior.
 
@@ -133,12 +133,12 @@ Antes de atualizar o projeto, guarde uma cópia privada dos dados. Confira na pr
 
 | Uso | Arquivo | Identificador |
 | --- | --- | --- |
-| Instalar no Codex | [zaip-aios-6.3.0-codex-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-6.3.0-codex-r3.zip) | `zaip-aios-plugin` |
-| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.3.0-r3.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.0/zaip-aios-plugin-mcp-6.3.0-r3.zip) | `zaip-aios-plugin-mcp` |
+| Instalar no Codex | [zaip-aios-6.3.1-codex.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.1/zaip-aios-6.3.1-codex.zip) | `zaip-aios-plugin` |
+| Cadastro original da OpenAI | [zaip-aios-plugin-mcp-6.3.1.zip](https://github.com/zaip-ai/zaip-aios-plugin/releases/download/v6.3.1/zaip-aios-plugin-mcp-6.3.1.zip) | `zaip-aios-plugin-mcp` |
 
 ## Conferir os pacotes
 
-A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.3.0) contém os pacotes assinados. O [diretório do Codex](plugins/zaip-aios-plugin/) contém os arquivos do ZIP do Codex com um [manifesto de instalação](plugins/zaip-aios-plugin/.codex-plugin/plugin.json).
+A [release no GitHub](https://github.com/zaip-ai/zaip-aios-plugin/releases/tag/v6.3.1) contém os pacotes assinados. O [diretório do Codex](plugins/zaip-aios-plugin/) contém os arquivos do ZIP do Codex com um [manifesto de instalação](plugins/zaip-aios-plugin/.codex-plugin/plugin.json).
 
 | Edição | SHA-256 do ZIP |
 | --- | --- |
@@ -151,8 +151,8 @@ Baixe o ZIP da edição escolhida, o inventário `.components.json` e os dois ar
 
 ```sh
 # Para o Codex
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.3.0-codex-r3.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-6.3.1-codex.zip"
 
 # Para a ficha inicial da OpenAI
-python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.3.0-r3.zip"
+python -B tools/release_integrity.py "CAMINHO/zaip-aios-plugin-mcp-6.3.1.zip"
 ```

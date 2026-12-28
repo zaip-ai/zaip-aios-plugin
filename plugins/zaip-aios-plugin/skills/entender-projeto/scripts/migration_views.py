@@ -13,8 +13,8 @@ def refresh(root, authorized=False, brain=False):
     import dashboard
     from work_layout import migration_guard
     migration_guard(root)
-    version,base,*_=read_record(local(root/MARKER).read_bytes(),"6.3.0")
-    if version not in ("6.1.0","6.2.0","6.3.0"):
+    version,base,*_=read_record(local(root/MARKER).read_bytes(),"6.3.1")
+    if version not in ("6.1.0","6.2.0","6.3.0","6.3.1"):
         raise ValueError("Conclua o setup antes da atualização")
     def known(name):
         path=local(root/name)
